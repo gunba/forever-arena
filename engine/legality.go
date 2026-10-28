@@ -1,0 +1,332 @@
+package main
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+
+	"github.com/wowsims/forever/assets/database"
+	"github.com/wowsims/forever/sim/core"
+	"github.com/wowsims/forever/sim/core/proto"
+)
+
+// Policy says which items, enchants and consumables count as obtainable. The game files list every item
+// the client knows, including raids that are not open, and upstream stamps every item phase 1, so the
+// arena needs its own rule.
+type Policy struct {
+	MaxItemLevel         int32    `json:"max_item_level"`
+	NewItemIDFloor       int32    `json:"new_item_id_floor"`
+	MaxNewItemLevel      int32    `json:"max_new_item_level"`
+	MaxQuality           int32    `json:"max_quality"`
+	ExcludedZones        []int32  `json:"excluded_zones"`
+	ExcludedNamePrefixes []string `json:"excluded_name_prefixes"`
+	Allow                []int32  `json:"allow"`
+	Deny                 []int32  `json:"deny"`
+	DenyEnchants         []int32  `json:"deny_enchants"`
+	DenyConsumables      []int32  `json:"deny_consumables"`
+}
+
+var (
+	uiDB         = database.Load()
+	uiItems      = map[int32]*proto.UIItem{}
+	uiEnchants   = map[int32][]*proto.UIEnchant{}
+	uiConsumable = map[int32]*proto.Consumable{}
+)
+
+func init() {
+	for _, item := range uiDB.Items {
+		uiItems[item.Id] = item
+	}
+	for _, enchant := range uiDB.Enchants {
+		uiEnchants[enchant.EffectId] = append(uiEnchants[enchant.EffectId], enchant)
+	}
+	for _, consumable := range uiDB.Consumables {
+		uiConsumable[consumable.Id] = consumable
+	}
+}
+
+var allianceRaces = []proto.Race{proto.Race_RaceHuman, proto.Race_RaceDwarf, proto.Race_RaceGnome, proto.Race_RaceNightElf,
+	proto.Race_RaceHighOrderSkyborne}
+
+func itemLevel(item *proto.UIItem) int32 {
+	if item.Ilvl > 0 {
+		return item.Ilvl
+	}
+	if scaling := item.ScalingOptions[0]; scaling != nil {
+		return scaling.Ilvl
+	}
+	return 0
+}
+
+// Obtainable reports whether the policy admits the item, and if not, why.
+func (policy Policy) Obtainable(item *proto.UIItem) (bool, string) {
+	if slices.Contains(policy.Allow, item.Id) {
+		return true, ""
+	}
+	if slices.Contains(policy.Deny, item.Id) {
+		return false, "listed as unobtainable"
+	}
+	limit := policy.MaxItemLevel
+	if policy.NewItemIDFloor > 0 && item.Id >= policy.NewItemIDFloor && policy.MaxNewItemLevel > 0 {
+		limit = policy.MaxNewItemLevel
+	}
+	if limit > 0 && itemLevel(item) > limit {
+		return false, fmt.Sprintf("item level %d is above the current content's %d", itemLevel(item), limit)
+	}
+	if policy.MaxQuality > 0 && int32(item.Quality) > policy.MaxQuality {
+		return false, "its quality is above the current content's"
+	}
+	for _, prefix := range policy.ExcludedNamePrefixes {
+		if strings.HasPrefix(item.Name, prefix) {
+			return false, fmt.Sprintf("%q items are not available", prefix)
+		}
+	}
+	drops, excluded := 0, 0
+	for _, source := range item.Sources {
+		if drop := source.GetDrop(); drop != nil {
+			drops++
+			if slices.Contains(policy.ExcludedZones, drop.ZoneId) {
+				excluded++
+			}
+		} else {
+			return true, ""
+		}
+	}
+	if drops > 0 && drops == excluded {
+		return false, "it only drops in a raid that is not open"
+	}
+	return true, ""
+}
+
+func raceFaction(race proto.Race) proto.UIItem_FactionRestriction {
+	if slices.Contains(allianceRaces, race) {
+		return proto.UIItem_FACTION_RESTRICTION_ALLIANCE_ONLY
+	}
+	return proto.UIItem_FACTION_RESTRICTION_HORDE_ONLY
+}
+
+func hasProfession(player *proto.Player, profession proto.Profession) bool {
+	return profession == proto.Profession_ProfessionUnknown || player.Profession1 == profession || player.Profession2 == profession
+}
+
+// classCanEquip mirrors the UI's equip rules for one slot.
+func classCanEquip(item *core.Item, class proto.Class, spec proto.Spec, slot proto.ItemSlot) (bool, string) {
+	switch item.Type {
+	case proto.ItemType_ItemTypeFinger, proto.ItemType_ItemTypeTrinket, proto.ItemType_ItemTypeNeck:
+		return true, ""
+	case proto.ItemType_ItemTypeWeapon:
+		eligible, ok := core.ClassWeaponTypeCapabilities[class][item.WeaponType]
+		if !ok {
+			return false, fmt.Sprintf("%s cannot use %s", class, item.WeaponType)
+		}
+		offHandWeapon := item.HandType == proto.HandType_HandTypeOffHand || (item.HandType == proto.HandType_HandTypeOneHand && slot == proto.ItemSlot_ItemSlotOffHand)
+		if offHandWeapon && item.WeaponType != proto.WeaponType_WeaponTypeShield && item.WeaponType != proto.WeaponType_WeaponTypeOffHand && !core.SpecCanDualWieldCapabilities[spec] {
+			return false, "this spec cannot dual wield"
+		}
+		if item.HandType == proto.HandType_HandTypeTwoHand && !eligible.CanUseTwoHand {
+			return false, fmt.Sprintf("%s cannot use two-handed %s", class, item.WeaponType)
+		}
+		return true, ""
+	case proto.ItemType_ItemTypeRanged:
+		if !slices.Contains(core.ClassRangedWeaponTypeCapabilities[class], item.RangedWeaponType) {
+			return false, fmt.Sprintf("%s cannot use %s", class, item.RangedWeaponType)
+		}
+		return true, ""
+	}
+	armor := core.ClassArmorTypeCapabilities[class]
+	if len(armor) == 0 || armor[0] < item.ArmorType {
+		return false, fmt.Sprintf("%s cannot wear %s", class, item.ArmorType)
+	}
+	return true, ""
+}
+
+// ItemProblem returns why the player cannot wear the item in the slot, or "" if it can.
+func ItemProblem(player *proto.Player, spec proto.Spec, slot proto.ItemSlot, itemSpec *proto.ItemSpec, policy Policy) string {
+	ui := uiItems[itemSpec.Id]
+	item := core.GetItemByID(itemSpec.Id)
+	if ui == nil || item == nil {
+		return fmt.Sprintf("item %d is not in the database", itemSpec.Id)
+	}
+	name := fmt.Sprintf("%s (%d)", ui.Name, ui.Id)
+	if !slices.Contains(core.EligibleSlotsForItem(item), slot) {
+		return fmt.Sprintf("%s does not go in the %s slot", name, slotName(slot))
+	}
+	if ok, why := classCanEquip(item, player.Class, spec, slot); !ok {
+		return fmt.Sprintf("%s: %s", name, why)
+	}
+	if len(ui.ClassAllowlist) > 0 && !slices.Contains(ui.ClassAllowlist, player.Class) {
+		return fmt.Sprintf("%s is restricted to other classes", name)
+	}
+	if ui.FactionRestriction != proto.UIItem_FACTION_RESTRICTION_UNSPECIFIED && ui.FactionRestriction != raceFaction(player.Race) {
+		return fmt.Sprintf("%s belongs to the other faction", name)
+	}
+	if !hasProfession(player, ui.RequiredProfession) {
+		return fmt.Sprintf("%s needs %s", name, ui.RequiredProfession)
+	}
+	if ok, why := policy.Obtainable(ui); !ok {
+		return fmt.Sprintf("%s is not obtainable: %s", name, why)
+	}
+	if len(ui.RandomSuffixOptions) > 0 && !slices.Contains(ui.RandomSuffixOptions, itemSpec.RandomSuffix) {
+		return fmt.Sprintf("%s needs one of its random suffixes %v", name, ui.RandomSuffixOptions)
+	}
+	if len(ui.RandomSuffixOptions) == 0 && itemSpec.RandomSuffix != 0 {
+		return fmt.Sprintf("%s has no random suffix", name)
+	}
+	if itemSpec.Enchant != 0 {
+		rows := uiEnchants[itemSpec.Enchant]
+		if len(rows) == 0 {
+			return fmt.Sprintf("enchant %d is not in the database", itemSpec.Enchant)
+		}
+		if !core.EnchantAppliesToItem(itemSpec.Enchant, *item) {
+			return fmt.Sprintf("%s cannot go on %s", rows[0].Name, name)
+		}
+		if slices.Contains(policy.DenyEnchants, itemSpec.Enchant) {
+			return fmt.Sprintf("%s is not obtainable", rows[0].Name)
+		}
+		if len(rows[0].ClassAllowlist) > 0 && !slices.Contains(rows[0].ClassAllowlist, player.Class) {
+			return fmt.Sprintf("%s is restricted to other classes", rows[0].Name)
+		}
+		if !hasProfession(player, rows[0].RequiredProfession) {
+			return fmt.Sprintf("%s needs %s", rows[0].Name, rows[0].RequiredProfession)
+		}
+	}
+	return ""
+}
+
+func slotName(slot proto.ItemSlot) string {
+	return strings.ToLower(strings.TrimPrefix(slot.String(), "ItemSlot"))
+}
+
+// CheckRequest returns every reason the request's first player is not a legal character.
+func CheckRequest(request *proto.RaidSimRequest, policy Policy) []string {
+	player := request.GetRaid().GetParties()[0].GetPlayers()[0]
+	spec, err := core.PlayerProtoToSpecSafe(player)
+	if err != nil {
+		return []string{err.Error()}
+	}
+	problems := []string{}
+	if !slices.Contains(core.ClassRaceCapabilities[player.Class], player.Race) {
+		problems = append(problems, fmt.Sprintf("%s cannot be a %s", strings.TrimPrefix(player.Race.String(), "Race"), strings.TrimPrefix(player.Class.String(), "Class")))
+	}
+	if player.Profession1 != proto.Profession_ProfessionUnknown && player.Profession1 == player.Profession2 {
+		problems = append(problems, "the two professions must differ")
+	}
+	items := player.GetEquipment().GetItems()
+	if len(items) > int(core.NumItemSlots) {
+		problems = append(problems, fmt.Sprintf("equipment lists %d slots; there are %d", len(items), core.NumItemSlots))
+		return problems
+	}
+	seen := map[int32]int{}
+	limits := map[int32]string{}
+	for index, item := range items {
+		if item == nil || item.Id == 0 {
+			continue
+		}
+		slot := proto.ItemSlot(index)
+		if problem := ItemProblem(player, spec, slot, item, policy); problem != "" {
+			problems = append(problems, problem)
+			continue
+		}
+		ui := uiItems[item.Id]
+		name := fmt.Sprintf("%s (%d)", ui.Name, ui.Id)
+		seen[item.Id]++
+		if ui.Unique && seen[item.Id] > 1 {
+			problems = append(problems, fmt.Sprintf("%s is unique-equipped", name))
+		}
+		if ui.LimitCategory != 0 {
+			if other, ok := limits[ui.LimitCategory]; ok {
+				problems = append(problems, fmt.Sprintf("%s shares a unique-equipped category with %s", name, other))
+			}
+			limits[ui.LimitCategory] = name
+		}
+	}
+	if len(items) > int(proto.ItemSlot_ItemSlotOffHand) {
+		mainHand, offHand := items[proto.ItemSlot_ItemSlotMainHand], items[proto.ItemSlot_ItemSlotOffHand]
+		if mainHand != nil && mainHand.Id != 0 && offHand != nil && offHand.Id != 0 {
+			if item := core.GetItemByID(mainHand.Id); item != nil && item.HandType == proto.HandType_HandTypeTwoHand {
+				problems = append(problems, "a two-handed main hand leaves the off hand empty")
+			}
+		}
+	}
+	return append(problems, consumableProblems(player, spec, policy)...)
+}
+
+func consumableProblems(player *proto.Player, spec proto.Spec, policy Policy) []string {
+	consumables := player.GetConsumables()
+	if consumables == nil {
+		return nil
+	}
+	type field struct {
+		name  string
+		ids   []int32
+		kinds []proto.ConsumableType
+	}
+	potion := []proto.ConsumableType{proto.ConsumableType_ConsumableTypePotion}
+	imbue := []proto.ConsumableType{proto.ConsumableType_ConsumableTypeImbue}
+	weaponImbue := []proto.ConsumableType{proto.ConsumableType_ConsumableTypeWeaponImbue}
+	fields := []field{
+		{"flaskId", []int32{consumables.FlaskId}, []proto.ConsumableType{proto.ConsumableType_ConsumableTypeFlask}},
+		{"foodId", []int32{consumables.FoodId}, []proto.ConsumableType{proto.ConsumableType_ConsumableTypeFood}},
+		{"elixirIds", consumables.ElixirIds, nil},
+		{"conjuredId", []int32{consumables.ConjuredId}, []proto.ConsumableType{proto.ConsumableType_ConsumableTypeConjured}},
+		{"conjuredItems", consumables.ConjuredItems, []proto.ConsumableType{proto.ConsumableType_ConsumableTypeConjured}},
+		{"explosiveId", []int32{consumables.ExplosiveId}, []proto.ConsumableType{proto.ConsumableType_ConsumableTypeExplosive}},
+		{"potions", consumables.Potions, potion},
+		{"resourcePotId", []int32{consumables.ResourcePotId}, potion},
+		{"offensivePotId", []int32{consumables.OffensivePotId}, potion},
+		{"defensivePotId", []int32{consumables.DefensivePotId}, potion},
+		{"mhImbueId", []int32{consumables.MhImbueId}, imbue},
+		{"ohImbueId", []int32{consumables.OhImbueId}, imbue},
+		{"mhWeaponImbueId", []int32{consumables.MhWeaponImbueId}, weaponImbue},
+		{"ohWeaponImbueId", []int32{consumables.OhWeaponImbueId}, weaponImbue},
+		{"extraIds", consumables.ExtraIds, nil},
+	}
+	problems := []string{}
+	groups := map[string]string{}
+	flasks := []string{}
+	for _, f := range fields {
+		for _, id := range f.ids {
+			if id == 0 {
+				continue
+			}
+			c := uiConsumable[id]
+			if c == nil {
+				problems = append(problems, fmt.Sprintf("%s: consumable %d is not in the database", f.name, id))
+				continue
+			}
+			name := fmt.Sprintf("%s (%d)", c.Name, c.Id)
+			if f.kinds == nil && (c.Type == proto.ConsumableType_ConsumableTypeFlask || c.Type == proto.ConsumableType_ConsumableTypePotion) {
+				problems = append(problems, fmt.Sprintf("%s: %s belongs in %s", f.name, name, map[bool]string{true: "flaskId", false: "a potion field"}[c.Type == proto.ConsumableType_ConsumableTypeFlask]))
+			}
+			if f.kinds != nil && !slices.Contains(f.kinds, c.Type) {
+				problems = append(problems, fmt.Sprintf("%s: %s is a %s", f.name, name, strings.TrimPrefix(c.Type.String(), "ConsumableType")))
+			}
+			if slices.Contains(policy.DenyConsumables, id) {
+				problems = append(problems, fmt.Sprintf("%s is not obtainable", name))
+			}
+			if len(c.ClassAllowlist) > 0 && !slices.Contains(c.ClassAllowlist, player.Class) {
+				problems = append(problems, fmt.Sprintf("%s is restricted to other classes", name))
+			}
+			if len(c.RaceAllowlist) > 0 && !slices.Contains(c.RaceAllowlist, player.Race) {
+				problems = append(problems, fmt.Sprintf("%s is restricted to other races", name))
+			}
+			if !hasProfession(player, c.RequiredProfession) {
+				problems = append(problems, fmt.Sprintf("%s needs %s", name, c.RequiredProfession))
+			}
+			if c.Type == proto.ConsumableType_ConsumableTypeFlask {
+				flasks = append(flasks, c.Name)
+			}
+			if c.GroupKey != "" && f.name != "resourcePotId" && f.name != "offensivePotId" && f.name != "defensivePotId" && f.name != "potions" {
+				if other, ok := groups[c.GroupKey]; ok && other != c.Name {
+					problems = append(problems, fmt.Sprintf("%s and %s do not stack (%s)", other, c.Name, c.GroupName))
+				}
+				groups[c.GroupKey] = c.Name
+			}
+		}
+	}
+	if len(flasks) > 1 {
+		problems = append(problems, fmt.Sprintf("only one flask applies: %s", strings.Join(flasks, ", ")))
+	}
+	_ = spec
+	return problems
+}

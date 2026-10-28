@@ -1,0 +1,194 @@
+// Command arena-sim runs the upstream WoWSims Forever simulator for the arena: it simulates a request with
+// per-fight seeds, checks a candidate's player for legality, and lists what a class may equip and consume.
+package main
+
+import (
+	"encoding/json"
+	"flag"
+	"fmt"
+	"os"
+	"sync"
+
+	"github.com/wowsims/forever/sim"
+	"github.com/wowsims/forever/sim/core"
+	"github.com/wowsims/forever/sim/core/proto"
+	"google.golang.org/protobuf/encoding/protojson"
+)
+
+func main() {
+	if len(os.Args) < 2 {
+		fail("usage: arena-sim sim|check|catalog [flags]")
+	}
+	sim.RegisterAll()
+	switch os.Args[1] {
+	case "sim":
+		runSim(os.Args[2:])
+	case "check":
+		runCheck(os.Args[2:])
+	case "catalog":
+		runCatalog(os.Args[2:])
+	default:
+		fail("unknown command " + os.Args[1])
+	}
+}
+
+func fail(message string) {
+	fmt.Fprintln(os.Stderr, message)
+	os.Exit(2)
+}
+
+func readRequest(path string) (*proto.RaidSimRequest, []byte) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		fail(err.Error())
+	}
+	request := &proto.RaidSimRequest{}
+	if err := protojson.Unmarshal(data, request); err != nil {
+		fail("request: " + err.Error())
+	}
+	return request, data
+}
+
+func readPolicy(path string) Policy {
+	policy := Policy{}
+	if path == "" {
+		return policy
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		fail(err.Error())
+	}
+	if err := json.Unmarshal(data, &policy); err != nil {
+		fail("policy: " + err.Error())
+	}
+	return policy
+}
+
+func writeJSON(path string, value any) {
+	encoded, err := json.Marshal(value)
+	if err != nil {
+		fail(err.Error())
+	}
+	if path == "" || path == "-" {
+		os.Stdout.Write(append(encoded, '\n'))
+		return
+	}
+	if err := os.WriteFile(path, encoded, 0o600); err != nil {
+		fail(err.Error())
+	}
+}
+
+// runSim simulates the request split across threads. Fight i always uses seed RandomSeed+i, whatever the
+// thread count, so two candidates scored on the same seeds are paired fight by fight.
+func runSim(args []string) {
+	flags := flag.NewFlagSet("sim", flag.ExitOnError)
+	requestPath := flags.String("request", "", "RaidSimRequest JSON file")
+	outputPath := flags.String("output", "", "RaidSimResult JSON file")
+	policyPath := flags.String("policy", "", "gear policy JSON; when set, the player is checked before simulating")
+	threads := flags.Int("threads", 20, "concurrent simulation partitions")
+	flags.Parse(args)
+	if *requestPath == "" || *outputPath == "" || *threads < 1 || *threads > 64 {
+		fail("sim needs --request, --output and 1-64 threads")
+	}
+	request, data := readRequest(*requestPath)
+	if request.GetSimOptions().GetIterations() < 1 || request.GetSimOptions().GetIterations() > 100000 {
+		fail("iterations must be in [1, 100000]")
+	}
+	if *policyPath != "" {
+		if problems := CheckRequest(request, readPolicy(*policyPath)); len(problems) > 0 {
+			writeJSON(*outputPath, map[string]any{"error": map[string]any{"message": problems[0]}, "legality": problems})
+			fail(problems[0])
+		}
+	}
+	parts := core.SplitSimRequestForConcurrency(request, int32(*threads))
+	if parts.ErrorResult != "" {
+		fail(parts.ErrorResult)
+	}
+	results := make([]*proto.RaidSimResult, len(parts.Requests))
+	var workers sync.WaitGroup
+	for i, part := range parts.Requests {
+		workers.Add(1)
+		go func(index int, input *proto.RaidSimRequest) {
+			defer workers.Done()
+			results[index] = core.RunRaidSim(input)
+		}(i, part)
+	}
+	workers.Wait()
+	for _, result := range results {
+		if result == nil {
+			fail("simulation returned no result")
+		}
+		if result.Error != nil {
+			encoded, _ := protojson.Marshal(result)
+			_ = os.WriteFile(*outputPath, encoded, 0o600)
+			fail(result.Error.Message)
+		}
+	}
+	result := core.CombineConcurrentSimResults(results, false)
+	encoded, err := protojson.Marshal(result)
+	if err != nil {
+		fail(err.Error())
+	}
+	// RaidSimResult carries no APL warnings (unknown spells, unresolved conditions, refused pre-pull casts);
+	// ComputeStats reports them. The arena reads every "warnings" list in the output.
+	output := map[string]any{}
+	if err := json.Unmarshal(encoded, &output); err != nil {
+		fail(err.Error())
+	}
+	output["rotationStats"] = map[string]any{"warnings": rotationWarnings(data)}
+	writeJSON(*outputPath, output)
+}
+
+// rotationWarnings returns the warnings the UI shows for each player's rotation, from a fresh copy of the
+// request, since building the environment changes it.
+func rotationWarnings(data []byte) []string {
+	request := &proto.RaidSimRequest{}
+	if err := protojson.Unmarshal(data, request); err != nil {
+		fail(err.Error())
+	}
+	stats := core.ComputeStats(&proto.ComputeStatsRequest{Raid: request.Raid, Encounter: request.Encounter})
+	warnings := []string{}
+	for _, party := range stats.GetRaidStats().GetParties() {
+		for _, player := range party.GetPlayers() {
+			rs := player.GetRotationStats()
+			for _, action := range append(rs.GetPrepullActions(), rs.GetPriorityList()...) {
+				for _, validation := range action.GetValidations() {
+					if validation.GetLogLevel() != proto.LogLevel_Information {
+						warnings = append(warnings, validation.GetValidation())
+					}
+				}
+			}
+			for _, group := range rs.GetUuidValidations() {
+				for _, validation := range group.GetValidations() {
+					if validation.GetLogLevel() != proto.LogLevel_Information {
+						warnings = append(warnings, validation.GetValidation())
+					}
+				}
+			}
+		}
+	}
+	return warnings
+}
+
+func runCheck(args []string) {
+	flags := flag.NewFlagSet("check", flag.ExitOnError)
+	requestPath := flags.String("request", "", "RaidSimRequest JSON file")
+	policyPath := flags.String("policy", "", "gear policy JSON")
+	flags.Parse(args)
+	request, _ := readRequest(*requestPath)
+	problems := CheckRequest(request, readPolicy(*policyPath))
+	writeJSON("-", map[string]any{"legal": len(problems) == 0, "problems": problems})
+	if len(problems) > 0 {
+		os.Exit(1)
+	}
+}
+
+func runCatalog(args []string) {
+	flags := flag.NewFlagSet("catalog", flag.ExitOnError)
+	requestPath := flags.String("request", "", "RaidSimRequest JSON file whose first player sets the class and spec")
+	policyPath := flags.String("policy", "", "gear policy JSON")
+	outputPath := flags.String("output", "-", "catalog JSON file")
+	flags.Parse(args)
+	request, _ := readRequest(*requestPath)
+	writeJSON(*outputPath, BuildCatalog(request.Raid.Parties[0].Players[0], readPolicy(*policyPath)))
+}
