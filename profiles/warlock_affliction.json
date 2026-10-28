@@ -1,0 +1,508 @@
+{
+ "key": "warlock_affliction",
+ "label": "Aff (Wrack) (warlock)",
+ "class": "ClassWarlock",
+ "spec": "SpecWarlock",
+ "request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "Aff (Wrack)",
+       "race": "RaceOrc",
+       "class": "ClassWarlock",
+       "equipment": {},
+       "consumables": {
+        "flaskId": 13512,
+        "foodId": 13931,
+        "conjuredId": 12662,
+        "explosiveId": 18588,
+        "mhImbueId": 20749,
+        "offensivePotId": 250937
+       },
+       "warlock": {
+        "options": {
+         "classOptions": {
+          "summon": "Succubus",
+          "armor": "DemonArmor",
+          "soulShards": 32
+         }
+        }
+       },
+       "talentsString": "25300020135201351--0550005003",
+       "profession1": "Engineering",
+       "profession2": "Tailoring",
+       "rotation": {
+        "type": "TypeAPL",
+        "priorityList": [
+         {
+          "action": {
+           "autocastOtherCooldowns": {}
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Boosts"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "dotIsActive": {
+                  "spellId": {
+                   "spellId": 11713
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "auraIsActive": {
+                  "auraId": {
+                   "spellId": 18288
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 18288
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "not": {
+             "val": {
+              "dotIsActive": {
+               "spellId": {
+                "spellId": 11713
+               }
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11713
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "not": {
+             "val": {
+              "dotIsActive": {
+               "spellId": {
+                "spellId": 25311
+               }
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 25311
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "not": {
+             "val": {
+              "dotIsActive": {
+               "spellId": {
+                "spellId": 18881
+               }
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 18881
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "not": {
+             "val": {
+              "warlockAssignedCurseIsActive": {}
+             }
+            }
+           },
+           "castWarlockAssignedCurse": {}
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "not": {
+             "val": {
+              "dotIsActive": {
+               "spellId": {
+                "spellId": 25309
+               }
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 25309
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "dotIsActive": {
+                "spellId": {
+                 "spellId": 11713
+                }
+               }
+              },
+              {
+               "dotIsActive": {
+                "spellId": {
+                 "spellId": 25311
+                }
+               }
+              },
+              {
+               "dotIsActive": {
+                "spellId": {
+                 "spellId": 18881
+                }
+               }
+              },
+              {
+               "dotIsActive": {
+                "spellId": {
+                 "spellId": 25309
+                }
+               }
+              },
+              {
+               "warlockAssignedCurseIsActive": {}
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20554
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "not": {
+             "val": {
+              "auraIsActive": {
+               "sourceUnit": {
+                "type": "CurrentTarget"
+               },
+               "auraId": {
+                "spellId": 17794
+               }
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 25307
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "auraIsActive": {
+             "auraId": {
+              "spellId": 17941
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 25307
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpGe",
+             "lhs": {
+              "variableRef": {
+               "name": "Dot floor"
+              }
+             },
+             "rhs": {
+              "variableRef": {
+               "name": "Wrack minimum"
+              }
+             }
+            }
+           },
+           "channelSpell": {
+            "spellId": {
+             "spellId": 1316697
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 25307
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 11689
+            }
+           }
+          }
+         }
+        ],
+        "groups": [
+         {
+          "name": "Boosts",
+          "actions": [
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "spellId": 20572
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 250937
+              }
+             }
+            }
+           }
+          ]
+         }
+        ],
+        "valueVariables": [
+         {
+          "name": "Wrack minimum",
+          "value": {
+           "const": {
+            "val": "4s"
+           }
+          }
+         },
+         {
+          "name": "Dot floor",
+          "value": {
+           "min": {
+            "vals": [
+             {
+              "dotRemainingTime": {
+               "spellId": {
+                "spellId": 25311
+               }
+              }
+             },
+             {
+              "dotRemainingTime": {
+               "spellId": {
+                "spellId": 11713
+               }
+              }
+             }
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "reactionTimeMs": 100,
+       "distanceFromTarget": 20,
+       "buffs": {
+        "greaterBlessingOfKings": true,
+        "greaterBlessingOfWisdom": true
+       }
+      }
+     ],
+     "buffs": {
+      "manaSpringTotem": "TristateEffectRegular"
+     }
+    }
+   ],
+   "buffs": {
+    "arcaneBrilliance": true,
+    "prayerOfSpirit": true,
+    "giftOfTheWild": true,
+    "prayerOfFortitude": true,
+    "moonkinAura": true
+   },
+   "debuffs": {
+    "judgementOfWisdom": true
+   }
+  },
+  "encounter": {
+   "apiVersion": 2,
+   "duration": 180,
+   "durationVariation": 5,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "targets": [
+    {
+     "id": 31146,
+     "name": "Raid Target",
+     "level": 63,
+     "mobType": "MobTypeMechanical",
+     "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      3731,
+      0,
+      1428900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "minBaseDamage": 2601,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": true
+    }
+   ]
+  }
+ },
+ "raid": {
+  "size": 20,
+  "roster": {
+   "Warrior": 4,
+   "Rogue": 2,
+   "Hunter": 2,
+   "Mage": 2,
+   "Warlock": 2,
+   "Priest": 2,
+   "Druid": 2,
+   "Paladin": 2,
+   "Shaman": 1
+  },
+  "party": [
+   "Shaman"
+  ]
+ },
+ "identity": {
+  "anchor_talents": "25300020135201351--0550005003",
+  "tree_slack": 3,
+  "tree_floors": [
+   {
+    "tree": 0,
+    "points": 30,
+    "anchor": 33
+   },
+   {
+    "tree": 2,
+    "points": 15,
+    "anchor": 18
+   }
+  ],
+  "tree_caps": [
+   {
+    "tree": 1,
+    "points": 3,
+    "anchor": 0
+   }
+  ],
+  "forbidden_actions": []
+ },
+ "origin": {
+  "source": "upstream preset",
+  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "preset": "warlock__aff_wrack.json",
+  "ui_path": "warlock/dps",
+  "build": "Aff (Wrack)",
+  "group": "",
+  "rotation": "build",
+  "gear_preset": "defaults",
+  "talents_preset": "Aff (Wrack)",
+  "imported_at": "2026-10-28T15:46:26+00:00",
+  "changes": []
+ },
+ "history": []
+}

@@ -1,0 +1,1637 @@
+{
+ "key": "retribution",
+ "label": "Twist of Light (retribution)",
+ "class": "ClassPaladin",
+ "spec": "SpecRetributionPaladin",
+ "request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "Twist of Light",
+       "race": "RaceHuman",
+       "class": "ClassPaladin",
+       "equipment": {
+        "items": [
+         {
+          "id": 12640,
+          "enchant": 2543
+         },
+         {
+          "id": 22150,
+          "enchant": 904
+         },
+         {
+          "id": 22093
+         },
+         {
+          "id": 279269,
+          "enchant": 849
+         },
+         {
+          "id": 22089,
+          "enchant": 1891
+         },
+         {
+          "id": 22088,
+          "enchant": 2566
+         },
+         {
+          "id": 22090,
+          "enchant": 8206
+         },
+         {
+          "id": 22086
+         },
+         {
+          "id": 22385,
+          "enchant": 2543
+         },
+         {
+          "id": 22087,
+          "enchant": 1887
+         },
+         {
+          "id": 21182
+         },
+         {
+          "id": 19325
+         },
+         {
+          "id": 274759
+         },
+         {
+          "id": 272437
+         },
+         {
+          "id": 12784,
+          "enchant": 1900
+         },
+         {},
+         {
+          "id": 272435
+         }
+        ]
+       },
+       "consumables": {
+        "flaskId": 13512,
+        "foodId": 13933,
+        "conjuredId": 12662,
+        "mhImbueId": 20749,
+        "extraIds": [
+         8410,
+         10646,
+         12217,
+         18269
+        ],
+        "elixirIds": [
+         21546,
+         250338,
+         13452,
+         250337,
+         250351,
+         250329,
+         13454,
+         250341,
+         12460
+        ],
+        "swapMhImbueId": 20749,
+        "offensivePotId": 250937
+       },
+       "retributionPaladin": {
+        "options": {
+         "classOptions": {}
+        }
+       },
+       "talentsString": "55003003--05225331101330321",
+       "profession1": "Engineering",
+       "profession2": "Blacksmithing",
+       "rotation": {
+        "type": "TypeAPL",
+        "prepullActions": [
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Activate assigned aura"
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-20s"
+           }
+          }
+         },
+         {
+          "action": {
+           "move": {
+            "rangeFromTarget": {
+             "variableRef": {
+              "name": "Pull range"
+             }
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-20s"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Prep Seal of Command"
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-3s"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Prep Seal of Righteousness"
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.5s"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Cast assigned judgement"
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.5s"
+           }
+          }
+         }
+        ],
+        "priorityList": [
+         {
+          "action": {
+           "condition": {
+            "not": {
+             "val": {
+              "spellInRange": {
+               "spellId": {
+                "spellId": 10333,
+                "rank": 8
+               }
+              }
+             }
+            }
+           },
+           "groupReference": {
+            "groupName": "Move to melee"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "WF guard"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20271
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpGe",
+             "lhs": {
+              "currentTime": {}
+             },
+             "rhs": {
+              "variableRef": {
+               "name": "Delay Major CDs"
+              }
+             }
+            }
+           },
+           "autocastOtherCooldowns": {}
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "or": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "spellCastTime": {
+                  "spellId": {
+                   "spellId": 24239,
+                   "rank": 3
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0s"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "autoTimeSinceLast": {
+                  "autoType": "MainHandAuto"
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0.2s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 24239,
+             "rank": 3
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "WF guard"
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "spellIsReady": {
+                  "spellId": {
+                   "spellId": 20271
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "spellTimeToReady": {
+                  "spellId": {
+                   "spellId": 20271
+                  }
+                 }
+                },
+                "rhs": {
+                 "math": {
+                  "op": "OpSub",
+                  "lhs": {
+                   "spellFullCooldown": {
+                    "spellId": {
+                     "spellId": 20271
+                    }
+                   }
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "0.1s"
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 10333,
+             "rank": 8
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Should refresh SoC"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20920,
+             "rank": 5
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Should refresh SoR"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20293,
+             "rank": 8
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Consecration"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Exorcism"
+           }
+          }
+         }
+        ],
+        "groups": [
+         {
+          "name": "Activate assigned aura",
+          "actions": [
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "spellId": 10301,
+               "rank": 5
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Cast assigned judgement",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "variableRef": {
+               "name": "Has assigned judgement"
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 20308,
+               "rank": 6
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Prep Seal of Command",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "variableRef": {
+                    "name": "Has assigned judgement"
+                   }
+                  }
+                 }
+                },
+                {
+                 "or": {
+                  "vals": [
+                   {
+                    "variableRef": {
+                     "name": "Use Seal of Command"
+                    }
+                   },
+                   {
+                    "talentIsKnown": {
+                     "talentId": {
+                      "spellId": 1310735,
+                      "rank": 1
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 20920,
+               "rank": 5
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Prep Seal of Righteousness",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "variableRef": {
+                    "name": "Has assigned judgement"
+                   }
+                  }
+                 }
+                },
+                {
+                 "variableRef": {
+                  "name": "Use Seal of Righteousness"
+                 }
+                },
+                {
+                 "or": {
+                  "vals": [
+                   {
+                    "not": {
+                     "val": {
+                      "variableRef": {
+                       "name": "Use Seal of Command"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "not": {
+                     "val": {
+                      "talentIsKnown": {
+                       "talentId": {
+                        "spellId": 20375,
+                        "rank": 1
+                       }
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "talentIsKnown": {
+                     "talentId": {
+                      "spellId": 1310735,
+                      "rank": 1
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 20293,
+               "rank": 8
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Move to melee",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "variableRef": {
+                  "name": "Has assigned judgement"
+                 }
+                },
+                {
+                 "talentIsKnown": {
+                  "talentId": {
+                   "spellId": 1310735,
+                   "rank": 1
+                  }
+                 }
+                },
+                {
+                 "talentIsKnown": {
+                  "talentId": {
+                   "spellId": 20375,
+                   "rank": 1
+                  }
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "sequenceIsComplete": {
+                    "sequenceName": "move1"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             "sequence": {
+              "name": "move1",
+              "actions": [
+               {
+                "move": {
+                 "rangeFromTarget": {
+                  "variableRef": {
+                   "name": "Prep range"
+                  }
+                 }
+                }
+               },
+               {
+                "waitUntil": {
+                 "condition": {
+                  "spellInRange": {
+                   "spellId": {
+                    "spellId": 20271
+                   }
+                  }
+                 }
+                }
+               },
+               {
+                "castSpell": {
+                 "spellId": {
+                  "spellId": 20271
+                 }
+                }
+               },
+               {
+                "wait": {
+                 "duration": {
+                  "inputDelay": {}
+                 }
+                }
+               },
+               {
+                "castSpell": {
+                 "spellId": {
+                  "spellId": 20920,
+                  "rank": 5
+                 }
+                }
+               },
+               {
+                "waitUntil": {
+                 "condition": {
+                  "gcdIsReady": {}
+                 }
+                }
+               },
+               {
+                "castSpell": {
+                 "spellId": {
+                  "spellId": 20293,
+                  "rank": 8
+                 }
+                }
+               },
+               {
+                "move": {
+                 "rangeFromTarget": {
+                  "variableRef": {
+                   "name": "Melee range"
+                  }
+                 }
+                }
+               },
+               {
+                "waitUntil": {
+                 "condition": {
+                  "spellInRange": {
+                   "spellId": {
+                    "spellId": 10333,
+                    "rank": 8
+                   }
+                  }
+                 }
+                }
+               }
+              ]
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "variableRef": {
+                  "name": "Has assigned judgement"
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "talentIsKnown": {
+                    "talentId": {
+                     "spellId": 1310735,
+                     "rank": 1
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "talentIsKnown": {
+                  "talentId": {
+                   "spellId": 20375,
+                   "rank": 1
+                  }
+                 }
+                },
+                {
+                 "or": {
+                  "vals": [
+                   {
+                    "variableRef": {
+                     "name": "Use Seal of Command"
+                    }
+                   },
+                   {
+                    "not": {
+                     "val": {
+                      "variableRef": {
+                       "name": "Use Seal of Righteousness"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "sequenceIsComplete": {
+                    "sequenceName": "move2"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             "sequence": {
+              "name": "move2",
+              "actions": [
+               {
+                "move": {
+                 "rangeFromTarget": {
+                  "variableRef": {
+                   "name": "Melee range"
+                  }
+                 }
+                }
+               },
+               {
+                "waitUntil": {
+                 "condition": {
+                  "spellInRange": {
+                   "spellId": {
+                    "spellId": 20271
+                   }
+                  }
+                 }
+                }
+               },
+               {
+                "castSpell": {
+                 "spellId": {
+                  "spellId": 20271
+                 }
+                }
+               },
+               {
+                "wait": {
+                 "duration": {
+                  "inputDelay": {}
+                 }
+                }
+               },
+               {
+                "castSpell": {
+                 "spellId": {
+                  "spellId": 20920,
+                  "rank": 5
+                 }
+                }
+               },
+               {
+                "waitUntil": {
+                 "condition": {
+                  "spellInRange": {
+                   "spellId": {
+                    "spellId": 10333,
+                    "rank": 8
+                   }
+                  }
+                 }
+                }
+               }
+              ]
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "variableRef": {
+                  "name": "Has assigned judgement"
+                 }
+                },
+                {
+                 "or": {
+                  "vals": [
+                   {
+                    "not": {
+                     "val": {
+                      "talentIsKnown": {
+                       "talentId": {
+                        "spellId": 1310735,
+                        "rank": 1
+                       }
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "not": {
+                     "val": {
+                      "talentIsKnown": {
+                       "talentId": {
+                        "spellId": 20375,
+                        "rank": 1
+                       }
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "not": {
+                     "val": {
+                      "variableRef": {
+                       "name": "Use Seal of Command"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "sequenceIsComplete": {
+                    "sequenceName": "move3"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             "sequence": {
+              "name": "move3",
+              "actions": [
+               {
+                "move": {
+                 "rangeFromTarget": {
+                  "variableRef": {
+                   "name": "Melee range"
+                  }
+                 }
+                }
+               },
+               {
+                "waitUntil": {
+                 "condition": {
+                  "spellInRange": {
+                   "spellId": {
+                    "spellId": 20271
+                   }
+                  }
+                 }
+                }
+               },
+               {
+                "castSpell": {
+                 "spellId": {
+                  "spellId": 20271
+                 }
+                }
+               },
+               {
+                "wait": {
+                 "duration": {
+                  "inputDelay": {}
+                 }
+                }
+               },
+               {
+                "castSpell": {
+                 "spellId": {
+                  "spellId": 20293,
+                  "rank": 8
+                 }
+                }
+               },
+               {
+                "waitUntil": {
+                 "condition": {
+                  "spellInRange": {
+                   "spellId": {
+                    "spellId": 10333,
+                    "rank": 8
+                   }
+                  }
+                 }
+                }
+               }
+              ]
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "variableRef": {
+                    "name": "Has assigned judgement"
+                   }
+                  }
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "sequenceIsComplete": {
+                    "sequenceName": "move4"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             "sequence": {
+              "name": "move4",
+              "actions": [
+               {
+                "move": {
+                 "rangeFromTarget": {
+                  "variableRef": {
+                   "name": "Melee range"
+                  }
+                 }
+                }
+               },
+               {
+                "waitUntil": {
+                 "condition": {
+                  "spellInRange": {
+                   "spellId": {
+                    "spellId": 20271
+                   }
+                  }
+                 }
+                }
+               },
+               {
+                "castSpell": {
+                 "spellId": {
+                  "spellId": 20271
+                 }
+                }
+               },
+               {
+                "waitUntil": {
+                 "condition": {
+                  "spellInRange": {
+                   "spellId": {
+                    "spellId": 10333,
+                    "rank": 8
+                   }
+                  }
+                 }
+                }
+               }
+              ]
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Exorcism",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "autoTimeToNext": {
+                    "autoType": "MainHandAuto"
+                   }
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "1.5s"
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGe",
+                  "lhs": {
+                   "currentManaPercent": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "10%"
+                   }
+                  }
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "spellIsReady": {
+                    "spellId": {
+                     "spellId": 20271
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "spellIsReady": {
+                    "spellId": {
+                     "spellId": 10333,
+                     "rank": 8
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 10314,
+               "rank": 6
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Consecration",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "autoTimeToNext": {
+                    "autoType": "MainHandAuto"
+                   }
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "1.5s"
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGe",
+                  "lhs": {
+                   "currentManaPercent": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "10%"
+                   }
+                  }
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "spellIsReady": {
+                    "spellId": {
+                     "spellId": 20271
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "spellIsReady": {
+                    "spellId": {
+                     "spellId": 10333,
+                     "rank": 8
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 20924,
+               "rank": 5
+              }
+             }
+            }
+           }
+          ]
+         }
+        ],
+        "valueVariables": [
+         {
+          "name": "Has assigned judgement",
+          "value": {
+           "const": {
+            "val": "true"
+           }
+          }
+         },
+         {
+          "name": "Use Seal of Command",
+          "value": {
+           "const": {
+            "val": "true"
+           }
+          }
+         },
+         {
+          "name": "Use Seal of Righteousness",
+          "value": {
+           "const": {
+            "val": "true"
+           }
+          }
+         },
+         {
+          "name": "Delay Major CDs",
+          "value": {
+           "const": {
+            "val": "0s"
+           }
+          }
+         },
+         {
+          "name": "Pull range",
+          "value": {
+           "const": {
+            "val": "25"
+           }
+          }
+         },
+         {
+          "name": "Prep range",
+          "value": {
+           "const": {
+            "val": "6"
+           }
+          }
+         },
+         {
+          "name": "Melee range",
+          "value": {
+           "const": {
+            "val": "5"
+           }
+          }
+         },
+         {
+          "name": "WF guard",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "autoTimeSinceLast": {
+                 "autoType": "MainHandAuto"
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "0.1s"
+                }
+               }
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "autoTimeToNext": {
+                 "autoType": "MainHandAuto"
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "0.1s"
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Should refresh SoC",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "or": {
+               "vals": [
+                {
+                 "variableRef": {
+                  "name": "Use Seal of Command"
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "variableRef": {
+                    "name": "Use Seal of Righteousness"
+                   }
+                  }
+                 }
+                },
+                {
+                 "talentIsKnown": {
+                  "talentId": {
+                   "spellId": 1310735,
+                   "rank": 1
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "talentIsKnown": {
+                    "talentId": {
+                     "spellId": 1310735,
+                     "rank": 1
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "auraIsInactive": {
+                  "auraId": {
+                   "spellId": 1311703
+                  },
+                  "includeReactionTime": true
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "auraIsInactive": {
+                  "auraId": {
+                   "spellId": 20920,
+                   "rank": 5
+                  }
+                 }
+                },
+                {
+                 "and": {
+                  "vals": [
+                   {
+                    "auraIsActive": {
+                     "auraId": {
+                      "spellId": 20920,
+                      "rank": 5
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "op": "OpLe",
+                     "lhs": {
+                      "auraRemainingTime": {
+                       "auraId": {
+                        "spellId": 20920,
+                        "rank": 5
+                       }
+                      }
+                     },
+                     "rhs": {
+                      "autoTimeToNext": {
+                       "autoType": "MainHandAuto"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Should refresh SoR",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "or": {
+               "vals": [
+                {
+                 "variableRef": {
+                  "name": "Use Seal of Righteousness"
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "talentIsKnown": {
+                    "talentId": {
+                     "spellId": 20375,
+                     "rank": 1
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "talentIsKnown": {
+                  "talentId": {
+                   "spellId": 1310735,
+                   "rank": 1
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "variableRef": {
+                    "name": "Use Seal of Command"
+                   }
+                  }
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "talentIsKnown": {
+                    "talentId": {
+                     "spellId": 20375,
+                     "rank": 1
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "talentIsKnown": {
+                  "talentId": {
+                   "spellId": 1310735,
+                   "rank": 1
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "talentIsKnown": {
+                    "talentId": {
+                     "spellId": 1310735,
+                     "rank": 1
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "auraIsInactive": {
+                  "auraId": {
+                   "spellId": 1311704
+                  },
+                  "includeReactionTime": true
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "auraIsInactive": {
+                  "auraId": {
+                   "spellId": 20293,
+                   "rank": 8
+                  }
+                 }
+                },
+                {
+                 "and": {
+                  "vals": [
+                   {
+                    "auraIsActive": {
+                     "auraId": {
+                      "spellId": 20293,
+                      "rank": 8
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "op": "OpLe",
+                     "lhs": {
+                      "auraRemainingTime": {
+                       "auraId": {
+                        "spellId": 20293,
+                        "rank": 8
+                       }
+                      }
+                     },
+                     "rhs": {
+                      "autoTimeToNext": {
+                       "autoType": "MainHandAuto"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "reactionTimeMs": 100,
+       "distanceFromTarget": 25,
+       "buffs": {
+        "greaterBlessingOfKings": true,
+        "greaterBlessingOfMight": true
+       }
+      }
+     ],
+     "buffs": {
+      "manaSpringTotem": "TristateEffectRegular"
+     }
+    }
+   ],
+   "buffs": {
+    "arcaneBrilliance": true,
+    "prayerOfSpirit": true,
+    "giftOfTheWild": true,
+    "prayerOfFortitude": true,
+    "strengthOfEarthTotem": true,
+    "windfuryTotem": true,
+    "battleShout": "TristateEffectRegular",
+    "leaderOfThePack": true
+   },
+   "debuffs": {
+    "judgementOfLight": true,
+    "judgementOfWisdom": true,
+    "curseOfElements": true,
+    "curseOfRecklessness": true,
+    "faerieFire": true,
+    "exposeArmor": true,
+    "sunderArmor": true
+   }
+  },
+  "encounter": {
+   "apiVersion": 2,
+   "duration": 180,
+   "durationVariation": 5,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "targets": [
+    {
+     "id": 31146,
+     "name": "Raid Target",
+     "level": 63,
+     "mobType": "MobTypeMechanical",
+     "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      3731,
+      0,
+      1428900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "minBaseDamage": 2601,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": true
+    }
+   ]
+  }
+ },
+ "raid": {
+  "size": 20,
+  "roster": {
+   "Warrior": 4,
+   "Rogue": 2,
+   "Hunter": 2,
+   "Mage": 2,
+   "Warlock": 2,
+   "Priest": 2,
+   "Druid": 2,
+   "Paladin": 2,
+   "Shaman": 1
+  },
+  "party": [
+   "Shaman"
+  ]
+ },
+ "identity": {
+  "anchor_talents": "55003003--05225331101330321",
+  "tree_slack": 3,
+  "tree_floors": [
+   {
+    "tree": 0,
+    "points": 13,
+    "anchor": 16
+   },
+   {
+    "tree": 2,
+    "points": 32,
+    "anchor": 35
+   }
+  ],
+  "tree_caps": [
+   {
+    "tree": 1,
+    "points": 3,
+    "anchor": 0
+   }
+  ],
+  "forbidden_actions": []
+ },
+ "origin": {
+  "source": "upstream preset",
+  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "preset": "retribution__twist_of_light.json",
+  "ui_path": "paladin/retribution",
+  "build": "Twist of Light",
+  "group": "",
+  "rotation": "defaults",
+  "gear_preset": "Default",
+  "talents_preset": "Twist of Light",
+  "imported_at": "2026-10-28T15:46:25+00:00",
+  "changes": [
+   "buff dropped to fit the raid: greaterBlessingOfSalvation",
+   "buff dropped to fit the raid: greaterBlessingOfWisdom"
+  ]
+ },
+ "history": []
+}

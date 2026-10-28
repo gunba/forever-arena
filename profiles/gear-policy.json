@@ -1,0 +1,21 @@
+{
+ "max_item_level": 66,
+ "new_item_id_floor": 200000,
+ "max_new_item_level": 71,
+ "max_quality": 4,
+ "excluded_zones": [
+  2717,
+  2677,
+  3428,
+  16076,
+  3478,
+  3429,
+  1977,
+  3456
+ ],
+ "excluded_name_prefixes": [],
+ "allow": [],
+ "deny": [],
+ "deny_enchants": [],
+ "deny_consumables": []
+}

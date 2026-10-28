@@ -1,0 +1,2413 @@
+{
+ "key": "rogue_combat_mutilate",
+ "label": "Combat Muti (rogue)",
+ "class": "ClassRogue",
+ "spec": "SpecRogue",
+ "request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "Combat Muti",
+       "race": "RaceHuman",
+       "class": "ClassRogue",
+       "equipment": {
+        "items": [
+         {
+          "id": 22005,
+          "enchant": 1508
+         },
+         {
+          "id": 22150
+         },
+         {
+          "id": 271955
+         },
+         {
+          "id": 21187,
+          "enchant": 7667
+         },
+         {
+          "id": 22009,
+          "enchant": 7645
+         },
+         {
+          "id": 22004,
+          "enchant": 7656
+         },
+         {
+          "id": 21278,
+          "enchant": 8206
+         },
+         {
+          "id": 272395
+         },
+         {
+          "id": 22007,
+          "enchant": 1508
+         },
+         {
+          "id": 18506,
+          "enchant": 911
+         },
+         {
+          "id": 19325
+         },
+         {
+          "id": 21189
+         },
+         {
+          "id": 272437
+         },
+         {
+          "id": 19120
+         },
+         {
+          "id": 19324,
+          "enchant": 1900
+         },
+         {
+          "id": 19166,
+          "enchant": 2564
+         },
+         {
+          "id": 22347
+         }
+        ]
+       },
+       "consumables": {
+        "foodId": 250072,
+        "conjuredId": 7676,
+        "mhImbueId": 12643,
+        "ohImbueId": 12404,
+        "elixirIds": [
+         13452,
+         250335,
+         250350,
+         12460
+        ],
+        "mhWeaponImbueId": 8928,
+        "ohWeaponImbueId": 8985,
+        "offensivePotId": 250943
+       },
+       "rogue": {
+        "options": {
+         "classOptions": {}
+        }
+       },
+       "talentsString": "00532310101401-302303202015152-001",
+       "rotation": {
+        "type": "TypeAPL",
+        "prepullActions": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 13877
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-2s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 14183
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-2s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1787,
+             "rank": 4
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1s"
+           }
+          }
+         }
+        ],
+        "priorityList": [
+         {
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Use Expose Armor"
+            }
+           },
+           "groupReference": {
+            "groupName": "Maintain Expose"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "or": {
+                "vals": [
+                 {
+                  "auraIsActive": {
+                   "auraId": {
+                    "spellId": 462707
+                   },
+                   "includeReactionTime": true
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "variableRef": {
+                      "name": "Use Stealth/Vanish for Damage"
+                     }
+                    },
+                    {
+                     "variableRef": {
+                      "name": "Use Ambush Opener"
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Current Points less than 5"
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11269
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Use Ambush Opener"
+                 }
+                }
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Use Stealth/Vanish for Damage"
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Current Points less than 5"
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "dotIsActive": {
+                  "spellId": {
+                   "spellId": 11290
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11290
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "dotIsActive": {
+                  "spellId": {
+                   "spellId": 11290
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentEnergy": {}
+                },
+                "rhs": {
+                 "spellCurrentCost": {
+                  "spellId": {
+                   "spellId": 11290
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Use Ambush Opener"
+                 }
+                }
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Use Stealth/Vanish for Damage"
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Current Points less than 5"
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "SnD Fall Imminent"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1857,
+             "rank": 2
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentEnergy": {}
+                },
+                "rhs": {
+                 "spellCurrentCost": {
+                  "spellId": {
+                   "spellId": 11269
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Use Ambush Opener"
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Use Stealth/Vanish for Damage"
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Current Points less than 5"
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "SnD Fall Imminent"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1857,
+             "rank": 2
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "spellIsReady": {
+                  "spellId": {
+                   "spellId": 1857,
+                   "rank": 2
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 14185
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "autocastOtherCooldowns": {}
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Energy Pooling Checks"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentEnergy": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "50"
+                 }
+                }
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 6774
+                },
+                "includeReactionTime": true
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "spellIsKnown": {
+                  "spellId": {
+                   "spellId": 1259799
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "spellIsKnown": {
+                  "spellId": {
+                   "spellId": 20572
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 13750
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "spellIsReady": {
+                "spellId": {
+                 "spellId": 13750
+                }
+               }
+              },
+              {
+               "and": {
+                "vals": [
+                 {
+                  "spellIsKnown": {
+                   "spellId": {
+                    "spellId": 20572
+                   }
+                  }
+                 },
+                 {
+                  "spellIsReady": {
+                   "spellId": {
+                    "spellId": 20572
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "and": {
+                "vals": [
+                 {
+                  "spellIsKnown": {
+                   "spellId": {
+                    "spellId": 1259799
+                   }
+                  }
+                 },
+                 {
+                  "spellIsReady": {
+                   "spellId": {
+                    "spellId": 1259799
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 6774
+                },
+                "includeReactionTime": true
+               }
+              }
+             ]
+            }
+           },
+           "strictSequence": {
+            "actions": [
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 20572
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 13750
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "spellIsReady": {
+                "spellId": {
+                 "spellId": 13750
+                }
+               }
+              },
+              {
+               "spellIsReady": {
+                "spellId": {
+                 "spellId": 1259799
+                }
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 6774
+                },
+                "includeReactionTime": true
+               }
+              }
+             ]
+            }
+           },
+           "strictSequence": {
+            "actions": [
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 1259799
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 13750
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpGe",
+             "lhs": {
+              "spellTimeToReady": {
+               "spellId": {
+                "spellId": 13750
+               }
+              }
+             },
+             "rhs": {
+              "const": {
+               "val": "1.9m"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20572
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpGe",
+             "lhs": {
+              "spellTimeToReady": {
+               "spellId": {
+                "spellId": 13750
+               }
+              }
+             },
+             "rhs": {
+              "const": {
+               "val": "1.9m"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1259799
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Gnome Eureka - Should Cast"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1259812
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "or": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "spellIsKnown": {
+                  "spellId": {
+                   "spellId": 13877
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 13877
+                },
+                "includeReactionTime": true
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionOffensivePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "currentEnergy": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "15"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "spellIsKnown": {
+                      "spellId": {
+                       "spellId": 1259812
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpLe",
+                      "lhs": {
+                       "currentEnergy": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "25"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "auraIsActive": {
+                      "auraId": {
+                       "spellId": 1259812
+                      },
+                      "includeReactionTime": true
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpLt",
+                   "lhs": {
+                    "currentComboPoints": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "3"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "Expose - Low Duration"
+                  }
+                 },
+                 {
+                  "auraIsActive": {
+                   "auraId": {
+                    "spellId": 1259812
+                   },
+                   "includeReactionTime": true
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 7676
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "SnD Fall Imminent"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 13877
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "currentComboPoints": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "3"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 14183
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "At or Below SnD Clipping Threshold"
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Above SnD Point Threshold"
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Fight About to End"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Expose - Prevent Other Finishers"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 6774,
+             "rank": 2
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 1310703
+                },
+                "includeReactionTime": true
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentComboPoints": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "3"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Expose - Prevent Other Finishers"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310703
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentComboPoints": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "3"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "dotIsActive": {
+                  "spellId": {
+                   "spellId": 11275
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "auraIsKnown": {
+                   "auraId": {
+                    "spellId": 1310723
+                   }
+                  }
+                 },
+                 {
+                  "auraIsActive": {
+                   "sourceUnit": {
+                    "type": "CurrentTarget"
+                   },
+                   "auraId": {
+                    "spellId": 16511
+                   },
+                   "includeReactionTime": true
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Fight About to End"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Expose - Prevent Other Finishers"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11275
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "currentComboPoints": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "SnD Fall Imminent"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentEnergy": {}
+                },
+                "rhs": {
+                 "spellCurrentCost": {
+                  "spellId": {
+                   "spellId": 31016
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Expose - Prevent Other Finishers"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "auraIsActive": {
+                  "auraId": {
+                   "spellId": 1259799
+                  },
+                  "includeReactionTime": true
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 14177
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentComboPoints": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "5"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpEq",
+                      "lhs": {
+                       "currentComboPoints": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "4"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "spellIsKnown": {
+                      "spellId": {
+                       "spellId": 1241584,
+                       "rank": 4
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "currentComboPoints": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "4"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpLe",
+                      "lhs": {
+                       "auraRemainingTime": {
+                        "auraId": {
+                         "spellId": 6774
+                        }
+                       }
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "6s"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "not": {
+                      "val": {
+                       "variableRef": {
+                        "name": "SnD Fall Imminent"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "currentComboPoints": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "3"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "variableRef": {
+                      "name": "Fight About to End"
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "not": {
+                   "val": {
+                    "talentIsKnown": {
+                     "talentId": {
+                      "spellId": 1310721,
+                      "rank": 1
+                     }
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "dotRemainingTime": {
+                     "spellId": {
+                      "spellId": 11275
+                     }
+                    }
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "4"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "In Danger of Energy Capping"
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "Fight About to End"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Expose - Prevent Other Finishers"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11300
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Current Points less than 5"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 14278
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Use Backstab"
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "auraIsActive": {
+                  "sourceUnit": {
+                   "type": "CurrentTarget"
+                  },
+                  "auraId": {
+                   "spellId": 16511
+                  },
+                  "includeReactionTime": true
+                 }
+                }
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Current Points less than 5"
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 16511
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "auraIsActive": {
+                  "auraId": {
+                   "spellId": 462707
+                  },
+                  "includeReactionTime": true
+                 }
+                }
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Use Backstab"
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Current Points less than 5"
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "SnD Fall Imminent"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGt",
+                      "lhs": {
+                       "currentEnergy": {}
+                      },
+                      "rhs": {
+                       "math": {
+                        "op": "OpAdd",
+                        "lhs": {
+                         "spellCurrentCost": {
+                          "spellId": {
+                           "spellId": 6774
+                          }
+                         }
+                        },
+                        "rhs": {
+                         "spellCurrentCost": {
+                          "spellId": {
+                           "spellId": 11281
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "not": {
+                      "val": {
+                       "variableRef": {
+                        "name": "SnD Fall Imminent"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "Above SnD Point Threshold"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "In Danger of Energy Capping"
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "Expose - Low Duration"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Gnome Eureka - Active or Not Ready"
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11281
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Current Points less than 5"
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "SnD Fall Imminent"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGt",
+                      "lhs": {
+                       "currentEnergy": {}
+                      },
+                      "rhs": {
+                       "math": {
+                        "op": "OpAdd",
+                        "lhs": {
+                         "spellCurrentCost": {
+                          "spellId": {
+                           "spellId": 6774
+                          }
+                         }
+                        },
+                        "rhs": {
+                         "spellCurrentCost": {
+                          "spellId": {
+                           "spellId": 1241584
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "not": {
+                      "val": {
+                       "variableRef": {
+                        "name": "SnD Fall Imminent"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "Above SnD Point Threshold"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "In Danger of Energy Capping"
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "Expose - Low Duration"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Gnome Eureka - Active or Not Ready"
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1241584,
+             "rank": 4
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Use Backstab"
+                 }
+                }
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Current Points less than 5"
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "SnD Fall Imminent"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGt",
+                      "lhs": {
+                       "currentEnergy": {}
+                      },
+                      "rhs": {
+                       "math": {
+                        "op": "OpAdd",
+                        "lhs": {
+                         "spellCurrentCost": {
+                          "spellId": {
+                           "spellId": 6774
+                          }
+                         }
+                        },
+                        "rhs": {
+                         "spellCurrentCost": {
+                          "spellId": {
+                           "spellId": 16511
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "not": {
+                      "val": {
+                       "variableRef": {
+                        "name": "SnD Fall Imminent"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "Above SnD Point Threshold"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "In Danger of Energy Capping"
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "Expose - Low Duration"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Gnome Eureka - Active or Not Ready"
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 16511
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "spellIsKnown": {
+                  "spellId": {
+                   "spellId": 1241584,
+                   "rank": 4
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "spellIsKnown": {
+                  "spellId": {
+                   "spellId": 16511
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Use Backstab"
+                 }
+                }
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Current Points less than 5"
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "SnD Fall Imminent"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGt",
+                      "lhs": {
+                       "currentEnergy": {}
+                      },
+                      "rhs": {
+                       "math": {
+                        "op": "OpAdd",
+                        "lhs": {
+                         "spellCurrentCost": {
+                          "spellId": {
+                           "spellId": 6774
+                          }
+                         }
+                        },
+                        "rhs": {
+                         "spellCurrentCost": {
+                          "spellId": {
+                           "spellId": 11294
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "not": {
+                      "val": {
+                       "variableRef": {
+                        "name": "SnD Fall Imminent"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "Above SnD Point Threshold"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "In Danger of Energy Capping"
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "Expose - Low Duration"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Gnome Eureka - Active or Not Ready"
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11294
+            }
+           }
+          }
+         }
+        ],
+        "groups": [
+         {
+          "name": "Maintain Expose",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "variableRef": {
+               "name": "Expose - Should Cast Check"
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 11198
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Energy Pooling Checks",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "variableRef": {
+               "name": "Gnome Eureka - Should Cast"
+              }
+             },
+             "strictSequence": {
+              "actions": [
+               {
+                "waitUntil": {
+                 "condition": {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentEnergy": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "90"
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              ]
+             }
+            }
+           }
+          ]
+         }
+        ],
+        "valueVariables": [
+         {
+          "name": "Use Backstab",
+          "value": {
+           "const": {
+            "val": "false"
+           }
+          }
+         },
+         {
+          "name": "Use Expose Armor",
+          "value": {
+           "const": {
+            "val": "false"
+           }
+          }
+         },
+         {
+          "name": "Use Stealth/Vanish for Damage",
+          "value": {
+           "const": {
+            "val": "true"
+           }
+          }
+         },
+         {
+          "name": "Use Ambush Opener",
+          "value": {
+           "const": {
+            "val": "false"
+           }
+          }
+         },
+         {
+          "name": "Current Points less than 5",
+          "value": {
+           "cmp": {
+            "op": "OpLt",
+            "lhs": {
+             "currentComboPoints": {}
+            },
+            "rhs": {
+             "const": {
+              "val": "5"
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "SnD Fall Imminent",
+          "value": {
+           "cmp": {
+            "op": "OpLe",
+            "lhs": {
+             "auraRemainingTime": {
+              "auraId": {
+               "spellId": 6774
+              }
+             }
+            },
+            "rhs": {
+             "const": {
+              "val": "2s"
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Current Points is 0",
+          "value": {
+           "cmp": {
+            "op": "OpEq",
+            "lhs": {
+             "currentComboPoints": {}
+            },
+            "rhs": {
+             "const": {
+              "val": "0"
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Above SnD Point Threshold",
+          "value": {
+           "cmp": {
+            "op": "OpGe",
+            "lhs": {
+             "currentComboPoints": {}
+            },
+            "rhs": {
+             "const": {
+              "val": "1"
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "At or Below SnD Clipping Threshold",
+          "value": {
+           "cmp": {
+            "op": "OpLe",
+            "lhs": {
+             "auraRemainingTime": {
+              "auraId": {
+               "spellId": 6774
+              }
+             }
+            },
+            "rhs": {
+             "const": {
+              "val": "0s"
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "In Danger of Energy Capping",
+          "value": {
+           "cmp": {
+            "op": "OpGe",
+            "lhs": {
+             "currentEnergy": {}
+            },
+            "rhs": {
+             "const": {
+              "val": "75"
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Fight About to End",
+          "value": {
+           "cmp": {
+            "op": "OpLe",
+            "lhs": {
+             "remainingTime": {}
+            },
+            "rhs": {
+             "const": {
+              "val": "6s"
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Expose - Low Duration",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "variableRef": {
+               "name": "Use Expose Armor"
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "auraIsActive": {
+                    "sourceUnit": {
+                     "type": "CurrentTarget"
+                    },
+                    "auraId": {
+                     "spellId": 11198
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpLe",
+                  "lhs": {
+                   "auraRemainingTime": {
+                    "sourceUnit": {
+                     "type": "CurrentTarget"
+                    },
+                    "auraId": {
+                     "spellId": 11198
+                    }
+                   }
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "16s"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Expose - Should Cast Check",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpEq",
+               "lhs": {
+                "currentComboPoints": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "5"
+                }
+               }
+              }
+             },
+             {
+              "variableRef": {
+               "name": "Expose - Low Duration"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Expose - Prevent Other Finishers",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "variableRef": {
+               "name": "Use Expose Armor"
+              }
+             },
+             {
+              "variableRef": {
+               "name": "Expose - Low Duration"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Gnome Eureka - Active or Not Ready",
+          "value": {
+           "or": {
+            "vals": [
+             {
+              "not": {
+               "val": {
+                "spellIsKnown": {
+                 "spellId": {
+                  "spellId": 1259812
+                 }
+                }
+               }
+              }
+             },
+             {
+              "auraIsActive": {
+               "auraId": {
+                "spellId": 1259812
+               },
+               "includeReactionTime": true
+              }
+             },
+             {
+              "not": {
+               "val": {
+                "spellIsReady": {
+                 "spellId": {
+                  "spellId": 1259812
+                 }
+                }
+               }
+              }
+             },
+             {
+              "and": {
+               "vals": [
+                {
+                 "spellIsReady": {
+                  "spellId": {
+                   "spellId": 1259812
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpLe",
+                  "lhs": {
+                   "spellTimeToReady": {
+                    "spellId": {
+                     "spellId": 13750
+                    }
+                   }
+                  },
+                  "rhs": {
+                   "spellFullCooldown": {
+                    "spellId": {
+                     "spellId": 1259812
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Gnome Eureka - Should Cast",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "spellIsKnown": {
+               "spellId": {
+                "spellId": 1259812
+               }
+              }
+             },
+             {
+              "spellIsReady": {
+               "spellId": {
+                "spellId": 1259812
+               }
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "spellIsKnown": {
+                    "spellId": {
+                     "spellId": 13750
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "auraIsActive": {
+                  "auraId": {
+                   "spellId": 13750
+                  },
+                  "includeReactionTime": true
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "spellTimeToReady": {
+                    "spellId": {
+                     "spellId": 13750
+                    }
+                   }
+                  },
+                  "rhs": {
+                   "spellFullCooldown": {
+                    "spellId": {
+                     "spellId": 1259812
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpLt",
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "rhs": {
+                   "spellTimeToReady": {
+                    "spellId": {
+                     "spellId": 13750
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "reactionTimeMs": 100,
+       "distanceFromTarget": 5,
+       "buffs": {
+        "greaterBlessingOfKings": true,
+        "greaterBlessingOfMight": true
+       }
+      }
+     ],
+     "buffs": {}
+    }
+   ],
+   "buffs": {
+    "giftOfTheWild": true,
+    "prayerOfFortitude": true,
+    "strengthOfEarthTotem": true,
+    "graceOfAirTotem": true,
+    "battleShout": "TristateEffectRegular",
+    "leaderOfThePack": true,
+    "moonkinAura": true
+   },
+   "debuffs": {
+    "curseOfElements": true,
+    "curseOfRecklessness": true,
+    "faerieFire": true,
+    "sunderArmor": true,
+    "giftOfArthas": true,
+    "armorShatter": true
+   }
+  },
+  "encounter": {
+   "apiVersion": 2,
+   "duration": 180,
+   "durationVariation": 5,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "targets": [
+    {
+     "id": 31146,
+     "name": "Raid Target",
+     "level": 63,
+     "mobType": "MobTypeMechanical",
+     "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      3731,
+      0,
+      1428900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "minBaseDamage": 2601,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": true
+    }
+   ]
+  }
+ },
+ "raid": {
+  "size": 20,
+  "roster": {
+   "Warrior": 4,
+   "Rogue": 2,
+   "Hunter": 2,
+   "Mage": 2,
+   "Warlock": 2,
+   "Priest": 2,
+   "Druid": 2,
+   "Paladin": 2,
+   "Shaman": 1
+  },
+  "party": []
+ },
+ "identity": {
+  "anchor_talents": "00532310101401-302303202015152-001",
+  "tree_slack": 3,
+  "tree_floors": [
+   {
+    "tree": 0,
+    "points": 18,
+    "anchor": 21
+   },
+   {
+    "tree": 1,
+    "points": 26,
+    "anchor": 29
+   }
+  ],
+  "tree_caps": [
+   {
+    "tree": 2,
+    "points": 4,
+    "anchor": 1
+   }
+  ],
+  "forbidden_actions": []
+ },
+ "origin": {
+  "source": "upstream preset",
+  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "preset": "rogue__combat_muti.json",
+  "ui_path": "rogue/dps",
+  "build": "Combat Muti",
+  "group": "",
+  "rotation": "simple; generated",
+  "gear_preset": "Mutilate",
+  "talents_preset": "Combat Muti",
+  "imported_at": "2026-10-28T15:46:25+00:00",
+  "changes": [
+   "buff dropped to fit the raid: greaterBlessingOfSalvation",
+   "buff dropped to fit the raid: windfuryTotem",
+   "shoulder: replaced item 272105 (Darkspear Pauldrons (272105) belongs to the other faction) with Theramore Pauldrons (271955)"
+  ]
+ },
+ "history": []
+}
