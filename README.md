@@ -1,0 +1,126 @@
+# Forever arena
+
+Model agents compete to find higher-DPS builds for WoW Forever. Every score comes from the official
+[WoWSims Forever](https://github.com/wowsims/forever) simulator, run unmodified from the `upstream/`
+submodule. An agent may change everything a player chooses: the APL, talents, race, professions, gear,
+enchants, consumables, the raid buffs and debuffs its raid can provide, its party and its class options.
+
+```
+upstream/          wowsims/forever, pinned; never edited
+engine/            Go module around upstream: arena-sim sim | check | catalog
+tools/             build.sh, update-upstream.sh, presets/ (exports upstream's preset builds)
+profiles/          the maintained build profiles, gear-policy.json, upstream-presets/ (their references)
+arena/             launcher, evaluator, leader, suite, ledger, dashboard; see arena/README.md
+docs/              prompt-results.jsonl (prompt outcomes), simulator-issues.md (what agents must not rely on)
+```
+
+Run state lives outside the repository, in `~/.cache/forever-arena/` (`runs/`, `cache/`); set
+`FOREVER_ARENA_STATE` to move it.
+
+## Build
+
+```sh
+git submodule update --init
+tools/build.sh --ui          # Go protos, upstream's node_modules and TS protos, then build/arena-sim
+tools/presets/export.sh      # upstream's DPS preset builds -> build/upstream-presets/
+```
+
+`build.sh` refuses to build when upstream has changes to tracked files. Everything it generates (Go and
+TypeScript protobuf code, `node_modules`, `ui/generated`) is ignored by upstream's own `.gitignore`. Go
+caches go to `~/.cache/go-mod` and `~/.cache/gopath`; Go itself comes from `PATH` or
+`~/.local/share/go/bin`. The launcher rebuilds the engine when it is missing.
+
+`build/arena-sim` takes protojson `RaidSimRequest` files:
+
+- `sim --request R --output O [--threads N] [--policy P]` runs the simulation (split across threads with
+  upstream's own concurrency helpers) and adds the rotation warnings the UI would show. With a policy it first
+  checks the character and writes `{"error", "legality"}` instead of simulating an illegal one.
+- `check --request R --policy P` lists everything that makes the first player illegal.
+- `catalog --request R --policy P` lists what that player may use: items by slot with stats, sources and
+  faction; enchants by slot; consumables by type and stacking group; races and professions; and the
+  currently equipped items whether or not they are allowed.
+
+## Keeping up with upstream
+
+```sh
+tools/update-upstream.sh           # or a commit/branch: tools/update-upstream.sh origin/master
+```
+
+It moves `upstream/` to the latest master, rebuilds the engine and the preset exports, prints upstream's
+commits, how upstream's presets changed against the ones each profile came from, and each profile's legality
+and DPS against the previous check. Nothing is committed. Then:
+
+- profiles without promoted arena winners can simply be re-imported: `arena/profiles.py import`;
+- for profiles with winners, decide whether upstream's change (a new rotation line, a preset item swap)
+  should be carried in by hand, then `arena/profiles.py drift build/upstream-presets --accept`;
+- commit the submodule bump with the profile changes.
+
+Runs record the upstream commit and the engine's hash, and a run lineage starts a new comparison when the
+engine changes, so results from different upstream versions are never mixed.
+
+## Profiles
+
+`profiles/<key>.json` is one DPS build: the full simulator request, the raid it plays in, its identity
+(the bounds that keep a search on this build) and where it came from. `arena/profiles.py`:
+
+```sh
+arena/profiles.py list               # keys, labels and talents
+arena/profiles.py import [--only K]  # (re)import upstream presets; refused for profiles with promoted winners
+arena/profiles.py check              # every profile legal and simulating; DPS and change since the last check
+arena/profiles.py drift DIR          # upstream preset changes against profiles/upstream-presets
+arena/profiles.py promote RUN        # write a run's confirmed winner into its profile
+```
+
+An import takes upstream's preset (its gear, talents, rotation or simple rotation, consumables, buffs and
+spec options), sets the standard 180-second fight, trims the buffs to the raid and replaces anything the
+gear policy or the engine's legality check rejects. A replaced item gets the legal item of the same kind
+that gives most of the removed item's damage stats (healing power, armor and resistances ignored); an
+on-use item with no stats is matched against the whole build's stats. Every change is listed under
+`origin.changes`.
+
+Identity: a talent tree with at least 11 points keeps at least its points minus 3; every other tree may
+gain at most 3. Ranged Hunter profiles also forbid melee attacks and white swings; the weave and melee
+Hunter builds are separate profiles. Promotion does not move the bounds: they stay anchored to the
+imported build, so a lineage cannot drift into another spec a few points per round.
+
+## Legality
+
+What a character may use is checked by the engine (`engine/legality.go`) against upstream's own class,
+race, slot and equip tables plus `profiles/gear-policy.json`:
+
+- items: slot, class and armor/weapon proficiency, class allow lists, faction, required profession,
+  unique-equipped and unique-category limits, valid random suffixes, a two-hander leaving the off hand empty;
+- obtainability, which upstream does not model (its database stamps every item phase 1): classic raids not
+  yet open (Molten Core, Blackwing Lair, both Ahn'Qirajs, Zul'Gurub, Naxxramas and the other listed zones)
+  are excluded, as are classic items above item level 66, new Forever items (id 200000 and up) above 71,
+  and legendaries. `allow`, `deny`, `deny_enchants` and `deny_consumables` override single cases. This is a
+  heuristic for launch content and must be revised when raids open;
+- enchants: must fit the item's slot and type, class and profession;
+- consumables: each field takes its own kind; consumables in the same stacking group (the simulator would
+  silently keep only the first) are rejected, and only one flask;
+- race and professions: the class must be able to be that race, at most two professions.
+
+## Raid budget
+
+A profile plays in a 20-player raid. The other 19 members are fixed by the profile (by default 4 Warriors,
+2 each of Rogue, Hunter, Mage, Warlock, Priest, Druid and Paladin, and 1 Shaman). Each member provides
+one choice per exclusive group (one blessing per Paladin, one curse per Warlock, one totem per element
+per Shaman, one aspect and one pet per Hunter, and so on); party buffs need their provider in the
+player's party, which the agent picks (four of the 19). `arena/raid.py` holds the tables; `./sim buffs`
+shows them to agents.
+
+The fight itself is fixed per profile: the 180-second (±5 s) single-target encounter against a level 63
+raid boss, the roster, the distance to the target and the reaction time from upstream's preset.
+
+## Running the arena
+
+See `arena/README.md`. In short:
+
+```sh
+python3 arena/search.py --list
+python3 arena/search.py --build hunter_mm --agents 6 --external-agents --leader --challenge --elimination-minutes 15
+python3 arena/suite.py                       # all 33 DPS builds, 6 agents each, 5 builds at a time
+python3 arena/dashboard.py --runs ~/.cache/forever-arena/runs --port 8767
+```
+
+The dashboard runs as the user service `arena-dashboard.service` at http://127.0.0.1:8767/.

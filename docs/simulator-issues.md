@@ -1,0 +1,33 @@
+# Simulator issues for search agents
+
+The arena runs the official WoWSims Forever simulator unmodified. These are the behaviours a search must not
+rely on. Agents add suspected issues with `./sim report`; `arena/collect_reports.py` gathers them, and a
+confirmed one is added here (and reported upstream if it is a simulator bug).
+
+## Rotations
+
+- A rotation action whose spell the character does not know, such as a racial of another race or a talent
+  that is not taken, never fires. The simulator warns ("does not know spell ..."); the arena rejects a
+  candidate that adds warnings the starting build did not have.
+- A condition that cannot be resolved (an aura that never exists for this build) is dropped from its
+  `and`/`or`, which can make the guarded action unconditional. The simulator warns about it.
+- In a fixed-duration fight a target-health condition can resolve to a constant. Use the remaining-time or
+  execute-phase values instead; candidates that test the target's health are not promoted.
+- Pre-pull actions cannot have conditions; the simulator skips them with a warning.
+- Hostile effects must not land before the pull, except Hunter's Mark. Candidates whose first fight shows
+  hostile damage before time zero are not promoted.
+- Overlapping ranks of the same damage-over-time spell (Corruption, Frostfire Bolt) are not promoted: the
+  game's rule for them is unverified.
+
+`upstream/.github/skills/wowsims-apl/SKILL.md` explains preset lines, timing, values and why a cast never
+fires; `upstream/tools/APL.md` lists the actions and values.
+
+## Gear and buffs
+
+- Upstream's database follows the live game's item cache, so an item the live files do not hold yet is
+  missing altogether, and it stamps every item phase 1. Obtainability is therefore the arena's own rule
+  (`profiles/gear-policy.json`): classic raids that are not open are excluded, classic items above item level
+  66 and new items above 71 are excluded, and so are legendaries. Items with no recorded source can still be
+  unobtainable; report one when you find it.
+- Raid buffs are limited by the profile's roster (see `arena/raid.py`); the simulator itself would accept any
+  combination.
