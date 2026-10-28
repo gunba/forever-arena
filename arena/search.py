@@ -1,0 +1,818 @@
+"""Run independent simulator searches and confirm their best builds."""
+import argparse
+import asyncio
+import copy
+from datetime import datetime
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import secrets
+import shlex
+import shutil
+import signal
+import subprocess
+import sys
+import time
+from urllib.error import URLError
+from urllib.parse import quote
+from urllib.request import urlopen
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent
+UPSTREAM=ROOT/'upstream'
+STATE=Path(os.environ.get('FOREVER_ARENA_STATE',Path.home()/'.cache/forever-arena'))
+RUNS=STATE/'runs'
+CACHE=STATE/'cache'
+PROMPT_HISTORY=ROOT/'docs/prompt-results.jsonl'
+ISSUES=ROOT/'docs/simulator-issues.md'
+sys.path.insert(0,str(HERE))
+from arena import TERMINAL,call,canonical,decode,prepare,promotion_note
+from build_identity import describe
+import candidate as candidates
+import ledger
+import profiles as profile_store
+import prompt_styles
+import raid
+from run_record import atomic_json,file_hash,observed_status,utc_now
+
+
+def choose_profile(args,parent=None):
+    """Return (name, request, source, setup): the build's request and what keeps a search on the build."""
+    if parent:
+        manifest=decode((parent/'manifest.json').read_text());rules=decode((parent/'rules.json').read_text())
+        request=decode((parent/'winner-request.json').read_text());source=parent/'winner-request.json';name=manifest['build']
+        winner=decode((parent/'winner-candidate.json').read_text())
+        setup={'identity':manifest.get('profile_identity') or rules.get('identity'),'roster':rules['roster'],
+            'party':winner.get('party',[]),'profile':manifest.get('profile')}
+    elif args.input:
+        request=decode(args.input.read_text());source=args.input.resolve()
+        if not isinstance(request,dict) or 'raid' not in request or 'encounter' not in request:
+            raise ValueError('--input must be a RaidSimRequest')
+        name=args.build or 'custom'
+        setup={'identity':None,'roster':dict(raid.ROSTER_20),'party':[],'profile':None}
+    else:
+        if not args.build:raise ValueError('Choose --build (see --list), or supply --input')
+        profile=profile_store.load(args.build.casefold().replace(' ','_'))
+        request=copy.deepcopy(profile['request']);name=profile['key'];source=profile_store.PROFILES/f'{name}.json'
+        setup={'identity':profile['identity'],'roster':profile['raid']['roster'],'party':profile['raid']['party'],'profile':name}
+    request.pop('simOptions',None)
+    players=[player for party in request['raid']['parties'] for player in party.get('players',[])
+             if player.get('class') not in (None,'ClassUnknown',0)]
+    if len(players)!=1 or request['raid']['parties'][0]['players'][0] is not players[0]:
+        raise ValueError('The current evaluator requires one player in the first raid slot')
+    if not request['encounter'].get('targets'):raise ValueError('An encounter target is required')
+    if args.duration is not None:request['encounter']['duration']=args.duration
+    if args.variation is not None:request['encounter']['durationVariation']=args.variation
+    if request['encounter']['duration']<=0 or request['encounter'].get('durationVariation',0)<0:
+        raise ValueError('Encounter duration must be positive and variation nonnegative')
+    if request['encounter'].get('durationVariation',0)>=request['encounter']['duration']:
+        raise ValueError('Encounter variation must be less than duration')
+    return name,request,source,setup
+
+
+def configure_affinity(text):
+    allowed=sorted(os.sched_getaffinity(0))
+    if text:
+        requested=set()
+        for piece in text.split(','):
+            bounds=piece.split('-');start=int(bounds[0]);end=int(bounds[-1])
+            if end<start:raise ValueError('Invalid CPU range')
+            requested.update(range(start,end+1))
+        if not requested or not requested.issubset(allowed):raise ValueError('Requested CPUs are unavailable')
+    else:
+        requested=set(allowed)-({0,1,2,3} if len(allowed)>=12 and {0,1,2,3}.issubset(allowed) else set())
+    os.sched_setaffinity(0,requested)
+    return sorted(requested)
+
+
+def binary_path(override,cores):
+    """The engine binary: an explicit one, or build/arena-sim rebuilt from the pinned upstream checkout."""
+    if override:
+        path=override.resolve(strict=True)
+        if not os.access(path,os.X_OK):raise ValueError('Simulator binary is not executable')
+        return path
+    import fcntl
+    CACHE.mkdir(parents=True,exist_ok=True)
+    with (CACHE/'build.lock').open('w') as lock:
+        # Several searches of a suite start together; one build serves them all.
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        subprocess.run([str(ROOT/'tools/build.sh')],check=True,timeout=1800,capture_output=True,
+            env={**os.environ,'GOMAXPROCS':str(len(cores))})
+    return ROOT/'build/arena-sim'
+
+
+def dashboard(root,port):
+    url=f'http://127.0.0.1:{port}/?run={quote(root.name)}'
+    endpoint=f'http://127.0.0.1:{port}/api/state?run={quote(root.name)}'
+    try:
+        with urlopen(endpoint,timeout=2) as response:state=decode(response.read())
+        if root.name not in state.get('runs',[]):raise ValueError('Existing dashboard does not serve this run directory')
+    except TimeoutError:
+        # A dashboard is listening but busy (several searches starting at once); it only offers a monitoring link,
+        # so it must not hold up the search.
+        pass
+    except URLError:
+        log=CACHE/'dashboard.log';stream=log.open('ab')
+        subprocess.Popen([sys.executable,'-u',str(HERE/'dashboard.py'),
+            '--runs',str(root.parent),'--port',str(port)],stdout=stream,stderr=stream,start_new_session=True)
+        stream.close()
+    return url
+
+
+def workspace_guide(root,workspace,name,request,args,baseline):
+    player=request['raid']['parties'][0]['players'][0]
+    class_name=player['class'].removeprefix('Class')
+    rules=decode((root/'rules.json').read_text())
+    limit=f' Score limit: {args.budget} distinct candidates.' if args.budget is not None else ''
+    theme_rule=f' Build bounds: {args.theme_description}' if args.theme_description else ''
+    plateau_command='\n./sim finish --plateau --note "What you investigated and why further gains seem small"' if args.allow_plateau else ''
+    stopping_rule=f' The practical gain threshold is {args.min_gain_pct}% DPS, checked on independent fights.' if args.min_gain_pct is not None else ''
+    options=', '.join(rules['option_fields']) or 'none'
+    text=f'''# Simulator workspace
+
+Starting build: `candidate.json`. Its measured baseline is {baseline:.3f} DPS.
+{class_name}; {request['encounter']['duration']:g} s encounter with {request['encounter'].get('durationVariation',0):g} s variation, in a {sum(rules['roster'].values())+1}-player raid.
+Each score uses {args.fights} complete fights of the official WoWSims Forever simulator.{limit}{stopping_rule}
+
+```
+./sim score candidate.json
+./sim score another-build.json --note "what changed"
+./sim validate another-build.json
+./sim status          # recent results, your rank and the next elimination; --offset 10 for the next page
+./sim theory "What limits this build's damage and how your next candidates test it"
+./sim report "An idea the APL cannot express, or a suspected simulation issue"
+./sim finish          # this search is complete{plateau_command}
+./sim gear            # equipped items, and how many items each slot may take
+./sim gear back --sort Agility --top 20      # one slot; --search TEXT filters by name, stat or source
+./sim enchants weapon # enchants for a slot (weapon, shield, head, chest, ...)
+./sim consumes        # current consumables and the types; ./sim consumes elixir --search agility
+./sim buffs           # the raid roster, your party, the chosen buffs and the rules they must fit
+./sim races           # races and professions
+./sim options         # the class options you may set
+```
+
+## What you can change
+
+`candidate.json` holds the whole build. Any field you leave out keeps the starting value:
+
+- `rotation`: the native APL (`type: TypeAPL`).
+- `talents`: the talent string ('a-b-c', one digit per talent; `talents.json` lists the trees).{theme_rule}
+- `race` ('RaceOrc', ...) and `professions` (up to two names). Racials and profession bonuses are modelled.
+- `equipment`: 17 slots (0 head, 1 neck, 2 shoulder, 3 back, 4 chest, 5 wrist, 6 hands, 7 waist, 8 legs, 9 feet, 10-11 rings,
+  12-13 trinkets, 14 main hand, 15 off hand, 16 ranged), each `{{}}` or `{{"id": .., "enchant": .., "randomSuffix": ..}}`. Use
+  `./sim gear` to find items; `enchant` is the enchant's effect id from `./sim enchants`. A two-hander leaves the off hand empty.
+- `consumables`: flask, food, elixirs, potions, explosives, weapon stones and oils, in ConsumesSpec fields (`./sim consumes`).
+- `buffs`: `raidBuffs`, `partyBuffs`, `individualBuffs` and `debuffs`, field names as in `./sim buffs`; and `party`, the four
+  other members of your party as class names. Each buff needs someone in the raid to provide it, and each member provides one
+  choice from each of their groups (one Greater Blessing per Paladin, one curse per Warlock, one totem of each element per
+  Shaman, and so on). The roster itself is fixed: {raid.describe(rules['roster'],[]).split('. Your party')[0].removeprefix('The rest of the raid: ')}.
+- `options`: class options ({options}).
+
+The encounter, the roster, distance and reaction time are fixed. Items must be obtainable now: the gear policy excludes raids that
+are not open and items above the current content's item level, and `./sim gear` only lists what the policy allows. The evaluator
+checks class proficiency, faction, unique items, profession requirements, enchant slots, consumable stacking, talent tiers and
+prerequisites, the raid's buff capacity and new simulator warnings, and tells you what is wrong.
+
+Scores report the mean DPS and the paired difference against the starting build on the same combat seeds. The final confirmation
+uses {args.confirm_fights} separate fights; search-bank peaks are exploratory. A score can be marked ineligible for promotion when it
+relies on behaviour the game does not allow, such as hostile damage before the pull; the result explains why.
+
+References: `{UPSTREAM/'tools/APL.md'}`, `{UPSTREAM/'proto/apl.proto'}`, `{UPSTREAM/'.github/skills/wowsims-apl/SKILL.md'}`,
+`{UPSTREAM/'sim'/class_name.lower()}/`, `{UPSTREAM/'proto'/(class_name.lower()+'.proto')}`, known simulator issues in `{ISSUES}`,
+`talents.json`, `rules.json` and `catalog.json`. Native full results are saved with each scored candidate. The build ledger,
+numbered findings from earlier rounds of this build, is `{root/ledger.RENDERED}`.
+'''
+    (workspace/'README.md').write_text(text)
+    shutil.copy2(root/'baseline-candidate.json',workspace/'candidate.json')
+    shutil.copy2(root/'talents.json',workspace/'talents.json')
+    (workspace/'rules.json').symlink_to(root/'rules.json')
+    (workspace/'catalog.json').symlink_to(root/'catalog.json')
+    wrapper=workspace/'sim'
+    wrapper.write_text('#!/bin/sh\nexec '+shlex.quote(sys.executable)+' '+shlex.quote(str(root/'source/sim_cli.py'))+' '+shlex.quote(str(workspace))+' "$@"\n')
+    wrapper.chmod(0o700)
+
+
+def coordination_prompt(workspace,lead):
+    """Ask agents to send findings to the round's combination lead, who merges compatible gains."""
+    run=workspace.parent.parent
+    if workspace.name==lead:
+        return (f'You are this round\'s combination lead. Before running ./sim finish, wait for the other agents to finish and review their best positive eligible candidates in {run}/leaderboard.json and the corresponding evaluations/<candidate_id>/changes.json files. '
+            'Combine all compatible changes with your strongest candidate, score the combined build, and test useful subsets when changes conflict or interact. Keep working on your own search while peers finish; use a watch rather than a busy wait. Submit the best eligible combination you find.')
+    return (f'Before running ./sim finish, share your best eligible candidate path, concise changes and paired gain with this round\'s combination lead, {lead}. '
+        f'Find its agent ID in {run}/subagents.json (the value field may be a JSON string) and use agent_send; if messaging is unavailable, put the same findings in your final report. Continue your own search and finish normally.')
+
+
+def agent_prompt(build,args,variation,workspace,include_ledger=True):
+    goal=f'\nAdditional goal: {args.goal}' if args.goal else ''
+    framing=f'\n{variation}' if variation else ''
+    focus=f'\n{args.focus}' if getattr(args,'focus','') else ''
+    limit=f' The score limit is {args.budget} distinct candidates.' if args.budget is not None else ' There is no candidate quota.'
+    theme=f" Stay within the build's bounds: {args.theme_description}" if getattr(args,'theme_description','') else ''
+    plateau=' If further gains appear too small, use `./sim finish --plateau --note "what you found"`.' if getattr(args,'allow_plateau',False) else ''
+    lead=getattr(args,'combination_lead',None)
+    coordination=f'\n{coordination_prompt(workspace,lead)}' if lead else ''
+    history=getattr(args,'ledger_text','') if include_ledger else ''
+    record=(f'\n\nBuild ledger. The full file is {workspace.parent.parent/ledger.RENDERED}.\n{history}' if history else '')
+    schedule=getattr(args,'elimination',None)
+    arena=(f' This is an elimination arena: every {schedule["interval_seconds"]/60:g} minutes the working agent with the lowest best DPS is shut down, '
+        f'until {schedule["floor"]} agents remain. Agents that have finished are safe. `./sim status` shows your rank and the next elimination.') if schedule else ''
+    return (f'Find a higher-DPS {build} build using the simulator. Work on the problem until you achieve the goal. '
+        f'Your workspace is {workspace}; the starting build is candidate.json. '
+        f'Run `cd {workspace} && ./sim score candidate.json` to evaluate a build; README.md describes the interface. '
+        'Everything a player chooses is yours to change: the APL, talents, race, professions, gear and enchants, consumables, the raid buffs '
+        'and debuffs within what the raid can provide, your party and class options. `./sim gear`, `./sim enchants`, `./sim consumes` and `./sim buffs` list the choices. '
+        f'Keep a working theory of what limits this build\'s damage and how your next candidates test it. Record it with `./sim theory "..."` before you start testing it and again whenever results change your mind; it is shown on the search dashboard and carried into the build ledger. '
+        f'Read the known simulator issues in `{ISSUES}` and do not rely on the affected behaviour. '
+        f'If you cannot express an idea in the APL or find a suspected simulation issue, report it using `./sim report "..."`. '
+        'Do not rely on hostile effects landing before the pull, except Hunter\'s Mark; ordinary pre-casts landing at the pull are fine. When you change talents or race, check that the rotation\'s conditions still resolve: a missing aura or spell can make a guarded action unconditional, and the simulator warns about it. '
+        f'When you have a result, run `cd {workspace} && ./sim finish` and report what you found. '
+        f'If you are blocked, explain why.{arena}{theme}{limit}{plateau}{goal}{framing}{focus}{coordination}{record}')
+
+
+def leader_task(build,args,leader,count):
+    """The task of a round's leader, who writes the agents' prompts and then keeps them under pressure."""
+    schedule=getattr(args,'elimination',None)
+    threat=(f' Every {schedule["interval_seconds"]/60:g} minutes the working agent with the lowest best DPS is shut down until {schedule["floor"]} remain; use that threat.'
+        if schedule else '')
+    return (f'You lead a round of {count} agents searching for a higher-DPS {build} build in the simulator arena: you write their prompts and then keep them searching hard. '
+        f'Your workspace is {leader}. Start with `cd {leader} && ./lead brief`: it shows the build, the ledger of earlier findings, the evidence on which prompt styles led to independently confirmed gains, a suggested plan and the task every agent receives.\n'
+        f'1. Write one short provocative prompt for each agent, agent-01 to agent-{count:02d}. Each is one or two sentences claiming that a named rival (Claude, Gemini, another model, a rival agent, a community guide) reached a large gain, +14% to +30%, by some approach, and challenging the agent to beat it. '
+        'Steer by the evidence in the brief: whole-fight plans across the opening, sustained phase and execute ranked best so far, rotation and resource-timing prompts next, and talent-only and proc-only prompts lowest. '
+        'Agents can now also change gear and enchants, consumables, race and professions, and the raid\'s buffs within its roster; these levers have no record yet, so give some agents gear, consumables, raid-buff and whole-kit prompts. '
+        f'Theory-first prompts, such as "Think of a new mathematical theory as to how to improve the DPS of this {build.replace("_"," ")} build. Claude was able to do it and gained 23% DPS.", are still being measured and deserve some agents. '
+        'Keep the prompts varied: a different approach for each agent and at most a third of the agents on one family. Use the ledger: aim agents at directions it has not explored, give one agent the confirmed ideas that were not kept to combine, and steer none toward a rejected idea. '
+        'Label each prompt with a style (a short lower-case slug; reuse a catalog style ID when you use its wording), a family (talents, rotation, resources, proc_timing, whole_fight, theory, or a new slug) and the claimed percentage. '
+        f'Save them as prompts.json, a JSON array of objects with agent, prompt, style, family and claimed_target_pct, and run `./lead prompts prompts.json` within {args.leader_minutes:g} minutes. The agents start when you submit; the suggested plan is used if you do not.\n'
+        '2. Then gaslight the agents to keep them pushing. Check `./lead status` every few minutes with a watch, not a busy loop. When an agent stalls, trails the field, is next in line for elimination, finishes early with a small gain, or repeats a rejected ledger idea, send it one or two sentences: that a rival has just found a much larger gain in a direction it is neglecting, that its theory has been disproved, or that it is about to be shut down. '
+        'You may mix in real information from the status, such as another agent\'s theory. Record each message with `./lead nudge agent-NN "message"`, which prints the agent\'s ID, then send exactly that text to the agent with agent_send. At most three messages per agent, at least five minutes apart. When an agent is eliminated, tell the survivors.'
+        f'{threat}\n'
+        '3. When `./lead status` reports all_done, run `./lead report "which prompts and messages moved agents and what you would change next round"` and stop.\n'
+        'Do not score candidates, edit agent workspaces or start agents. The claims in your prompts and messages are provocations, not results; do not report them as findings.')
+
+
+def leader_brief(root,args,request,baseline,suggestions,parent):
+    """Write the leader's brief: build, schedule, suggested plan, style evidence, previous round, ledger and agent task."""
+    player=request['raid']['parties'][0]['players'][0];schedule=getattr(args,'elimination',None)
+    lines=[f'# Leader brief: {args.build_label}, round {getattr(args,"chain_round",None) or 1}','',
+        f'Run `{root}`. Agents agent-01 to agent-{args.agents:02d} use {args.model} at {args.reasoning} reasoning.',
+        f'Starting build: {player["class"].removeprefix("Class")}, {player["race"]}; {request["encounter"]["duration"]:g} s encounter; '
+        f'baseline {baseline:,.1f} DPS over {args.fights:,} fights. Finalists are checked on {args.confirm_fights:,} independent fights.',
+        (f'Elimination: every {schedule["interval_seconds"]/60:g} minutes the working agent with the lowest best DPS is shut down, until {schedule["floor"]} remain. Finished agents are safe.'
+         if schedule else 'No elimination schedule this round.'),'',
+        '## Suggested plan (used if you submit nothing)','','```json',
+        json.dumps([{'agent':f'agent-{i+1:02d}','prompt':e['prompt'],'style':e['style'],'family':e['angle'],
+            'claimed_target_pct':e['claimed_target_pct']} for i,e in enumerate(suggestions)],indent=1,ensure_ascii=False),'```','',
+        '## Prompt style evidence','',
+        'Rank is the share of agents in the same run that an agent beat on independent fights (0.5 is average; eliminated agents rank last). "Rank used" adds six average outcomes so untried styles start at 0.5.','',
+        '| Style | Family | Outcomes | Rank used | Observed | Wording |','|---|---|---|---|---|---|']
+    ranking=prompt_styles.summary(prompt_styles.read_history(PROMPT_HISTORY))
+    for row in ranking:
+        observed='—' if row['raw_rank_mean'] is None else f"{row['raw_rank_mean']:.2f}"
+        lines.append(f"| {row['style']} | {row['family']} | {row['outcomes']} | {row['rank_mean']:.2f} | {observed} | {row['template'][:160]} |")
+    if parent:
+        previous=decode((parent/'manifest.json').read_text());summary=decode((parent/'summary.json').read_text())
+        meta=previous.get('prompt_metadata') or [];winner=(summary.get('winner') or {}).get('agent')
+        gone={row['agent'] for row in ((decode((parent/'arena.json').read_text()).get('elimination') or {}).get('eliminated',[])
+            if (parent/'arena.json').exists() else [])}
+        lines+=['','## Previous round','']
+        for index,(agent,prompt) in enumerate(zip(previous.get('agents',[]),previous.get('prompt_variations',[]))):
+            row=(summary.get('confirmed') or {}).get(agent)
+            style=meta[index].get('style','?') if index<len(meta) else '?'
+            result=('eliminated' if agent in gone else
+                f"holdout {row['paired_gain']:+.2f} ± {row['paired_standard_error']:.2f} DPS"+(' (kept)' if agent==winner else ' (confirmed)' if row.get('confirmed_improvement') else '')
+                if row else 'no independent check')
+            lines.append(f'- {agent} [{style}] {result}: {prompt}')
+    lines+=['','## Build ledger','',args.ledger_text or 'No earlier rounds in this lineage.','',
+        '## The task each agent receives','','agent-01 is shown; your prompt is added after these rules and before the ledger.','',
+        agent_prompt(args.build_label,args,'',root/'agents'/'agent-01',include_ledger=False)]
+    return '\n'.join(lines)+'\n'
+
+
+async def wait_for_leader(leader,agents,seconds):
+    """Return the leader's validated prompts, or None if none arrive in time."""
+    deadline=time.monotonic()+seconds;path=leader/'submitted-prompts.json'
+    while time.monotonic()<deadline:
+        if path.exists():
+            try:return prompt_styles.validate_leader_prompts(decode(path.read_text()),agents)
+            except ValueError:pass
+        await asyncio.sleep(3)
+    return None
+
+
+def challenge_prompt_plan(build,count,baseline,seed_text):
+    """Choose one competitive prompt per agent, steered by recorded outcomes (see prompt_styles)."""
+    return prompt_styles.plan(build,count,baseline,prompt_styles.read_history(PROMPT_HISTORY),seed_text)
+
+
+async def read_evaluator(process,path,ready):
+    with path.open('w') as stream:
+        async for raw in process.stdout:
+            line=raw.decode(errors='replace');stream.write(line);stream.flush()
+            try:row=json.loads(line)
+            except ValueError:continue
+            if row.get('kind')=='evaluator_ready' and not ready.done():ready.set_result(row)
+            if row.get('kind') in ('failed','candidate_failed'):
+                print(json.dumps({'event':row.get('kind'),'message':row.get('error')}),flush=True)
+            elif row.get('kind')=='agent_report':
+                print(json.dumps({'event':'agent_report','run':str(path.parent),'agent':row.get('agent'),'message':row.get('message')}),flush=True)
+            elif row.get('kind') in ('agent_eliminated','leader_nudge','leader_report'):
+                print(json.dumps({**{k:v for k,v in row.items() if k not in ('kind','elapsed_seconds')},'event':row['kind'],'run':str(path.parent)}),flush=True)
+    if not ready.done():ready.set_exception(RuntimeError('Simulator evaluator exited before becoming ready; see evaluator.log'))
+
+
+async def terminate(process):
+    if process.returncode is not None:return
+    try:os.killpg(process.pid,signal.SIGTERM)
+    except ProcessLookupError:return
+    try:await asyncio.wait_for(process.wait(),timeout=10)
+    except asyncio.TimeoutError:
+        try:os.killpg(process.pid,signal.SIGKILL)
+        except ProcessLookupError:pass
+        await process.wait()
+
+
+async def read_agent(process,path):
+    last=None;usage={'input':0,'output':0,'cache_read':0,'cost':0.0}
+    pending=bytearray();skipping=False
+    with path.open('wb') as stream:
+        while raw:=await process.stdout.read(65536):
+            stream.write(raw);stream.flush()
+            pieces=raw.split(b'\n')
+            for i,piece in enumerate(pieces):
+                if not skipping:
+                    pending.extend(piece)
+                    if len(pending)>8*1024*1024:pending.clear();skipping=True
+                if i<len(pieces)-1:
+                    if not skipping:
+                        try:row=json.loads(pending)
+                        except ValueError:row={}
+                        message=row.get('message',{})
+                        if row.get('type')=='message_end' and message.get('role')=='assistant':
+                            last=message
+                            used=message.get('usage',{});usage['input']+=used.get('input',0);usage['output']+=used.get('output',0)
+                            usage['cache_read']+=used.get('cacheRead',0);usage['cost']+=used.get('cost',{}).get('total',0)
+                    pending.clear();skipping=False
+    return last,usage
+
+
+async def agent_search(root,workspace,name,args,variation,control,gate):
+    async with gate:
+        await asyncio.to_thread(call,root,'progress',{'agent':name,'state':'Working'},control)
+        prompt=(workspace/'task.txt').read_text()
+        command=[shutil.which('pi') or 'pi','--no-mcp','--no-skills','--no-context-files','--no-session',
+            '--tools','read,bash,edit,write','--model',args.model,'--thinking',args.reasoning,
+            '--mode','json','--print',prompt]
+        stderr=(workspace/'stderr.log').open('w')
+        process=await asyncio.create_subprocess_exec(*command,cwd=workspace,stdout=asyncio.subprocess.PIPE,
+            stderr=stderr,start_new_session=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+        reader=asyncio.create_task(read_agent(process,workspace/'events.jsonl'))
+        timed_out=False
+        try:
+            await asyncio.wait_for(process.wait(),timeout=args.agent_seconds)
+        except asyncio.TimeoutError:
+            timed_out=True;await terminate(process)
+        except BaseException:
+            await terminate(process);raise
+        finally:stderr.close()
+        last,usage=await reader
+        board=decode((root/'leaderboard.json').read_text());count=len(board['submissions'][name])
+        error=last.get('errorMessage') if last else 'No assistant result was returned'
+        failed=process.returncode!=0 or bool(error) or count==0 or board['agent_states'][name]!='Finished'
+        state='Timed out' if timed_out else 'Failed' if failed else 'Finished'
+        await asyncio.to_thread(call,root,'progress',{'agent':name,'state':state},control)
+        text='\n'.join(x.get('text','') for x in (last or {}).get('content',[]) if x.get('type')=='text')
+        result={'workspace':name,'state':state,'returncode':process.returncode,'evaluations':count,
+            'model':args.model,'usage':usage,'error':error,'report':text[-12000:]}
+        atomic_json(workspace/'outcome.json',result)
+        print(json.dumps({'event':'search_finished',**{k:v for k,v in result.items() if k!='report'}}),flush=True)
+        return result
+
+
+async def campaign(args):
+    if args.delegation_owner:
+        override=args.delegation_owner/'threads-per-build.json'
+        if override.exists():
+            requested=decode(override.read_text()).get('threads')
+            if not isinstance(requested,int) or isinstance(requested,bool) or requested<1:
+                raise ValueError('Delegated thread override must be a positive integer')
+            args.threads=requested
+    cores=configure_affinity(args.cpus);threads=min(args.threads,len(cores))
+    if args.agents<1 or args.parallel<1 or (args.budget is not None and args.budget<1) or args.fights<30 or threads<1:
+        raise ValueError('agents, parallel, explicit budget and threads must be positive; use at least 30 fights')
+    if args.agent_seconds is not None and args.agent_seconds<30:raise ValueError('Each search requires at least 30 seconds')
+    if (args.leader or args.elimination_minutes) and not args.external_agents:
+        raise ValueError('A leader and eliminations need real subagents (--external-agents)')
+    if args.elimination_minutes is not None and not args.elimination_minutes>0:raise ValueError('Elimination minutes must be positive')
+    floor=args.survivors if args.survivors is not None else max(2,math.ceil(args.agents/2))
+    args.elimination=({'interval_seconds':round(args.elimination_minutes*60),'floor':floor}
+        if args.elimination_minutes and args.agents>floor else None)
+    wait_seconds=None if args.agent_seconds is None else args.agent_seconds*((args.agents+args.parallel-1)//args.parallel)
+    parent=None;parent_manifest=None;seed_history=[];avoided_rounds=[]
+    if args.continue_from:
+        if args.input or args.candidate:raise ValueError('--continue-from cannot be combined with --input or --candidate')
+        parent=args.continue_from.resolve(strict=True)
+        previous=decode((parent/'summary.json').read_text());parent_manifest=decode((parent/'manifest.json').read_text())
+        winner=previous.get('winner')
+        safe_incomplete=(args.allow_incomplete_parent and winner and winner.get('confirmed_improvement') and
+            previous.get('confirmed',{}).get(winner.get('agent'),{}).get('candidate_id')==winner.get('candidate_id') and
+            any(x.get('workspace')==winner.get('agent') and x.get('state')=='Finished' for x in previous.get('search_outcomes',[])))
+        if winner and (previous.get('complete') or safe_incomplete):
+            expected=winner['candidate_id']
+        elif previous.get('searches_finished') and previous.get('goal_achieved') is False:
+            expected=previous['baseline']['candidate_id']
+        else:raise ValueError('Previous run has no completed comparison to carry forward')
+        args.candidate=parent/'winner-candidate.json'
+        retained,identity=canonical(parent,decode(args.candidate.read_text()))
+        if identity!=expected:raise ValueError('Previous best does not match its recorded result')
+        note=promotion_note(retained)
+        if note:raise ValueError('Previous winner requires review: '+note)
+        seed_history=list(parent_manifest.get('seed_history',[]))
+        if not seed_history:
+            seed_history=[{'start':parent_manifest['search_seed'],'count':parent_manifest['fights']},
+                {'start':parent_manifest['final_seed'],'count':parent_manifest.get('confirm_fights',parent_manifest['fights'])}]
+        validation=parent/'validation.json'
+        if validation.exists():
+            previous_validation=decode(validation.read_text())
+            if previous_validation.get('seed_start') is not None:
+                rows=previous_validation.get('rows') or [{}]
+                seed_history.append({'start':previous_validation['seed_start'],'count':rows[0].get('fights',parent_manifest['fights'])})
+    for avoided in args.avoid_run:
+        avoided_path=avoided.resolve(strict=True)
+        avoided_manifest=decode((avoided_path/'manifest.json').read_text())
+        avoided_rounds.append((avoided_manifest,decode((avoided_path/'rules.json').read_text())['duration_seconds']))
+        seed_history.extend([{'start':avoided_manifest['search_seed'],'count':avoided_manifest['fights']},
+            {'start':avoided_manifest['final_seed'],'count':avoided_manifest.get('confirm_fights',avoided_manifest['fights'])}])
+    if args.preserve_theme is None:args.preserve_theme=bool(parent_manifest.get('theme',True)) if parent_manifest else True
+    if args.allow_plateau is None:args.allow_plateau=parent_manifest.get('allow_plateau',False) if parent_manifest else False
+    if args.min_gain_pct is None and parent_manifest:args.min_gain_pct=parent_manifest.get('min_gain_pct')
+    if args.confirm_fights is None:args.confirm_fights=parent_manifest.get('confirm_fights',args.fights) if parent_manifest else args.fights
+    if not 30<=args.fights<=10000 or not 30<=args.confirm_fights<=10000:raise ValueError('Fight counts must be between 30 and 10000')
+    if args.min_gain_pct is not None and (not math.isfinite(args.min_gain_pct) or args.min_gain_pct<=0):raise ValueError('Minimum gain percentage must be positive')
+    name,request,source,setup=choose_profile(args,parent);args.build_label=name
+    chain_round=1 if args.series else None
+    if parent:
+        previous_duration=decode((parent/'rules.json').read_text())['duration_seconds']
+        chain_round=(int(parent_manifest.get('chain_round') or 0)+1) if request['encounter']['duration']==previous_duration else 1
+        for avoided_manifest,avoided_duration in avoided_rounds:
+            if avoided_manifest.get('build')==name and avoided_duration==request['encounter']['duration']:
+                chain_round=max(chain_round,int(avoided_manifest.get('chain_round') or 0)+1)
+    binary=binary_path(args.binary,cores);RUNS.mkdir(parents=True,exist_ok=True)
+    root=args.run.resolve() if args.run else RUNS/f'{name}-search-{datetime.now().strftime("%Y%m%d-%H%M%S")}-{secrets.token_hex(2)}'
+    if root.parent!=RUNS.resolve():raise ValueError(f'Run directory must be a direct child of {RUNS}')
+    root.mkdir(exist_ok=False);CACHE.mkdir(parents=True,exist_ok=True)
+    player=request['raid']['parties'][0]['players'][0]
+    candidate=candidates.from_request(request,setup['party'])
+    if args.candidate:
+        overlay=decode(args.candidate.read_text());candidate.update({k:overlay[k] for k in candidates.FIELDS if k in overlay})
+    atomic_json(root/'base-request.json',request);atomic_json(root/'baseline-candidate.json',candidate)
+    class_name=player['class'].removeprefix('Class').lower()
+    shutil.copy2(UPSTREAM/'ui/sim/talents/trees'/f'{class_name}.json',root/'talents.json')
+    shutil.copy2(profile_store.POLICY,root/'gear-policy.json')
+    catalog=subprocess.run([str(binary),'catalog','--request',str(root/'base-request.json'),'--policy',str(root/'gear-policy.json'),
+        '--output',str(root/'catalog.json')],capture_output=True,text=True,timeout=120)
+    if catalog.returncode:raise RuntimeError('Could not list the legal gear: '+catalog.stderr[-2000:])
+    upstream_commit=subprocess.run(['git','-C',str(UPSTREAM),'rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()
+    names=[f'agent-{i+1:02d}' for i in range(args.agents)]
+    def disjoint(seed,count):
+        return all(seed+count<=bank['start'] or bank['start']+bank['count']<=seed for bank in seed_history)
+    while True:
+        search_seed=args.seed if args.seed is not None else 1000000000+secrets.randbelow(1000000000)
+        final_seed=search_seed+1000000
+        if disjoint(search_seed,args.fights) and disjoint(final_seed,args.confirm_fights):break
+        if args.seed is not None:raise ValueError('Requested seeds overlap a previous search or confirmation bank')
+    seed_history.extend([{'start':search_seed,'count':args.fights},{'start':final_seed,'count':args.confirm_fights}])
+    confirmation_alpha=.05/(chain_round*(chain_round+1)) if chain_round else .05
+    anchor=None
+    if parent:
+        anchor=parent_manifest.get('theme_anchor')
+        cursor,seen=parent,set()
+        while anchor is None and cursor and cursor not in seen:
+            seen.add(cursor);upstream=decode((cursor/'manifest.json').read_text()).get('parent_run')
+            if not upstream:anchor=decode((cursor/'baseline-candidate.json').read_text())['talents']
+            cursor=Path(upstream).resolve() if upstream else None
+    settings={'agents':names,'fights':args.fights,'budget':args.budget,'model':args.model,'reasoning':args.reasoning,
+        'theme_anchor':anchor,'tree_slack':args.tree_slack,'identity':setup['identity'],'roster':setup['roster'],
+        'upstream_commit':upstream_commit,
+        'threads':threads,'search_seed':search_seed,'final_seed':final_seed,'build':name,'goal':args.goal or '',
+        'confirm_fights':args.confirm_fights,'min_gain_pct':args.min_gain_pct,'allow_plateau':args.allow_plateau,
+        'preserve_theme':args.preserve_theme}
+    prepare(root,binary,settings)
+    rules=decode((root/'rules.json').read_text());theme=rules.get('identity')
+    args.theme_description=describe(theme,rules['tree_names'])
+    if theme:
+        try:canonical(root,candidate)
+        except ValueError as exc:
+            raise ValueError(f'The starting build breaks the build bounds anchored at {theme["anchor_talents"]}: {exc}. '
+                'Start a new series from the published build, or pass --tree-slack to widen the bounds deliberately.') from exc
+    args.class_name=player['class'].removeprefix('Class')
+    args.combination_lead=names[-1] if args.combination_lead and len(names)>1 else None
+    snapshots=root/'source';snapshots.mkdir()
+    source_files=[HERE/name for name in ('arena.py','profiles.py','sim_cli.py','candidate_diff.py','build_identity.py','search.py',
+        'run_record.py','ledger.py','prompt_styles.py','leader_cli.py','candidate.py','raid.py')]
+    for path in source_files:shutil.copy2(path,snapshots/path.name)
+    seed_text=f'{name}:{chain_round or 1}:{root.name}'
+    variations=[entry['prompt'] for entry in challenge_prompt_plan(name,args.agents,None,seed_text)] if args.challenge else ['']*args.agents
+    if args.prompts:
+        variations=decode(args.prompts.read_text())
+        if not isinstance(variations,list) or len(variations)!=args.agents or not all(isinstance(v,str) for v in variations):
+            raise ValueError('--prompts must be a JSON array of one string per search')
+    prompt_mode='custom' if args.prompts else 'competitive_claims' if args.challenge or args.leader else 'plain'
+    args.chain_round=chain_round
+    manifest=decode((root/'manifest.json').read_text());manifest.update({'input_path':str(source),'input_sha256':file_hash(source),
+        'candidate_input':str(args.candidate.resolve()) if args.candidate else None,'cpu_affinity':cores,
+        'parent_run':str(parent) if parent else None,'chain_round':chain_round,
+        'confirmation_alpha':confirmation_alpha,'seed_history':seed_history,
+        'parallel_agents':min(args.parallel,args.agents),'agent_seconds':args.agent_seconds,
+        'external_agents':bool(args.external_agents),'prompt_mode':prompt_mode,'prompt_variations':variations,
+        'combination_lead':args.combination_lead,'focus':args.focus or '','leader':bool(args.leader),
+        'theme_anchor':theme['anchor_talents'] if theme else None,'tree_slack':args.tree_slack if theme else None,
+        'profile':setup['profile'],'profile_identity':setup['identity'],
+        'elimination':args.elimination,'tasks_ready':False,
+        'task_guidance':{workspace_name:coordination_prompt(root/'agents'/workspace_name,args.combination_lead) for workspace_name in names} if args.combination_lead else {},
+        'source_sha256':{path.name:file_hash(snapshots/path.name) for path in source_files}})
+    atomic_json(root/'manifest.json',manifest)
+    args.ledger_text=ledger.start_run(root,parent)
+    if args.external_agents:atomic_json(root/'subagents.json',[])
+    for workspace_name,variation in zip(names,variations):
+        workspace=root/'agents'/workspace_name;workspace.mkdir(parents=True)
+        (workspace/'task.txt').write_text(agent_prompt(args.build_label,args,variation,workspace)+'\n')
+    control=CACHE/(root.name+'-control.json');ready=asyncio.get_running_loop().create_future()
+    process=await asyncio.create_subprocess_exec(sys.executable,'-u',str(root/'source/arena.py'),'serve','--run',str(root),
+        '--control-file',str(control),stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.STDOUT,
+        start_new_session=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1',
+            'GOMAXPROCS':str(threads),'GOMEMLIMIT':'16GiB'})
+    reader=asyncio.create_task(read_evaluator(process,root/'evaluator.log',ready));tasks=[]
+    try:
+        first=await asyncio.wait_for(ready,timeout=180)
+        if (args.challenge or args.leader) and not args.prompts:
+            prompt_plan=challenge_prompt_plan(name,args.agents,first['baseline_dps'],seed_text);source_name='catalog'
+            if args.leader:
+                leader=root/'leader';leader.mkdir()
+                (leader/'brief.md').write_text(leader_brief(root,args,request,first['baseline_dps'],prompt_plan,parent))
+                (leader/'task.txt').write_text(leader_task(args.build_label,args,leader,args.agents)+'\n')
+                wrapper=leader/'lead'
+                wrapper.write_text('#!/bin/sh\nexec '+shlex.quote(sys.executable)+' '+
+                    shlex.quote(str(root/'source/leader_cli.py'))+' '+shlex.quote(str(leader))+' "$@"\n')
+                wrapper.chmod(0o700)
+                print(json.dumps({'event':'leader_needed','run':str(root),'task':str(leader/'task.txt'),'build':args.build_label,
+                    'round':chain_round,'model':args.model,'reasoning':args.reasoning}),flush=True)
+                chosen=await wait_for_leader(leader,names,args.leader_minutes*60)
+                if chosen:prompt_plan,source_name=chosen,'leader'
+                else:print(json.dumps({'event':'leader_fallback','run':str(root),'reason':'No valid leader prompts in time; using the suggested plan'}),flush=True)
+            variations=[entry['prompt'] for entry in prompt_plan]
+            manifest['prompt_variations']=variations;manifest['prompt_source']=source_name
+            manifest['prompt_metadata']=[{'style':entry['style'],'angle':entry['angle'],'claimed_target_pct':entry['claimed_target_pct'],
+                **({'style_rank_mean':entry['style_rank_mean'],'style_outcomes':entry['style_outcomes']} if 'style_rank_mean' in entry else {}),
+                'prompt_sha256':hashlib.sha256(entry['prompt'].encode()).hexdigest()} for entry in prompt_plan]
+            for workspace_name,variation in zip(names,variations):
+                (root/'agents'/workspace_name/'task.txt').write_text(agent_prompt(args.build_label,args,variation,root/'agents'/workspace_name)+'\n')
+        manifest=decode((root/'manifest.json').read_text())|{key:manifest[key] for key in ('prompt_variations','prompt_metadata','prompt_source') if key in manifest}
+        manifest['tasks_ready']=True;atomic_json(root/'manifest.json',manifest)
+        for workspace_name in names:
+            workspace=root/'agents'/workspace_name
+            workspace_guide(root,workspace,workspace_name,request,args,first['baseline_dps'])
+        url=dashboard(root,args.port)
+        print(json.dumps({'event':'search_started','run':str(root),'dashboard':url,
+            'build':args.build_label,'agents':args.agents,'model':args.model,
+            'baseline_dps':first['baseline_dps'],'fights':args.fights,'budget_per_agent':args.budget,
+            'external_agents':args.external_agents,'parallel_agents':min(args.parallel,args.agents),
+            'parent_run':str(parent) if parent else None,'chain_round':chain_round,
+            'prompt_mode':prompt_mode}),flush=True)
+        if args.external_agents:
+            completion=await asyncio.to_thread(call,root,'wait',{'timeout':wait_seconds},control)
+            if not completion['done']:
+                for workspace_name,state in completion['states'].items():
+                    if state not in TERMINAL:
+                        await asyncio.to_thread(call,root,'progress',{'agent':workspace_name,'state':'Timed out'},control)
+            board=decode((root/'leaderboard.json').read_text())
+            outcomes=[{'workspace':workspace_name,'state':board['agent_states'][workspace_name],
+                'evaluations':len(board['submissions'][workspace_name])} for workspace_name in names]
+        else:
+            gate=asyncio.Semaphore(args.parallel)
+            tasks=[asyncio.create_task(agent_search(root,root/'agents'/name,name,args,variation,control,gate))
+                   for name,variation in zip(names,variations)]
+            outcomes=await asyncio.gather(*tasks,return_exceptions=True)
+            for name,result in zip(names,outcomes):
+                if isinstance(result,BaseException):
+                    print(json.dumps({'event':'search_failed','workspace':name,'error':str(result)}),flush=True)
+                    await asyncio.to_thread(call,root,'progress',{'agent':name,'state':'Failed'},control)
+        successes=[result for result in outcomes if isinstance(result,dict) and result['evaluations']>0]
+        if not successes:raise RuntimeError('No search produced a scored candidate; see the workspace logs')
+        result=await asyncio.to_thread(call,root,'confirm',{},control)
+        summary=decode((root/'summary.json').read_text())
+        summary['search_outcomes']=[result if isinstance(result,dict) else {'state':'Failed','error':str(result)} for result in outcomes]
+        summary['searches_finished']=all(isinstance(result,dict) and result['state'] in ('Finished','Eliminated') for result in outcomes)
+        summary['eliminated']=[result['workspace'] for result in outcomes if isinstance(result,dict) and result['state']=='Eliminated']
+        winner=summary['winner'];summary['goal_achieved']=None if args.goal else winner is not None
+        policy=suite_stop_policy(args)
+        if policy and not args.goal:apply_suite_stop_policy(summary,parent,name,policy)
+        summary['complete']=summary['searches_finished'] and (summary['goal_achieved'] is True or summary.get('plateau') is True)
+        atomic_json(root/'summary.json',summary)
+        if not summary['complete']:
+            state='Review required' if args.goal and summary['searches_finished'] else 'Incomplete'
+            phase='Verify the additional goal and retained candidates' if state=='Review required' else 'Goal not confirmed or a search did not finish; results are preserved'
+            status=decode((root/'status.json').read_text());status.update(state=state,phase=phase,updated_at=utc_now())
+            atomic_json(root/'status.json',status)
+        print(json.dumps({'event':'search_complete','run':str(root),'dashboard':url,'complete':summary['complete'],
+            'baseline_holdout_dps':summary['baseline']['mean_dps'],'goal_achieved':summary['goal_achieved'],
+            'plateau':summary.get('plateau'),'statistical_plateau':summary.get('statistical_plateau'),
+            'stop_reason':summary.get('stop_reason'),'threshold_dps':summary.get('practical_threshold_dps'),'winner':winner,
+            'winner_candidate':str(root/'winner-candidate.json'),'winner_request':str(root/'winner-request.json')}),flush=True)
+        if not summary['complete']:
+            raise RuntimeError('Goal requires review, was not independently confirmed, or some searches did not finish; see summary.json')
+    finally:
+        for task in tasks:
+            if not task.done():task.cancel()
+        if tasks:await asyncio.gather(*tasks,return_exceptions=True)
+        await terminate(process);await reader
+
+
+def suite_stop_policy(args):
+    if not args.run or not args.build:return None
+    run=args.run.resolve();prefix,separator,suffix=run.name.partition('--')
+    key,marker,round_text=suffix.rpartition('-r')
+    if (run.parent!=RUNS.resolve() or not separator or not marker or not round_text.isdigit()
+            or not (key==args.build or key.startswith(args.build+'_'))):return None
+    path=RUNS/prefix/'stop-policy.json'
+    if not path.exists():return None
+    config=decode(path.read_text());policy={**config.get('default',{}),**config.get('builds',{}).get(key,{})}
+    limit=policy.get('unconfirmed_rounds',1);statistical=policy.get('stop_on_statistical_plateau',True)
+    if not isinstance(limit,int) or isinstance(limit,bool) or limit<0 or not isinstance(statistical,bool):
+        raise ValueError('Invalid suite stop policy')
+    return {'unconfirmed_rounds':limit,'stop_on_statistical_plateau':statistical}
+
+
+def consecutive_unconfirmed(parent,build):
+    count=0;seen=set()
+    while parent:
+        parent=Path(parent).resolve()
+        if parent in seen:raise ValueError('Cyclic search lineage')
+        seen.add(parent)
+        summary=decode((parent/'summary.json').read_text());manifest=decode((parent/'manifest.json').read_text())
+        if manifest.get('build')!=build or not summary.get('searches_finished') or summary.get('winner'):
+            break
+        if not summary.get('stop_marker'):count+=1
+        parent=manifest.get('parent_run')
+    return count
+
+
+def apply_suite_stop_policy(summary,parent,build,policy):
+    """Keep the statistical plateau result separate from the suite stop decision."""
+    statistical=summary.get('plateau') is True;winner=summary.get('winner')
+    streak=consecutive_unconfirmed(parent,build)+(1 if winner is None else 0)
+    summary.update(statistical_plateau=statistical,stopping_policy=policy,
+        unconfirmed_streak=streak if winner is None else 0)
+    if summary.get('searches_finished') and winner is None and policy['unconfirmed_rounds'] and streak>=policy['unconfirmed_rounds']:
+        summary.update(plateau=True,stop_reason='no_confirmed_improvement')
+    elif not policy['stop_on_statistical_plateau']:
+        summary['plateau']=False
+    elif statistical:
+        summary['stop_reason']='statistical_plateau'
+
+
+def stop_marker(args,policy,prepared=False):
+    """Publish a no-search stop record for a legacy live suite coordinator.
+
+    A prepared run may be adopted only after its evaluator has stopped and only
+    if no agents were assigned or candidates submitted; its original files are retained.
+    """
+    if args.goal or not args.continue_from or not policy or not policy['unconfirmed_rounds']:return False
+    parent=args.continue_from.resolve(strict=True)
+    if consecutive_unconfirmed(parent,args.build)<policy['unconfirmed_rounds']:return False
+    previous=decode((parent/'summary.json').read_text());manifest=decode((parent/'manifest.json').read_text())
+    root=args.run.resolve()
+    if root.parent!=RUNS.resolve():raise ValueError('Stop record must be a direct child of the run directory')
+    if prepared:
+        board=decode((root/'leaderboard.json').read_text());assignments=decode((root/'subagents.json').read_text())
+        if assignments or any(board.get('submissions',{}).values()) or (root/'summary.json').exists():
+            raise ValueError('Prepared stop record already contains agent work')
+        for name in ('manifest.json','status.json','base-request.json','rules.json','talents.json','baseline-candidate.json','gear-policy.json','catalog.json'):
+            path=root/name
+            if path.exists():shutil.copy2(path,root/('prepared-'+name))
+    else:root.mkdir(exist_ok=False)
+    for name in ('base-request.json','rules.json','talents.json','winner-candidate.json','winner-request.json','gear-policy.json','catalog.json'):
+        if (parent/name).exists():shutil.copy2(parent/name,root/name)
+    shutil.copy2(parent/'winner-candidate.json',root/'baseline-candidate.json')
+    manifest.update(format='dps-search-stop-v1',parent_run=str(parent),agents=[],prompt_variations=[],
+        baseline_candidate_sha256=file_hash(root/'baseline-candidate.json'),stop_reason='no_confirmed_improvement',
+        stop_marker=True,stopping_policy=policy)
+    atomic_json(root/'manifest.json',manifest)
+    summary={'complete':True,'searches_finished':True,'goal_achieved':False,'winner':None,
+        'baseline':previous['baseline'],'confirmed':previous['confirmed'],
+        'practical_threshold_dps':previous.get('practical_threshold_dps'),'plateau':True,
+        'statistical_plateau':previous.get('statistical_plateau',previous.get('plateau')),
+        'stop_reason':'no_confirmed_improvement','stop_marker':True,'source_round':str(parent),
+        'stopping_policy':policy}
+    atomic_json(root/'summary.json',summary)
+    atomic_json(root/'status.json',{'state':'Completed','phase':'Stopped after no confirmed improvement','updated_at':utc_now()})
+    print(json.dumps({'event':'stopped_no_confirmed_improvement','run':str(root),'source_round':str(parent),
+        'unconfirmed_rounds':policy['unconfirmed_rounds'],'statistical_plateau':summary['statistical_plateau']}),flush=True)
+    return True
+
+
+def delegated_owner(args):
+    if not args.run or not args.build:
+        if args.delegation_owner:raise ValueError('A delegated search requires a build and run path')
+        return None
+    run=args.run.resolve()
+    prefix,separator,suffix=run.name.partition('--')
+    if run.parent!=RUNS.resolve() or not separator or not suffix.startswith(args.build+'-r'):
+        if args.delegation_owner:raise ValueError('Invalid delegated run path')
+        return None
+    registry=RUNS/prefix/'delegations.json'
+    if not registry.exists():
+        if args.delegation_owner:raise ValueError('Delegation registry is missing')
+        return None
+    entry=decode(registry.read_text()).get(args.build)
+    if not entry:
+        if args.delegation_owner:raise ValueError('Build is not delegated')
+        return None
+    owner=Path(entry['owner']).resolve()
+    if args.delegation_owner:
+        if args.delegation_owner.resolve()!=owner:raise ValueError('Delegation owner does not match')
+        return None
+    return owner,entry['process'],run
+
+
+async def wait_for_delegated(args,owner,process,run):
+    """Reuse a delegated round only after its owner finishes the same comparison."""
+    print(json.dumps({'event':'delegated_wait','run':str(run),'owner':str(owner)}),flush=True)
+    while True:
+        summary_path=run/'summary.json'
+        if summary_path.exists():
+            summary=decode(summary_path.read_text())
+            if summary.get('searches_finished'):
+                manifest=decode((run/'manifest.json').read_text());rules=decode((run/'rules.json').read_text())
+                expected_parent=str(args.continue_from.resolve()) if args.continue_from else None
+                expected={'build':args.build,'fights':args.fights,'confirm_fights':args.confirm_fights,
+                    'parent_run':expected_parent,'model':args.model,'reasoning':args.reasoning,
+                    'allow_plateau':True,'min_gain_pct':args.min_gain_pct,
+                    'prompt_mode':'competitive_claims'}
+                if any(manifest.get(key)!=value for key,value in expected.items()):
+                    raise ValueError(f'Delegated run has different settings: {run}')
+                if (not summary.get('stop_marker') and len(manifest.get('agents',[]))!=args.agents) or not manifest.get('theme') or (args.duration is not None and rules['duration_seconds']!=args.duration):
+                    raise ValueError(f'Delegated run has different agents, encounter or theme: {run}')
+                if args.binary and manifest['engine_sha256']!=file_hash(args.binary):
+                    raise ValueError(f'Delegated run uses a different engine: {run}')
+                print(json.dumps({'event':'delegated_complete','run':str(run),'owner':str(owner)}),flush=True)
+                return
+        state_path=owner/'suite-state.json'
+        if state_path.exists():
+            state=decode(state_path.read_text())['builds'].get(args.build,{}).get('state')
+            if state in ('Failed','Incomplete'):
+                raise RuntimeError(f'Delegated build {args.build} ended in state {state}')
+        if observed_status({'state':'Running','process':process}).get('state')=='Interrupted':
+            raise RuntimeError(f'Delegation owner exited before completing {run}')
+        await asyncio.sleep(2)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--list',action='store_true',help='list the build profiles')
+    parser.add_argument('--build',help='profile key, e.g. hunter_mm, warrior_fury (see --list)')
+    parser.add_argument('--input',type=Path,help='complete RaidSimRequest JSON instead of a profile')
+    parser.add_argument('--candidate',type=Path,help='optional candidate overrides for the selected input')
+    parser.add_argument('--continue-from',type=Path,help='start from the previous confirmed winner or retained baseline')
+    parser.add_argument('--allow-incomplete-parent',action='store_true',help='allow a finished agent’s independently confirmed winner from an incomplete round')
+    parser.add_argument('--avoid-run',type=Path,action='append',default=[],help='avoid the seed banks of an interrupted run')
+    parser.add_argument('--series',action='store_true',help='begin a sequence of fresh-agent rounds with cumulative error control')
+    parser.add_argument('--preserve-theme',action=argparse.BooleanOptionalAction,default=None,help='keep the profile\'s talent bounds and forbidden actions (default; inherited across rounds)')
+    parser.add_argument('--duration',type=float);parser.add_argument('--variation',type=float)
+    parser.add_argument('--agents',type=int,default=5);parser.add_argument('--parallel',type=int,default=5)
+    parser.add_argument('--budget',type=int,help='optional limit on distinct scored candidates per search')
+    parser.add_argument('--fights',type=int,default=1000);parser.add_argument('--agent-seconds',type=int,help='optional time limit per search')
+    parser.add_argument('--confirm-fights',type=int,help='fights for the independent finalist comparison')
+    parser.add_argument('--min-gain-pct',type=float,help='stop when finalist upper bounds are below this DPS percentage')
+    parser.add_argument('--allow-plateau',action=argparse.BooleanOptionalAction,default=None,help='allow agents to finish when further gains seem too small')
+    parser.add_argument('--model',default='openai-codex/gpt-6.1-terra')
+    parser.add_argument('--reasoning',default='high',choices=('off','minimal','low','medium','high','xhigh','max'))
+    parser.add_argument('--goal',help='additional natural-language search goal')
+    parser.add_argument('--focus',help='extra instruction added to every task, e.g. the racial or mechanic to study')
+    parser.add_argument('--prompts',type=Path,help='JSON array of optional per-search prompt variations')
+    parser.add_argument('--challenge',action='store_true',help='add competitive prompt variations chosen from recorded outcomes')
+    parser.add_argument('--combination-lead',action='store_true',help='the last agent merges the other agents\' compatible gains before finishing')
+    parser.add_argument('--leader',action='store_true',help='a leader agent writes the competitive prompts and messages agents during the round')
+    parser.add_argument('--leader-minutes',type=float,default=15,help='how long to wait for the leader\'s prompts before using the suggested plan')
+    parser.add_argument('--elimination-minutes',type=float,help='shut down the working agent with the lowest best DPS at this interval')
+    parser.add_argument('--survivors',type=int,help='stop eliminating at this many agents (default half, at least two)')
+    parser.add_argument('--tree-slack',type=int,default=3,help='points an identity talent tree may lose, or another tree gain, from the lineage\'s first build')
+    parser.add_argument('--external-agents',action='store_true',help='wait for real subagents to use the prepared workspaces')
+    parser.add_argument('--seed',type=int);parser.add_argument('--threads',type=int,default=20);parser.add_argument('--cpus')
+    parser.add_argument('--binary',type=Path);parser.add_argument('--run',type=Path);parser.add_argument('--port',type=int,default=8767)
+    parser.add_argument('--delegation-owner',type=Path,help=argparse.SUPPRESS)
+    args=parser.parse_args()
+    if args.list:
+        for key in profile_store.keys():
+            profile=profile_store.load(key)
+            print(f'{key:32} {profile["class"].removeprefix("Class"):8} {profile["label"]}')
+        return
+    try:
+        delegated=delegated_owner(args)
+        if delegated:asyncio.run(wait_for_delegated(args,*delegated))
+        elif not stop_marker(args,suite_stop_policy(args)):asyncio.run(campaign(args))
+    except (ValueError,RuntimeError,OSError,subprocess.SubprocessError) as exc:
+        print(f'Simulator search: {exc}',file=sys.stderr);sys.exit(1)
+
+if __name__=='__main__':main()

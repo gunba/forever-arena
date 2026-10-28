@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Forever · simulator arena</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">⚔ FOREVER <span>SIMULATOR ARENA</span></a>
+    <label class="run-picker">RUN <select id="run-select" aria-label="Run to watch"><option value="">AUTO · active suite</option></select></label>
+    <nav id="suite-nav" aria-label="Build status" hidden><a href="#active-builds">Active</a><a href="#completed-builds">Completed</a><a href="#waiting-builds">Queued</a><a id="suite-attention-link" href="#attention-builds" hidden>Needs attention</a></nav>
+    <span id="pause-status" role="status" hidden></span><button id="pause-control" type="button" hidden></button>
+    <span id="connection" role="status">Connecting…</span>
+  </header>
+  <main>
+    <div id="errors" class="alert" role="alert" hidden></div>
+    <div class="run-heading"><h1 id="run-title">Waiting for run data</h1><span id="run-status"></span><span id="run-subtitle"></span></div>
+    <div id="counters" class="counter-line"></div>
+    <div class="scope-line"><span id="run-note"></span><span id="hardware-status">Waiting for hardware</span></div>
+    <div id="hardware-warnings" class="alert" role="status" hidden></div>
+    <section id="arena-scene" aria-label="Arena: agents, leader and eliminations" hidden></section>
+    <section id="suite-overview" aria-label="All DPS build searches" hidden></section>
+    <section id="charts" class="chart-grid" aria-label="Search and hardware graphs"></section>
+    <div id="hardware-details" class="hardware-details"></div>
+    <section id="ledgers" class="ledger-grid" aria-label="Measurements and run records">
+      <article class="panel"><h2>Latest measurements</h2><div id="metrics-table" class="table-scroll"></div></article>
+      <article class="panel"><h2>Recent events</h2><div id="events" class="table-scroll"></div></article>
+      <article class="panel"><h2>Provenance</h2><div id="models"></div><div id="downloads"></div></article>
+    </section>
+    <section id="extra-tables" class="ledger-grid" aria-label="Run-specific results"></section>
+    <footer><span id="record-count"></span><span>Read-only apart from Pause/Resume · refresh 3s · hardware history starts with monitor, up to 10 minutes · graphs use recorded run time</span></footer>
+  </main>
+</body>
+</html>
