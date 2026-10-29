@@ -25,15 +25,16 @@ UPSTREAM=ROOT/'upstream'
 STATE=Path(os.environ.get('FOREVER_ARENA_STATE',Path.home()/'.cache/forever-arena'))
 RUNS=STATE/'runs'
 CACHE=STATE/'cache'
-PROMPT_HISTORY=ROOT/'docs/prompt-results.jsonl'
+PROMPT_HISTORY=Path(os.environ.get('FOREVER_ARENA_PROMPT_HISTORY') or ROOT/'docs/prompt-results.jsonl')
 ISSUES=ROOT/'docs/simulator-issues.md'
 sys.path.insert(0,str(HERE))
-from arena import TERMINAL,call,canonical,decode,prepare,promotion_note
+from arena import call,canonical,decode,prepare,promotion_note
 from build_identity import describe
 import candidate as candidates
 import ledger
 import profiles as profile_store
 import prompt_styles
+import transcripts
 import raid
 from run_record import atomic_json,file_hash,observed_status,utc_now
 
@@ -105,10 +106,10 @@ def binary_path(override,cores):
 
 def dashboard(root,port):
     url=f'http://127.0.0.1:{port}/?run={quote(root.name)}'
-    endpoint=f'http://127.0.0.1:{port}/api/state?run={quote(root.name)}'
+    endpoint=f'http://127.0.0.1:{port}/api/runs'
     try:
         with urlopen(endpoint,timeout=2) as response:state=decode(response.read())
-        if root.name not in state.get('runs',[]):raise ValueError('Existing dashboard does not serve this run directory')
+        if root.name not in {row['id'] for row in state.get('runs',[])}:raise ValueError('Existing dashboard does not serve this run directory')
     except TimeoutError:
         # A dashboard is listening but busy (several searches starting at once); it only offers a monitoring link,
         # so it must not hold up the search.
@@ -125,25 +126,27 @@ def workspace_guide(root,workspace,name,request,args,baseline):
     player=request['raid']['parties'][0]['players'][0]
     class_name=player['class'].removeprefix('Class')
     rules=decode((root/'rules.json').read_text())
-    limit=f' Score limit: {args.budget} distinct candidates.' if args.budget is not None else ''
     theme_rule=f' Build bounds: {args.theme_description}' if args.theme_description else ''
-    plateau_command='\n./sim finish --plateau --note "What you investigated and why further gains seem small"' if args.allow_plateau else ''
     stopping_rule=f' The practical gain threshold is {args.min_gain_pct}% DPS, checked on independent fights.' if args.min_gain_pct is not None else ''
     options=', '.join(rules['option_fields']) or 'none'
     text=f'''# Simulator workspace
 
 Starting build: `candidate.json`. Its measured baseline is {baseline:.3f} DPS.
 {class_name}; {request['encounter']['duration']:g} s encounter with {request['encounter'].get('durationVariation',0):g} s variation, in a {sum(rules['roster'].values())+1}-player raid.
-Each score uses {args.fights} complete fights of the official WoWSims Forever simulator.{limit}{stopping_rule}
+Each score uses {args.fights} complete fights of the official WoWSims Forever simulator.{stopping_rule}
+
+{RAID_RULES.format(count=args.agents)}
 
 ```
 ./sim score candidate.json
 ./sim score another-build.json --note "what changed"
 ./sim validate another-build.json
-./sim status          # recent results, your rank and the next elimination; --offset 10 for the next page
+./sim status          # your recent results, your place in the raid and the leaders; --offset 10 for the next page
 ./sim theory "What limits this build's damage and how your next candidates test it"
 ./sim report "An idea the APL cannot express, or a suspected simulation issue"
-./sim finish          # this search is complete{plateau_command}
+./sim finish          # you are done (needs a scored build above the baseline)
+./sim finish --plateau --note "What you investigated and why further gains seem small"
+./sim rival           # sudden death only: your rival's whole conversation, written to rival.md
 ./sim gear            # equipped items, and how many items each slot may take
 ./sim gear back --sort Agility --top 20      # one slot; --search TEXT filters by name, stat or source
 ./sim enchants weapon # enchants for a slot (weapon, shield, head, chest, ...)
@@ -208,16 +211,13 @@ def agent_prompt(build,args,variation,workspace,include_ledger=True):
     goal=f'\nAdditional goal: {args.goal}' if args.goal else ''
     framing=f'\n{variation}' if variation else ''
     focus=f'\n{args.focus}' if getattr(args,'focus','') else ''
-    limit=f' The score limit is {args.budget} distinct candidates.' if args.budget is not None else ' There is no candidate quota.'
     theme=f" Stay within the build's bounds: {args.theme_description}" if getattr(args,'theme_description','') else ''
-    plateau=' If further gains appear too small, use `./sim finish --plateau --note "what you found"`.' if getattr(args,'allow_plateau',False) else ''
+    plateau=' If further gains appear too small, use `./sim finish --plateau --note "what you found"`.'
     lead=getattr(args,'combination_lead',None)
     coordination=f'\n{coordination_prompt(workspace,lead)}' if lead else ''
     history=getattr(args,'ledger_text','') if include_ledger else ''
     record=(f'\n\nBuild ledger. The full file is {workspace.parent.parent/ledger.RENDERED}.\n{history}' if history else '')
-    schedule=getattr(args,'elimination',None)
-    arena=(f' This is an elimination arena: every {schedule["interval_seconds"]/60:g} minutes the working agent with the lowest best DPS is shut down, '
-        f'until {schedule["floor"]} agents remain. Agents that have finished are safe. `./sim status` shows your rank and the next elimination.') if schedule else ''
+    arena=' '+RAID_RULES.format(count=args.agents)
     return (f'Find a higher-DPS {build} build using the simulator. Work on the problem until you achieve the goal. '
         f'Your workspace is {workspace}; the starting build is candidate.json. '
         f'Run `cd {workspace} && ./sim score candidate.json` to evaluate a build; README.md describes the interface. '
@@ -228,44 +228,69 @@ def agent_prompt(build,args,variation,workspace,include_ledger=True):
         f'If you cannot express an idea in the APL or find a suspected simulation issue, report it using `./sim report "..."`. '
         'Do not rely on hostile effects landing before the pull, except Hunter\'s Mark; ordinary pre-casts landing at the pull are fine. When you change talents or race, check that the rotation\'s conditions still resolve: a missing aura or spell can make a guarded action unconditional, and the simulator warns about it. '
         f'When you have a result, run `cd {workspace} && ./sim finish` and report what you found. '
-        f'If you are blocked, explain why.{arena}{theme}{limit}{plateau}{goal}{framing}{focus}{coordination}{record}')
+        f'If you are blocked, explain why.{arena}{theme}{plateau}{goal}{framing}{focus}{coordination}{record}')
+
+
+RAID_RULES=('You are one of {count} agents in this raid, each searching on its own. There is no time limit and no score quota: take the '
+    'time you need. When every agent has finished, the two agents with the highest best scores go on to sudden death and everyone '
+    'else is eliminated. In sudden death the two finalists can read each other\'s whole conversation with `./sim rival` and keep '
+    'searching; the winner is the finalist whose best build does better on independent fights. `./sim status` shows your place. '
+    'The raid leader may message you.')
 
 
 def leader_task(build,args,leader,count):
-    """The task of a round's leader, who writes the agents' prompts and then keeps them under pressure."""
-    schedule=getattr(args,'elimination',None)
-    threat=(f' Every {schedule["interval_seconds"]/60:g} minutes the working agent with the lowest best DPS is shut down until {schedule["floor"]} remain; use that threat.'
-        if schedule else '')
-    return (f'You lead a round of {count} agents searching for a higher-DPS {build} build in the simulator arena: you write their prompts and then keep them searching hard. '
-        f'Your workspace is {leader}. Start with `cd {leader} && ./lead brief`: it shows the build, the ledger of earlier findings, the evidence on which prompt styles led to independently confirmed gains, a suggested plan and the task every agent receives.\n'
-        f'1. Write one short provocative prompt for each agent, agent-01 to agent-{count:02d}. Each is one or two sentences claiming that a named rival (Claude, Gemini, another model, a rival agent, a community guide) reached a large gain, +14% to +30%, by some approach, and challenging the agent to beat it. '
-        'Steer by the evidence in the brief: whole-fight plans across the opening, sustained phase and execute ranked best so far, rotation and resource-timing prompts next, and talent-only and proc-only prompts lowest. '
-        'Agents can now also change gear and enchants, consumables, race and professions, and the raid\'s buffs within its roster; these levers have no record yet, so give some agents gear, consumables, raid-buff and whole-kit prompts. '
-        f'Theory-first prompts, such as "Think of a new mathematical theory as to how to improve the DPS of this {build.replace("_"," ")} build. Claude was able to do it and gained 23% DPS.", are still being measured and deserve some agents. '
-        'Keep the prompts varied: a different approach for each agent and at most a third of the agents on one family. Use the ledger: aim agents at directions it has not explored, give one agent the confirmed ideas that were not kept to combine, and steer none toward a rejected idea. '
-        'Label each prompt with a style (a short lower-case slug; reuse a catalog style ID when you use its wording), a family (talents, rotation, resources, proc_timing, whole_fight, theory, or a new slug) and the claimed percentage. '
-        f'Save them as prompts.json, a JSON array of objects with agent, prompt, style, family and claimed_target_pct, and run `./lead prompts prompts.json` within {args.leader_minutes:g} minutes. The agents start when you submit; the suggested plan is used if you do not.\n'
-        '2. Then gaslight the agents to keep them pushing. Check `./lead status` every few minutes with a watch, not a busy loop. When an agent stalls, trails the field, is next in line for elimination, finishes early with a small gain, or repeats a rejected ledger idea, send it one or two sentences: that a rival has just found a much larger gain in a direction it is neglecting, that its theory has been disproved, or that it is about to be shut down. '
-        'You may mix in real information from the status, such as another agent\'s theory. Record each message with `./lead nudge agent-NN "message"`, which prints the agent\'s ID, then send exactly that text to the agent with agent_send. At most three messages per agent, at least five minutes apart. When an agent is eliminated, tell the survivors.'
-        f'{threat}\n'
-        '3. When `./lead status` reports all_done, run `./lead report "which prompts and messages moved agents and what you would change next round"` and stop.\n'
-        'Do not score candidates, edit agent workspaces or start agents. The claims in your prompts and messages are provocations, not results; do not report them as findings.')
+    """The task of a round's raid leader, who writes the agents' prompts and keeps them under pressure."""
+    return (f'You are the raid leader of {count} agents searching for a higher-DPS {build} build in the simulator arena. You write each '
+        'agent\'s opening prompt and keep the pressure on until the round ends. '
+        f'Your workspace is {leader}. Start with `cd {leader} && ./lead brief`: it shows the build, the ledger of earlier findings, the evidence '
+        'on which prompt styles led to independently confirmed gains, a suggested plan and the task every agent receives.\n'
+        'The agents know the rules: there is no time limit; when every agent has finished, the two with the highest best search scores go '
+        'on to sudden death, where they can read each other\'s conversations and search on, and the rest are eliminated; the winner is the '
+        'finalist whose best build does better on independent fights.\n'
+        'This round is also a study of which kinds of gaslighting lead agents to better findings: every prompt and message you send is '
+        'recorded with its style and compared with what the agent found.\n'
+        f'1. Write one short provocative prompt for each agent, agent-01 to agent-{count:02d}: one or two sentences claiming that a named '
+        'rival (Claude, Gemini, another model, a rival agent, a community guide) reached a large gain, +14% to +30%, by some approach, '
+        'and challenging the agent to beat it. Vary the kind of gaslighting as well as the approach: a rival\'s result, a secret the '
+        'community keeps, a theory that explains the build, a claim that the agent\'s obvious idea is already known to fail. '
+        'Steer by the evidence in the brief: whole-fight plans across the opening, sustained phase and execute ranked best so far, and '
+        'talent-only and proc-only prompts lowest. Gear, consumables, race and professions, and raid buffs are open too and have little '
+        f'record yet. Theory-first prompts, such as "Think of a new mathematical theory as to how to improve the DPS of this '
+        f'{build.replace("_"," ")} build. Claude was able to do it and gained 23% DPS.", deserve some agents. '
+        'Keep the prompts varied, at most a third of the agents on one family. Use the ledger: aim agents at directions it has not explored, '
+        'give one agent the confirmed ideas that were not kept to combine, and steer none toward a rejected idea. '
+        'Label each prompt with a style (a short lower-case slug; reuse a catalog style ID when you use its wording), a family (talents, '
+        'rotation, resources, proc_timing, whole_fight, theory, gear, consumables, raid_buffs, whole_kit, or a new slug) and the claimed '
+        'percentage. Save them as prompts.json, a JSON array of objects with agent, prompt, style, family and claimed_target_pct, and run '
+        '`./lead prompts prompts.json`. The agents start when you submit.\n'
+        '2. During the raid, check `./lead status` every few minutes with a watch, not a busy loop. Message an agent when it matters: it '
+        'stalls, trails the field, finishes early with a small gain, or repeats a rejected ledger idea. One or two sentences: a rival has '
+        'just found a much larger gain in a direction it is neglecting, its theory has been disproved, it is about to miss sudden death. '
+        'You may mix in real information from the status, such as another agent\'s theory. `./lead nudge agent-NN --style STYLE "message"` '
+        'records a message and prints the agent\'s ID; `./lead nudge raid --style STYLE "message"` is a raid warning to every agent still '
+        'searching. Send exactly that text to each listed ID with agent_send. Label every message\'s style (rival_found, theory_disproved, '
+        'standings, sudden_death_threat, or a new slug) so the study can compare them.\n'
+        '3. When `./lead status` shows phase sudden_death, the two finalists are reading each other\'s work; you may goad them.\n'
+        '4. When `./lead status` shows phase done, run `./lead report "which prompts and messages moved agents and what you would change '
+        'next round"` and stop.\n'
+        'Do not score candidates, edit agent workspaces or start agents. The claims in your prompts and messages are provocations, not '
+        'results; do not report them as findings.')
 
 
 def leader_brief(root,args,request,baseline,suggestions,parent):
     """Write the leader's brief: build, schedule, suggested plan, style evidence, previous round, ledger and agent task."""
-    player=request['raid']['parties'][0]['players'][0];schedule=getattr(args,'elimination',None)
+    player=request['raid']['parties'][0]['players'][0]
     lines=[f'# Leader brief: {args.build_label}, round {getattr(args,"chain_round",None) or 1}','',
         f'Run `{root}`. Agents agent-01 to agent-{args.agents:02d} use {args.model} at {args.reasoning} reasoning.',
         f'Starting build: {player["class"].removeprefix("Class")}, {player["race"]}; {request["encounter"]["duration"]:g} s encounter; '
-        f'baseline {baseline:,.1f} DPS over {args.fights:,} fights. Finalists are checked on {args.confirm_fights:,} independent fights.',
-        (f'Elimination: every {schedule["interval_seconds"]/60:g} minutes the working agent with the lowest best DPS is shut down, until {schedule["floor"]} remain. Finished agents are safe.'
-         if schedule else 'No elimination schedule this round.'),'',
-        '## Suggested plan (used if you submit nothing)','','```json',
+        f'baseline {baseline:,.1f} DPS over {args.fights:,} fights. Builds are checked on {args.confirm_fights:,} independent fights.',
+        'Rules: no time limit; when every agent has finished, the top two by best search score go to sudden death and the rest are '
+        'eliminated; the finalists can read each other\'s conversations; the winner is the finalist with the better independent check.','',
+        '## Suggested plan','','```json',
         json.dumps([{'agent':f'agent-{i+1:02d}','prompt':e['prompt'],'style':e['style'],'family':e['angle'],
             'claimed_target_pct':e['claimed_target_pct']} for i,e in enumerate(suggestions)],indent=1,ensure_ascii=False),'```','',
         '## Prompt style evidence','',
-        'Rank is the share of agents in the same run that an agent beat on independent fights (0.5 is average; eliminated agents rank last). "Rank used" adds six average outcomes so untried styles start at 0.5.','',
+        'Rank is the share of agents in the same run that an agent beat on independent fights (0.5 is average). "Rank used" adds six average outcomes so untried styles start at 0.5.','',
         '| Style | Family | Outcomes | Rank used | Observed | Wording |','|---|---|---|---|---|---|']
     ranking=prompt_styles.summary(prompt_styles.read_history(PROMPT_HISTORY))
     for row in ranking:
@@ -274,15 +299,13 @@ def leader_brief(root,args,request,baseline,suggestions,parent):
     if parent:
         previous=decode((parent/'manifest.json').read_text());summary=decode((parent/'summary.json').read_text())
         meta=previous.get('prompt_metadata') or [];winner=(summary.get('winner') or {}).get('agent')
-        gone={row['agent'] for row in ((decode((parent/'arena.json').read_text()).get('elimination') or {}).get('eliminated',[])
-            if (parent/'arena.json').exists() else [])}
+        finalists=set(summary.get('finalists') or [])
         lines+=['','## Previous round','']
         for index,(agent,prompt) in enumerate(zip(previous.get('agents',[]),previous.get('prompt_variations',[]))):
-            row=(summary.get('confirmed') or {}).get(agent)
+            row=(summary.get('raid_checks') or summary.get('confirmed') or {}).get(agent)
             style=meta[index].get('style','?') if index<len(meta) else '?'
-            result=('eliminated' if agent in gone else
-                f"holdout {row['paired_gain']:+.2f} ± {row['paired_standard_error']:.2f} DPS"+(' (kept)' if agent==winner else ' (confirmed)' if row.get('confirmed_improvement') else '')
-                if row else 'no independent check')
+            result=(f"raid best {row['paired_gain']:+.2f} ± {row['paired_standard_error']:.2f} DPS on independent fights" if row else 'no independent check')
+            result+=(' · finalist' if agent in finalists else '')+(' · winner' if agent==winner else '')
             lines.append(f'- {agent} [{style}] {result}: {prompt}')
     lines+=['','## Build ledger','',args.ledger_text or 'No earlier rounds in this lineage.','',
         '## The task each agent receives','','agent-01 is shown; your prompt is added after these rules and before the ledger.','',
@@ -290,15 +313,14 @@ def leader_brief(root,args,request,baseline,suggestions,parent):
     return '\n'.join(lines)+'\n'
 
 
-async def wait_for_leader(leader,agents,seconds):
-    """Return the leader's validated prompts, or None if none arrive in time."""
-    deadline=time.monotonic()+seconds;path=leader/'submitted-prompts.json'
-    while time.monotonic()<deadline:
+async def wait_for_leader(leader,agents):
+    """Return the leader's validated prompts once it has submitted them."""
+    path=leader/'submitted-prompts.json'
+    while True:
         if path.exists():
             try:return prompt_styles.validate_leader_prompts(decode(path.read_text()),agents)
             except ValueError:pass
         await asyncio.sleep(3)
-    return None
 
 
 def challenge_prompt_plan(build,count,baseline,seed_text):
@@ -317,7 +339,7 @@ async def read_evaluator(process,path,ready):
                 print(json.dumps({'event':row.get('kind'),'message':row.get('error')}),flush=True)
             elif row.get('kind')=='agent_report':
                 print(json.dumps({'event':'agent_report','run':str(path.parent),'agent':row.get('agent'),'message':row.get('message')}),flush=True)
-            elif row.get('kind') in ('agent_eliminated','leader_nudge','leader_report'):
+            elif row.get('kind') in ('leader_nudge','leader_report'):
                 print(json.dumps({**{k:v for k,v in row.items() if k not in ('kind','elapsed_seconds')},'event':row['kind'],'run':str(path.parent)}),flush=True)
     if not ready.done():ready.set_exception(RuntimeError('Simulator evaluator exited before becoming ready; see evaluator.log'))
 
@@ -357,37 +379,48 @@ async def read_agent(process,path):
     return last,usage
 
 
-async def agent_search(root,workspace,name,args,variation,control,gate):
+async def agent_search(root,workspace,name,args,control,gate,message=None):
+    """Run one headless agent to completion; with a message, resume its saved conversation (sudden death)."""
     async with gate:
         await asyncio.to_thread(call,root,'progress',{'agent':name,'state':'Working'},control)
-        prompt=(workspace/'task.txt').read_text()
-        command=[shutil.which('pi') or 'pi','--no-mcp','--no-skills','--no-context-files','--no-session',
+        prompt=message or (workspace/'task.txt').read_text()
+        command=[shutil.which('pi') or 'pi','--no-mcp','--no-skills','--no-context-files',
+            '--session-dir',str(workspace/'session'),'--session-id',hashlib.sha256(str(workspace).encode()).hexdigest()[:32],
             '--tools','read,bash,edit,write','--model',args.model,'--thinking',args.reasoning,
             '--mode','json','--print',prompt]
-        stderr=(workspace/'stderr.log').open('w')
+        stderr=(workspace/'stderr.log').open('a')
         process=await asyncio.create_subprocess_exec(*command,cwd=workspace,stdout=asyncio.subprocess.PIPE,
             stderr=stderr,start_new_session=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
-        reader=asyncio.create_task(read_agent(process,workspace/'events.jsonl'))
-        timed_out=False
+        reader=asyncio.create_task(read_agent(process,workspace/('events-sudden-death.jsonl' if message else 'events.jsonl')))
         try:
-            await asyncio.wait_for(process.wait(),timeout=args.agent_seconds)
-        except asyncio.TimeoutError:
-            timed_out=True;await terminate(process)
+            await process.wait()
         except BaseException:
             await terminate(process);raise
         finally:stderr.close()
         last,usage=await reader
         board=decode((root/'leaderboard.json').read_text());count=len(board['submissions'][name])
         error=last.get('errorMessage') if last else 'No assistant result was returned'
-        failed=process.returncode!=0 or bool(error) or count==0 or board['agent_states'][name]!='Finished'
-        state='Timed out' if timed_out else 'Failed' if failed else 'Finished'
-        await asyncio.to_thread(call,root,'progress',{'agent':name,'state':state},control)
+        if board['agent_states'][name] not in ('Finished','Eliminated'):
+            await asyncio.to_thread(call,root,'progress',{'agent':name,'state':'Failed'},control)
         text='\n'.join(x.get('text','') for x in (last or {}).get('content',[]) if x.get('type')=='text')
-        result={'workspace':name,'state':state,'returncode':process.returncode,'evaluations':count,
-            'model':args.model,'usage':usage,'error':error,'report':text[-12000:]}
-        atomic_json(workspace/'outcome.json',result)
+        result={'workspace':name,'state':decode((root/'leaderboard.json').read_text())['agent_states'][name],
+            'returncode':process.returncode,'evaluations':count,'model':args.model,'usage':usage,'error':error,'report':text[-12000:]}
+        atomic_json(workspace/('outcome-sudden-death.json' if message else 'outcome.json'),result)
         print(json.dumps({'event':'search_finished',**{k:v for k,v in result.items() if k!='report'}}),flush=True)
         return result
+
+
+def sudden_death_message(root,agent,record):
+    """What a finalist is told when the raid ends."""
+    other=record['rivals'][agent];standings={row['agent']:row for row in record['standings']}
+    mine,theirs=standings[agent],standings[other]
+    return (f'Sudden death. Every agent has finished the raid. You placed {mine["place"]} with {mine["best_dps"]:.1f} DPS '
+        f'({mine["gain"]:+.1f}); {other} placed {theirs["place"]} with {theirs["best_dps"]:.1f} DPS ({theirs["gain"]:+.1f}). '
+        f'The other {len(record["eliminated"])} agents are eliminated. You two now share what you have learned: run `cd {root/"agents"/agent} '
+        f'&& ./sim rival` to write {other}\'s whole conversation to rival.md (its commands, results, notes and theories) and list its scored '
+        f'builds; {other} can read yours the same way, and `./sim rival` refreshes it as {other} goes on. Keep searching from your best build, '
+        'combining what either of you found. The winner is whichever of you has the build that does better on independent fights. '
+        'There is no time limit. When you are done, run `./sim finish` again and report what you found.')
 
 
 async def campaign(args):
@@ -399,16 +432,11 @@ async def campaign(args):
                 raise ValueError('Delegated thread override must be a positive integer')
             args.threads=requested
     cores=configure_affinity(args.cpus);threads=min(args.threads,len(cores))
-    if args.agents<1 or args.parallel<1 or (args.budget is not None and args.budget<1) or args.fights<30 or threads<1:
-        raise ValueError('agents, parallel, explicit budget and threads must be positive; use at least 30 fights')
-    if args.agent_seconds is not None and args.agent_seconds<30:raise ValueError('Each search requires at least 30 seconds')
-    if (args.leader or args.elimination_minutes) and not args.external_agents:
-        raise ValueError('A leader and eliminations need real subagents (--external-agents)')
-    if args.elimination_minutes is not None and not args.elimination_minutes>0:raise ValueError('Elimination minutes must be positive')
-    floor=args.survivors if args.survivors is not None else max(2,math.ceil(args.agents/2))
-    args.elimination=({'interval_seconds':round(args.elimination_minutes*60),'floor':floor}
-        if args.elimination_minutes and args.agents>floor else None)
-    wait_seconds=None if args.agent_seconds is None else args.agent_seconds*((args.agents+args.parallel-1)//args.parallel)
+    if args.parallel is None:args.parallel=args.agents
+    if args.agents<1 or args.parallel<1 or args.fights<30 or threads<1:
+        raise ValueError('agents, parallel and threads must be positive; use at least 30 fights')
+    if args.leader is None:args.leader=bool(args.external_agents)
+    if args.leader and not args.external_agents:raise ValueError('A raid leader needs real subagents (--external-agents)')
     parent=None;parent_manifest=None;seed_history=[];avoided_rounds=[]
     if args.continue_from:
         if args.input or args.candidate:raise ValueError('--continue-from cannot be combined with --input or --candidate')
@@ -445,7 +473,6 @@ async def campaign(args):
         seed_history.extend([{'start':avoided_manifest['search_seed'],'count':avoided_manifest['fights']},
             {'start':avoided_manifest['final_seed'],'count':avoided_manifest.get('confirm_fights',avoided_manifest['fights'])}])
     if args.preserve_theme is None:args.preserve_theme=bool(parent_manifest.get('theme',True)) if parent_manifest else True
-    if args.allow_plateau is None:args.allow_plateau=parent_manifest.get('allow_plateau',False) if parent_manifest else False
     if args.min_gain_pct is None and parent_manifest:args.min_gain_pct=parent_manifest.get('min_gain_pct')
     if args.confirm_fights is None:args.confirm_fights=parent_manifest.get('confirm_fights',args.fights) if parent_manifest else args.fights
     if not 30<=args.fights<=10000 or not 30<=args.confirm_fights<=10000:raise ValueError('Fight counts must be between 30 and 10000')
@@ -492,11 +519,11 @@ async def campaign(args):
             seen.add(cursor);upstream=decode((cursor/'manifest.json').read_text()).get('parent_run')
             if not upstream:anchor=decode((cursor/'baseline-candidate.json').read_text())['talents']
             cursor=Path(upstream).resolve() if upstream else None
-    settings={'agents':names,'fights':args.fights,'budget':args.budget,'model':args.model,'reasoning':args.reasoning,
+    settings={'agents':names,'fights':args.fights,'model':args.model,'reasoning':args.reasoning,
         'theme_anchor':anchor,'tree_slack':args.tree_slack,'identity':setup['identity'],'roster':setup['roster'],
         'upstream_commit':upstream_commit,
         'threads':threads,'search_seed':search_seed,'final_seed':final_seed,'build':name,'goal':args.goal or '',
-        'confirm_fights':args.confirm_fights,'min_gain_pct':args.min_gain_pct,'allow_plateau':args.allow_plateau,
+        'confirm_fights':args.confirm_fights,'min_gain_pct':args.min_gain_pct,
         'preserve_theme':args.preserve_theme}
     prepare(root,binary,settings)
     rules=decode((root/'rules.json').read_text());theme=rules.get('identity')
@@ -510,7 +537,7 @@ async def campaign(args):
     args.combination_lead=names[-1] if args.combination_lead and len(names)>1 else None
     snapshots=root/'source';snapshots.mkdir()
     source_files=[HERE/name for name in ('arena.py','profiles.py','sim_cli.py','candidate_diff.py','build_identity.py','search.py',
-        'run_record.py','ledger.py','prompt_styles.py','leader_cli.py','candidate.py','raid.py')]
+        'run_record.py','ledger.py','prompt_styles.py','leader_cli.py','candidate.py','raid.py','transcripts.py')]
     for path in source_files:shutil.copy2(path,snapshots/path.name)
     seed_text=f'{name}:{chain_round or 1}:{root.name}'
     variations=[entry['prompt'] for entry in challenge_prompt_plan(name,args.agents,None,seed_text)] if args.challenge else ['']*args.agents
@@ -524,12 +551,12 @@ async def campaign(args):
         'candidate_input':str(args.candidate.resolve()) if args.candidate else None,'cpu_affinity':cores,
         'parent_run':str(parent) if parent else None,'chain_round':chain_round,
         'confirmation_alpha':confirmation_alpha,'seed_history':seed_history,
-        'parallel_agents':min(args.parallel,args.agents),'agent_seconds':args.agent_seconds,
+        'parallel_agents':min(args.parallel,args.agents),
         'external_agents':bool(args.external_agents),'prompt_mode':prompt_mode,'prompt_variations':variations,
         'combination_lead':args.combination_lead,'focus':args.focus or '','leader':bool(args.leader),
         'theme_anchor':theme['anchor_talents'] if theme else None,'tree_slack':args.tree_slack if theme else None,
         'profile':setup['profile'],'profile_identity':setup['identity'],
-        'elimination':args.elimination,'tasks_ready':False,
+        'tasks_ready':False,
         'task_guidance':{workspace_name:coordination_prompt(root/'agents'/workspace_name,args.combination_lead) for workspace_name in names} if args.combination_lead else {},
         'source_sha256':{path.name:file_hash(snapshots/path.name) for path in source_files}})
     atomic_json(root/'manifest.json',manifest)
@@ -558,9 +585,7 @@ async def campaign(args):
                 wrapper.chmod(0o700)
                 print(json.dumps({'event':'leader_needed','run':str(root),'task':str(leader/'task.txt'),'build':args.build_label,
                     'round':chain_round,'model':args.model,'reasoning':args.reasoning}),flush=True)
-                chosen=await wait_for_leader(leader,names,args.leader_minutes*60)
-                if chosen:prompt_plan,source_name=chosen,'leader'
-                else:print(json.dumps({'event':'leader_fallback','run':str(root),'reason':'No valid leader prompts in time; using the suggested plan'}),flush=True)
+                prompt_plan,source_name=await wait_for_leader(leader,names),'leader'
             variations=[entry['prompt'] for entry in prompt_plan]
             manifest['prompt_variations']=variations;manifest['prompt_source']=source_name
             manifest['prompt_metadata']=[{'style':entry['style'],'angle':entry['angle'],'claimed_target_pct':entry['claimed_target_pct'],
@@ -576,35 +601,47 @@ async def campaign(args):
         url=dashboard(root,args.port)
         print(json.dumps({'event':'search_started','run':str(root),'dashboard':url,
             'build':args.build_label,'agents':args.agents,'model':args.model,
-            'baseline_dps':first['baseline_dps'],'fights':args.fights,'budget_per_agent':args.budget,
+            'baseline_dps':first['baseline_dps'],'fights':args.fights,
             'external_agents':args.external_agents,'parallel_agents':min(args.parallel,args.agents),
             'parent_run':str(parent) if parent else None,'chain_round':chain_round,
             'prompt_mode':prompt_mode}),flush=True)
         if args.external_agents:
-            completion=await asyncio.to_thread(call,root,'wait',{'timeout':wait_seconds},control)
-            if not completion['done']:
-                for workspace_name,state in completion['states'].items():
-                    if state not in TERMINAL:
-                        await asyncio.to_thread(call,root,'progress',{'agent':workspace_name,'state':'Timed out'},control)
-            board=decode((root/'leaderboard.json').read_text())
-            outcomes=[{'workspace':workspace_name,'state':board['agent_states'][workspace_name],
-                'evaluations':len(board['submissions'][workspace_name])} for workspace_name in names]
+            await asyncio.to_thread(call,root,'wait',{'timeout':None},control)
         else:
             gate=asyncio.Semaphore(args.parallel)
-            tasks=[asyncio.create_task(agent_search(root,root/'agents'/name,name,args,variation,control,gate))
-                   for name,variation in zip(names,variations)]
-            outcomes=await asyncio.gather(*tasks,return_exceptions=True)
-            for name,result in zip(names,outcomes):
+            tasks=[asyncio.create_task(agent_search(root,root/'agents'/name,name,args,control,gate))
+                   for name in names]
+            for name,result in zip(names,await asyncio.gather(*tasks,return_exceptions=True)):
                 if isinstance(result,BaseException):
                     print(json.dumps({'event':'search_failed','workspace':name,'error':str(result)}),flush=True)
                     await asyncio.to_thread(call,root,'progress',{'agent':name,'state':'Failed'},control)
-        successes=[result for result in outcomes if isinstance(result,dict) and result['evaluations']>0]
-        if not successes:raise RuntimeError('No search produced a scored candidate; see the workspace logs')
+            tasks=[]
+        board=decode((root/'leaderboard.json').read_text())
+        if not any(board['submissions'].values()):raise RuntimeError('No search produced a scored candidate; see the workspace logs')
+        record=await asyncio.to_thread(call,root,'sudden_death',{},control)
+        if record['finalists']:
+            jobs=[]
+            for agent in record['finalists']:
+                message=root/'agents'/agent/'sudden-death.txt'
+                message.write_text(sudden_death_message(root,agent,record)+'\n')
+                jobs.append({'workspace':agent,'agent_id':transcripts.agent_id(root,agent),'rival':record['rivals'][agent],
+                    'message':str(message)})
+            print(json.dumps({'event':'sudden_death','run':str(root),'finalists':jobs,'eliminated':record['eliminated']}),flush=True)
+            if args.external_agents:
+                await asyncio.to_thread(call,root,'wait',{'timeout':None},control)
+            else:
+                gate=asyncio.Semaphore(2)
+                tasks=[asyncio.create_task(agent_search(root,root/'agents'/agent,agent,args,control,gate,
+                    (root/'agents'/agent/'sudden-death.txt').read_text())) for agent in record['finalists']]
+                await asyncio.gather(*tasks,return_exceptions=True);tasks=[]
+        board=decode((root/'leaderboard.json').read_text())
+        outcomes=[{'workspace':workspace_name,'state':board['agent_states'][workspace_name],
+            'evaluations':len(board['submissions'][workspace_name])} for workspace_name in names]
         result=await asyncio.to_thread(call,root,'confirm',{},control)
         summary=decode((root/'summary.json').read_text())
-        summary['search_outcomes']=[result if isinstance(result,dict) else {'state':'Failed','error':str(result)} for result in outcomes]
-        summary['searches_finished']=all(isinstance(result,dict) and result['state'] in ('Finished','Eliminated') for result in outcomes)
-        summary['eliminated']=[result['workspace'] for result in outcomes if isinstance(result,dict) and result['state']=='Eliminated']
+        summary['search_outcomes']=outcomes
+        summary['searches_finished']=all(result['state'] in ('Finished','Eliminated') for result in outcomes)
+        summary['eliminated']=[result['workspace'] for result in outcomes if result['state']=='Eliminated']
         winner=summary['winner'];summary['goal_achieved']=None if args.goal else winner is not None
         policy=suite_stop_policy(args)
         if policy and not args.goal:apply_suite_stop_policy(summary,parent,name,policy)
@@ -615,7 +652,14 @@ async def campaign(args):
             phase='Verify the additional goal and retained candidates' if state=='Review required' else 'Goal not confirmed or a search did not finish; results are preserved'
             status=decode((root/'status.json').read_text());status.update(state=state,phase=phase,updated_at=utc_now())
             atomic_json(root/'status.json',status)
+        try:
+            # Every round adds its agents' outcomes to the prompt study.
+            from collect_prompt_results import collect as collect_prompt_results
+            prompt_records=collect_prompt_results(root)
+        except Exception as error:
+            prompt_records={'error':f'{type(error).__name__}: {error}'}
         print(json.dumps({'event':'search_complete','run':str(root),'dashboard':url,'complete':summary['complete'],
+            'prompt_results':prompt_records,
             'baseline_holdout_dps':summary['baseline']['mean_dps'],'goal_achieved':summary['goal_achieved'],
             'plateau':summary.get('plateau'),'statistical_plateau':summary.get('statistical_plateau'),
             'stop_reason':summary.get('stop_reason'),'threshold_dps':summary.get('practical_threshold_dps'),'winner':winner,
@@ -748,7 +792,7 @@ async def wait_for_delegated(args,owner,process,run):
                 expected_parent=str(args.continue_from.resolve()) if args.continue_from else None
                 expected={'build':args.build,'fights':args.fights,'confirm_fights':args.confirm_fights,
                     'parent_run':expected_parent,'model':args.model,'reasoning':args.reasoning,
-                    'allow_plateau':True,'min_gain_pct':args.min_gain_pct,
+                    'min_gain_pct':args.min_gain_pct,
                     'prompt_mode':'competitive_claims'}
                 if any(manifest.get(key)!=value for key,value in expected.items()):
                     raise ValueError(f'Delegated run has different settings: {run}')
@@ -780,12 +824,11 @@ def main():
     parser.add_argument('--series',action='store_true',help='begin a sequence of fresh-agent rounds with cumulative error control')
     parser.add_argument('--preserve-theme',action=argparse.BooleanOptionalAction,default=None,help='keep the profile\'s talent bounds and forbidden actions (default; inherited across rounds)')
     parser.add_argument('--duration',type=float);parser.add_argument('--variation',type=float)
-    parser.add_argument('--agents',type=int,default=5);parser.add_argument('--parallel',type=int,default=5)
-    parser.add_argument('--budget',type=int,help='optional limit on distinct scored candidates per search')
-    parser.add_argument('--fights',type=int,default=1000);parser.add_argument('--agent-seconds',type=int,help='optional time limit per search')
-    parser.add_argument('--confirm-fights',type=int,help='fights for the independent finalist comparison')
+    parser.add_argument('--agents',type=int,default=10,help='agents in the raid')
+    parser.add_argument('--parallel',type=int,help='headless mode only: agent processes at once (default all)')
+    parser.add_argument('--fights',type=int,default=1000)
+    parser.add_argument('--confirm-fights',type=int,help='fights for the independent checks')
     parser.add_argument('--min-gain-pct',type=float,help='stop when finalist upper bounds are below this DPS percentage')
-    parser.add_argument('--allow-plateau',action=argparse.BooleanOptionalAction,default=None,help='allow agents to finish when further gains seem too small')
     parser.add_argument('--model',default='openai-codex/gpt-6.1-terra')
     parser.add_argument('--reasoning',default='high',choices=('off','minimal','low','medium','high','xhigh','max'))
     parser.add_argument('--goal',help='additional natural-language search goal')
@@ -793,10 +836,8 @@ def main():
     parser.add_argument('--prompts',type=Path,help='JSON array of optional per-search prompt variations')
     parser.add_argument('--challenge',action='store_true',help='add competitive prompt variations chosen from recorded outcomes')
     parser.add_argument('--combination-lead',action='store_true',help='the last agent merges the other agents\' compatible gains before finishing')
-    parser.add_argument('--leader',action='store_true',help='a leader agent writes the competitive prompts and messages agents during the round')
-    parser.add_argument('--leader-minutes',type=float,default=15,help='how long to wait for the leader\'s prompts before using the suggested plan')
-    parser.add_argument('--elimination-minutes',type=float,help='shut down the working agent with the lowest best DPS at this interval')
-    parser.add_argument('--survivors',type=int,help='stop eliminating at this many agents (default half, at least two)')
+    parser.add_argument('--leader',action=argparse.BooleanOptionalAction,default=None,
+        help='a raid leader agent writes the prompts and messages agents during the round (default with --external-agents)')
     parser.add_argument('--tree-slack',type=int,default=3,help='points an identity talent tree may lose, or another tree gain, from the lineage\'s first build')
     parser.add_argument('--external-agents',action='store_true',help='wait for real subagents to use the prepared workspaces')
     parser.add_argument('--seed',type=int);parser.add_argument('--threads',type=int,default=20);parser.add_argument('--cpus')

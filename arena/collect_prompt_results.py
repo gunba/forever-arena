@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Collect per-agent prompt exposures and search/holdout outcomes for a DPS suite."""
+"""Collect per-agent prompt exposures and search/holdout outcomes for a DPS suite.
+
+Each agent's outcome is its raid-phase best checked on independent fights, so agents are compared before sudden
+death lets the two finalists share their work. Runs from before the raid rules have no raid checks and use their
+finalist confirmations and elimination order instead.
+"""
 import argparse
 import hashlib
 import json
@@ -13,7 +18,7 @@ from build_identity import validate_actions
 import prompt_styles
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / 'docs/prompt-results.jsonl'
+DEFAULT_OUTPUT = Path(os.environ.get('FOREVER_ARENA_PROMPT_HISTORY') or ROOT / 'docs/prompt-results.jsonl')
 
 
 def load(path, default):
@@ -81,10 +86,7 @@ def has_performance_followup(text):
 
 
 def rows_for_run(suite, path, manifest):
-    display = load(path / 'display.json', {})
-    tables = {table.get('title', ''): table.get('rows', []) for table in display.get('tables', [])}
-    progress = {row['search']: row for row in tables.get('Search progress · best scores are exploratory', [])}
-    proposals = tables.get('Candidates and changes · search bank', [])
+    board = load(path / 'leaderboard.json', {})
     summary = load(path / 'summary.json', {})
     baseline_candidate=load(path / 'baseline-candidate.json', {})
     baseline_review=promotion_note(baseline_candidate) if baseline_candidate else ''
@@ -93,25 +95,29 @@ def rows_for_run(suite, path, manifest):
     status = load(path / 'status.json', {}).get('state', 'Unknown')
     assignments = {x.get('workspace') for x in load(path / 'subagents.json', []) if x.get('status') == 'fulfilled'}
     prompts = manifest.get('prompt_variations') or []
-    elimination = (load(path / 'arena.json', {}) or {}).get('elimination') or {}
-    eliminated = {row.get('agent'): order for order, row in enumerate(elimination.get('eliminated', []), 1)}
+    arena = load(path / 'arena.json', {}) or {}
+    raid_rules = 'raid_checks' in summary
+    elimination = arena.get('elimination') or {}
+    eliminated = {} if raid_rules else {row.get('agent'): order for order, row in enumerate(elimination.get('eliminated', []), 1)}
+    finalists = set(summary.get('finalists') or arena.get('finalists') or [])
     metadata = manifest.get('prompt_metadata') or []
+    styles_sent = manifest.get('prompt_steering_styles') or {}
     records = []
     for i, agent in enumerate(manifest['agents']):
-        row = progress.get(agent, {})
+        best_row = (board.get('raid_best') or {}).get(agent) or (board.get('best') or {}).get(agent) or {}
+        row = {'state': (board.get('agent_states') or {}).get(agent, 'Unknown'),
+               'evaluations': len((board.get('submissions') or {}).get(agent, {})),
+               'best_dps': best_row.get('mean_dps'), 'gain': best_row.get('paired_gain')}
         prompt = prompts[i] if i < len(prompts) else ''
         meta = metadata[i] if i < len(metadata) and isinstance(metadata[i], dict) else {}
         exact = meta.get('prompt_sha256') == hashlib.sha256(prompt.encode()).hexdigest()
         angle = meta.get('angle') if exact else inferred_angle(prompt)
         match = re.search(r'\(\+(\d+(?:\.\d+)?)%\)', prompt)
         target = meta.get('claimed_target_pct') if exact else float(match.group(1)) if match else None
-        search_best = (summary.get('search_best') or {}).get(agent) or {}
-        best_id = search_best.get('candidate_id')
-        if not best_id:
-            matches = [x for x in proposals if x.get('search') == agent and x.get('dps') == row.get('best_dps')
-                       and x.get('eligibility', 'Eligible') == 'Eligible']
-            best_id = matches[-1].get('candidate_id') if matches else None
-        confirmation = (summary.get('confirmed') or {}).get(agent) or {}
+        search_best = (summary.get('raid_best') or summary.get('search_best') or {}).get(agent) or {}
+        best_id = search_best.get('candidate_id') or best_row.get('candidate_id')
+        confirmation = ((summary.get('raid_checks') if raid_rules else summary.get('confirmed')) or {}).get(agent) or {}
+        final = (summary.get('confirmed') or {}).get(agent) or {}
         confirmed_id = confirmation.get('candidate_id')
         winner = summary.get('winner') or {}
         holdout_base = (summary.get('baseline') or {}).get('mean_dps')
@@ -130,7 +136,9 @@ def rows_for_run(suite, path, manifest):
             'angle': angle or 'unclassified', 'angle_source': 'recorded' if exact else 'inferred', 'claimed_target_pct': target,
             'style': (meta.get('style') if exact else None) or prompt_styles.style_of({'prompt': prompt, 'build': manifest.get('build')}),
             'prompt_source': manifest.get('prompt_source') or ('catalog' if manifest.get('prompt_mode') == 'competitive_claims' else manifest.get('prompt_mode')),
-            'eliminated_order': eliminated.get(agent),
+            'eliminated_order': eliminated.get(agent), 'raid_rules': raid_rules,
+            'finalist': agent in finalists, 'final_holdout_gain_dps': final.get('paired_gain') if raid_rules else None,
+            'followup_styles': styles_sent.get(agent, []),
             'followups': steering, 'task_guidance': (manifest.get('task_guidance') or {}).get(agent, ''),
             'observed_collaboration': (manifest.get('observed_collaboration') or {}).get(agent, []),
             'has_strategy_followup': any(has_performance_followup(s) for s in steering),
@@ -144,7 +152,7 @@ def rows_for_run(suite, path, manifest):
             'holdout_paired_se': confirmation.get('paired_standard_error'),
             'holdout_lower_bound': confirmation.get('familywise_lower_bound'),
             'holdout_upper_bound': confirmation.get('familywise_upper_bound'),
-            'confirmed_improvement': confirmation.get('confirmed_improvement'),
+            'confirmed_improvement': confirmation.get('confirmed_improvement') if not raid_rules else final.get('confirmed_improvement'),
             'selected_winner': bool(confirmed_id and winner.get('agent') == agent and winner.get('candidate_id') == confirmed_id),
             'promotion_review': risk, 'searches_finished': summary.get('searches_finished'),
             'parent_run': manifest.get('parent_run'),
@@ -167,18 +175,20 @@ def aggregate(records, field):
                                         'inferred_labels': 0, 'with_strategy_followup': 0,
                                         'with_observed_collaboration': 0, '_search': [], '_holdout': []})
         group['started'] += 1
+        # Under the raid rules eliminated agents finished too; they placed outside the top two.
+        done = row['state'] in ('Finished', 'Eliminated') if row.get('raid_rules') else row['state'] == 'Finished'
         group['inferred_labels'] += field == 'angle' and row['angle_source'] == 'inferred'
-        group['finished'] += row['state'] == 'Finished'
+        group['finished'] += done
         group['with_strategy_followup'] += row['has_strategy_followup']
         group['with_observed_collaboration'] += bool(row.get('observed_collaboration'))
         if row['promotion_review']:
             group['flagged_for_review'] += 1
-        elif row['state'] == 'Finished' and row['holdout_gain_pct'] is not None:
+        elif done and row['holdout_gain_pct'] is not None:
             group['confirmed'] += 1
             group['confirmed_improvements'] += row['confirmed_improvement'] is True
             group['selected_winners'] += row['selected_winner']
             group['_holdout'].append(row['holdout_gain_pct'])
-        if row['state'] == 'Finished' and row['search_gain_pct'] is not None and not row['promotion_review']:
+        if done and row['search_gain_pct'] is not None and not row['promotion_review']:
             group['_search'].append(row['search_gain_pct'])
     for group in groups.values():
         search, holdout = group.pop('_search'), group.pop('_holdout')
@@ -195,13 +205,23 @@ def atomic(path, text):
 
 
 def collect(suite, output=DEFAULT_OUTPUT):
+    """Add the outcomes of a suite's rounds, or of one standalone round, to the prompt history."""
     suite = suite.resolve()
+    manifest = load(suite / 'manifest.json', {})
+    if isinstance(manifest.get('agents'), list):
+        # A round. A suite's round is recorded under its suite, so the history never holds a round twice.
+        owner = suite.parent / suite.name.split('--')[0]
+        if '--' in suite.name and (owner / 'manifest.json').exists():
+            return collect(owner, output)
+        runs = [(suite, manifest)]
+    else:
+        runs = associated_runs(suite)
     existing = {}
     if output.exists():
         for line in output.read_text().splitlines():
             row = json.loads(line)
             existing[(row['suite'], row['run'], row['agent'])] = row
-    rows = [row for path, manifest in associated_runs(suite) for row in rows_for_run(suite, path, manifest)]
+    rows = [row for path, manifest in runs for row in rows_for_run(suite, path, manifest)]
     for row in rows:
         existing[(row['suite'], row['run'], row['agent'])] = row
     atomic(output, ''.join(json.dumps(row, ensure_ascii=False) + '\n' for _, row in sorted(existing.items())))
@@ -214,7 +234,7 @@ def collect(suite, output=DEFAULT_OUTPUT):
                 'style_ranking': prompt_styles.summary(list(existing.values())),
                 'note': 'Descriptive only: builds, baselines, prompts, follow-ups and search effort differ; this is not a controlled causal comparison. Style ranks compare agents within the same run by independently checked gain and steer which prompts new runs use.'}
     atomic(suite / 'prompt-analysis.json', json.dumps(analysis, indent=2) + '\n')
-    return {'records': len(relevant), 'finished': sum(r['state'] == 'Finished' for r in relevant),
+    return {'records': len(relevant), 'finished': sum(r['state'] in ('Finished', 'Eliminated') for r in relevant),
             'with_confirmation': sum(r['holdout_gain_pct'] is not None for r in relevant)}
 
 

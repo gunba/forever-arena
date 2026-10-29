@@ -104,21 +104,34 @@ def round_findings(run):
             rows.setdefault(identity, row)
             tried_by.setdefault(identity, []).append(agent)
     best = summary.get('search_best') or board.get('best') or {}
+    raid_best = summary.get('raid_best') or {}
     confirmed = summary.get('confirmed') or {}
+    # Every agent's raid-phase best is checked on independent fights too, without the finalists' familywise bound.
+    raid_checks = summary.get('raid_checks') or {}
     winner = summary.get('winner') or {}
     finalists = {}
     for agent in manifest['agents']:
-        identity = (best.get(agent) or {}).get('candidate_id')
-        if identity and identity != baseline_id and identity in rows:
-            finalists.setdefault(identity, []).append(agent)
+        for source in (best, raid_best):
+            identity = (source.get(agent) or {}).get('candidate_id')
+            if identity and identity != baseline_id and identity in rows and agent not in finalists.get(identity, []):
+                finalists.setdefault(identity, []).append(agent)
     findings = []
     for identity, agents in finalists.items():
         row = rows[identity]
         holdout = next((confirmed[a] for a in agents if (confirmed.get(a) or {}).get('candidate_id') == identity), None)
+        checked = holdout or next((raid_checks[a] for a in agents if (raid_checks.get(a) or {}).get('candidate_id') == identity), None)
         if winner.get('candidate_id') == identity:
             verdict, reason = 'kept', 'confirmed on independent fights and carried into the next round'
         elif holdout and holdout.get('confirmed_improvement'):
             verdict, reason = 'confirmed_not_kept', 'confirmed on independent fights, but a stronger finalist was carried; it may combine with the kept build'
+        elif checked and not holdout:
+            holdout = checked
+            gain, se = checked.get('paired_gain'), checked.get('paired_standard_error') or 0
+            if isinstance(gain, (int, float)) and gain - 1.96 * se > 0:
+                verdict, reason = 'confirmed_not_kept', ('better than the starting build on independent fights (single comparison), '
+                                                         'but not the round\'s winner; it may combine with the kept build')
+            else:
+                verdict, reason = 'rejected', 'not better than the starting build on independent fights'
         elif holdout:
             lower = holdout.get('familywise_lower_bound')
             bound = f' (adjusted lower bound {lower:+.2f} DPS)' if isinstance(lower, (int, float)) else ''

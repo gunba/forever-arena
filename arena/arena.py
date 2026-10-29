@@ -30,12 +30,10 @@ import raid
 from build_identity import anchored,validate_talents,validate_actions,validate_forbidden
 
 FIGHTS=1000
-# States in which an agent's search has ended. An eliminated agent was shut down for the arena's lowest best DPS.
-TERMINAL=('Finished','Failed','Timed out','Eliminated')
-# How often the evaluator checks whether an elimination is due, and the limits on leader messages to one agent.
-ELIMINATION_CHECK_SECONDS=30
-NUDGES_PER_AGENT=3
-NUDGE_SPACING_SECONDS=300
+# States in which an agent's search has ended. Eliminated agents finished the raid outside the top two.
+TERMINAL=('Finished','Failed','Eliminated')
+# How many agents go on to sudden death once every agent has finished the raid.
+FINALISTS=2
 CORRUPTION_RANK_IDS=frozenset((172,6222,6223,7648,11671,11672,25311))
 FROSTFIRE_RANK_IDS=frozenset((401502,1237312,1237313))
 IMMOLATE_RANK_IDS=frozenset((348,707,1094,2941,11665,11667,11668,25309))
@@ -124,7 +122,7 @@ def prepare(root,binary,settings=None):
     shutil.copy2(binary,engine);engine.chmod(0o700)
     base=decode((root/'base-request.json').read_text())
     original=decode((root/'baseline-candidate.json').read_text())
-    agents=settings.get('agents',['agent-01']);fights=settings.get('fights',FIGHTS);budget=settings.get('budget')
+    agents=settings.get('agents',['agent-01']);fights=settings.get('fights',FIGHTS)
     player=base['raid']['parties'][0]['players'][0]
     trees=decode((root/'talents.json').read_text())
     identity=settings.get('identity')
@@ -133,7 +131,7 @@ def prepare(root,binary,settings=None):
     else:identity=None
     rules={'class':player['class'],'spec':candidates.spec_key(player),
         'duration_seconds':base['encounter']['duration'],'duration_variation':base['encounter'].get('durationVariation',0),
-        'fights_per_candidate':fights,'candidate_budget_per_agent':budget,'agents':list(agents),
+        'fights_per_candidate':fights,'agents':list(agents),
         'tree_names':[tree['name'] for tree in trees],'identity':identity,
         'roster':settings.get('roster') or dict(raid.ROSTER_20),
         'option_fields':list(candidates.OPTION_FIELDS.get(player['class'],())),
@@ -149,8 +147,8 @@ def prepare(root,binary,settings=None):
         'upstream_commit':settings.get('upstream_commit',''),
         'search_seed':settings.get('search_seed',4271000001),'final_seed':settings.get('final_seed',4281000001),
         'fights':fights,'confirm_fights':settings.get('confirm_fights') or fights,
-        'min_gain_pct':settings.get('min_gain_pct'),'allow_plateau':bool(settings.get('allow_plateau',False)),
-        'threads':settings.get('threads',20),'budget':budget,'agents':agents,
+        'min_gain_pct':settings.get('min_gain_pct'),
+        'threads':settings.get('threads',20),'agents':agents,
         'theme':identity,'build':settings.get('build','custom'),'goal':settings.get('goal','')})
     canonical(root,original)
     problems=legality(root,original)
@@ -244,7 +242,14 @@ def warnings(value):
 
 
 class Arena:
-    """One worker owns evaluation, budgets, the ledger and run-record writes."""
+    """One worker owns evaluation, the phases of the round and run-record writes.
+
+    A round has two phases. In the raid every agent searches until it finishes; nobody is cut off. When all
+    have finished, the two with the highest best search scores go on to sudden death and the rest are
+    eliminated. The two finalists can read each other's conversations and search on until both finish
+    again. Then every agent's raid-phase best is checked on independent fights (for the prompt study), and
+    so are the finalists' final bests, from which the winner is chosen.
+    """
     def __init__(self,root):
         self.root=root;self.record=RunRecord(root);self.manifest=decode((root/'manifest.json').read_text())
         self.base=decode((root/'base-request.json').read_text());self.rules=decode((root/'rules.json').read_text())
@@ -255,9 +260,9 @@ class Arena:
         self.engine=root/'engine/arena-sim';self.jobs=queue.Queue();self.cache={};self.submissions={a:{} for a in self.agents}
         self.baseline=None;self.best={};self.confirmed={};self.reports=[];self.native_fights=0;self.started=time.monotonic()
         self.theories={};self.theory_history=[]
-        self.elimination=self.manifest.get('elimination') or None
-        self.working_since={};self.last_scored={};self.eliminations=[];self.nudges=[];self.leader_reports=[]
-        self.last_elimination=None
+        self.last_scored={};self.eliminations=[];self.nudges=[];self.leader_reports=[]
+        # phase: raid, sudden_death, confirming, done. raid_best is each agent's best when the raid ended.
+        self.phase='raid';self.finalists=[];self.raid_best={};self.history=[];self.raid_checks={}
         self.token=secrets.token_urlsafe(32);self.control_token=secrets.token_urlsafe(32)
         self.finished=threading.Event()
         self.names=names(root)
@@ -314,16 +319,8 @@ class Arena:
     def initialize(self):
         self.record.status('Running','Calibrating the starting build')
         build=self.manifest['build'];fights=self.fights;duration=self.rules['duration_seconds']
-        note='Search scores guide exploration; finalists are checked on separate combat seeds. Optional natural-language goals need review beyond DPS.'
-        if self.manifest.get('min_gain_pct') is not None:note+=f" Stop when the finalists' adjusted upper bounds are below {self.manifest['min_gain_pct']}% DPS."
-        if self.manifest.get('prompt_mode')=='competitive_claims':note+=' Competitive prompt claims are unverified; only simulator scores are measurements.'
-        atomic_json(self.root/'display.json',{'title':f'{build} · simulator search',
-            'subtitle':f"{len(self.agents)} independent searches · {fights} fights per candidate · {duration}s encounter · gear, consumables and buffs open",
-            'note':note,
-            'charts':[{'title':title,'kind':kind,'x':'elapsed_seconds','y':key,'group':'agent'} for title,kind,key in (
-                (f'Search DPS · {fights} fights','candidate_result','mean_dps'),('Best search DPS','candidate_result','best_dps'),
-                ('Paired search gain · DPS','candidate_result','paired_gain'),('Simulation throughput · fights/s','candidate_result','fights_per_second'),
-                (f'Independent confirmation · {self.confirm_fights} fights','confirmation_result','mean_dps'))]})
+        atomic_json(self.root/'display.json',{'title':f'{build} · round {self.manifest.get("chain_round") or 1}',
+            'subtitle':f"{len(self.agents)} agents · {fights} fights per score · {duration:g} s encounter"})
         self.record.event('arena_started',model=self.manifest['model'],agents=self.agents,fights=self.fights)
         smoke=self.native(self.baseline_candidate,self.baseline_id,self.search_seed,min(8,self.fights),'baseline-smoke')
         if smoke.get('prepull_damage_note'):raise ValueError('Starting build requires review: '+smoke['prepull_damage_note'])
@@ -341,124 +338,90 @@ class Arena:
     def publish(self):
         atomic_json(self.root/'leaderboard.json',{'baseline_dps':self.baseline['mean_dps'],'best':self.best,
             'submissions':self.submissions,'agent_states':self.agent_states,'native_fights':self.native_fights,
-            'last_scored':self.last_scored,'arena':self.arena_state(),'updated_at':utc_now()})
-        atomic_json(self.root/'arena.json',{**self.arena_state(),'nudges':self.nudges,'leader_reports':self.leader_reports})
-        display=decode((self.root/'display.json').read_text())
-        rows=[]
-        for agent in self.agents:
-            best=self.best[agent]
-            rows.append({'search':agent,'state':self.agent_states[agent],'evaluations':len(self.submissions[agent]),
-                'budget':self.manifest['budget'] if self.manifest['budget'] is not None else 'No limit',
-                'best_dps':round(best['mean_dps'],3),
-                'gain':round(best.get('paired_gain',0),3),'last_scored_at':self.last_scored.get(agent)})
-        prompts=[];variations=[];proposals=[]
-        extras=decode((self.root/'manifest.json').read_text()).get('prompt_variations',[])
-        for index,agent in enumerate(self.agents):
-            task=self.root/'agents'/agent/'task.txt'
-            prompts.append({'search':agent,'prompt':task.read_text() if task.exists() else 'Preparing'})
-            variations.append({'search':agent,'prompt':extras[index] if index<len(extras) and extras[index] else '(none)'})
-            for row in self.submissions[agent].values():
-                proposals.append({'search':agent,'candidate':row['candidate_id'][:12],'candidate_id':row['candidate_id'],
-                    'dps':round(row['mean_dps'],3),'gain':round(row['paired_gain'],3),
-                    'se':round(row['paired_standard_error'],3),'eligibility':row.get('promotion_note') or 'Eligible',
-                    'changes':summarize(row.get('changes',[]))})
-        confirmations=[{'search':agent,'dps':round(row['mean_dps'],3),'fights':row['fights'],
-            'gain':round(row['paired_gain'],3),'se':round(row['paired_standard_error'],3),
-            'upper':round(row['familywise_upper_bound'],3),
-            'confirmed':'Yes' if row['confirmed_improvement'] else 'No'} for agent,row in self.confirmed.items()]
-        def table(title,values,columns):
-            return {'title':title,'rows':values,'columns':[{'key':key,'label':label} for key,label in columns]}
-        display['tables']=[
-            table('Search progress · best scores are exploratory',rows,
-                (('search','Search'),('state','Status'),('evaluations','Scored'),('budget','Limit'),('best_dps','Best DPS'),('gain','Gain vs baseline'))),
-            table('Additional agent prompts',variations,(('search','Search'),('prompt','Additional prompt'))),
-            table('Exact tasks sent',prompts,(('search','Search'),('prompt','Task'))),
-            table('Latest theories',[{'search':agent,'recorded':entry['recorded_at'],'scored':entry['scored'],
-                'theory':entry['text']} for agent,entry in self.theories.items()],
-                (('search','Search'),('recorded','Recorded'),('scored','Scored then'),('theory','Theory'))),
-            table('APL modeling reports',self.reports,(('search','Search'),('report','Report'))),
-            table('Candidates and changes · search bank',proposals,
-                (('search','Search'),('candidate','Candidate'),('dps','DPS'),('gain','Δ DPS'),('se','Paired SE'),('eligibility','Promotion'),('changes','Changes'))),
-            table('Independent confirmation',confirmations,
-                (('search','Search'),('dps','DPS'),('gain','Δ DPS'),('se','Paired SE'),('upper','Adjusted upper'),('fights','Fights'),('confirmed','Confirmed')))]
-        atomic_json(self.root/'display.json',display)
+            'last_scored':self.last_scored,'phase':self.phase,'finalists':self.finalists,'raid_best':self.raid_best,
+            'history':self.history,'updated_at':utc_now()})
+        atomic_json(self.root/'arena.json',{'phase':self.phase,'finalists':self.finalists,'eliminations':self.eliminations,
+            'nudges':self.nudges,'leader_reports':self.leader_reports})
 
     def progress(self,job):
         agent=job['agent'];state=job['state']
-        if agent not in self.agents or state not in ('Working','Finished','Failed','Timed out'):
+        if agent not in self.agents or state not in ('Working','Finished','Failed'):
             raise ValueError('Invalid search progress')
         if self.agent_states[agent]=='Eliminated':return {'agent':agent,'state':'Eliminated'}
-        if state=='Working':self.working_since.setdefault(agent,time.monotonic())
         self.agent_states[agent]=state;self.record.event('search_status',agent=agent,state=state)
         self.publish()
         if all(value in TERMINAL for value in self.agent_states.values()):self.finished.set()
         return {'agent':agent,'state':state}
 
-    def arena_state(self):
-        """Describe the elimination schedule and the eliminations so far."""
-        if not self.elimination:return {'elimination':None}
-        due=None
-        if self.last_elimination is not None and not self.finished.is_set():
-            due=time.time()+max(0,self.last_elimination+self.elimination['interval_seconds']-time.monotonic())
-        return {'elimination':{**self.elimination,
-            'next_at':datetime.fromtimestamp(due,timezone.utc).isoformat() if due else None,
-            'survivors':sum(state!='Eliminated' for state in self.agent_states.values()),
-            'eliminated':self.eliminations}}
+    def standings(self):
+        """Agents that finished with a scored build, best search score first; ties go to fewer scores."""
+        scored=[agent for agent in self.agents if self.agent_states[agent]!='Failed' and self.submissions[agent]]
+        return sorted(scored,key=lambda agent:(-self.best[agent]['mean_dps'],len(self.submissions[agent]),agent))
 
-    def eliminate(self,job):
-        """Shut down the working agent with the lowest best DPS once an interval has passed.
+    def sudden_death(self,job):
+        """End the raid: the top two go on to sudden death, everyone else who finished is eliminated.
 
-        Only agents that have worked for a full interval are compared, at least two must still be
-        working, and eliminations stop at the survivor floor. Finished agents are safe. Ties go to
-        the agent with fewer scored candidates.
+        Called once every agent has finished. With fewer than two scored agents there is no sudden death.
         """
-        if not self.elimination:return {'eliminated':None,'reason':'No elimination schedule'}
-        interval=self.elimination['interval_seconds'];now=time.monotonic()
-        if self.last_elimination is None:
-            if not self.working_since:return {'eliminated':None,'reason':'No agent is working yet'}
-            self.last_elimination=min(self.working_since.values());self.publish()
-        if now<self.last_elimination+interval:return {'eliminated':None,'reason':'Not due'}
-        survivors=sum(state!='Eliminated' for state in self.agent_states.values())
-        working=[agent for agent in self.agents if self.agent_states[agent]=='Working']
-        eligible=[agent for agent in working if now-self.working_since.get(agent,now)>=interval]
-        if survivors<=self.elimination['floor'] or len(working)<2 or not eligible:
-            return {'eliminated':None,'reason':'Survivor floor reached or too few working agents'}
-        loser=min(eligible,key=lambda agent:(self.best[agent]['mean_dps'],len(self.submissions[agent]),agent))
-        self.last_elimination=now;self.agent_states[loser]='Eliminated'
-        best=self.best[loser]
-        entry={'agent':loser,'at':utc_now(),'best_dps':best['mean_dps'],'gain':best.get('paired_gain',0),
-            'scored':len(self.submissions[loser]),'survivors':survivors-1}
-        self.eliminations.append(entry)
-        self.record.event('agent_eliminated',**entry)
+        if self.phase!='raid':raise ValueError('The raid has already ended')
+        if not all(state in TERMINAL for state in self.agent_states.values()):raise ValueError('Agents are still searching')
+        self.raid_best={agent:{k:v for k,v in self.best[agent].items()} for agent in self.agents}
+        ranked=self.standings()
+        self.finalists=ranked[:FINALISTS] if len(ranked)>=FINALISTS else []
+        for place,agent in enumerate(ranked,1):
+            if agent in self.finalists:continue
+            best=self.best[agent];self.agent_states[agent]='Eliminated'
+            self.eliminations.append({'agent':agent,'place':place,'best_dps':best['mean_dps'],'gain':best.get('paired_gain',0),
+                'scored':len(self.submissions[agent]),'at':utc_now()})
+        if not self.finalists:
+            self.phase='confirming';self.publish()
+            return {'finalists':[],'eliminated':[row['agent'] for row in self.eliminations]}
+        rivals={self.finalists[0]:self.finalists[1],self.finalists[1]:self.finalists[0]}
+        for agent in self.finalists:self.agent_states[agent]='Working'
+        self.phase='sudden_death';self.finished.clear()
+        record={'finalists':self.finalists,'rivals':rivals,'eliminated':[row['agent'] for row in self.eliminations],
+            'standings':[{'agent':agent,'place':place,'best_dps':self.best[agent]['mean_dps'],'gain':self.best[agent].get('paired_gain',0)}
+                for place,agent in enumerate(ranked,1)],'started_at':utc_now()}
+        atomic_json(self.root/'sudden-death.json',record)
+        self.record.event('sudden_death',finalists=self.finalists,eliminated=record['eliminated'])
         self.publish()
-        if all(value in TERMINAL for value in self.agent_states.values()):self.finished.set()
-        return {'eliminated':loser,**entry}
+        return record
 
-    def steer(self,job):
-        """Record a leader message to one agent as a follow-up prompt and return the agent's subagent ID."""
-        agent=job.get('agent');message=job.get('message')
-        if agent not in self.agents:raise ValueError('Unknown search workspace')
-        if not isinstance(message,str) or not message.strip() or len(message)>1200:
-            raise ValueError('A message must contain 1–1200 characters')
-        sent=[row for row in self.nudges if row['agent']==agent]
-        if len(sent)>=NUDGES_PER_AGENT:raise ValueError(f'{agent} has already received {NUDGES_PER_AGENT} leader messages this round')
-        if sent and time.time()-datetime.fromisoformat(sent[-1]['at']).timestamp()<NUDGE_SPACING_SECONDS:
-            raise ValueError(f'Wait {NUDGE_SPACING_SECONDS//60} minutes between messages to the same agent')
-        message=' '.join(message.split())
-        row=self.record.event('leader_nudge',agent=agent,message=message)
-        self.nudges.append({'agent':agent,'message':message,'at':row['recorded_at'],'state':self.agent_states[agent]})
-        manifest=decode((self.root/'manifest.json').read_text())
-        manifest.setdefault('prompt_steering',{}).setdefault(agent,[]).append(message)
-        atomic_json(self.root/'manifest.json',manifest)
-        identity=None
+    def agent_id(self,agent):
+        """The subagent ID the caller recorded for a workspace, or None."""
         try:
             for entry in decode((self.root/'subagents.json').read_text()):
                 if entry.get('workspace')==agent and entry.get('status')=='fulfilled':
                     value=entry.get('value');value=json.loads(value) if isinstance(value,str) and value.startswith('{') else value
-                    identity=value.get('id') or value.get('agentId') if isinstance(value,dict) else value
+                    return value.get('id') or value.get('agentId') if isinstance(value,dict) else value
         except (OSError,ValueError):pass
+        return None
+
+    def steer(self,job):
+        """Record a leader message to one agent, or to every working agent with agent 'raid'.
+
+        Returns the subagent IDs to send it to. `style` labels the kind of pressure for the prompt study.
+        """
+        agent=job.get('agent');message=job.get('message');style=job.get('style') or None
+        targets=[a for a in self.agents if self.agent_states[a] in ('Starting','Working')] if agent=='raid' else [agent]
+        if agent!='raid' and agent not in self.agents:raise ValueError('Unknown search workspace; use agent-NN or raid')
+        if not isinstance(message,str) or not message.strip() or len(message)>1200:
+            raise ValueError('A message must contain 1–1200 characters')
+        if style is not None and not (isinstance(style,str) and re.fullmatch(r'[a-z][a-z0-9_]{1,40}',style)):
+            raise ValueError('style must be a short lower-case slug, such as rival_found')
+        message=' '.join(message.split())
+        row=self.record.event('leader_nudge',agent=agent,message=message,style=style)
+        manifest=decode((self.root/'manifest.json').read_text())
+        sent=[]
+        for target in targets:
+            self.nudges.append({'agent':target,'to':agent,'message':message,'style':style,'at':row['recorded_at'],
+                'phase':self.phase,'state':self.agent_states[target],'best_gain':self.best[target].get('paired_gain',0)})
+            manifest.setdefault('prompt_steering',{}).setdefault(target,[]).append(message)
+            manifest.setdefault('prompt_steering_styles',{}).setdefault(target,[]).append(style)
+            sent.append({'agent':target,'agent_id':self.agent_id(target),'state':self.agent_states[target]})
+        atomic_json(self.root/'manifest.json',manifest)
         self.publish()
-        return {'recorded':True,'agent':agent,'agent_id':identity,'state':self.agent_states[agent]}
+        return {'recorded':True,'send_to':sent}
 
     def leader_report(self,job):
         message=job.get('message')
@@ -499,40 +462,36 @@ class Arena:
     def finish(self,job):
         agent=job['agent']
         if agent not in self.agents:raise ValueError('Unknown search workspace')
-        count=len(self.submissions[agent]);best=self.best[agent];budget=self.manifest['budget']
+        count=len(self.submissions[agent]);best=self.best[agent]
         if self.agent_states[agent]=='Eliminated':
             return {'state':'Eliminated','finished':True,'evaluations':count,'best':best,
-                'reason':'You were eliminated for the lowest best DPS in the arena; your search has ended.'}
+                'reason':'You finished outside the top two and were eliminated; your search has ended.'}
+        if self.agent_states[agent] in TERMINAL:
+            return {'state':self.agent_states[agent],'finished':True,'evaluations':count,'best':best}
         if job.get('plateau'):
             reason=job.get('reason','')
-            if not self.manifest.get('allow_plateau'):raise ValueError('Plateau completion is not enabled')
             if not count or not isinstance(reason,str) or not reason.strip():
                 raise ValueError('A scored build and a brief explanation are required to report a plateau')
-            self.record.event('agent_plateau',agent=agent,reason=reason.strip()[:4000])
+            self.record.event('agent_plateau',agent=agent,reason=reason.strip()[:4000],phase=self.phase)
             self.progress({'agent':agent,'state':'Finished'})
-            return {'state':'Finished','finished':True,'plateau':True,'evaluations':count,'best':best}
+            return {'state':'Finished','finished':True,'plateau':True,'evaluations':count,'best':best,'phase':self.phase}
         achieved=count>0 and (bool(self.manifest.get('goal')) or best['mean_dps']>self.baseline['mean_dps'])
         if achieved:
             self.progress({'agent':agent,'state':'Finished'})
-            return {'state':'Finished','finished':True,'evaluations':count,'best':best}
-        if budget is not None and count>=budget:
-            self.progress({'agent':agent,'state':'Failed'})
-            return {'state':'Failed','finished':False,'reason':'The supplied score limit was reached without achieving the goal.',
-                'evaluations':count,'best':best}
-        return {'state':'Working','finished':False,'reason':'No higher-DPS candidate has been scored yet.',
-            'evaluations':count,'best':best}
+            return {'state':'Finished','finished':True,'evaluations':count,'best':best,'phase':self.phase}
+        return {'state':'Working','finished':False,'evaluations':count,'best':best,
+            'reason':'No higher-DPS build has been scored yet. Keep searching, or finish with --plateau and a note on what you tried.'}
 
     def submit(self,job):
         agent=job['agent']
         if agent not in self.agents:raise ValueError('Unknown search workspace')
         if self.agent_states[agent]=='Eliminated':
-            raise ValueError('You were eliminated for the lowest best DPS in the arena. Your search has ended: stop and report what you found.')
-        if self.agent_states[agent] in TERMINAL:raise ValueError('This search has ended')
+            raise ValueError('You finished outside the top two and were eliminated. Your search has ended: stop and report what you found.')
+        if self.agent_states[agent] in TERMINAL:
+            raise ValueError('You have finished. ' + ('Wait: when every agent has finished, the top two go on to sudden death.' if self.phase=='raid' else 'This search has ended.'))
         if self.agent_states[agent]=='Starting':self.progress({'agent':agent,'state':'Working'})
         candidate,identity=canonical(self.root,job['candidate'])
         if identity in self.submissions[agent]:return {**self.submissions[agent][identity],'duplicate':True}
-        budget=self.manifest['budget']
-        if budget is not None and len(self.submissions[agent])>=budget:raise ValueError('Agent evaluation budget exhausted')
         self.record.status('Running',f'Evaluating {agent}: {identity[:12]}')
         self.record.event('candidate_started',agent=agent,candidate_id=identity,fights=self.fights)
         cached=identity in self.cache
@@ -551,49 +510,63 @@ class Arena:
         row.update(agent=agent,paired_gain=gain,paired_standard_error=se,paired_lower95=gain-1.96*se,
             paired_upper95=gain+1.96*se,best_dps=best,cached=cached,
             candidate_file=str(self.root/'evaluations'/identity/'candidate.json'),
-            evaluations_used=len(self.submissions[agent])+1,budget=self.manifest['budget'],
+            evaluations_used=len(self.submissions[agent])+1,phase=self.phase,
             fights_per_second=self.fights/raw['seconds'],changes=changes,
             promotion_eligible=not bool(note),promotion_note=note,
             rationale=str(job.get('rationale',''))[:2000])
         self.submissions[agent][identity]=row
-        if not note and (agent not in self.best or raw['mean_dps']>self.best[agent]['mean_dps']):self.best[agent]=row
+        improved=not note and (agent not in self.best or raw['mean_dps']>self.best[agent]['mean_dps'])
+        if improved:self.best[agent]=row
         self.last_scored[agent]=utc_now()
+        self.history.append([round(time.monotonic()-self.started,1),agent,round(gain,3),bool(improved),self.phase=='sudden_death'])
         self.record.event('candidate_result',**row)
         self.publish()
         self.record.status('Running','Waiting for search proposals')
         return row
 
+    def holdout(self,cache,baseline,best,count):
+        """Score a recorded best build on the independent bank and pair it with the baseline there."""
+        identity=best['candidate_id'];candidate=decode(Path(best['candidate_file']).read_text())
+        candidate,observed=canonical(self.root,candidate)
+        if observed!=identity:raise ValueError('Finalist candidate no longer matches its evaluated hash')
+        if identity not in cache:cache[identity]=self.native(candidate,identity,self.final_seed,count,'holdout')
+        raw=cache[identity];diff=[x-y for x,y in zip(raw['dps_values'],baseline['dps_values'])]
+        row={k:v for k,v in raw.items() if k!='dps_values'}
+        row.update(paired_gain=statistics.mean(diff),paired_standard_error=statistics.stdev(diff)/math.sqrt(count))
+        return row
+
     def confirm(self):
-        self.record.status('Evaluating','Independent confirmation of agent finalists')
+        """Check builds on independent fights: every agent's raid best for the prompt study, and the finalists'
+        final bests for the winner, with a familywise bound over the finalists."""
+        self.phase='confirming';self.record.status('Evaluating','Independent checks');self.publish()
         count=self.confirm_fights
         baseline=self.native(self.baseline_candidate,self.baseline_id,self.final_seed,count,'holdout')
-        confirmed={};cache={self.baseline_id:baseline}
+        cache={self.baseline_id:baseline}
+        raid_best=self.raid_best or self.best
+        for agent in self.agents:
+            if not self.submissions[agent] or self.agent_states[agent]=='Failed' and agent not in self.finalists:continue
+            row=self.holdout(cache,baseline,raid_best[agent],count);row['agent']=agent
+            self.raid_checks[agent]=row
+            self.record.event('raid_check',agent=agent,candidate_id=row['candidate_id'],paired_gain=row['paired_gain'],
+                paired_standard_error=row['paired_standard_error'])
+        finalists=self.finalists or [agent for agent in self.agents if self.agent_states[agent]=='Finished' and self.submissions[agent]]
         alpha=self.manifest.get('confirmation_alpha',.05)
         minimum=self.manifest.get('min_gain_pct')
-        coefficient=statistics.NormalDist().inv_cdf(1-alpha/(len(self.agents)*(2 if minimum is not None else 1)))
-        for agent in self.agents:
-            if self.agent_states[agent]!='Finished':continue
-            winner=self.best.get(agent)
-            if winner is None:continue
-            identity=winner['candidate_id'];candidate=decode(Path(winner['candidate_file']).read_text())
-            candidate,observed=canonical(self.root,candidate)
-            if observed!=identity:raise ValueError('Finalist candidate no longer matches its evaluated hash')
-            if identity not in cache:cache[identity]=self.native(candidate,identity,self.final_seed,count,'holdout')
-            raw=cache[identity];diff=[x-y for x,y in zip(raw['dps_values'],baseline['dps_values'])]
-            gain=statistics.mean(diff);se=statistics.stdev(diff)/math.sqrt(count)
-            row={k:v for k,v in raw.items() if k!='dps_values'}
+        coefficient=statistics.NormalDist().inv_cdf(1-alpha/(max(1,len(finalists))*(2 if minimum is not None else 1)))
+        confirmed={}
+        for agent in finalists:
+            row=self.holdout(cache,baseline,self.best[agent],count)
+            gain,se=row['paired_gain'],row['paired_standard_error']
             scope='two-sided interval' if minimum is not None else 'one-sided lower bound'
-            row.update(agent=agent,paired_gain=gain,paired_standard_error=se,
-                familywise_lower_bound=gain-coefficient*se,familywise_upper_bound=gain+coefficient*se,
+            row.update(agent=agent,familywise_lower_bound=gain-coefficient*se,familywise_upper_bound=gain+coefficient*se,
                 confirmed_improvement=gain-coefficient*se>0,confirmation_alpha=alpha,
-                scope=f'Approximate familywise {100*(1-alpha):g}% {scope} over at most {len(self.agents)} finalists')
+                scope=f'Approximate familywise {100*(1-alpha):g}% {scope} over {len(finalists)} finalists')
             confirmed[agent]=row;self.confirmed[agent]=row
-            self.record.event('confirmation_result',**row);self.publish()
-        finished=all(state in ('Finished','Eliminated') for state in self.agent_states.values())
+            self.record.event('confirmation_result',**row)
         threshold=None if minimum is None else baseline['mean_dps']*minimum/100
-        plateau=(finished and len(confirmed)==sum(state=='Finished' for state in self.agent_states.values()) and
-                 all(row['familywise_upper_bound']<threshold for row in confirmed.values())) if threshold is not None else None
+        plateau=(bool(confirmed) and all(row['familywise_upper_bound']<threshold for row in confirmed.values())) if threshold is not None else None
         result={'complete':True,'baseline':baseline,'confirmed':confirmed,'search_best':self.best,
+            'raid_best':raid_best,'raid_checks':self.raid_checks,'finalists':self.finalists,'eliminations':self.eliminations,
             'plateau':plateau,'min_gain_pct':minimum,'practical_threshold_dps':threshold,
             'native_fights':self.native_fights,'goal':self.manifest.get('goal',''),
             'goal_compliance':'Review separately' if self.manifest.get('goal') else 'No additional goal'}
@@ -604,8 +577,8 @@ class Arena:
         atomic_json(self.root/'winner-candidate.json',candidate)
         shutil.copy2(self.root/'evaluations'/identity/'holdout-request.json',self.root/'winner-request.json')
         result['winner']=winner
-        atomic_json(self.root/'summary.json',result);self.record.status('Completed','Search and independent confirmation saved')
-        self.publish()
+        atomic_json(self.root/'summary.json',result);self.record.status('Completed','Search and independent checks saved')
+        self.phase='done';self.publish()
         return {**result,'baseline':{k:v for k,v in baseline.items() if k!='dps_values'}}
 
     def worker(self):
@@ -615,7 +588,7 @@ class Arena:
             kind,payload,event,answer=task
             try:
                 answer['result']={'submit':self.submit,'report':self.report,'theory':self.theory,'finish':self.finish,
-                    'steer':self.steer,'leader_report':self.leader_report,'eliminate':self.eliminate,
+                    'steer':self.steer,'leader_report':self.leader_report,'sudden_death':self.sudden_death,
                     'progress':self.progress,'confirm':lambda _:self.confirm()}[kind](payload)
             except BaseException as exc:
                 answer['error']=str(exc);self.record.event('candidate_failed',agent=payload.get('agent','coordinator'),error=str(exc))
@@ -624,7 +597,7 @@ class Arena:
 
 
 def serve(root,control_file):
-    if (root/'leaderboard.json').exists():raise ValueError('Existing arena ledger requires explicit recovery, not a budget reset')
+    if (root/'leaderboard.json').exists():raise ValueError('Existing arena ledger requires explicit recovery')
     arena=Arena(root)
     try:arena.initialize()
     except BaseException as exc:
@@ -634,7 +607,7 @@ def serve(root,control_file):
         def log_message(self,*args):pass
         def do_POST(self):
             kind=self.path.strip('/')
-            token=arena.control_token if kind in ('confirm','progress','wait','eliminate') else arena.token
+            token=arena.control_token if kind in ('confirm','progress','wait','sudden_death') else arena.token
             if not hmac.compare_digest(self.headers.get('Authorization',''),'Bearer '+token):
                 self.send_error(403);return
             try:
@@ -646,7 +619,7 @@ def serve(root,control_file):
                     if timeout is not None and (not math.isfinite(timeout) or not 0<=timeout<=threading.TIMEOUT_MAX):
                         raise ValueError('Invalid wait timeout')
                     answer={'result':{'done':arena.finished.wait(timeout),'states':dict(arena.agent_states)}}
-                elif kind in ('submit','report','theory','finish','confirm','progress','steer','leader_report','eliminate'):
+                elif kind in ('submit','report','theory','finish','confirm','progress','steer','leader_report','sudden_death'):
                     event=threading.Event();answer={};arena.jobs.put((kind,payload,event,answer));event.wait()
                 else:raise ValueError('Unknown operation')
                 body=json.dumps(answer,allow_nan=False).encode();self.send_response(200 if 'result' in answer else 400)
@@ -658,10 +631,6 @@ def serve(root,control_file):
     (root/'endpoint.json').chmod(0o600)
     atomic_json(control_file,{'url':url,'token':arena.control_token});control_file.chmod(0o600)
     worker=threading.Thread(target=arena.worker,daemon=True);worker.start()
-    def eliminator():
-        while not arena.finished.wait(ELIMINATION_CHECK_SECONDS):
-            event=threading.Event();arena.jobs.put(('eliminate',{},event,{}));event.wait()
-    if arena.elimination:threading.Thread(target=eliminator,daemon=True).start()
     def stop(signum,frame):
         threading.Thread(target=server.shutdown,daemon=True).start()
     signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)

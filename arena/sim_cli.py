@@ -6,6 +6,7 @@ import sys
 
 from arena import call, canonical, decode, promotion_note
 import raid
+import transcripts
 
 SLOTS=('head','neck','shoulder','back','chest','wrist','hands','waist','legs','feet','finger1','finger2','trinket1','trinket2',
     'mainhand','offhand','ranged')
@@ -36,24 +37,54 @@ def compact_item(item):
 
 
 def standing(board,name):
-    """Return this agent's rank by best DPS among agents not eliminated, and the elimination schedule."""
-    states=board.get('agent_states') or {name:'Working'};best=board['best']
-    alive=sorted((agent for agent,state in states.items() if state!='Eliminated'),key=lambda agent:-best[agent]['mean_dps'])
-    schedule=(board.get('arena') or {}).get('elimination')
-    result={'state':states.get(name),'rank':alive.index(name)+1 if name in alive else None,'agents_in_arena':len(alive)}
-    if schedule:
-        working=[agent for agent in alive if states[agent]=='Working']
-        lowest=min(working,key=lambda agent:best[agent]['mean_dps']) if len(working)>1 else None
-        result.update(next_elimination_at=schedule.get('next_at'),survivor_floor=schedule['floor'],
-            lowest_working=lowest==name,rule='The working agent with the lowest best DPS is shut down at each elimination; finished agents are safe.')
+    """This agent's place in the raid by best search score, and what happens next."""
+    states=board.get('agent_states') or {name:'Working'};best=board['best'];phase=board.get('phase','raid')
+    scored=[agent for agent,state in states.items() if state!='Failed' and board['submissions'].get(agent)]
+    ranked=sorted(scored,key=lambda agent:(-best[agent]['mean_dps'],len(board['submissions'][agent]),agent))
+    result={'phase':phase,'state':states.get(name),'place':ranked.index(name)+1 if name in ranked else None,
+        'agents':len(states),'still_searching':sum(state in ('Starting','Working') for state in states.values()),
+        'top':[{'agent':agent,'best_dps':round(best[agent]['mean_dps'],2),'gain':round(best[agent].get('paired_gain',0),2)}
+            for agent in ranked[:5]]}
+    if phase=='raid':
+        result['rule']=('No time limit. When every agent has finished, the two highest best scores go to sudden death and '
+            'everyone else is eliminated. In sudden death the two can read each other\'s conversations (./sim rival).')
+    elif phase=='sudden_death':
+        finalists=board.get('finalists',[])
+        result['rule']=('Sudden death: the two finalists search on and can read each other\'s conversations with ./sim rival. '
+            'The winner is the finalist whose best build does better on the independent fights.')
+        result['finalists']=finalists
     return result
+
+
+def rival(root,workspace,name):
+    """Write the sudden-death rival's conversation to rival.md and summarise its scored builds."""
+    record=decode((root/'sudden-death.json').read_text()) if (root/'sudden-death.json').exists() else {}
+    other=(record.get('rivals') or {}).get(name)
+    if not other:raise ValueError('Only the two sudden-death finalists can read each other\'s conversations')
+    board=decode((root/'leaderboard.json').read_text())
+    theories=decode((root/'theories.json').read_text()) if (root/'theories.json').exists() else {}
+    path=transcripts.find(root,other)
+    output=workspace/'rival.md'
+    if path:
+        text,entries=transcripts.render(path)
+        output.write_text(f'# {other}\'s conversation\n\n{text}')
+    else:
+        entries=0;output.write_text(f'# {other}\'s conversation\n\nIts conversation file was not found; its scored builds and theories are below.\n')
+    scored=[{'candidate_id':row['candidate_id'][:12],'gain':round(row['paired_gain'],2),'mean_dps':round(row['mean_dps'],2),
+        'note':row.get('rationale',''),'candidate_file':row['candidate_file'],'phase':row.get('phase','raid')}
+        for row in board['submissions'][other].values()]
+    return {'rival':other,'conversation':str(output),'entries':entries,'characters':output.stat().st_size,
+        'best':{key:board['best'][other].get(key) for key in ('mean_dps','paired_gain','candidate_file')},
+        'theories':[entry['text'] for entry in theories.get('history',[]) if entry.get('agent')==other][-8:],
+        'scored':scored[-25:],
+        'note':'rival.md is rewritten from the latest conversation each time you run ./sim rival; its candidate files are readable.'}
 
 
 def main():
     parser=argparse.ArgumentParser(description='Score and inspect builds in the current simulator search.')
     parser.add_argument('workspace',type=Path)
     parser.add_argument('command',choices=('score','validate','status','gear','enchants','consumes','buffs','races','options',
-        'report','theory','finish'))
+        'report','theory','finish','rival'))
     parser.add_argument('value',nargs='?')
     parser.add_argument('--note',default='')
     parser.add_argument('--limit',type=int,default=10,help='number of recent status results to show')
@@ -70,6 +101,8 @@ def main():
     if args.command=='theory':
         if not args.value:raise ValueError('State your current theory of what limits this build and how you are testing it')
         print(json.dumps(call(root,'theory',{'agent':name,'theory':args.value}),indent=2));return
+    if args.command=='rival':
+        print(json.dumps(rival(root,workspace,name),indent=1));return
     if args.command=='finish':
         result=call(root,'finish',{'agent':name,'plateau':args.plateau,'reason':args.note})
         print(json.dumps(result,indent=2))
@@ -134,7 +167,7 @@ def main():
         theory=decode((root/'theories.json').read_text()).get('agents',{}).get(name) if (root/'theories.json').exists() else None
         print(json.dumps({'baseline_dps':board['baseline_dps'],'best':compact(board['best'][name]),
             'theory':theory['text'] if theory else None,'arena':standing(board,name),
-            'evaluations_used':len(rows),'budget':manifest['budget'],'offset':args.offset,'limit':args.limit,
+            'evaluations_used':len(rows),'offset':args.offset,'limit':args.limit,
             'has_more':args.offset+args.limit<len(rows),
             'evaluations':[compact(row) for row in rows[args.offset:args.offset+args.limit]]},indent=2));return
     path=Path(args.value or 'candidate.json').resolve()

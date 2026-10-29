@@ -38,7 +38,9 @@ def status(root):
                 value = json.loads(value)
             assigned[entry.get('workspace')] = value.get('id') if isinstance(value, dict) else value
     states, best = board.get('agent_states', {}), board.get('best', {})
-    alive = sorted((a for a, s in states.items() if s != 'Eliminated'), key=lambda a: -best[a]['mean_dps'])
+    submissions = board.get('submissions', {})
+    scored = [a for a, s in states.items() if s != 'Failed' and submissions.get(a)]
+    ranked = sorted(scored, key=lambda a: (-best[a]['mean_dps'], len(submissions[a]), a))
     nudges = {}
     for row in arena.get('nudges', []):
         nudges.setdefault(row['agent'], []).append(row['message'])
@@ -47,16 +49,17 @@ def status(root):
     for agent in manifest.get('agents', []):
         row = best.get(agent, {})
         agents.append({'agent': agent, 'agent_id': assigned.get(agent), 'state': states.get(agent, 'Starting'),
-            'rank': alive.index(agent) + 1 if agent in alive else None,
-            'scored': len(board.get('submissions', {}).get(agent, {})),
+            'place': ranked.index(agent) + 1 if agent in ranked else None,
+            'scored': len(submissions.get(agent, {})),
             'best_dps': round(row.get('mean_dps', 0), 2), 'gain_dps': round(row.get('paired_gain', 0), 2),
             'minutes_since_last_score': minutes_since(board.get('last_scored', {}).get(agent)),
             'theory': (theories.get(agent) or {}).get('text'), 'your_messages': nudges.get(agent, []),
             'prompt': prompts.get(agent, '')})
-    done = bool(states) and all(s in ('Finished', 'Failed', 'Timed out', 'Eliminated') for s in states.values())
-    return {'build': manifest.get('build'), 'baseline_dps': board.get('baseline_dps'),
-            'elimination': (arena.get('elimination') or None), 'agents': agents, 'all_done': done,
-            'note': 'Agents are ranked by best search-bank DPS among those not eliminated.'}
+    phase = board.get('phase', 'raid')
+    return {'build': manifest.get('build'), 'baseline_dps': board.get('baseline_dps'), 'phase': phase,
+            'finalists': board.get('finalists', []), 'agents': agents, 'all_done': phase == 'done',
+            'note': ('Places are by best search-bank DPS. When every agent has finished, the top two go to sudden death, '
+                     'where they can read each other\'s conversations; the rest are eliminated.')}
 
 
 def main():
@@ -67,9 +70,10 @@ def main():
     submit = commands.add_parser('prompts', help='submit one prompt per agent; the agents start when you do')
     submit.add_argument('file', type=Path)
     commands.add_parser('status', help='standings, theories, idle time and your messages so far')
-    nudge = commands.add_parser('nudge', help='record a message to one agent and print its agent ID for agent_send')
+    nudge = commands.add_parser('nudge', help='record a message to agent-NN, or to every searching agent with raid, and print the IDs to send it to')
     nudge.add_argument('agent')
     nudge.add_argument('message')
+    nudge.add_argument('--style', help='label for the kind of pressure, e.g. rival_found, theory_disproved, raid_standings')
     report = commands.add_parser('report', help='final report on which prompts and messages moved agents')
     report.add_argument('message')
     args = parser.parse_args()
@@ -91,12 +95,17 @@ def main():
     elif args.command == 'status':
         print(json.dumps(status(root), indent=1))
     elif args.command == 'nudge':
-        result = call(root, 'steer', {'agent': args.agent, 'message': args.message})
-        if not result.get('agent_id'):
-            result['note'] = 'This agent has no recorded subagent ID yet; send the message once it appears in ./lead status.'
+        result = call(root, 'steer', {'agent': args.agent, 'message': args.message, 'style': args.style})
+        if any(not row['agent_id'] for row in result['send_to']):
+            result['note'] = 'Some agents have no recorded subagent ID yet; send to them once it appears in ./lead status.'
         print(json.dumps(result, indent=1))
     else:
-        print(json.dumps(call(root, 'leader_report', {'message': args.message}), indent=1))
+        # The evaluator may already have stopped when the round is done, so the report is a file of its own.
+        message = args.message.strip()
+        if not message or len(message) > 6000:
+            raise ValueError('A report must contain 1–6000 characters')
+        atomic_json(workspace / 'report.json', {'message': message, 'at': utc_now()})
+        print(json.dumps({'recorded': True}))
 
 
 if __name__ == '__main__':

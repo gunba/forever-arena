@@ -15,10 +15,17 @@ from sim_cli import main as sim_main
 
 
 class GoalDrivenSearchTests(unittest.TestCase):
-    def arena(self, budget=None):
+    def arena(self):
         arena = Arena.__new__(Arena)
         arena.agents = ['agent-01']
-        arena.manifest = {'budget': budget, 'goal': ''}
+        arena.manifest = {'goal': ''}
+        arena.phase = 'raid'
+        arena.history = []
+        arena.started = 0
+        arena.finalists = []
+        arena.raid_best = {}
+        arena.raid_checks = {}
+        arena.eliminations = []
         arena.agent_states = {'agent-01': 'Working'}
         arena.submissions = {'agent-01': {}}
         arena.best = {'agent-01': {'candidate_id': 'baseline', 'mean_dps': 100.0}}
@@ -61,7 +68,6 @@ class GoalDrivenSearchTests(unittest.TestCase):
              patch('arena.compare', return_value=[]), patch('arena.atomic_json'):
             result = arena.submit({'agent': 'agent-01', 'candidate': {}})
         self.assertEqual(result['evaluations_used'], 16)
-        self.assertIsNone(result['budget'])
         self.assertEqual(arena.agent_states['agent-01'], 'Working')
 
     def test_multiple_corruption_ranks_are_scored_but_not_promoted(self):
@@ -155,6 +161,7 @@ class GoalDrivenSearchTests(unittest.TestCase):
             arena.root = Path(directory)
             arena.agents = ['failed', 'finished']
             arena.agent_states = {'failed': 'Failed', 'finished': 'Finished'}
+            arena.submissions = {'failed': {'bad': {}}, 'finished': {'good': {}}}
             arena.best = {}
             for agent, identity in [('failed', 'bad'), ('finished', 'good')]:
                 folder = arena.root / 'evaluations' / identity
@@ -178,17 +185,6 @@ class GoalDrivenSearchTests(unittest.TestCase):
             self.assertEqual(set(result['confirmed']), {'finished'})
             self.assertEqual(result['winner']['candidate_id'], 'good')
             self.assertEqual(arena.native.call_count, 2)
-
-    def test_an_explicit_candidate_limit_is_still_enforced(self):
-        arena = self.arena(budget=1)
-        arena.submissions['agent-01']['one'] = {'mean_dps': 99.0}
-        with patch('arena.canonical', return_value=({}, 'next')):
-            with self.assertRaisesRegex(ValueError, 'evaluation budget exhausted'):
-                arena.submit({'agent': 'agent-01', 'candidate': {}})
-        result = arena.finish({'agent': 'agent-01'})
-        self.assertEqual(result['state'], 'Failed')
-        self.assertFalse(result['finished'])
-        self.assertTrue(arena.finished.is_set())
 
     def test_target_health_condition_is_flagged_but_self_health_is_not(self):
         value={'currentHealthPercent':{'sourceUnit':{'type':'CurrentTarget'}}}
@@ -247,7 +243,7 @@ class GoalDrivenSearchTests(unittest.TestCase):
             self.assertEqual(json.loads((args.run/'manifest.json').read_text())['agents'],[])
 
     def test_task_is_about_the_goal_not_a_candidate_quota(self):
-        args = SimpleNamespace(goal=None, budget=None)
+        args = SimpleNamespace(goal=None, agents=10)
         prompt = agent_prompt('feral', args, '', Path('/workspace'))
         self.assertIn('until you achieve the goal', prompt)
         self.assertNotIn('scored candidates', prompt)

@@ -71,7 +71,7 @@ class Suite:
             'fights':args.fights,'confirm_fights':args.confirm_fights,'min_gain_pct':args.min_gain_pct,
             'theme_preserved':True,'model':args.model,'reasoning':args.reasoning,
             'combination_lead':args.combination_lead,'race_map':args.race_map,'leader':args.leader,
-            'elimination_minutes':args.elimination_minutes,'survivors':args.survivors,'pause_control':'after-round-v1'})
+            'pause_control':'after-round-v1'})
         self.record.status('Running','Starting DPS build searches')
         self.publish()
 
@@ -190,9 +190,10 @@ class Suite:
                 item.update(state='Leader writing prompts');self.publish()
                 self.record.event('leader_needed',suite=str(self.root),build=key,round=round_index,run=str(run),task=event.get('task'),
                     model=self.args.model,reasoning=self.args.reasoning)
-            elif kind in ('agent_eliminated','leader_nudge','leader_fallback'):
+            elif kind in ('sudden_death','leader_nudge'):
+                if kind=='sudden_death':item.update(state='Sudden death');self.publish()
                 self.record.event(kind,build=key,round=round_index,run=str(run),
-                    **{k:v for k,v in event.items() if k in ('agent','message','reason','best_dps','gain','survivors')})
+                    **{k:v for k,v in event.items() if k in ('agent','message','style','finalists','eliminated')})
             elif kind=='agent_report':
                 message=event.get('message','');agent=event.get('agent','')
                 self.reports.append({'build':key,'agent':agent,'report':message});self.publish()
@@ -210,12 +211,10 @@ class Suite:
             command=[sys.executable,'-u',str(HERE/'search.py'),'--build',profile.get('build',key),
                 '--agents',str(self.args.agents),'--parallel',str(self.args.agents),'--threads',str(self.args.threads_per_build),
                 '--fights',str(self.args.fights),'--confirm-fights',str(self.args.confirm_fights),
-                '--min-gain-pct',str(self.args.min_gain_pct),'--allow-plateau','--preserve-theme',
+                '--min-gain-pct',str(self.args.min_gain_pct),'--preserve-theme',
                 '--external-agents','--model',self.args.model,'--reasoning',self.args.reasoning,
                 '--binary',str(self.engine),'--run',str(run)]
-            command+=['--prompts',str(prompts)] if prompts else ['--challenge']+(['--leader'] if self.args.leader else [])
-            if self.args.elimination_minutes:command+=['--elimination-minutes',str(self.args.elimination_minutes)]
-            if self.args.survivors is not None:command+=['--survivors',str(self.args.survivors)]
+            command+=['--prompts',str(prompts)] if prompts else ['--challenge']+(['--leader'] if self.args.leader else ['--no-leader'])
             if focus:command+=['--focus',focus]
             if self.args.combination_lead:command.append('--combination-lead')
             if self.shared_root:command+=['--delegation-owner',str(self.root)]
@@ -285,8 +284,9 @@ def main():
     parser.add_argument('--reference-shard',action='store_true',help='write this coordinator’s references separately')
     parser.add_argument('--reference',action='append',default=[],help='BUILD=/path/to/separately/managed/run')
     parser.add_argument('--stopped',action='append',default=[],help='build already stopped after a small-gain check')
-    parser.add_argument('--agents',type=int,default=6);parser.add_argument('--parallel-builds',type=int,default=5)
-    parser.add_argument('--threads-per-build',type=int,default=4);parser.add_argument('--fights',type=int,default=1000)
+    parser.add_argument('--agents',type=int,default=10,help='agents in each build\'s raid')
+    parser.add_argument('--parallel-builds',type=int,default=3)
+    parser.add_argument('--threads-per-build',type=int,default=6);parser.add_argument('--fights',type=int,default=1000)
     parser.add_argument('--confirm-fights',type=int,default=5000);parser.add_argument('--min-gain-pct',type=float,default=.25)
     parser.add_argument('--unconfirmed-rounds',type=int,default=1,help='stop after this many consecutive rounds without a confirmed gain; 0 disables')
     parser.add_argument('--stop-on-statistical-plateau',action=argparse.BooleanOptionalAction,default=True)
@@ -300,8 +300,6 @@ def main():
     parser.add_argument('--focus',help='extra instruction added to every task')
     parser.add_argument('--combination-lead',action='store_true',help='the last agent of each round merges the others\' compatible gains')
     parser.add_argument('--leader',action=argparse.BooleanOptionalAction,default=True,help='a leader agent writes each round\'s prompts and messages its agents')
-    parser.add_argument('--elimination-minutes',type=float,default=15,help='shut down the working agent with the lowest best DPS at this interval; 0 disables')
-    parser.add_argument('--survivors',type=int,help='stop eliminating at this many agents per build (default half, at least two)')
     parser.add_argument('--race-map',type=Path,help='JSON object of profile keys to {build, race, input, prompts, seed_base, focus}')
     args=parser.parse_args()
     try:

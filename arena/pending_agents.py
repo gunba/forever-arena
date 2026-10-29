@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""List real subagents still to be started for ready DPS-suite workspaces: round leaders first, then agents."""
+"""List what the caller still has to do for a DPS suite's live rounds: raid leaders to start first, then agents to
+start, then sudden-death messages to deliver to finalists (agent_send with wake). Record a delivered message by
+adding the workspace to the run's sudden-death-sent.json."""
 import argparse
 import hashlib
 import json
@@ -30,9 +32,20 @@ def pending(suite):
                 waiting.append({'build':build,'round':round_index,'workspace':workspace,'role':'agent',
                     'name':f'DPS-{build}-r{round_index:02d}-{index:02d}-{run_id}',
                     'root':str(root),'task':str(task),'model':manifest['model'],'reasoning':manifest['reasoning']})
+        record_path=root/'sudden-death.json'
+        if record_path.exists() and not (root/'summary.json').exists():
+            record=json.loads(record_path.read_text());sent_path=root/'sudden-death-sent.json'
+            sent=set(json.loads(sent_path.read_text())) if sent_path.exists() else set()
+            for agent in record.get('finalists',[]):
+                if agent in sent:continue
+                identity=next((entry.get('value') for entry in records if entry.get('workspace')==agent and entry.get('status')=='fulfilled'),None)
+                if isinstance(identity,str) and identity.startswith('{'):identity=json.loads(identity)
+                waiting.append({'build':build,'round':round_index,'workspace':agent,'role':'sudden_death',
+                    'agent_id':identity.get('id') if isinstance(identity,dict) else identity,
+                    'message':str(root/'agents'/agent/'sudden-death.txt'),'sent_file':str(sent_path),'root':str(root)})
         if waiting:groups.append((-len(started),build,waiting))
     for build,item in state['builds'].items():
-        if item['state'] in ('Working','Leader writing prompts') and item.get('run'):
+        if item['state'] in ('Working','Leader writing prompts','Sudden death') and item.get('run'):
             collect(build,suite.parent/item['run'],item['round'])
     references_path=suite/'references.json'
     references=json.loads(references_path.read_text()) if references_path.exists() else {}
@@ -45,7 +58,8 @@ def pending(suite):
         if status.get('state') in ('Running','Evaluating'):
             collect(build,root,manifest.get('chain_round') or 1)
     jobs=[job for _,_,group in sorted(groups) for job in group]
-    return sorted(jobs,key=lambda job:job['role']!='leader')
+    order={'leader':0,'agent':1,'sudden_death':2}
+    return sorted(jobs,key=lambda job:order[job['role']])
 
 
 def main():
