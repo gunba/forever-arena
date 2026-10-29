@@ -34,6 +34,9 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   classic items with no known source and the other faction's honor-rank gear are listed from ForeverGear's
   data (`tools/forevergear-policy.py`). New Forever items without a recorded source are still allowed and can
   be unobtainable; report one when you find it.
+- Stratholme Holy Water (13180) and Anthion's Holy Water (22151) damage only Undead in the game, but upstream
+  registers them as ordinary explosives that hit any target, including the arena's mechanical boss. The policy
+  denies both (`deny_consumables`).
 - The arena does not limit raid buffs, party buffs, individual buffs or debuffs beyond legendary-only effects
   and the raid's Battle Shout, which is at most 1 (the trainer's rank 6); the simulator decides what stacks.
   Counted buffs such as Power Infusion take any number.

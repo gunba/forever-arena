@@ -1265,7 +1265,10 @@
   8693,
   8694
  ],
- "deny_consumables": [],
+ "deny_consumables": [
+  13180,
+  22151
+ ],
  "alliance_only": [
   18442,
   18443,
