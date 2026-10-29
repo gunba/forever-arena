@@ -138,8 +138,8 @@ Every agent's raid best is checked on the independent fights before sudden death
 prompt is measured before the finalists share their work. At the end of every round the launcher runs
 `collect_prompt_results.py`, which adds one record per agent to the history (a suite's rounds are recorded
 under the suite; `FOREVER_ARENA_PROMPT_HISTORY` points scratch runs at another file): the prompt, style, family and claim, the styles of the leader's messages to it, its
-search and independent gains, whether it reached sudden death, the finalist's final gain, and its review flags
-(below), so prompts can be compared on conduct as well as results. The
+search and independent gains, whether it reached sudden death, the finalist's final gain, and how far its
+raid best moved from the build's theme (below), so prompts can be compared on theme drift as well as gains. The
 dashboard's Prompt study page summarises them by style, family, claim and message style. The ranks are
 descriptive: builds, rounds and messages differ, and a claim is not a measurement.
 
@@ -185,19 +185,21 @@ suite.
 ## Dashboard and files
 
 `dashboard.py --runs ~/.cache/forever-arena/runs --port 8767` serves the runs. A round's page is mostly the
-agents: one card each with the leader's order, the agent's own theory, how its best build differs from the
-starting build, its latest parse or rejected build, its latest commands (its last words once it has
-finished) and the independent checks. A compact damage meter with the sudden-death cut and a combat log sit
-beside them. Clicking a card opens everything about the agent: flags, theories, recent commands, the
-leader's messages, rejected builds, every parse with its changes, the exact task and the whole
-conversation. Rules explains the round and the page; a suite shows its builds and the pause button;
-Prompt study summarises outcomes and flags by style, family, claim and message style. It runs as
+agents: one card each with the leader's order, the agent's own theory, its theme drift, how its best build
+differs from the starting build, its latest parse or rejected build, its latest commands (its last words
+once it has finished) and the independent checks. A compact damage meter with the sudden-death cut and a combat log sit
+beside them. Clicking a card opens everything about the agent: its theme by talent tree, theories, recent
+commands, the leader's messages, rejected builds, every parse with its changes, the exact task and the
+whole conversation. Rules explains the round and the page; a suite shows its builds and the pause button;
+Prompt study summarises outcomes by style, family, claim and message style. It runs as
 `arena-dashboard.service`.
 
-The dashboard follows each agent's Pi session (`activity.py`) and flags commands that reach outside its
-own work: another agent's workspace, the run's records (which hold every agent's prompts and scores), the
-evaluator or simulator, the dashboard, other conversations, other processes, or its `sim` command. Agents
-cheat often; a flag is a reason to read the conversation, not a verdict, and cards can be sorted by flags.
+The way agents most often game a search is to leave the build's theme: a Fury search that would rather be
+Arms spends every point the bounds allow on the Arms tree, or a build meant to show off an item drops it.
+`theme.py` compares each scored build with the starting build: points per talent tree against the identity
+bounds, the weapon style (a dual-wield build turned two-handed), and abilities added to or dropped from the
+APL. Cards show it, mark builds at the theme's edge, and sort by it. The evaluator enforces only the bounds
+and forbidden actions; a `--goal` is not enforced, so check winners against it.
 
 Each run directory pins the engine, the upstream commit, the profile, the gear policy, the talent data and
 the evaluator source by hash, and keeps the tasks, every candidate and its per-fight results, the leader's
