@@ -66,7 +66,7 @@ class Suite:
         self.running=set()
         self.pause_files={RUNS/self.run_prefix/PAUSE_FILE,root/PAUSE_FILE}
         atomic_json(root/'manifest.json',{'format':'dps-agent-suite-v1','created_at':self.started,
-            'builds':list(catalog),'excluded_tanks':True,'agents_per_build':args.agents,
+            'builds':list(catalog),'excluded_tanks':True,'agents_per_build':args.agents,'finalists':args.finalists,
             'parallel_builds':args.parallel_builds,'threads_per_build':args.threads_per_build,
             'fights':args.fights,'confirm_fights':args.confirm_fights,'min_gain_pct':args.min_gain_pct,
             'theme_preserved':True,'model':args.model,'reasoning':args.reasoning,
@@ -209,7 +209,7 @@ class Suite:
             prompts=profile.get('prompts',self.args.prompts);start_input=profile.get('input',self.args.input)
             seed_base=profile.get('seed_base',self.args.seed_base);focus=profile.get('focus',self.args.focus)
             command=[sys.executable,'-u',str(HERE/'search.py'),'--build',profile.get('build',key),
-                '--agents',str(self.args.agents),'--parallel',str(self.args.agents),'--threads',str(self.args.threads_per_build),
+                '--agents',str(self.args.agents),'--finalists',str(self.args.finalists),'--parallel',str(self.args.agents),'--threads',str(self.args.threads_per_build),
                 '--fights',str(self.args.fights),'--confirm-fights',str(self.args.confirm_fights),
                 '--min-gain-pct',str(self.args.min_gain_pct),'--preserve-theme',
                 '--external-agents','--model',self.args.model,'--reasoning',self.args.reasoning,
@@ -285,6 +285,7 @@ def main():
     parser.add_argument('--reference',action='append',default=[],help='BUILD=/path/to/separately/managed/run')
     parser.add_argument('--stopped',action='append',default=[],help='build already stopped after a small-gain check')
     parser.add_argument('--agents',type=int,default=10,help='agents in each build\'s raid')
+    parser.add_argument('--finalists',default='15%',help='agents that go to sudden death: a number, or a share of the raid such as 15%% (at least 2)')
     parser.add_argument('--parallel-builds',type=int,default=3)
     parser.add_argument('--threads-per-build',type=int,default=6);parser.add_argument('--fights',type=int,default=1000)
     parser.add_argument('--confirm-fights',type=int,default=5000);parser.add_argument('--min-gain-pct',type=float,default=.25)

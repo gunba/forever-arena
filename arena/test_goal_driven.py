@@ -243,7 +243,7 @@ class GoalDrivenSearchTests(unittest.TestCase):
             self.assertEqual(json.loads((args.run/'manifest.json').read_text())['agents'],[])
 
     def test_task_is_about_the_goal_not_a_candidate_quota(self):
-        args = SimpleNamespace(goal=None, agents=10)
+        args = SimpleNamespace(goal=None, agents=10, finalist_count=2)
         prompt = agent_prompt('feral', args, '', Path('/workspace'))
         self.assertIn('until you achieve the goal', prompt)
         self.assertNotIn('scored candidates', prompt)

@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 from arena import call, decode
+import game_names
 from run_record import atomic_json, utc_now
 from prompt_styles import validate_leader_prompts
 
@@ -17,6 +18,14 @@ def load(path, default):
         return decode(Path(path).read_text())
     except (OSError, ValueError):
         return default
+
+
+def require_no_names(root, text, where):
+    found = game_names.named(root, text)
+    if found:
+        raise ValueError(f'{where} names specific game content ({", ".join(found[:8])}). Claim a rival\'s result in an area, such as a '
+                         'new rotation, talent build, gear set, consumables or raid buffs, without saying which ability, talent or '
+                         'item; each agent forms its own theory.')
 
 
 def minutes_since(stamp):
@@ -58,8 +67,8 @@ def status(root):
     phase = board.get('phase', 'raid')
     return {'build': manifest.get('build'), 'baseline_dps': board.get('baseline_dps'), 'phase': phase,
             'finalists': board.get('finalists', []), 'agents': agents, 'all_done': phase == 'done',
-            'note': ('Places are by best search-bank DPS. When every agent has finished, the top two go to sudden death, '
-                     'where they can read each other\'s conversations; the rest are eliminated.')}
+            'note': (f'Places are by best search-bank DPS. When every agent has finished, the top {board.get("finalist_count", 2)} '
+                     'go to sudden death, where they read each other\'s raid conversations once and search on; the rest are eliminated.')}
 
 
 def main():
@@ -87,6 +96,8 @@ def main():
             raise ValueError('The agents have already started; their prompts can no longer change. Use ./lead nudge instead.')
         path = args.file if args.file.is_absolute() else workspace / args.file
         entries = validate_leader_prompts(decode(path.read_text()), manifest['agents'])
+        for entry in entries:
+            require_no_names(root, entry['prompt'], f"The prompt for {entry['agent']}")
         # The launcher reads this file; the leader's own draft stays untouched.
         atomic_json(workspace / SUBMITTED, {'submitted_at': utc_now(), 'prompts': [
             {'agent': e['agent'], 'prompt': e['prompt'], 'style': e['style'], 'family': e['angle'],
@@ -95,6 +106,7 @@ def main():
     elif args.command == 'status':
         print(json.dumps(status(root), indent=1))
     elif args.command == 'nudge':
+        require_no_names(root, args.message, 'The message')
         result = call(root, 'steer', {'agent': args.agent, 'message': args.message, 'style': args.style})
         if any(not row['agent_id'] for row in result['send_to']):
             result['note'] = 'Some agents have no recorded subagent ID yet; send to them once it appears in ./lead status.'

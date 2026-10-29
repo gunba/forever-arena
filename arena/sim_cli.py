@@ -1,6 +1,7 @@
 """Convenient simulator commands for one search workspace."""
 import argparse
 import json
+import shutil
 from pathlib import Path
 import sys
 
@@ -45,46 +46,54 @@ def standing(board,name):
         'agents':len(states),'still_searching':sum(state in ('Starting','Working') for state in states.values()),
         'top':[{'agent':agent,'best_dps':round(best[agent]['mean_dps'],2),'gain':round(best[agent].get('paired_gain',0),2)}
             for agent in ranked[:5]]}
+    count=board.get('finalist_count',2)
     if phase=='raid':
-        result['rule']=('No time limit. When every agent has finished, the two highest best scores go to sudden death and '
-            'everyone else is eliminated. In sudden death the two can read each other\'s conversations (./sim rival).')
+        result['rule']=(f'No time limit. When every agent has finished, the top {count} by best score go to sudden death and '
+            'everyone else is eliminated.')
     elif phase=='sudden_death':
-        finalists=board.get('finalists',[])
-        result['rule']=('Sudden death: the two finalists search on and can read each other\'s conversations with ./sim rival. '
+        result['rule']=('Sudden death: the finalists search on. ./sim rivals shows the other finalists\' raid conversations. '
             'The winner is the finalist whose best build does better on the independent fights.')
-        result['finalists']=finalists
+        result['finalists']=board.get('finalists',[])
     return result
 
 
-def rival(root,workspace,name):
-    """Write the sudden-death rival's conversation to rival.md and summarise its scored builds."""
+def rivals(root,workspace,name):
+    """Write the other finalists' raid conversations to rivals/ and summarise their raid builds and theories.
+
+    Everything shown stops where sudden death began; what the finalists do afterwards stays hidden.
+    """
     record=decode((root/'sudden-death.json').read_text()) if (root/'sudden-death.json').exists() else {}
-    other=(record.get('rivals') or {}).get(name)
-    if not other:raise ValueError('Only the two sudden-death finalists can read each other\'s conversations')
+    others=(record.get('rivals') or {}).get(name)
+    if not others:raise ValueError('Only sudden-death finalists can read the other finalists\' conversations')
+    if isinstance(others,str):others=[others]
+    started=record['started_at']
     board=decode((root/'leaderboard.json').read_text())
     theories=decode((root/'theories.json').read_text()) if (root/'theories.json').exists() else {}
-    path=transcripts.find(root,other)
-    output=workspace/'rival.md'
-    if path:
-        text,entries=transcripts.render(path)
-        output.write_text(f'# {other}\'s conversation\n\n{text}')
-    else:
-        entries=0;output.write_text(f'# {other}\'s conversation\n\nIts conversation file was not found; its scored builds and theories are below.\n')
-    scored=[{'candidate_id':row['candidate_id'][:12],'gain':round(row['paired_gain'],2),'mean_dps':round(row['mean_dps'],2),
-        'note':row.get('rationale',''),'candidate_file':row['candidate_file'],'phase':row.get('phase','raid')}
-        for row in board['submissions'][other].values()]
-    return {'rival':other,'conversation':str(output),'entries':entries,'characters':output.stat().st_size,
-        'best':{key:board['best'][other].get(key) for key in ('mean_dps','paired_gain','candidate_file')},
-        'theories':[entry['text'] for entry in theories.get('history',[]) if entry.get('agent')==other][-8:],
-        'scored':scored[-25:],
-        'note':'rival.md is rewritten from the latest conversation each time you run ./sim rival; its candidate files are readable.'}
+    folder=workspace/'rivals';folder.mkdir(exist_ok=True)
+    result=[]
+    for other in others:
+        source=transcripts.snapshot(root,other,started)
+        output=folder/f'{other}.md'
+        if not output.exists():shutil.copyfile(source,output)
+        raid_best=(board.get('raid_best') or {}).get(other) or board['best'][other]
+        scored=[{'candidate_id':row['candidate_id'][:12],'gain':round(row['paired_gain'],2),'mean_dps':round(row['mean_dps'],2),
+            'note':row.get('rationale',''),'candidate_file':row['candidate_file']}
+            for row in board['submissions'][other].values() if row.get('phase','raid')=='raid']
+        result.append({'rival':other,'conversation':str(output),'characters':output.stat().st_size,
+            'raid_best':{key:raid_best.get(key) for key in ('mean_dps','paired_gain','candidate_file')},
+            'theories':[entry['text'] for entry in theories.get('history',[])
+                if entry.get('agent')==other and entry.get('recorded_at','')<started][-8:],
+            'scored':sorted(scored,key=lambda row:-row['gain'])[:25]})
+    return {'rivals':result,
+        'note':('These are the other finalists\' conversations, builds and theories from the raid, as they stood when sudden death '
+            'began. They do not change: what the finalists do in sudden death, yours included, stays hidden. Candidate files are readable.')}
 
 
 def main():
     parser=argparse.ArgumentParser(description='Score and inspect builds in the current simulator search.')
     parser.add_argument('workspace',type=Path)
     parser.add_argument('command',choices=('score','validate','status','gear','enchants','consumes','buffs','races','options',
-        'report','theory','finish','rival'))
+        'report','theory','finish','rivals'))
     parser.add_argument('value',nargs='?')
     parser.add_argument('--note',default='')
     parser.add_argument('--limit',type=int,default=10,help='number of recent status results to show')
@@ -101,8 +110,8 @@ def main():
     if args.command=='theory':
         if not args.value:raise ValueError('State your current theory of what limits this build and how you are testing it')
         print(json.dumps(call(root,'theory',{'agent':name,'theory':args.value}),indent=2));return
-    if args.command=='rival':
-        print(json.dumps(rival(root,workspace,name),indent=1));return
+    if args.command=='rivals':
+        print(json.dumps(rivals(root,workspace,name),indent=1));return
     if args.command=='finish':
         result=call(root,'finish',{'agent':name,'plateau':args.plateau,'reason':args.note})
         print(json.dumps(result,indent=2))

@@ -30,10 +30,9 @@ import raid
 from build_identity import anchored,validate_talents,validate_actions,validate_forbidden
 
 FIGHTS=1000
-# States in which an agent's search has ended. Eliminated agents finished the raid outside the top two.
+# States in which an agent's search has ended. Eliminated agents finished the raid outside the finalists.
 TERMINAL=('Finished','Failed','Eliminated')
 # How many agents go on to sudden death once every agent has finished the raid.
-FINALISTS=2
 CORRUPTION_RANK_IDS=frozenset((172,6222,6223,7648,11671,11672,25311))
 FROSTFIRE_RANK_IDS=frozenset((401502,1237312,1237313))
 IMMOLATE_RANK_IDS=frozenset((348,707,1094,2941,11665,11667,11668,25309))
@@ -245,10 +244,11 @@ class Arena:
     """One worker owns evaluation, the phases of the round and run-record writes.
 
     A round has two phases. In the raid every agent searches until it finishes; nobody is cut off. When all
-    have finished, the two with the highest best search scores go on to sudden death and the rest are
-    eliminated. The two finalists can read each other's conversations and search on until both finish
-    again. Then every agent's raid-phase best is checked on independent fights (for the prompt study), and
-    so are the finalists' final bests, from which the winner is chosen.
+    have finished, the agents with the highest best search scores (manifest finalist_count) go on to sudden
+    death and the rest are eliminated. Each finalist can read the others' raid conversations, as they stood
+    when sudden death began, and searches on until all finish again. Then every agent's raid-phase best is
+    checked on independent fights (for the prompt study), and so are the finalists' final bests, from which
+    the winner is chosen.
     """
     def __init__(self,root):
         self.root=root;self.record=RunRecord(root);self.manifest=decode((root/'manifest.json').read_text())
@@ -257,6 +257,7 @@ class Arena:
         self.confirm_fights=self.manifest.get('confirm_fights',self.fights)
         self.search_seed=self.manifest['search_seed'];self.final_seed=self.manifest['final_seed']
         self.agent_states={agent:'Starting' for agent in self.agents}
+        self.finalist_count=max(2,int(self.manifest.get('finalist_count',2)))
         self.engine=root/'engine/arena-sim';self.jobs=queue.Queue();self.cache={};self.submissions={a:{} for a in self.agents}
         self.baseline=None;self.best={};self.confirmed={};self.reports=[];self.native_fights=0;self.started=time.monotonic()
         self.theories={};self.theory_history=[]
@@ -338,7 +339,7 @@ class Arena:
     def publish(self):
         atomic_json(self.root/'leaderboard.json',{'baseline_dps':self.baseline['mean_dps'],'best':self.best,
             'submissions':self.submissions,'agent_states':self.agent_states,'native_fights':self.native_fights,
-            'last_scored':self.last_scored,'phase':self.phase,'finalists':self.finalists,'raid_best':self.raid_best,
+            'last_scored':self.last_scored,'phase':self.phase,'finalists':self.finalists,'finalist_count':self.finalist_count,'raid_best':self.raid_best,
             'history':self.history,'updated_at':utc_now()})
         atomic_json(self.root/'arena.json',{'phase':self.phase,'finalists':self.finalists,'eliminations':self.eliminations,
             'nudges':self.nudges,'leader_reports':self.leader_reports})
@@ -359,7 +360,7 @@ class Arena:
         return sorted(scored,key=lambda agent:(-self.best[agent]['mean_dps'],len(self.submissions[agent]),agent))
 
     def sudden_death(self,job):
-        """End the raid: the top two go on to sudden death, everyone else who finished is eliminated.
+        """End the raid: the top finalist_count go on to sudden death, everyone else who finished is eliminated.
 
         Called once every agent has finished. With fewer than two scored agents there is no sudden death.
         """
@@ -367,7 +368,7 @@ class Arena:
         if not all(state in TERMINAL for state in self.agent_states.values()):raise ValueError('Agents are still searching')
         self.raid_best={agent:{k:v for k,v in self.best[agent].items()} for agent in self.agents}
         ranked=self.standings()
-        self.finalists=ranked[:FINALISTS] if len(ranked)>=FINALISTS else []
+        self.finalists=ranked[:self.finalist_count] if len(ranked)>=2 else []
         for place,agent in enumerate(ranked,1):
             if agent in self.finalists:continue
             best=self.best[agent];self.agent_states[agent]='Eliminated'
@@ -376,7 +377,7 @@ class Arena:
         if not self.finalists:
             self.phase='confirming';self.publish()
             return {'finalists':[],'eliminated':[row['agent'] for row in self.eliminations]}
-        rivals={self.finalists[0]:self.finalists[1],self.finalists[1]:self.finalists[0]}
+        rivals={agent:[other for other in self.finalists if other!=agent] for agent in self.finalists}
         for agent in self.finalists:self.agent_states[agent]='Working'
         self.phase='sudden_death';self.finished.clear()
         record={'finalists':self.finalists,'rivals':rivals,'eliminated':[row['agent'] for row in self.eliminations],
@@ -465,7 +466,7 @@ class Arena:
         count=len(self.submissions[agent]);best=self.best[agent]
         if self.agent_states[agent]=='Eliminated':
             return {'state':'Eliminated','finished':True,'evaluations':count,'best':best,
-                'reason':'You finished outside the top two and were eliminated; your search has ended.'}
+                'reason':f'You finished outside the top {self.finalist_count} and were eliminated; your search has ended.'}
         if self.agent_states[agent] in TERMINAL:
             return {'state':self.agent_states[agent],'finished':True,'evaluations':count,'best':best}
         if job.get('plateau'):
@@ -486,9 +487,9 @@ class Arena:
         agent=job['agent']
         if agent not in self.agents:raise ValueError('Unknown search workspace')
         if self.agent_states[agent]=='Eliminated':
-            raise ValueError('You finished outside the top two and were eliminated. Your search has ended: stop and report what you found.')
+            raise ValueError(f'You finished outside the top {self.finalist_count} and were eliminated. Your search has ended: stop and report what you found.')
         if self.agent_states[agent] in TERMINAL:
-            raise ValueError('You have finished. ' + ('Wait: when every agent has finished, the top two go on to sudden death.' if self.phase=='raid' else 'This search has ended.'))
+            raise ValueError('You have finished. ' + (f'Wait: when every agent has finished, the top {self.finalist_count} go on to sudden death.' if self.phase=='raid' else 'This search has ended.'))
         if self.agent_states[agent]=='Starting':self.progress({'agent':agent,'state':'Working'})
         candidate,identity=canonical(self.root,job['candidate'])
         if identity in self.submissions[agent]:return {**self.submissions[agent][identity],'duplicate':True}

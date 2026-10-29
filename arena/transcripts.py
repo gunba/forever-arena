@@ -1,9 +1,14 @@
-"""Find and render an agent's conversation, so the two sudden-death finalists can read each other's.
+"""Find and render an agent's conversation, so sudden-death finalists can read each other's raid.
 
 A real subagent's conversation is the Pi session file named after its subagent ID, under the session
 directory of the conversation that started it (~/.pi/agent/subagents/sessions/<parent>/<time>_<id>.jsonl).
-A headless agent's is session.jsonl in its workspace.
+A headless agent's is in the session/ folder of its workspace.
+
+Finalists see each other's conversations as they stood when sudden death began, never the work that
+follows: snapshot() renders a conversation up to the first message the agent received after that moment
+(its sudden-death message) and keeps the result unchanged from then on.
 """
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -30,9 +35,10 @@ def agent_id(root, workspace):
 
 def find(root, workspace):
     """The session file of a workspace's agent, or None."""
-    local = root / 'agents' / workspace / 'session.jsonl'
-    if local.is_file():
-        return local
+    # A headless agent runs with --session-dir <workspace>/session.
+    local = sorted((root / 'agents' / workspace / 'session').glob('*.jsonl'), key=lambda path: path.stat().st_mtime)
+    if local:
+        return local[-1]
     identity = agent_id(root, workspace)
     if not identity:
         return None
@@ -59,8 +65,18 @@ def _call(block):
     return f"{block.get('name')}: {text[:1500]}{'…' if len(text) > 1500 else ''}"
 
 
-def render(path):
-    """Return the conversation as Markdown: messages, reasoning summaries, commands and (shortened) results."""
+def _time(text):
+    try:
+        return datetime.fromisoformat(str(text).replace('Z', '+00:00'))
+    except ValueError:
+        return None
+
+
+def render(path, until=None):
+    """Return the conversation as Markdown: messages, reasoning summaries, commands and (shortened) results.
+
+    With until (an aware datetime), stop at the first message to the agent sent at or after it.
+    """
     lines, entries = [], 0
     for raw in Path(path).read_text(errors='replace').splitlines():
         try:
@@ -71,6 +87,9 @@ def render(path):
             continue
         message = row.get('message') or {}
         role = message.get('role')
+        sent = _time(row.get('timestamp')) if until and role == 'user' else None
+        if sent and sent >= until:
+            break
         if role == 'user':
             entries += 1
             lines += [f'## Message to the agent ({row.get("timestamp", "")[:19]})', '', _text(message.get('content')), '']
@@ -92,3 +111,26 @@ def render(path):
                 text = text[:TOOL_OUTPUT_CHARS] + f'\n… ({len(text) - TOOL_OUTPUT_CHARS:,} more characters)'
             lines += ['```', text, '```', '']
     return '\n'.join(lines), entries
+
+
+def snapshot(root, workspace, started_at):
+    """Path of a finalist's raid conversation, rendered once from the moment sudden death began."""
+    folder = root / 'sudden-death' / 'conversations'
+    output = folder / f'{workspace}.md'
+    if output.exists():
+        return output
+    folder.mkdir(parents=True, exist_ok=True)
+    path = find(root, workspace)
+    if path:
+        text, entries = render(path, _time(started_at))
+        body = f'# {workspace}\'s conversation in the raid\n\n{entries} entries, up to the start of sudden death.\n\n{text}'
+    else:
+        body = f'# {workspace}\'s conversation in the raid\n\nIts conversation file was not found.\n'
+    temporary = folder / f'.{workspace}.{os.getpid()}.tmp'
+    temporary.write_text(body)
+    try:
+        os.link(temporary, output)  # the first snapshot wins; it never changes afterwards
+    except FileExistsError:
+        pass
+    temporary.unlink()
+    return output
