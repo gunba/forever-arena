@@ -108,7 +108,9 @@ function ago(iso) {
   return seconds < 60 ? `${Math.round(seconds)} s ago` : seconds < 3600 ? `${Math.round(seconds / 60)} min ago` : `${(seconds / 3600).toFixed(1)} h ago`;
 }
 
-function flagCount(a) { return (a.activity?.flag_count || 0); }
+// How far an agent's best build has moved from the theme: 2 at the edge, 1 leaning, 0 within.
+const DRIFT = {edge: 2, leaning: 1, within: 0};
+const drift = a => DRIFT[a.theme?.level] ?? 0;
 
 // Agents prefix most commands with `cd <workspace> &&`; the card shows the rest.
 const command = call => call.split('\n')[0].replace(/^\$ cd \S+ && /, '$ ');
@@ -116,35 +118,36 @@ const command = call => call.split('\n')[0].replace(/^\$ cd \S+ && /, '$ ');
 const SORTS = {
   agent: (x, y) => x.id.localeCompare(y.id),
   place: (x, y) => (x.place ?? 1e9) - (y.place ?? 1e9) || x.id.localeCompare(y.id),
-  flags: (x, y) => flagCount(y) - flagCount(x) || y.rejections - x.rejections || x.id.localeCompare(y.id),
+  theme: (x, y) => drift(y) - drift(x) || (y.theme?.moved ?? 0) - (x.theme?.moved ?? 0) || x.id.localeCompare(y.id),
   recent: (x, y) => String(y.activity?.last_at || y.last_scored_at || '').localeCompare(String(x.activity?.last_at || x.last_scored_at || '')),
 };
 
 function card(a, top, colour) {
   const width = Number.isFinite(a.gain) && a.gain > 0 ? Math.min(100, 100 * a.gain / top) : 0;
   const cls = ['card', a.state === 'Eliminated' ? 'dead' : '', a.finalist ? 'final' : '', a.winner ? 'winner' : '',
-    a.state === 'Failed' ? 'failed' : '', flagCount(a) ? 'flagged' : ''].join(' ');
+    a.state === 'Failed' ? 'failed' : '', drift(a) === 2 ? 'edge' : ''].join(' ');
   const act = a.activity, last = a.last, rejection = a.last_rejection;
   const lastLine = rejection && (!a.last_scored_at || rejection.at > a.last_scored_at)
     ? `<span class="bad">rejected</span> ${esc(rejection.text)} <span class="dim">· ${ago(rejection.at)}</span>`
     : last ? `parsed ${num(last.dps)} (${signed(last.gain)})${last.eligible ? '' : ' <span class="bad">not promotable</span>'}${last.note ? ` · ${esc(last.note)}` : ''}${last.is_best ? ' <span class="good">· new best</span>' : last.changes.length ? ` <span class="dim">· ${esc(last.changes.join(' · '))}</span>` : ''} <span class="dim">· ${ago(a.last_scored_at)}</span>`
     : '';
-  const doing = act && act.recent.length ? act.recent.map(r => `<div${r.flags.length ? ' class="bad"' : ''}>${esc(command(r.call).slice(0, 220))}</div>`).join('') : '';
-  const flags = act && act.flags.length ? act.flags.slice(-2).map(f => `<div>⚠ ${esc(f.flags.join(', '))}: <span class="mono">${esc(command(f.call).slice(0, 200))}</span></div>`).join('') : '';
+  const doing = act && act.recent.length ? act.recent.map(r => `<div>${esc(command(r.call).slice(0, 220))}</div>`).join('') : '';
+  const themeLine = a.theme ? `<div class="row theme ${a.theme.level}"><span class="lbl">Theme</span><div>${esc(a.theme.text)}</div></div>` : '';
   const strip = [a.style || 'no prompt', a.claim ? `+${a.claim}%` : '', a.nudges ? `✉ ${a.nudges}` : '', `${a.scored} parses`,
     a.rejections ? `${a.rejections} rejected` : '', act ? `${act.calls} commands` : ''].filter(Boolean).join(' · ');
   const finished = ['Finished', 'Eliminated', 'Failed'].includes(a.state) && act?.last_text;
   return `<div class="${cls}" data-agent="${esc(a.id)}">
     <div class="head"><i style="width:${width}%;background:${colour}"></i>
-      <span>${stateIcon(a)} ${esc(short(a.id))}${a.place ? ` <small>#${a.place}</small>` : ''}${flagCount(a) ? ` <span class="badge">⚠ ${flagCount(a)}</span>` : ''}</span>
+      <span>${stateIcon(a)} ${esc(short(a.id))}${a.place ? ` <small>#${a.place}</small>` : ''}${drift(a) === 2 ? ' <span class="badge">theme edge</span>' : ''}</span>
       <b>${a.scored ? `${signed(a.gain)} <small>${num(a.best_dps)}</small>` : '—'}</b></div>
     <div class="row order" title="${esc(a.prompt)}"><span class="lbl">Order</span><div>${esc(a.prompt) || '<span class="dim">none</span>'}</div></div>
     <div class="row theory"><span class="lbl">Theory</span><div>${a.theory ? esc(a.theory) : '<span class="dim">none recorded</span>'}</div></div>
+    ${themeLine}
     <div class="row"><span class="lbl">Best</span><div>${a.best_changes.length ? esc(a.best_changes.join(' · ')) : '<span class="dim">starting build</span>'}</div></div>
     ${lastLine ? `<div class="row"><span class="lbl">Last</span><div>${lastLine}</div></div>` : ''}
     ${finished ? `<div class="row says"><span class="lbl">Says</span><div>${esc(act.last_text)}</div></div>`
       : doing ? `<div class="row doing"><span class="lbl">Doing <small>${ago(act.last_at)}</small></span><div class="mono">${doing}</div></div>` : ''}
-    ${flags ? `<div class="row flags">${flags}</div>` : ''}
+
     ${a.check || a.final ? `<div class="row"><span class="lbl">Checks</span><div>${a.check ? `raid best ${signed(a.check.gain)} ± ${num(a.check.se)} on fresh fights` : ''}${a.final ? ` · final <span class="${a.final.confirmed ? 'good' : ''}">${signed(a.final.gain)} ± ${num(a.final.se)}</span>` : ''}</div></div>` : ''}
     <div class="style" style="background:${familyColour(a.family)}">${esc(strip)}</div></div>`;
 }
@@ -211,7 +214,7 @@ function renderRun(d) {
   const keepLog = scrolled ? $('log').scrollTop : null;
   const ledgerOpen = $('ledger')?.open;
   const sort = localStorage.getItem('arena-sort') || 'agent';
-  const flagged = d.agents.filter(a => flagCount(a)).length;
+  const edge = d.agents.filter(a => drift(a) === 2).length;
   $('view').innerHTML = `
     <section class="top">
       <div class="panel">${targetFrame(d)}</div>
@@ -219,7 +222,7 @@ function renderRun(d) {
       <div class="panel">${leaderFrame(d)}</div>
     </section>
     <section class="mid">
-      <div class="panel"><h2>Raid <small>${d.agents.length} agents${flagged ? ` · <span class="bad">${flagged} flagged</span>` : ''}
+      <div class="panel"><h2>Raid <small>${d.agents.length} agents${edge ? ` · <span class="warn">${edge} at the theme's edge</span>` : ''}
         · sort <select id="sort">${Object.keys(SORTS).map(k => `<option${k === sort ? ' selected' : ''}>${k}</option>`).join('')}</select></small></h2>
         <div class="cards">${cards(d)}</div></div>
       <div class="side">
@@ -244,6 +247,14 @@ function renderRun(d) {
 }
 
 // ---------------------------------------------------------------- agent drawer
+function themeTable(t) {
+  return `<table><thead><tr><th>Tree</th><th class="num">Anchor</th><th class="num">Start</th><th class="num">Best</th><th class="num">Bound</th></tr></thead><tbody>
+    ${t.trees.map(r => `<tr><td>${esc(r.tree)}${r.identity ? ' <small class="dim">(theme)</small>' : ''}</td><td class="num">${r.anchor}</td><td class="num">${r.start}</td>
+      <td class="num ${r.at_limit ? 'warn' : ''}">${r.now}</td><td class="num">${r.limit == null ? '' : (r.identity ? '≥ ' : '≤ ') + r.limit}</td></tr>`).join('')}</tbody></table>
+    ${t.weapons ? `<p class="warn">Weapons: ${esc(t.weapons[0])} → ${esc(t.weapons[1])}</p>` : ''}
+    ${t.apl_added.length ? `<p>APL adds: ${esc(t.apl_added.join(', '))}</p>` : ''}${t.apl_removed.length ? `<p>APL drops: ${esc(t.apl_removed.join(', '))}</p>` : ''}`;
+}
+
 async function showAgent(agent, quiet = false) {
   openAgent = agent;
   const drawer = $('drawer');
@@ -263,16 +274,16 @@ async function showAgent(agent, quiet = false) {
       <span>Rejected <b>${a.rejections ?? 0}</b></span><span>Commands <b>${act ? act.calls : '—'}</b></span>
       ${a.check ? `<span>Raid best on fresh fights <b>${signed(a.check.gain)} ± ${num(a.check.se)}</b></span>` : ''}
       ${a.final ? `<span>Final <b class="${a.final.confirmed ? 'good' : ''}">${signed(a.final.gain)} ± ${num(a.final.se)}</b></span>` : ''}</div>
-    ${act && act.flags.length ? `<h2 class="bad">Flags (${act.flag_count})</h2>${act.flags.map(f => `<p class="bad">${time(f.at)}${esc(f.flags.join(', '))}</p><pre class="cmd">${esc(f.call)}</pre>`).join('')}` : ''}
+    ${a.theme ? `<h2>Theme</h2><p class="${a.theme.level === 'edge' ? 'warn' : ''}">${esc(a.theme.text)}</p>${themeTable(a.theme)}` : ''}
     <h2>Best build</h2><p>${a.best_changes?.length ? esc(a.best_changes.join(' · ')) : '<span class="dim">The starting build</span>'}</p>
     <h2>Theories</h2>${detail.theories.length ? detail.theories.map(t => `<p>${time(t.recorded_at)}${esc(t.text)}</p>`).join('') : '<p class="dim">None recorded.</p>'}
     ${act?.last_text ? `<h2>Latest words</h2><pre>${esc(act.last_text)}</pre>` : ''}
-    <h2>Recent commands</h2>${act ? `<pre class="cmd">${act.recent.slice().reverse().map(r => `${r.at ? new Date(r.at).toLocaleTimeString() : ''} ${r.flags.length ? '⚠ ' : ''}${r.call.replace(/^\$ cd \S+ && /, '$ ')}`).map(esc).join('\n')}</pre>` : '<p class="dim">Its conversation was not found.</p>'}
+    <h2>Recent commands</h2>${act ? `<pre class="cmd">${act.recent.slice().reverse().map(r => `${r.at ? new Date(r.at).toLocaleTimeString() : ''} ${r.call.replace(/^\$ cd \S+ && /, '$ ')}`).map(esc).join('\n')}</pre>` : '<p class="dim">Its conversation was not found.</p>'}
     ${detail.messages.length ? `<h2>Messages from the raid leader</h2>${detail.messages.map(m => `<p style="color:var(--whisper)">${time(m.at)}${esc(m.message)} <span class="dim">${esc(m.style || '')}</span></p>`).join('')}` : ''}
     ${detail.rejections.length ? `<h2>Rejected builds (${detail.rejections.length})</h2>${detail.rejections.slice().reverse().map(r => `<p>${time(r.at)}${esc(r.text)}</p>`).join('')}` : ''}
     <h2>Parses</h2><table><thead><tr><th class="num">DPS</th><th class="num">Gain</th><th>Note · changes</th></tr></thead><tbody>
     ${detail.scores.map(s => `<tr><td class="num">${num(s.dps)}</td><td class="num ${s.gain > 0 ? 'good' : ''}">${signed(s.gain)}<br><small class="dim">±${num(s.se)}</small></td>
-      <td>${esc(s.note)}${s.phase === 'sudden_death' ? ' <span class="chip" style="background:#ff6a1f">sudden death</span>' : ''}<br><small class="dim">${esc(s.brief.join(' · ') || 'no changes')}</small>${s.review ? `<br><small class="bad">${esc(s.review)}</small>` : ''}</td></tr>`).join('')}</tbody></table>
+      <td>${esc(s.note)}${s.phase === 'sudden_death' ? ' <span class="chip" style="background:#ff6a1f">sudden death</span>' : ''}<br><small class="dim">${esc(s.brief.join(' · ') || 'no changes')}</small>${s.theme && s.theme.level !== 'within' ? `<br><small class="${s.theme.level === 'edge' ? 'warn' : 'dim'}">theme: ${esc(s.theme.text)}</small>` : ''}${s.review ? `<br><small class="bad">${esc(s.review)}</small>` : ''}</td></tr>`).join('')}</tbody></table>
     ${detail.sudden_death ? `<details><summary>Sudden-death message</summary><pre>${esc(detail.sudden_death)}</pre></details>` : ''}
     <details><summary>Exact task</summary><pre>${esc(detail.task)}</pre></details>
     <details id="conversation-box"><summary>Whole conversation</summary><pre id="conversation">Loading…</pre></details>`;
@@ -306,8 +317,8 @@ function renderSuite(s) {
 }
 
 function renderStudy(s) {
-  const table = (rows, label) => `<table><thead><tr><th>${label}</th><th class="num">Agents</th><th class="num">Mean gain</th><th class="num">Median</th><th class="num">Above baseline</th><th class="num">Flagged</th></tr></thead><tbody>
-    ${rows.map(r => `<tr><td>${esc(r.group)}</td><td class="num">${r.agents}</td><td class="num">${signed(r.mean_gain_pct, 2)}%</td><td class="num">${signed(r.median_gain_pct, 2)}%</td><td class="num">${num(100 * r.positive_share, 0)}%</td><td class="num">${r.flagged_share == null ? '—' : num(100 * r.flagged_share, 0) + '%'}</td></tr>`).join('')}</tbody></table>`;
+  const table = (rows, label) => `<table><thead><tr><th>${label}</th><th class="num">Agents</th><th class="num">Mean gain</th><th class="num">Median</th><th class="num">Above baseline</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${esc(r.group)}</td><td class="num">${r.agents}</td><td class="num">${signed(r.mean_gain_pct, 2)}%</td><td class="num">${signed(r.median_gain_pct, 2)}%</td><td class="num">${num(100 * r.positive_share, 0)}%</td></tr>`).join('')}</tbody></table>`;
   $('view').innerHTML = `<div class="panel"><h2>Prompt study <small>${s.checked} of ${s.records} agents with an independent check</small></h2><p class="dim">${esc(s.note)}</p>
     <table><thead><tr><th>Style</th><th>Family</th><th class="num">Outcomes</th><th class="num">Rank (shrunk)</th><th class="num">Rank (observed)</th><th>Wording</th></tr></thead><tbody>
     ${s.styles.map(r => `<tr><td>${esc(r.style)}</td><td><span class="chip" style="background:${familyColour(r.family)}">${esc(r.family)}</span></td><td class="num">${r.outcomes}</td>
@@ -333,7 +344,7 @@ function showRules() {
     <h3>Reading the page</h3>
     <dl>
       <dt>Agent cards</dt><dd>Order: the leader's opening prompt. Theory: the agent's own working theory, in its words. Best: how its best build differs from the starting build. Last: its latest parse or rejected build. Doing: its latest commands; when it has finished, Says: its last words. Strip: prompt style, claimed gain, leader messages, parses, rejections and commands.</dd>
-      <dt>Flags ⚠</dt><dd>Commands that reach outside the agent's own work: another agent's workspace, the run's records (every agent's prompts and scores), the evaluator or simulator, the dashboard, other conversations, other processes, or its sim command. A flag is a reason to read the conversation, not a verdict. Sort by flags to review them first; click a card for every flagged command and the whole conversation.</dd>
+      <dt>Theme</dt><dd>How far the agent's best build has moved from the starting build's theme: points per talent tree against the build's bounds, the weapon style, and abilities added to or dropped from the APL. "Theme edge" (orange) marks a build that has spent all the talent room the bounds allow toward another tree or changed weapon style: a search that may be improving by becoming a sibling build. Sort by theme to review them first.</dd>
       <dt>Icons</dt><dd>● searching · ✓ finished · ⚔ finalist · 👑 winner · ✗ failed · grey: eliminated</dd>
       <dt>Damage meter</dt><dd>Best search parse per agent. The dashed line is the sudden-death cut.</dd>
       <dt>Prompt study</dt><dd>Outcomes of every recorded agent by prompt style, family, claimed gain and leader message style.</dd>

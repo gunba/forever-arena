@@ -12,6 +12,7 @@ import time
 from urllib.parse import parse_qs, urlparse
 
 import activity
+import theme
 import transcripts
 from build_identity import describe
 from candidate_diff import brief, summarize
@@ -137,6 +138,27 @@ def log_line(row):
 
 
 ACTIVITY = activity.Registry()
+UPSTREAM = HERE.parent / 'upstream'
+THEMES = {}
+
+
+def theme_of(folder, row):
+    """Theme drift of a scored build against the run's starting build, cached by candidate."""
+    identity = row.get('candidate_id') if row else None
+    if not identity:
+        return None
+    key = (str(folder), identity)
+    if key not in THEMES:
+        rules = load(folder / 'rules.json', {}) or {}
+        base, candidate = load(folder / 'baseline-candidate.json', None), load(folder / 'evaluations' / identity / 'candidate.json', None)
+        if not base or not candidate:
+            return None
+        if (str(folder), 'kinds') not in THEMES:
+            THEMES[(str(folder), 'kinds')] = theme.item_kinds(load(folder / 'catalog.json', {}) or {})
+        summary = theme.compare(base, candidate, rules.get('identity'), rules.get('tree_names') or [],
+                                THEMES[(str(folder), 'kinds')], theme.spell_names(UPSTREAM))
+        THEMES[key] = {**summary, 'text': theme.describe(summary)}
+    return THEMES[key]
 
 
 class EvaluatorFlags:
@@ -224,6 +246,7 @@ def run_view(folder):
             'last_scored_at': (board.get('last_scored') or {}).get(agent),
             'rejections': len(rejected.get(agent, [])), 'last_rejection': (rejected.get(agent) or [None])[-1],
             'unpromotable': len(unpromotable), 'activity': follower.summary() if follower else None,
+            'theme': theme_of(folder, row),
             'finalist': agent in (board.get('finalists') or []), 'winner': agent == winner,
             'check': {'gain': check.get('paired_gain'), 'se': check.get('paired_standard_error')} if check else None,
             'final': {'gain': final.get('paired_gain'), 'se': final.get('paired_standard_error'),
@@ -252,6 +275,7 @@ def run_view(folder):
                     'baseline_holdout': (summary.get('baseline') or {}).get('mean_dps'), 'complete': summary.get('complete'),
                     'stop_reason': summary.get('stop_reason')} if summary else None),
         'bounds': describe(rules['identity'], rules.get('tree_names') or []) if rules.get('identity') else None,
+        'goal': manifest.get('goal') or '', 'focus': manifest.get('focus') or '',
         'has_ledger': (folder / 'LEDGER.md').is_file(), 'parent': manifest.get('parent_run') and Path(manifest['parent_run']).name}
 
 
@@ -267,12 +291,13 @@ def agent_view(folder, agent):
     scores = [{'id': row['candidate_id'], 'dps': row.get('mean_dps'), 'gain': row.get('paired_gain'),
                'se': row.get('paired_standard_error'), 'note': row.get('rationale', ''), 'phase': row.get('phase', 'raid'),
                'eligible': row.get('promotion_eligible', True), 'review': row.get('promotion_note', ''),
-               'changes': summarize(row.get('changes') or [], limit=6), 'brief': brief(row.get('changes') or [], 8)}
+               'changes': summarize(row.get('changes') or [], limit=6), 'brief': brief(row.get('changes') or [], 8),
+            'theme': theme_of(folder, row)}
               for row in (board.get('submissions') or {}).get(agent, {}).values()]
     sudden = workspace / 'sudden-death.txt'
     follower = ACTIVITY.get(folder, agent, time.monotonic())
     return {'agent': agent, 'task': task.read_text() if task.exists() else '',
-            'activity': follower.summary(recent=activity.RECENT_CALLS, flagged=activity.MAX_FLAGS, text=4000) if follower else None,
+            'activity': follower.summary(recent=activity.RECENT_CALLS, text=4000) if follower else None,
             'rejections': EVALUATOR_FLAGS.get(folder).get(agent, [])[-40:],
             'theories': [row for row in theories.get('history', []) if row.get('agent') == agent],
             'scores': scores[::-1], 'messages': [row for row in arena.get('nudges', []) if row.get('agent') == agent],
@@ -311,16 +336,13 @@ def study():
     checked = [row for row in rows if isinstance(row.get('holdout_gain_pct'), (int, float)) and not row.get('promotion_review')]
 
     def table(key_of):
-        groups, conduct = defaultdict(list), defaultdict(list)
+        groups = defaultdict(list)
         for row in checked:
             for key in key_of(row):
                 groups[key].append(row['holdout_gain_pct'])
-                if isinstance(row.get('review_flags'), int):
-                    conduct[key].append(row['review_flags'] > 0)
         return sorted(({'group': key, 'agents': len(values), 'mean_gain_pct': statistics.mean(values),
                         'median_gain_pct': statistics.median(values),
-                        'positive_share': sum(v > 0 for v in values) / len(values),
-                        'flagged_share': sum(conduct[key]) / len(conduct[key]) if conduct[key] else None}
+                        'positive_share': sum(v > 0 for v in values) / len(values)}
                        for key, values in groups.items()),
                       key=lambda row: -row['mean_gain_pct'])
 

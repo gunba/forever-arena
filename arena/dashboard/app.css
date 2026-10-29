@@ -68,14 +68,17 @@ main{padding:8px 12px 40px;margin:0 auto}
 .card .says{color:#e9e2ff}
 .card .doing .mono{font-size:10.5px;color:#bdb6a8}
 .card .doing .mono div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .flags{flex-direction:column;gap:0;color:#ff8f86;background:#2a0f0d}
-.card .flags .mono{font-size:10.5px;color:#ffc2bd}
+.card .theme.leaning{color:#ffcf8a}
+.card .theme.edge{color:#ffb070;background:#2a1708}
+.card .theme.within{color:#9fd49a}
 .card .style{font-size:10px;line-height:14px;padding:0 6px;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 .card.dead{filter:grayscale(1) brightness(.62)}
 .card.final{outline:2px solid var(--warn);box-shadow:0 0 10px #ff6a1f88}
 .card.winner{outline:2px solid var(--good);box-shadow:0 0 12px #1eff0088}
 .card.failed{filter:sepia(1) brightness(.6)}
-.card.flagged{outline:2px solid var(--bad)}
+.card.edge{outline:2px solid #ff8c1a}
+.card .badge{background:#ff8c1a;color:#000}
+.warn{color:#ffb070}
 .panel h2 select{background:#16130f;color:var(--text);border:1px solid var(--edge);font:11px var(--sans);padding:0 2px}
 .mono{font-family:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace}
 pre.cmd{font:11px/1.4 "DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;background:#0006;padding:4px 6px;max-height:340px;overflow:auto}

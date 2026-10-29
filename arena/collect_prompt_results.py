@@ -15,8 +15,8 @@ import statistics
 
 from arena import promotion_note
 from build_identity import validate_actions
-import activity
 import prompt_styles
+import theme
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = Path(os.environ.get('FOREVER_ARENA_PROMPT_HISTORY') or ROOT / 'docs/prompt-results.jsonl')
@@ -92,7 +92,9 @@ def rows_for_run(suite, path, manifest):
     baseline_candidate=load(path / 'baseline-candidate.json', {})
     baseline_review=promotion_note(baseline_candidate) if baseline_candidate else ''
     baseline = load(path / 'baseline-search.json', {}).get('mean_dps')
-    duration = load(path / 'rules.json', {}).get('duration_seconds')
+    rules = load(path / 'rules.json', {}) or {}
+    duration = rules.get('duration_seconds')
+    kinds = theme.item_kinds(load(path / 'catalog.json', {}) or {})
     status = load(path / 'status.json', {}).get('state', 'Unknown')
     assignments = {x.get('workspace') for x in load(path / 'subagents.json', []) if x.get('status') == 'fulfilled'}
     prompts = manifest.get('prompt_variations') or []
@@ -129,8 +131,11 @@ def rows_for_run(suite, path, manifest):
         search_gain = search_best.get('paired_gain') if reviewed_search else row.get('gain')
         best_search_dps = search_best.get('mean_dps') if reviewed_search else row.get('best_dps')
         steering = (manifest.get('prompt_steering') or {}).get(agent, [])
-        # Actions outside the agent's own work, from its conversation, once the round is over.
-        conduct = activity.review(path, agent) if summary else None
+        # How far the agent's raid best moved from the build's theme.
+        drift = None
+        if best_row.get('candidate_file') and Path(best_row['candidate_file']).exists() and baseline_candidate:
+            drift = theme.compare(baseline_candidate, load(Path(best_row['candidate_file']), {}), rules.get('identity'),
+                                  rules.get('tree_names') or [], kinds, {})
         records.append({
             'suite': suite.name, 'run': path.name, 'build': manifest.get('build'), 'round': manifest.get('chain_round'),
             'agent': agent, 'model': manifest.get('model'), 'reasoning': manifest.get('reasoning'),
@@ -142,8 +147,8 @@ def rows_for_run(suite, path, manifest):
             'eliminated_order': eliminated.get(agent), 'raid_rules': raid_rules,
             'finalist': agent in finalists, 'final_holdout_gain_dps': final.get('paired_gain') if raid_rules else None,
             'followup_styles': styles_sent.get(agent, []),
-            'review_flags': conduct and conduct['flags'], 'review_flag_kinds': conduct and conduct['flag_kinds'],
-            'tool_calls': conduct and conduct['tool_calls'],
+            'theme_level': drift and drift['level'], 'theme_points_moved': drift and drift['moved'],
+            'theme_weapons': drift and drift['weapons'],
             'followups': steering, 'task_guidance': (manifest.get('task_guidance') or {}).get(agent, ''),
             'observed_collaboration': (manifest.get('observed_collaboration') or {}).get(agent, []),
             'has_strategy_followup': any(has_performance_followup(s) for s in steering),
