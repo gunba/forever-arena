@@ -114,12 +114,15 @@ raid boss, the roster, the distance to the target and the reaction time from ups
 
 ## Running the arena
 
-See `arena/README.md`. In short:
+A round is one raid of agents on one build, led by a raid leader agent that writes their prompts and
+messages them. There is no time limit; when every agent has finished, the top two go to sudden death,
+read each other's conversations and search on, and the finalist whose build does better on independent
+fights wins. See `arena/README.md`. In short:
 
 ```sh
 python3 arena/search.py --list
-python3 arena/search.py --build hunter_mm --agents 6 --external-agents --leader --challenge --elimination-minutes 15
-python3 arena/suite.py                       # all 33 DPS builds, 6 agents each, 5 builds at a time
+python3 arena/search.py --build warrior_fury --agents 30 --external-agents --challenge --series
+python3 arena/suite.py                       # every DPS build, 10 agents each, 3 builds at a time
 python3 arena/dashboard.py --runs ~/.cache/forever-arena/runs --port 8767
 ```
 
