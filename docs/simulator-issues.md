@@ -14,6 +14,9 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
 - In a fixed-duration fight a target-health condition can resolve to a constant. Use the remaining-time or
   execute-phase values instead; candidates that test the target's health are not promoted.
 - Pre-pull actions cannot have conditions; the simulator skips them with a warning.
+- `autocastOtherCooldowns` as a pre-pull action crashes the simulator when the build has external cooldowns
+  such as Power Infusion (`APLActionAutocastOtherCooldowns.Execute`, a nil major cooldown). Use it in the
+  priority list only.
 - Hostile effects must not land before the pull, except Hunter's Mark. Candidates whose first fight shows
   hostile damage before time zero are not promoted.
 - Overlapping ranks of the same damage-over-time spell (Corruption, Frostfire Bolt) are not promoted: the
@@ -31,5 +34,5 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   classic items with no known source and the other faction's honor-rank gear are listed from ForeverGear's
   data (`tools/forevergear-policy.py`). New Forever items without a recorded source are still allowed and can
   be unobtainable; report one when you find it.
-- Raid buffs are limited by the profile's roster (see `arena/raid.py`); the simulator itself would accept any
-  combination.
+- The arena does not limit raid buffs, party buffs, individual buffs or debuffs beyond legendary-only effects;
+  the simulator decides what stacks. Counted buffs such as Power Infusion take any number.

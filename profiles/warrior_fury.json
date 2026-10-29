@@ -10,23 +10,22 @@
      "players": [
       {
        "name": "Pre-BiS",
-       "race": "RaceOrc",
+       "race": "RaceHighOrderSkyborne",
        "class": "ClassWarrior",
        "equipment": {
         "items": [
          {
           "id": 12640,
-          "enchant": 8691
+          "enchant": 2543
          },
          {
-          "id": 18404
+          "id": 19491
          },
          {
-          "id": 272105,
-          "enchant": 2606
+          "id": 271955
          },
          {
-          "id": 21187,
+          "id": 20073,
           "enchant": 7667
          },
          {
@@ -34,15 +33,15 @@
           "enchant": 1891
          },
          {
-          "id": 21184,
+          "id": 19587,
           "enchant": 1885
          },
          {
-          "id": 272095,
+          "id": 271940,
           "enchant": 2563
          },
          {
-          "id": 19823
+          "id": 19044
          },
          {
           "id": 22385,
@@ -56,46 +55,51 @@
           "id": 19325
          },
          {
-          "id": 21182
+          "id": 275981
          },
          {
-          "id": 21180
+          "id": 19120
          },
          {
           "id": 19289
          },
          {
-          "id": 272592,
+          "id": 22384,
           "enchant": 1900
          },
          {
-          "id": 272684,
+          "id": 279261,
           "enchant": 1900
          },
          {
-          "id": 272599
+          "id": 22347
          }
         ]
        },
        "consumables": {
         "elixirIds": [
-         12820,
+         6373,
          13452,
+         13454,
          247755,
          250350
         ],
-        "explosiveId": 260817,
+        "explosiveId": 11566,
         "extraIds": [
          4546,
          5206,
          8410,
          10646,
-         22237
+         12217,
+         12460,
+         22237,
+         22238,
+         23326
         ],
-        "flaskId": 274273,
+        "flaskId": 274276,
         "foodId": 20452,
         "mhImbueId": 18262,
-        "ohImbueId": 18262,
+        "ohImbueId": 3824,
         "resourcePotId": 13442
        },
        "dpsWarrior": {
@@ -110,7 +114,7 @@
          }
         }
        },
-       "talentsString": "30305213002-15053105102210501",
+       "talentsString": "30305213002-15053105102110501-1",
        "profession1": "Engineering",
        "profession2": "Blacksmithing",
        "rotation": {
@@ -156,6 +160,20 @@
             "val": "-0.9s"
            }
           }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 12328
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1s"
+           }
+          }
          }
         ],
         "priorityList": [
@@ -183,9 +201,7 @@
          },
          {
           "action": {
-           "groupReference": {
-            "groupName": "Engineering"
-           }
+           "autocastOtherCooldowns": {}
           }
          },
          {
@@ -290,28 +306,71 @@
          },
          {
           "action": {
-           "condition": {
-            "cmp": {
-             "op": "OpLe",
-             "lhs": {
-              "remainingTime": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "50s"
-              }
-             }
-            }
-           },
            "castSpell": {
             "spellId": {
              "spellId": 12328
+            }
+           },
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "remainingTime": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "250s"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "remainingTime": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "65s"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "292s"
+                 }
+                }
+               }
+              }
+             ]
             }
            }
           }
          },
          {
           "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1719
+            }
+           },
            "condition": {
             "cmp": {
              "op": "OpLe",
@@ -320,14 +379,9 @@
              },
              "rhs": {
               "const": {
-               "val": "40s"
+               "val": "65s"
               }
              }
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 1719
             }
            }
           }
@@ -392,15 +446,6 @@
          },
          {
           "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 23894
-            }
-           }
-          }
-         },
-         {
-          "action": {
            "condition": {
             "isExecutePhase": {
              "threshold": "E20"
@@ -417,9 +462,25 @@
           "action": {
            "castSpell": {
             "spellId": {
+             "spellId": 23894
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
              "spellId": 1680,
              "tag": 1
             }
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Engineering"
            }
           }
          },
@@ -458,7 +519,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "45"
+                  "val": "40"
                  }
                 }
                }
@@ -492,7 +553,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "60"
+                  "val": "35"
                  }
                 }
                }
@@ -701,7 +762,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "30"
+                  "val": "40"
                  }
                 }
                }
@@ -811,14 +872,14 @@
          {
           "hide": true,
           "action": {
-           "condition": {
-            "const": {
-             "val": "false"
-            }
-           },
            "castSpell": {
             "spellId": {
              "spellId": 1719
+            }
+           },
+           "condition": {
+            "const": {
+             "val": "false"
             }
            }
           }
@@ -943,6 +1004,15 @@
             "action": {
              "castSpell": {
               "spellId": {
+               "itemId": 11566
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
                "itemId": 18588
               }
              }
@@ -954,45 +1024,7 @@
           "name": "CD: Racials",
           "actions": [
            {
-            "action": {
-             "castSpell": {
-              "spellId": {
-               "spellId": 20572
-              }
-             },
-             "condition": {
-              "or": {
-               "vals": [
-                {
-                 "cmp": {
-                  "op": "OpGe",
-                  "lhs": {
-                   "remainingTime": {}
-                  },
-                  "rhs": {
-                   "const": {
-                    "val": "100s"
-                   }
-                  }
-                 }
-                },
-                {
-                 "cmp": {
-                  "op": "OpLe",
-                  "lhs": {
-                   "remainingTime": {}
-                  },
-                  "rhs": {
-                   "const": {
-                    "val": "50s"
-                   }
-                  }
-                 }
-                }
-               ]
-              }
-             }
-            }
+            "action": {}
            }
           ]
          },
@@ -1231,7 +1263,7 @@
                },
                "rhs": {
                 "const": {
-                 "val": "60"
+                 "val": "50"
                 }
                }
               }
@@ -1289,6 +1321,24 @@
                 }
                }
               }
+             },
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "spellTimeToReady": {
+                 "spellId": {
+                  "spellId": 1680,
+                  "tag": 1
+                 }
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "1500ms"
+                }
+               }
+              }
              }
             ]
            }
@@ -1319,7 +1369,8 @@
        "distanceFromTarget": 25,
        "buffs": {
         "greaterBlessingOfKings": true,
-        "greaterBlessingOfMight": true
+        "greaterBlessingOfMight": true,
+        "powerInfusions": 9
        }
       }
      ],
@@ -1332,7 +1383,9 @@
     "battleShout": "TristateEffectImproved",
     "furiousHowl": true,
     "giftOfTheWild": true,
+    "graceOfAirTotem": true,
     "leaderOfThePack": true,
+    "moonkinAura": true,
     "prayerOfFortitude": true,
     "strengthOfEarthTotem": true,
     "trueshotAura": true,
@@ -1414,10 +1467,10 @@
  "raid": {
   "size": 20,
   "party": [
-   "Warrior",
-   "Hunter",
    "Druid",
-   "Shaman"
+   "Hunter",
+   "Shaman",
+   "Warrior"
   ]
  },
  "identity": {
@@ -1483,6 +1536,33 @@
     "agent": "agent-02",
     "familywise_lower_bound": 358.09424127200555,
     "familywise_upper_bound": 361.85985740489457,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.025,
+    "scope": "Approximate familywise 97.5% one-sided lower bound over 5 finalists"
+   }
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/warrior_fury-20261029-r02",
+   "promoted_at": "2026-10-29T07:04:04+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1131.6408085126754,
+    "standard_error": 0.6061388819199469,
+    "fights": 5000,
+    "seed_start": 1394123681,
+    "warnings": [
+     "Pre-BiS (#1) does not know spell {SpellID: 12723}",
+     "Pre-BiS (#1) picks no potion for {OtherID: 26}"
+    ],
+    "prepull_damage_note": "",
+    "seconds": 0.6835415149689652,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/warrior_fury-20261029-r02/evaluations/31b3f4f28ac8604844c699845d03464d075295bdda20a3e2a095bac2a81bffba/holdout-result.json",
+    "candidate_id": "31b3f4f28ac8604844c699845d03464d075295bdda20a3e2a095bac2a81bffba",
+    "paired_gain": 151.7486263734785,
+    "paired_standard_error": 0.5340750886068978,
+    "agent": "agent-13",
+    "familywise_lower_bound": 150.37294010994935,
+    "familywise_upper_bound": 153.12431263700762,
     "confirmed_improvement": true,
     "confirmation_alpha": 0.025,
     "scope": "Approximate familywise 97.5% one-sided lower bound over 5 finalists"
