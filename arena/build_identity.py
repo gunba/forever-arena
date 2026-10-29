@@ -17,13 +17,14 @@ def tree_points(talents):
 
 def anchored(identity, anchor_talents, slack):
     """Recompute the floors and caps of an identity for another anchor or slack, keeping which trees have a floor,
-    which have a cap and which are free."""
+    which have a cap and which are free. A bound marked fixed keeps its points whatever the anchor."""
     points = tree_points(anchor_talents)
-    floors = [floor['tree'] for floor in identity.get('tree_floors', [])]
-    caps = [cap['tree'] for cap in identity.get('tree_caps', [])]
+    def bound(row, points_for):
+        if row.get('fixed'):return {**row, 'anchor': points[row['tree']]}
+        return {'tree': row['tree'], 'points': points_for(row['tree']), 'anchor': points[row['tree']]}
     return {**identity, 'anchor_talents': anchor_talents, 'tree_slack': slack,
-            'tree_floors': [{'tree': i, 'points': max(0, points[i] - slack), 'anchor': points[i]} for i in floors],
-            'tree_caps': [{'tree': i, 'points': points[i] + slack, 'anchor': points[i]} for i in caps]}
+            'tree_floors': [bound(row, lambda i: max(0, points[i] - slack)) for row in identity.get('tree_floors', [])],
+            'tree_caps': [bound(row, lambda i: points[i] + slack) for row in identity.get('tree_caps', [])]}
 
 
 def validate_talents(identity, talents, tree_names=TREE_NAMES_FALLBACK):

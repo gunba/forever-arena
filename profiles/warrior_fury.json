@@ -1479,17 +1479,12 @@
   "tree_floors": [
    {
     "tree": 1,
-    "points": 29,
-    "anchor": 32
+    "points": 21,
+    "anchor": 32,
+    "fixed": true
    }
   ],
-  "tree_caps": [
-   {
-    "tree": 2,
-    "points": 3,
-    "anchor": 0
-   }
-  ],
+  "tree_caps": [],
   "forbidden_actions": [],
   "weapon_style": "dual wield"
  },

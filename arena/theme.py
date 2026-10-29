@@ -48,7 +48,10 @@ def compare(base, candidate, identity, tree_names, kinds, names):
                       'identity': index in floors, 'at_limit': bool(at_limit)})
         if index in caps and after[index] > anchor[index]:
             toward.append(name)
-    moved = max(sum(max(0, anchor[i] - after[i]) for i in floors), sum(max(0, after[i] - anchor[i]) for i in caps))
+    # Fixed bounds are absolute rules rather than slack around the anchor, so moves within them do not count.
+    fixed = {row['tree'] for row in identity.get('tree_floors', []) + identity.get('tree_caps', []) if row.get('fixed')}
+    moved = max(sum(max(0, anchor[i] - after[i]) for i in floors if i not in fixed),
+                sum(max(0, after[i] - anchor[i]) for i in caps if i not in fixed))
     style_before, style_after = weapon_style(base.get('equipment', []), kinds), weapon_style(candidate.get('equipment', []), kinds)
     used_before, used_after = set(_spell_ids(base.get('rotation', {}))), set(_spell_ids(candidate.get('rotation', {})))
     label = lambda ids: sorted({names.get(spell, f'spell {spell}') for spell in ids})
