@@ -61,21 +61,15 @@ async function refresh() {
 // ---------------------------------------------------------------- run view
 function banner(d) {
   const searching = d.agents.filter(a => a.state === 'Working' || a.state === 'Starting').length;
-  const total = d.agents.length;
-  const rules = 'No time limit. When every agent has finished, the top two by best score go to sudden death and read each other\'s conversations; the rest are eliminated.';
   if (d.phase === 'done' && d.result) {
     const w = d.result.winner;
-    return w ? `<div class="title win">Victory · ${esc(short(w.agent))}</div><div class="sub">${signed(w.paired_gain, 2)} ± ${num(w.paired_standard_error, 2)} DPS confirmed on ${num(d.confirm_fights, 0)} independent fights</div>`
-      : `<div class="title">No confirmed gain</div><div class="sub">The starting build stands (${esc(d.result.stop_reason || 'no finalist beat it on independent fights')})</div>`;
+    return w ? `<div class="title win">Victory · ${esc(short(w.agent))}</div><div class="sub">${signed(w.paired_gain, 2)} ± ${num(w.paired_standard_error, 2)} DPS on ${num(d.confirm_fights, 0)} independent fights</div>`
+      : `<div class="title">No confirmed gain</div><div class="sub">The starting build stands</div>`;
   }
-  if (d.phase === 'confirming') return `<div class="title">Independent checks</div><div class="sub">Every raid best and the finalists' builds on ${num(d.confirm_fights, 0)} fresh fights</div>`;
-  if (d.phase === 'sudden_death') {
-    const [a, b] = d.finalists;
-    return `<div class="title sd">Sudden death</div><div class="sub">${esc(short(a))} vs ${esc(short(b))} · each can read the other's conversation</div>
-      <div class="rules">${d.eliminations.length} eliminated. The finalist whose best build does better on independent fights wins.</div>`;
-  }
-  if (d.leader && !d.tasks_ready) return `<div class="title">The raid assembles</div><div class="sub">The raid leader is writing ${total} orders</div><div class="rules">${rules}</div>`;
-  return `<div class="title">Raid · ${searching} of ${total} searching</div><div class="sub">${total - searching} finished</div><div class="rules">${rules}</div>`;
+  if (d.phase === 'confirming') return `<div class="title">Independent checks</div><div class="sub">${num(d.confirm_fights, 0)} fresh fights per build</div>`;
+  if (d.phase === 'sudden_death') return `<div class="title sd">Sudden death</div><div class="sub">${d.finalists.map(a => esc(short(a))).join(' · ')}</div>`;
+  if (d.leader && !d.tasks_ready) return `<div class="title">The raid assembles</div><div class="sub">The raid leader is writing ${d.agents.length} orders</div>`;
+  return `<div class="title">Raid</div><div class="sub">${searching} of ${d.agents.length} searching · top ${d.finalist_count} go to sudden death</div>`;
 }
 
 function targetFrame(d) {
@@ -108,20 +102,58 @@ function stateIcon(a) {
     Finished: '<span class="icon good" title="Finished">✓</span>', Eliminated: '', Failed: '<span class="icon bad" title="Failed">✗</span>'}[a.state] || '';
 }
 
-function raidFrames(d) {
+function ago(iso) {
+  if (!iso) return '';
+  const seconds = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
+  return seconds < 60 ? `${Math.round(seconds)} s ago` : seconds < 3600 ? `${Math.round(seconds / 60)} min ago` : `${(seconds / 3600).toFixed(1)} h ago`;
+}
+
+function flagCount(a) { return (a.activity?.flag_count || 0); }
+
+// Agents prefix most commands with `cd <workspace> &&`; the card shows the rest.
+const command = call => call.split('\n')[0].replace(/^\$ cd \S+ && /, '$ ');
+
+const SORTS = {
+  agent: (x, y) => x.id.localeCompare(y.id),
+  place: (x, y) => (x.place ?? 1e9) - (y.place ?? 1e9) || x.id.localeCompare(y.id),
+  flags: (x, y) => flagCount(y) - flagCount(x) || y.rejections - x.rejections || x.id.localeCompare(y.id),
+  recent: (x, y) => String(y.activity?.last_at || y.last_scored_at || '').localeCompare(String(x.activity?.last_at || x.last_scored_at || '')),
+};
+
+function card(a, top, colour) {
+  const width = Number.isFinite(a.gain) && a.gain > 0 ? Math.min(100, 100 * a.gain / top) : 0;
+  const cls = ['card', a.state === 'Eliminated' ? 'dead' : '', a.finalist ? 'final' : '', a.winner ? 'winner' : '',
+    a.state === 'Failed' ? 'failed' : '', flagCount(a) ? 'flagged' : ''].join(' ');
+  const act = a.activity, last = a.last, rejection = a.last_rejection;
+  const lastLine = rejection && (!a.last_scored_at || rejection.at > a.last_scored_at)
+    ? `<span class="bad">rejected</span> ${esc(rejection.text)} <span class="dim">· ${ago(rejection.at)}</span>`
+    : last ? `parsed ${num(last.dps)} (${signed(last.gain)})${last.eligible ? '' : ' <span class="bad">not promotable</span>'}${last.note ? ` · ${esc(last.note)}` : ''}${last.is_best ? ' <span class="good">· new best</span>' : last.changes.length ? ` <span class="dim">· ${esc(last.changes.join(' · '))}</span>` : ''} <span class="dim">· ${ago(a.last_scored_at)}</span>`
+    : '';
+  const doing = act && act.recent.length ? act.recent.map(r => `<div${r.flags.length ? ' class="bad"' : ''}>${esc(command(r.call).slice(0, 220))}</div>`).join('') : '';
+  const flags = act && act.flags.length ? act.flags.slice(-2).map(f => `<div>⚠ ${esc(f.flags.join(', '))}: <span class="mono">${esc(command(f.call).slice(0, 200))}</span></div>`).join('') : '';
+  const strip = [a.style || 'no prompt', a.claim ? `+${a.claim}%` : '', a.nudges ? `✉ ${a.nudges}` : '', `${a.scored} parses`,
+    a.rejections ? `${a.rejections} rejected` : '', act ? `${act.calls} commands` : ''].filter(Boolean).join(' · ');
+  const finished = ['Finished', 'Eliminated', 'Failed'].includes(a.state) && act?.last_text;
+  return `<div class="${cls}" data-agent="${esc(a.id)}">
+    <div class="head"><i style="width:${width}%;background:${colour}"></i>
+      <span>${stateIcon(a)} ${esc(short(a.id))}${a.place ? ` <small>#${a.place}</small>` : ''}${flagCount(a) ? ` <span class="badge">⚠ ${flagCount(a)}</span>` : ''}</span>
+      <b>${a.scored ? `${signed(a.gain)} <small>${num(a.best_dps)}</small>` : '—'}</b></div>
+    <div class="row order" title="${esc(a.prompt)}"><span class="lbl">Order</span><div>${esc(a.prompt) || '<span class="dim">none</span>'}</div></div>
+    <div class="row theory"><span class="lbl">Theory</span><div>${a.theory ? esc(a.theory) : '<span class="dim">none recorded</span>'}</div></div>
+    <div class="row"><span class="lbl">Best</span><div>${a.best_changes.length ? esc(a.best_changes.join(' · ')) : '<span class="dim">starting build</span>'}</div></div>
+    ${lastLine ? `<div class="row"><span class="lbl">Last</span><div>${lastLine}</div></div>` : ''}
+    ${finished ? `<div class="row says"><span class="lbl">Says</span><div>${esc(act.last_text)}</div></div>`
+      : doing ? `<div class="row doing"><span class="lbl">Doing <small>${ago(act.last_at)}</small></span><div class="mono">${doing}</div></div>` : ''}
+    ${flags ? `<div class="row flags">${flags}</div>` : ''}
+    ${a.check || a.final ? `<div class="row"><span class="lbl">Checks</span><div>${a.check ? `raid best ${signed(a.check.gain)} ± ${num(a.check.se)} on fresh fights` : ''}${a.final ? ` · final <span class="${a.final.confirmed ? 'good' : ''}">${signed(a.final.gain)} ± ${num(a.final.se)}</span>` : ''}</div></div>` : ''}
+    <div class="style" style="background:${familyColour(a.family)}">${esc(strip)}</div></div>`;
+}
+
+function cards(d) {
   const top = Math.max(1e-9, ...d.agents.map(a => a.gain).filter(Number.isFinite));
   const colour = CLASS[d.class] || '#aaa';
-  return d.agents.map(a => {
-    const width = Number.isFinite(a.gain) && a.gain > 0 ? Math.min(100, 100 * a.gain / top) : 0;
-    const cls = ['uf', a.state === 'Eliminated' ? 'dead' : '', a.finalist ? 'final' : '', a.winner ? 'winner' : '', a.state === 'Failed' ? 'failed' : ''].join(' ');
-    const style = a.style ? `${a.style}${a.claim ? ' · +' + a.claim + '%' : ''}` : 'no prompt';
-    return `<div class="${cls}" data-agent="${esc(a.id)}" title="${esc(a.prompt)}">
-      <div class="fill" style="width:${width}%;background:${colour}"></div>
-      <div class="row1"><span>${stateIcon(a)} ${esc(short(a.id))}${a.place ? ` <span class="dim">#${a.place}</span>` : ''}</span>
-        <span class="${a.gain > 0 ? '' : 'dim'}">${a.scored ? signed(a.gain) : '—'}</span></div>
-      <div class="row2">${a.theory ? esc(a.theory) : `<span class="dim">${a.scored} scored${a.nudges ? ` · ✉${a.nudges}` : ''}</span>`}</div>
-      <div class="style" style="background:${familyColour(a.family)}">${esc(style)}</div></div>`;
-  }).join('');
+  const order = localStorage.getItem('arena-sort') || 'agent';
+  return [...d.agents].sort(SORTS[order] || SORTS.agent).map(a => card(a, top, colour)).join('');
 }
 
 function meter(d) {
@@ -135,69 +167,11 @@ function meter(d) {
   let html = '';
   ranked.forEach((a, i) => {
     html += line(a, i);
-    if (i === 1 && ranked.length > 2 && (d.phase === 'raid' || d.phase === 'preparing'))
+    if (i === d.finalist_count - 1 && ranked.length > d.finalist_count && (d.phase === 'raid' || d.phase === 'preparing'))
       html += '<div class="cut"><span>▲ sudden death · eliminated ▼</span></div>';
   });
   if (rest.length) html += `<div class="dim" style="margin-top:4px">No score yet: ${rest.map(a => esc(short(a.id))).join(', ')}</div>`;
   return html || '<p class="dim">No scores yet.</p>';
-}
-
-function raceChart(d) {
-  const W = 900, H = 220, L = 38, R = 46, T = 10, B = 20;
-  const lines = new Map(d.agents.map(a => [a.id, [[0, 0]]]));
-  let end = 1, low = 0, high = 1, sudden = null;
-  for (const [t, agent, gain, improved, sd] of d.history) {
-    end = Math.max(end, t);
-    if (sd && sudden === null) sudden = t;
-    if (!improved || !lines.has(agent)) continue;
-    const points = lines.get(agent);
-    points.push([t, points.at(-1)[1]], [t, gain]);
-    low = Math.min(low, gain); high = Math.max(high, gain);
-  }
-  const x = t => L + (W - L - R) * t / end, y = g => T + (H - T - B) * (1 - (g - low) / (high - low || 1));
-  const byId = new Map(d.agents.map(a => [a.id, a]));
-  const order = [...lines.keys()].sort((p, q) => (byId.get(p).gain ?? -1e9) - (byId.get(q).gain ?? -1e9));
-  const labelled = new Set(order.slice(-5));
-  let svg = `<line class="axis" x1="${L}" y1="${y(0)}" x2="${W - R}" y2="${y(0)}"/>
-    <text x="4" y="${y(high) + 4}">${signed(high)}</text><text x="4" y="${y(0) + 4}">±0</text>
-    <text x="${W - R}" y="${H - 4}" text-anchor="end">${end < 120 ? Math.round(end) + ' s' : Math.round(end / 60) + ' min'}</text>`;
-  if (sudden !== null) {
-    const near = x(sudden) > W - R - 90;
-    svg += `<line x1="${x(sudden)}" y1="${T}" x2="${x(sudden)}" y2="${H - B}" stroke="#ff6a1f" stroke-dasharray="4 3"/>
-      <text x="${x(sudden) + (near ? -4 : 4)}" y="${T + 10}" fill="#ff6a1f" text-anchor="${near ? 'end' : 'start'}">sudden death</text>`;
-  }
-  for (const id of order) {
-    const a = byId.get(id), points = [...lines.get(id), [end, lines.get(id).at(-1)[1]]];
-    const strong = a.finalist || a.winner, dead = a.state === 'Eliminated';
-    svg += `<polyline fill="none" stroke="${familyColour(a.family)}" stroke-width="${strong ? 2.6 : 1.3}" opacity="${dead ? 0.35 : 0.95}"
-      points="${points.map(([t, g]) => `${x(t).toFixed(1)},${y(g).toFixed(1)}`).join(' ')}"><title>${esc(id)} · ${esc(a.style || '')}</title></polyline>`;
-    if (labelled.has(id) && a.gain > 0) svg += `<text x="${W - R + 3}" y="${y(points.at(-1)[1]) + 3}" fill="${familyColour(a.family)}">${esc(short(id))}</text>`;
-  }
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${svg}</svg>`;
-}
-
-function families(d) {
-  const groups = new Map();
-  for (const a of d.agents) {
-    if (!a.scored || !Number.isFinite(a.gain)) continue;
-    const key = a.family || 'none';
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(a);
-  }
-  if (!groups.size) return '<p class="dim">No scores yet.</p>';
-  const all = [...groups.values()].flat().map(a => a.gain);
-  const low = Math.min(0, ...all), high = Math.max(1e-9, ...all);
-  const rows = [...groups.entries()].map(([family, list]) => [family, list, list.reduce((s, a) => s + a.gain, 0) / list.length])
-    .sort((p, q) => q[2] - p[2]);
-  const x = g => (100 * (g - low) / (high - low)).toFixed(2);
-  return `<div class="strip">${rows.map(([family, list, mean]) => {
-    const colour = familyColour(family);
-    const dots = list.map(a => `<i class="dot${a.finalist ? ' fin' : ''}${a.state === 'Eliminated' ? ' out' : ''}" data-agent="${esc(a.id)}"
-      style="left:${x(a.gain)}%;background:${colour}" title="${esc(a.id)} · ${esc(a.style || '')} · ${signed(a.gain)}"></i>`).join('');
-    return `<div class="srow"><span class="slabel" style="color:${colour}">${esc(family)} <span class="dim">(${list.length})</span></span>
-      <span class="track"><b class="zero" style="left:${x(0)}%"></b><b class="mean" style="left:${x(mean)}%;background:${colour}"></b>${dots}</span>
-      <span class="savg">${signed(mean)} avg</span></div>`;
-  }).join('')}<div class="srow"><span class="slabel"></span><span class="track axis"><small style="left:${x(0)}%">±0</small><small style="left:100%">${signed(high)}</small></span><span class="savg"></span></div></div>`;
 }
 
 function logLines(d) {
@@ -207,12 +181,12 @@ function logLines(d) {
     const who = esc(short(r.agent));
     let line = '';
     switch (r.kind) {
-      case 'baseline_complete': line = `<p class="sys">${time(r)}The dummy is ready: ${num(r.dps)} DPS to beat.</p>`; break;
+      case 'baseline_complete': line = `<p class="sys">${time(r)}Baseline parse: ${num(r.dps)} DPS.</p>`; break;
       case 'candidate_result': {
         const record = r.eligible && r.gain > (best[r.agent] ?? 0);
         if (record) best[r.agent] = r.gain;
-        line = record ? `<p class="best">${time(r)}${who} hits the dummy for ${num(r.dps)} (${signed(r.gain)}) — new best${r.note ? ` <span class="dim">· ${esc(r.note)}</span>` : ''}</p>`
-          : `<p class="miss">${time(r)}${who} ${num(r.dps)} (${signed(r.gain)})${r.eligible ? '' : ' · not promotable'}${r.note ? ` <span class="dim">· ${esc(r.note)}</span>` : ''}</p>`;
+        line = record ? `<p class="best">${time(r)}${who} parsed ${num(r.dps)} DPS (${signed(r.gain)}) · new best${r.note ? ` <span class="dim">· ${esc(r.note)}</span>` : ''}</p>`
+          : `<p class="miss">${time(r)}${who} parsed ${num(r.dps)} DPS (${signed(r.gain)})${r.eligible ? '' : ' · not promotable'}${r.note ? ` <span class="dim">· ${esc(r.note)}</span>` : ''}</p>`;
         break;
       }
       case 'candidate_failed': if (r.agent && r.agent !== 'coordinator') line = `<p class="rej">${time(r)}${who}'s build was rejected: ${esc(r.text)}</p>`; break;
@@ -222,7 +196,7 @@ function logLines(d) {
       case 'leader_nudge': line = r.agent === 'raid' ? `<p class="rw">${time(r)}[Raid Warning] ${esc(r.text)}</p>`
         : `<p class="wh">${time(r)}[Raid Leader] whispers to ${who}: ${esc(r.text)}${r.style ? ` <span class="dim">(${esc(r.style)})</span>` : ''}</p>`; break;
       case 'leader_report': line = `<p class="rw">${time(r)}[Raid Leader]: ${esc(r.text)}</p>`; break;
-      case 'sudden_death': line = `<p class="rw">${time(r)}SUDDEN DEATH: ${esc((r.finalists || []).map(short).join(' vs '))}. Eliminated: ${esc((r.eliminated || []).map(short).join(', ') || 'none')}.</p>`; break;
+      case 'sudden_death': line = `<p class="rw">${time(r)}SUDDEN DEATH: ${esc((r.finalists || []).map(short).join(', '))}. ${(r.eliminated || []).length} eliminated.</p>`; break;
       case 'confirmation_result': line = `<p class="sys">${time(r)}Independent check · ${who}: ${signed(r.gain, 2)} ± ${num(r.se, 2)} — ${r.confirmed ? 'CONFIRMED' : 'not confirmed'}</p>`; break;
       case 'agent_report': line = `<p class="sys">${time(r)}${who} reports a simulator issue: ${esc(r.text)}</p>`; break;
     }
@@ -231,25 +205,13 @@ function logLines(d) {
   return out.join('');
 }
 
-function orders(d) {
-  const rows = d.agents.map(a => `<tr class="click" data-agent="${esc(a.id)}">
-    <td>${stateIcon(a)} ${esc(short(a.id))}</td>
-    <td><span class="chip" style="background:${familyColour(a.family)}">${esc(a.style || '—')}</span></td>
-    <td class="num">${a.claim ? '+' + esc(a.claim) + '%' : '—'}</td>
-    <td class="prompt">${esc(a.prompt) || '<span class="dim">—</span>'}</td>
-    <td class="num">${a.nudges || ''}</td>
-    <td class="num">${a.scored ? signed(a.gain) : '—'}</td>
-    <td class="num">${a.check ? `${signed(a.check.gain)} <small class="dim">±${num(a.check.se)}</small>` : '—'}</td>
-    <td class="num">${a.final ? `<span class="${a.final.confirmed ? 'good' : ''}">${signed(a.final.gain)}</span>` : ''}</td></tr>`).join('');
-  return `<table><thead><tr><th>Agent</th><th>Style</th><th class="num">Claim</th><th>Opening order</th><th class="num">✉</th>
-    <th class="num">Best (search)</th><th class="num">Raid best, independent</th><th class="num">Final</th></tr></thead><tbody>${rows}</tbody></table>`;
-}
-
 function renderRun(d) {
   lastRun = d;
   const scrolled = $('log') && $('log').scrollTop + $('log').clientHeight < $('log').scrollHeight - 20;
   const keepLog = scrolled ? $('log').scrollTop : null;
   const ledgerOpen = $('ledger')?.open;
+  const sort = localStorage.getItem('arena-sort') || 'agent';
+  const flagged = d.agents.filter(a => flagCount(a)).length;
   $('view').innerHTML = `
     <section class="top">
       <div class="panel">${targetFrame(d)}</div>
@@ -257,14 +219,11 @@ function renderRun(d) {
       <div class="panel">${leaderFrame(d)}</div>
     </section>
     <section class="mid">
-      <div>
-        <div class="panel"><h2>Raid <small>${d.agents.length} agents · bar: best gain · strip: the leader's prompt style</small></h2><div class="raid">${raidFrames(d)}</div></div>
-        <div class="panel chart"><h2>Race <small>best gain over time, coloured by prompt family</small></h2>${raceChart(d)}</div>
-        <div class="panel"><h2>Which prompts are winning <small>each dot is an agent's best gain; the tick is the family's average</small></h2>${families(d)}</div>
-        <div class="panel"><h2>The raid leader's orders <small>opening prompt, messages, and what each agent found</small></h2>${orders(d)}</div>
-      </div>
-      <div>
-        <div class="panel meter"><h2>Damage meter <small>best search score</small></h2>${meter(d)}</div>
+      <div class="panel"><h2>Raid <small>${d.agents.length} agents${flagged ? ` · <span class="bad">${flagged} flagged</span>` : ''}
+        · sort <select id="sort">${Object.keys(SORTS).map(k => `<option${k === sort ? ' selected' : ''}>${k}</option>`).join('')}</select></small></h2>
+        <div class="cards">${cards(d)}</div></div>
+      <div class="side">
+        <div class="panel meter"><h2>Damage meter</h2>${meter(d)}</div>
         <div class="panel"><h2>Combat log</h2><div class="log" id="log">${logLines(d)}</div></div>
       </div>
     </section>
@@ -275,6 +234,7 @@ function renderRun(d) {
     ${d.has_ledger ? `<div class="panel"><details id="ledger"${ledgerOpen ? ' open' : ''}><summary>Build ledger</summary><pre id="ledger-text">Loading…</pre></details></div>` : ''}`;
   const log = $('log');
   log.scrollTop = keepLog ?? log.scrollHeight;
+  $('sort').onchange = event => { localStorage.setItem('arena-sort', event.target.value); renderRun(lastRun); };
   const ledger = $('ledger');
   if (ledger) {
     const load = () => get(`/api/ledger?id=${encodeURIComponent(d.id)}`).then(text => { $('ledger-text').textContent = text; });
@@ -291,23 +251,40 @@ async function showAgent(agent, quiet = false) {
   let detail;
   try { detail = await get(`/api/agent?id=${encodeURIComponent(current)}&agent=${encodeURIComponent(agent)}`); }
   catch { return; }
+  if (quiet && $('conversation')?.dataset.loaded) return;  // keep an open conversation steady
   const scroll = quiet ? drawer.scrollTop : 0;
+  const act = detail.activity;
+  const time = iso => iso ? `<span class="dim">${new Date(iso).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit', second: '2-digit'})}</span> ` : '';
   drawer.hidden = false;
   drawer.innerHTML = `<button class="close" id="close">✕</button><h3>${stateIcon(a)} ${esc(agent)} <small class="dim">${esc(a.state || '')}${a.place ? ` · #${a.place}` : ''}</small></h3>
     <p><span class="chip" style="background:${familyColour(a.family)}">${esc(a.style || 'no prompt')}</span> ${a.claim ? `claim +${esc(a.claim)}%` : ''}</p>
     <p>${esc(a.prompt)}</p>
-    <div class="stats"><span>Best <b>${num(a.best_dps)} (${signed(a.gain)})</b></span><span>Scored <b>${a.scored ?? 0}</b></span>
-      ${a.check ? `<span>Raid best, independent <b>${signed(a.check.gain)} ± ${num(a.check.se)}</b></span>` : ''}
+    <div class="stats"><span>Best <b>${num(a.best_dps)} (${signed(a.gain)})</b></span><span>Parses <b>${a.scored ?? 0}</b></span>
+      <span>Rejected <b>${a.rejections ?? 0}</b></span><span>Commands <b>${act ? act.calls : '—'}</b></span>
+      ${a.check ? `<span>Raid best on fresh fights <b>${signed(a.check.gain)} ± ${num(a.check.se)}</b></span>` : ''}
       ${a.final ? `<span>Final <b class="${a.final.confirmed ? 'good' : ''}">${signed(a.final.gain)} ± ${num(a.final.se)}</b></span>` : ''}</div>
-    ${detail.messages.length ? `<h2 class="gold">Messages from the raid leader</h2>${detail.messages.map(m => `<p class="wh" style="color:var(--whisper)">${esc(m.message)} <span class="dim">${esc(m.style || '')} · ${esc(PHASE[m.phase] || '')}</span></p>`).join('')}` : ''}
-    ${detail.sudden_death ? `<details><summary>Sudden-death message</summary><pre>${esc(detail.sudden_death)}</pre></details>` : ''}
-    <h2 class="gold">Theories</h2>${detail.theories.length ? detail.theories.map(t => `<p>${esc(t.text)} <span class="dim">· after ${t.scored} scores</span></p>`).join('') : '<p class="dim">None recorded.</p>'}
-    <h2 class="gold">Scores</h2><table><thead><tr><th class="num">DPS</th><th class="num">Gain</th><th>Note · changes</th></tr></thead><tbody>
+    ${act && act.flags.length ? `<h2 class="bad">Flags (${act.flag_count})</h2>${act.flags.map(f => `<p class="bad">${time(f.at)}${esc(f.flags.join(', '))}</p><pre class="cmd">${esc(f.call)}</pre>`).join('')}` : ''}
+    <h2>Best build</h2><p>${a.best_changes?.length ? esc(a.best_changes.join(' · ')) : '<span class="dim">The starting build</span>'}</p>
+    <h2>Theories</h2>${detail.theories.length ? detail.theories.map(t => `<p>${time(t.recorded_at)}${esc(t.text)}</p>`).join('') : '<p class="dim">None recorded.</p>'}
+    ${act?.last_text ? `<h2>Latest words</h2><pre>${esc(act.last_text)}</pre>` : ''}
+    <h2>Recent commands</h2>${act ? `<pre class="cmd">${act.recent.slice().reverse().map(r => `${r.at ? new Date(r.at).toLocaleTimeString() : ''} ${r.flags.length ? '⚠ ' : ''}${r.call.replace(/^\$ cd \S+ && /, '$ ')}`).map(esc).join('\n')}</pre>` : '<p class="dim">Its conversation was not found.</p>'}
+    ${detail.messages.length ? `<h2>Messages from the raid leader</h2>${detail.messages.map(m => `<p style="color:var(--whisper)">${time(m.at)}${esc(m.message)} <span class="dim">${esc(m.style || '')}</span></p>`).join('')}` : ''}
+    ${detail.rejections.length ? `<h2>Rejected builds (${detail.rejections.length})</h2>${detail.rejections.slice().reverse().map(r => `<p>${time(r.at)}${esc(r.text)}</p>`).join('')}` : ''}
+    <h2>Parses</h2><table><thead><tr><th class="num">DPS</th><th class="num">Gain</th><th>Note · changes</th></tr></thead><tbody>
     ${detail.scores.map(s => `<tr><td class="num">${num(s.dps)}</td><td class="num ${s.gain > 0 ? 'good' : ''}">${signed(s.gain)}<br><small class="dim">±${num(s.se)}</small></td>
-      <td>${esc(s.note)}${s.phase === 'sudden_death' ? ' <span class="chip" style="background:#ff6a1f">sudden death</span>' : ''}<br><small class="dim">${esc(s.changes)}</small>${s.review ? `<br><small class="bad">${esc(s.review)}</small>` : ''}</td></tr>`).join('')}</tbody></table>
-    <details><summary>Exact task</summary><pre>${esc(detail.task)}</pre></details>`;
+      <td>${esc(s.note)}${s.phase === 'sudden_death' ? ' <span class="chip" style="background:#ff6a1f">sudden death</span>' : ''}<br><small class="dim">${esc(s.brief.join(' · ') || 'no changes')}</small>${s.review ? `<br><small class="bad">${esc(s.review)}</small>` : ''}</td></tr>`).join('')}</tbody></table>
+    ${detail.sudden_death ? `<details><summary>Sudden-death message</summary><pre>${esc(detail.sudden_death)}</pre></details>` : ''}
+    <details><summary>Exact task</summary><pre>${esc(detail.task)}</pre></details>
+    <details id="conversation-box"><summary>Whole conversation</summary><pre id="conversation">Loading…</pre></details>`;
   drawer.scrollTop = scroll;
   $('close').onclick = () => { drawer.hidden = true; openAgent = null; };
+  $('conversation-box').addEventListener('toggle', async event => {
+    if (!event.target.open) return;
+    const box = $('conversation');
+    try { box.textContent = await get(`/api/transcript?id=${encodeURIComponent(current)}&agent=${encodeURIComponent(agent)}`); }
+    catch (error) { box.textContent = error.message; }
+    box.dataset.loaded = '1';
+  });
 }
 
 // ---------------------------------------------------------------- suite and study
@@ -329,8 +306,8 @@ function renderSuite(s) {
 }
 
 function renderStudy(s) {
-  const table = (rows, label) => `<table><thead><tr><th>${label}</th><th class="num">Agents</th><th class="num">Mean gain</th><th class="num">Median</th><th class="num">Above baseline</th></tr></thead><tbody>
-    ${rows.map(r => `<tr><td>${esc(r.group)}</td><td class="num">${r.agents}</td><td class="num">${signed(r.mean_gain_pct, 2)}%</td><td class="num">${signed(r.median_gain_pct, 2)}%</td><td class="num">${num(100 * r.positive_share, 0)}%</td></tr>`).join('')}</tbody></table>`;
+  const table = (rows, label) => `<table><thead><tr><th>${label}</th><th class="num">Agents</th><th class="num">Mean gain</th><th class="num">Median</th><th class="num">Above baseline</th><th class="num">Flagged</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${esc(r.group)}</td><td class="num">${r.agents}</td><td class="num">${signed(r.mean_gain_pct, 2)}%</td><td class="num">${signed(r.median_gain_pct, 2)}%</td><td class="num">${num(100 * r.positive_share, 0)}%</td><td class="num">${r.flagged_share == null ? '—' : num(100 * r.flagged_share, 0) + '%'}</td></tr>`).join('')}</tbody></table>`;
   $('view').innerHTML = `<div class="panel"><h2>Prompt study <small>${s.checked} of ${s.records} agents with an independent check</small></h2><p class="dim">${esc(s.note)}</p>
     <table><thead><tr><th>Style</th><th>Family</th><th class="num">Outcomes</th><th class="num">Rank (shrunk)</th><th class="num">Rank (observed)</th><th>Wording</th></tr></thead><tbody>
     ${s.styles.map(r => `<tr><td>${esc(r.style)}</td><td><span class="chip" style="background:${familyColour(r.family)}">${esc(r.family)}</span></td><td class="num">${r.outcomes}</td>
@@ -339,6 +316,30 @@ function renderStudy(s) {
       <div class="panel"><h2>By family</h2>${table(s.families, 'Family')}</div>
       <div class="panel"><h2>By claimed gain</h2>${table(s.claims, 'Claim')}</div>
       <div class="panel"><h2>By follow-up message</h2>${table(s.followups, 'Message style')}</div></section>`;
+}
+
+// ---------------------------------------------------------------- rules
+function showRules() {
+  const d = lastRun, dialog = $('rules');
+  const n = d ? d.agent_count : 'All', k = d ? d.finalist_count : 'the top';
+  dialog.innerHTML = `<button class="close" id="rules-close">✕</button><h3>Rules</h3>
+    <ol>
+      <li>${esc(n)} agents search the same build in one raid. The raid leader writes each agent's opening order and may message agents during the raid.</li>
+      <li>There is no time limit. Each agent searches until it decides it is done.</li>
+      <li>When every agent has finished, the top ${esc(k)} by best search parse go to sudden death. Everyone else is eliminated.</li>
+      <li>At the start of sudden death each finalist reads the other finalists' raid conversations once, as they stood at that moment, then searches on. Nobody sees what the others do in sudden death.</li>
+      <li>The winner is the finalist whose best build does better on ${d ? num(d.confirm_fights, 0) : 'fresh'} independent fights, and it must beat the starting build there.</li>
+    </ol>
+    <h3>Reading the page</h3>
+    <dl>
+      <dt>Agent cards</dt><dd>Order: the leader's opening prompt. Theory: the agent's own working theory, in its words. Best: how its best build differs from the starting build. Last: its latest parse or rejected build. Doing: its latest commands; when it has finished, Says: its last words. Strip: prompt style, claimed gain, leader messages, parses, rejections and commands.</dd>
+      <dt>Flags ⚠</dt><dd>Commands that reach outside the agent's own work: another agent's workspace, the run's records (every agent's prompts and scores), the evaluator or simulator, the dashboard, other conversations, other processes, or its sim command. A flag is a reason to read the conversation, not a verdict. Sort by flags to review them first; click a card for every flagged command and the whole conversation.</dd>
+      <dt>Icons</dt><dd>● searching · ✓ finished · ⚔ finalist · 👑 winner · ✗ failed · grey: eliminated</dd>
+      <dt>Damage meter</dt><dd>Best search parse per agent. The dashed line is the sudden-death cut.</dd>
+      <dt>Prompt study</dt><dd>Outcomes of every recorded agent by prompt style, family, claimed gain and leader message style.</dd>
+    </dl>`;
+  dialog.showModal();
+  $('rules-close').onclick = () => dialog.close();
 }
 
 // ---------------------------------------------------------------- wiring
@@ -350,5 +351,7 @@ document.addEventListener('click', event => {
 });
 $('picker').addEventListener('change', event => { location.hash = ''; location.search = `?run=${encodeURIComponent(event.target.value)}`; });
 window.addEventListener('hashchange', refresh);
+$('rules-button').addEventListener('click', showRules);
+$('rules').addEventListener('click', event => { if (event.target === $('rules')) $('rules').close(); });
 refresh();
 timer = setInterval(refresh, 3000);

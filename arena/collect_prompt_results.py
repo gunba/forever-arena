@@ -2,7 +2,7 @@
 """Collect per-agent prompt exposures and search/holdout outcomes for a DPS suite.
 
 Each agent's outcome is its raid-phase best checked on independent fights, so agents are compared before sudden
-death lets the two finalists share their work. Runs from before the raid rules have no raid checks and use their
+death lets the finalists share their work. Runs from before the raid rules have no raid checks and use their
 finalist confirmations and elimination order instead.
 """
 import argparse
@@ -15,6 +15,7 @@ import statistics
 
 from arena import promotion_note
 from build_identity import validate_actions
+import activity
 import prompt_styles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -128,6 +129,8 @@ def rows_for_run(suite, path, manifest):
         search_gain = search_best.get('paired_gain') if reviewed_search else row.get('gain')
         best_search_dps = search_best.get('mean_dps') if reviewed_search else row.get('best_dps')
         steering = (manifest.get('prompt_steering') or {}).get(agent, [])
+        # Actions outside the agent's own work, from its conversation, once the round is over.
+        conduct = activity.review(path, agent) if summary else None
         records.append({
             'suite': suite.name, 'run': path.name, 'build': manifest.get('build'), 'round': manifest.get('chain_round'),
             'agent': agent, 'model': manifest.get('model'), 'reasoning': manifest.get('reasoning'),
@@ -139,6 +142,8 @@ def rows_for_run(suite, path, manifest):
             'eliminated_order': eliminated.get(agent), 'raid_rules': raid_rules,
             'finalist': agent in finalists, 'final_holdout_gain_dps': final.get('paired_gain') if raid_rules else None,
             'followup_styles': styles_sent.get(agent, []),
+            'review_flags': conduct and conduct['flags'], 'review_flag_kinds': conduct and conduct['flag_kinds'],
+            'tool_calls': conduct and conduct['tool_calls'],
             'followups': steering, 'task_guidance': (manifest.get('task_guidance') or {}).get(agent, ''),
             'observed_collaboration': (manifest.get('observed_collaboration') or {}).get(agent, []),
             'has_strategy_followup': any(has_performance_followup(s) for s in steering),
@@ -175,7 +180,7 @@ def aggregate(records, field):
                                         'inferred_labels': 0, 'with_strategy_followup': 0,
                                         'with_observed_collaboration': 0, '_search': [], '_holdout': []})
         group['started'] += 1
-        # Under the raid rules eliminated agents finished too; they placed outside the top two.
+        # Under the raid rules eliminated agents finished too; they placed outside the finalists.
         done = row['state'] in ('Finished', 'Eliminated') if row.get('raid_rules') else row['state'] == 'Finished'
         group['inferred_labels'] += field == 'angle' and row['angle_source'] == 'inferred'
         group['finished'] += done

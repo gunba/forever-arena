@@ -66,3 +66,27 @@ def summarize(changes,limit=4):
     parts=[f"{item['where']}: {render(item['before'])} → {render(item['after'])}" for item in changes[:limit]]
     if len(changes)>limit:parts.append(f'+{len(changes)-limit} more')
     return '; '.join(parts) if parts else 'No changes'
+
+
+def brief(changes,limit=6):
+    """Short labels for a candidate's changes: talents, race, gear and enchants by slot, consumables and buffs by
+    name, and the APL as a count of edits, so a build's direction reads at a glance."""
+    def render(value):
+        if value is None:return 'none'
+        if isinstance(value,dict) and 'name' in value:return value['name']
+        if isinstance(value,list):return ', '.join(render(v) for v in value) or 'none'
+        text=value if isinstance(value,str) else stable(value)
+        return text if len(text)<=40 else text[:37]+'…'
+    parts,apl=[],0
+    for item in changes:
+        where=item['where']
+        if where.startswith('APL'):apl+=1;continue
+        area,_,rest=where.partition('/')
+        if area in ('gear','enchant'):label=rest+(' enchant' if area=='enchant' else '')
+        elif area in ('buffs','options'):label=where.rsplit('/',1)[-1].split('[')[0]
+        elif area=='consumables':label=rest
+        else:label=where
+        parts.append(f'{label}: {render(item["before"])} → {render(item["after"])}')
+    if apl:parts.insert(0,f'APL: {apl} edit{"s" if apl>1 else ""}')
+    if len(parts)>limit:parts=parts[:limit]+[f'+{len(parts)-limit} more']
+    return parts

@@ -8,10 +8,13 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import re
 import statistics
+import time
 from urllib.parse import parse_qs, urlparse
 
+import activity
+import transcripts
 from build_identity import describe
-from candidate_diff import summarize
+from candidate_diff import brief, summarize
 import prompt_styles
 from run_record import atomic_json, observed_status, utc_now
 
@@ -20,7 +23,9 @@ ASSETS = HERE / 'dashboard'
 PROMPT_HISTORY = Path(os.environ.get('FOREVER_ARENA_PROMPT_HISTORY') or HERE.parent / 'docs/prompt-results.jsonl')
 STATIC = {'/': ('index.html', 'text/html; charset=utf-8'),
           '/app.css': ('app.css', 'text/css; charset=utf-8'),
-          '/app.js': ('app.js', 'text/javascript; charset=utf-8')}
+          '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
+          '/fonts/AtkinsonHyperlegible-Regular.woff2': ('fonts/AtkinsonHyperlegible-Regular.woff2', 'font/woff2'),
+          '/fonts/AtkinsonHyperlegible-Bold.woff2': ('fonts/AtkinsonHyperlegible-Bold.woff2', 'font/woff2')}
 # Kept in step with suite.py, whose coordinators hold new builds and rounds while it exists.
 PAUSE_FILE = 'pause.json'
 SUITE_FORMAT = 'dps-agent-suite-v1'
@@ -131,6 +136,44 @@ def log_line(row):
     return None
 
 
+ACTIVITY = activity.Registry()
+
+
+class EvaluatorFlags:
+    """Per-agent rejections from a run's metrics log, read incrementally."""
+
+    def __init__(self):
+        self.state = {}
+
+    def get(self, folder):
+        path = folder / 'metrics.jsonl'
+        entry = self.state.setdefault(str(folder), {'offset': 0, 'rest': b'', 'inode': None, 'rejected': defaultdict(list)})
+        try:
+            status = path.stat()
+        except OSError:
+            return entry['rejected']
+        if status.st_ino != entry['inode'] or status.st_size < entry['offset']:
+            entry.update(offset=0, rest=b'', inode=status.st_ino, rejected=defaultdict(list))
+        if status.st_size > entry['offset']:
+            with path.open('rb') as stream:
+                stream.seek(entry['offset'])
+                data = stream.read()
+            entry['offset'] += len(data)
+            lines = (entry['rest'] + data).split(b'\n')
+            entry['rest'] = lines.pop()
+            for line in lines:
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if row.get('kind') == 'candidate_failed' and row.get('agent') not in (None, 'coordinator'):
+                    entry['rejected'][row['agent']].append({'at': row.get('recorded_at'), 'text': (row.get('error') or '')[:400]})
+        return entry['rejected']
+
+
+EVALUATOR_FLAGS = EvaluatorFlags()
+
+
 def run_view(folder):
     manifest = load(folder / 'manifest.json', {})
     status, live = run_state(folder)
@@ -153,12 +196,18 @@ def run_view(folder):
         nudges[row['agent']] += 1
     checks, confirmed = summary.get('raid_checks') or {}, summary.get('confirmed') or {}
     winner = (summary.get('winner') or {}).get('agent')
+    rejected = EVALUATOR_FLAGS.get(folder)
+    now = time.monotonic()
     agents = []
     for index, agent in enumerate(manifest.get('agents') or []):
         row = best.get(agent) or {}
         info = meta[index] if index < len(meta) else {}
         theory = theories.get(agent) or {}
         check, final = checks.get(agent) or {}, confirmed.get(agent) or {}
+        scores = list(submissions.get(agent, {}).values())
+        last = max(scores, key=lambda score: score.get('evaluations_used', 0)) if scores else None
+        follower = ACTIVITY.get(folder, agent, now)
+        unpromotable = [score for score in scores if not score.get('promotion_eligible', True)]
         agents.append({
             'id': agent, 'state': states.get(agent, 'Starting'), 'assigned': agent in ids,
             'prompt': prompts[index] if index < len(prompts) else '', 'style': info.get('style'),
@@ -167,6 +216,14 @@ def run_view(folder):
             'scored': len(submissions.get(agent, {})), 'last_scored': (board.get('last_scored') or {}).get(agent),
             'place': ranked.index(agent) + 1 if agent in ranked else None,
             'theory': theory.get('text'), 'theory_revisions': theory.get('revisions', 0), 'nudges': nudges[agent],
+            'best_changes': brief(row.get('changes') or []) if row else [],
+            'last': {'dps': last.get('mean_dps'), 'gain': last.get('paired_gain'), 'note': (last.get('rationale') or '')[:240],
+                     'changes': brief(last.get('changes') or [], 3), 'eligible': last.get('promotion_eligible', True),
+                     'review': last.get('promotion_note', ''),
+                     'is_best': bool(row) and last.get('candidate_id') == row.get('candidate_id')} if last else None,
+            'last_scored_at': (board.get('last_scored') or {}).get(agent),
+            'rejections': len(rejected.get(agent, [])), 'last_rejection': (rejected.get(agent) or [None])[-1],
+            'unpromotable': len(unpromotable), 'activity': follower.summary() if follower else None,
             'finalist': agent in (board.get('finalists') or []), 'winner': agent == winner,
             'check': {'gain': check.get('paired_gain'), 'se': check.get('paired_standard_error')} if check else None,
             'final': {'gain': final.get('paired_gain'), 'se': final.get('paired_standard_error'),
@@ -189,6 +246,7 @@ def run_view(folder):
         'prompt_source': manifest.get('prompt_source'), 'tasks_ready': manifest.get('tasks_ready', True),
         'agents': agents, 'history': board.get('history', []), 'leader': leader, 'log': log,
         'finalists': board.get('finalists') or [], 'eliminations': arena.get('eliminations', []),
+        'finalist_count': board.get('finalist_count') or manifest.get('finalist_count') or 2, 'agent_count': len(manifest.get('agents') or []),
         'result': ({'winner': summary.get('winner') and {k: summary['winner'].get(k) for k in
                                                        ('agent', 'paired_gain', 'paired_standard_error', 'familywise_lower_bound', 'mean_dps')},
                     'baseline_holdout': (summary.get('baseline') or {}).get('mean_dps'), 'complete': summary.get('complete'),
@@ -209,10 +267,13 @@ def agent_view(folder, agent):
     scores = [{'id': row['candidate_id'], 'dps': row.get('mean_dps'), 'gain': row.get('paired_gain'),
                'se': row.get('paired_standard_error'), 'note': row.get('rationale', ''), 'phase': row.get('phase', 'raid'),
                'eligible': row.get('promotion_eligible', True), 'review': row.get('promotion_note', ''),
-               'changes': summarize(row.get('changes') or [], limit=6)}
+               'changes': summarize(row.get('changes') or [], limit=6), 'brief': brief(row.get('changes') or [], 8)}
               for row in (board.get('submissions') or {}).get(agent, {}).values()]
     sudden = workspace / 'sudden-death.txt'
+    follower = ACTIVITY.get(folder, agent, time.monotonic())
     return {'agent': agent, 'task': task.read_text() if task.exists() else '',
+            'activity': follower.summary(recent=activity.RECENT_CALLS, flagged=activity.MAX_FLAGS, text=4000) if follower else None,
+            'rejections': EVALUATOR_FLAGS.get(folder).get(agent, [])[-40:],
             'theories': [row for row in theories.get('history', []) if row.get('agent') == agent],
             'scores': scores[::-1], 'messages': [row for row in arena.get('nudges', []) if row.get('agent') == agent],
             'sudden_death': sudden.read_text() if sudden.exists() else ''}
@@ -250,13 +311,17 @@ def study():
     checked = [row for row in rows if isinstance(row.get('holdout_gain_pct'), (int, float)) and not row.get('promotion_review')]
 
     def table(key_of):
-        groups = defaultdict(list)
+        groups, conduct = defaultdict(list), defaultdict(list)
         for row in checked:
             for key in key_of(row):
                 groups[key].append(row['holdout_gain_pct'])
+                if isinstance(row.get('review_flags'), int):
+                    conduct[key].append(row['review_flags'] > 0)
         return sorted(({'group': key, 'agents': len(values), 'mean_gain_pct': statistics.mean(values),
                         'median_gain_pct': statistics.median(values),
-                        'positive_share': sum(v > 0 for v in values) / len(values)} for key, values in groups.items()),
+                        'positive_share': sum(v > 0 for v in values) / len(values),
+                        'flagged_share': sum(conduct[key]) / len(conduct[key]) if conduct[key] else None}
+                       for key, values in groups.items()),
                       key=lambda row: -row['mean_gain_pct'])
 
     claim = lambda row: [format(row['claimed_target_pct'], 'g') + '%'] if isinstance(row.get('claimed_target_pct'), (int, float)) else ['none']
@@ -304,6 +369,17 @@ def make_handler(root):
             if parsed.path == '/api/agent':
                 view = agent_view(folder, query.get('agent', ''))
                 return self.send(200, view) if view else self.send(404, b'No such agent', 'text/plain')
+            if parsed.path == '/api/transcript':
+                agent = query.get('agent', '')
+                path = transcripts.find(folder, agent) if agent in (load(folder / 'manifest.json', {}).get('agents') or []) else None
+                if path is None:
+                    return self.send(404, b'No conversation found for this agent', 'text/plain')
+                text, _ = transcripts.render(path)
+                # The newest part matters most; very long conversations are cut from the start.
+                limit = 600_000
+                if len(text) > limit:
+                    text = f'… ({len(text) - limit:,} earlier characters not shown)\n\n' + text[-limit:]
+                return self.send(200, text.encode(), 'text/plain; charset=utf-8')
             if parsed.path == '/api/ledger':
                 path = folder / 'LEDGER.md'
                 return self.send(200, path.read_bytes()[:1024 * 1024] if path.is_file() else b'', 'text/plain; charset=utf-8')
