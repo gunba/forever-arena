@@ -87,7 +87,7 @@
          }
         }
        },
-       "talentsString": "-2355000013011503-2035010311013002",
+       "talentsString": "-5550000123011303-2035010311013002",
        "profession1": "Engineering",
        "profession2": "Tailoring",
        "rotation": {
@@ -569,7 +569,7 @@
   ]
  },
  "identity": {
-  "anchor_talents": "-2355000013011503-2035010311013002",
+  "anchor_talents": "-5550000123011303-2035010311013002",
   "tree_slack": 3,
   "tree_floors": [
    {
@@ -594,7 +594,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "upstream_commit": "11755119a5b78bd1b3085c36c3a3f1521da50e22",
   "preset": "mage__ffb_ffb.json",
   "ui_path": "mage/dps",
   "build": "FFB",
@@ -602,7 +602,7 @@
   "rotation": "build",
   "gear_preset": "P1 Arcane",
   "talents_preset": "FFB",
-  "imported_at": "2026-10-29T05:41:27+00:00",
+  "imported_at": "2026-10-29T09:14:58+00:00",
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "neck: replaced item 23057 (listed as unobtainable) with Medallion of the Dawn (22659)",

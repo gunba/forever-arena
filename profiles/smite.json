@@ -509,7 +509,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "upstream_commit": "11755119a5b78bd1b3085c36c3a3f1521da50e22",
   "preset": "priest__smite_testing.json",
   "ui_path": "priest/dps",
   "build": "Smite Testing",
@@ -517,8 +517,10 @@
   "rotation": "build",
   "gear_preset": "Smite Testing",
   "talents_preset": "Smite Testing",
-  "imported_at": "2026-10-28T15:46:25+00:00",
-  "changes": []
+  "imported_at": "2026-10-29T09:14:59+00:00",
+  "changes": [
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s"
+  ]
  },
  "history": []
 }

@@ -1821,7 +1821,7 @@
     "prayerOfFortitude": true,
     "strengthOfEarthTotem": true,
     "windfuryTotem": true,
-    "battleShout": "TristateEffectRegular"
+    "battleShout": 1
    },
    "debuffs": {
     "judgementOfWisdom": true,

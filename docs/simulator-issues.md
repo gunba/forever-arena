@@ -34,5 +34,10 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   classic items with no known source and the other faction's honor-rank gear are listed from ForeverGear's
   data (`tools/forevergear-policy.py`). New Forever items without a recorded source are still allowed and can
   be unobtainable; report one when you find it.
-- The arena does not limit raid buffs, party buffs, individual buffs or debuffs beyond legendary-only effects;
-  the simulator decides what stacks. Counted buffs such as Power Infusion take any number.
+- The arena does not limit raid buffs, party buffs, individual buffs or debuffs beyond legendary-only effects
+  and the raid's Battle Shout, which is at most 1 (the trainer's rank 6); the simulator decides what stacks.
+  Counted buffs such as Power Infusion take any number.
+- Spell ranks taught by books from the Ruins of Ahn'Qiraj (Heroic Strike 9, Battle Shout 7, Revenge 6, Shadow
+  Bolt 10, Immolate 8, Corruption 7) are refused when a fight casts them (`deny_spells` in the gear policy).
+  Upstream registers a trainer rank beside only these; other spells and raid buffs still use their highest
+  rank, which may be a book rank nobody can learn yet.

@@ -28,6 +28,10 @@ type Policy struct {
 	// such as honor-rank and battleground gear.
 	AllianceOnly []int32 `json:"alliance_only"`
 	HordeOnly    []int32 `json:"horde_only"`
+	// DenySpells names spell ranks a character cannot learn yet, such as ranks taught by books from raids
+	// that are not open, with the reason. Upstream registers a trainer rank beside each of them and a
+	// rotation picks one by spell id, often behind a variable, so a rank is refused when the fight casts it.
+	DenySpells map[int32]string `json:"deny_spells"`
 }
 
 // faction returns the item's faction restriction, from upstream's database or else the policy.
@@ -358,5 +362,31 @@ func consumableProblems(player *proto.Player, spec proto.Spec, policy Policy) []
 		problems = append(problems, fmt.Sprintf("only one Well Fed food applies: %s", strings.Join(wellFed, ", ")))
 	}
 	_ = spec
+	return problems
+}
+
+// CastProblems lists the denied spell ranks the first player cast in the simulated fights.
+func CastProblems(result *proto.RaidSimResult, policy Policy) []string {
+	problems := []string{}
+	if len(policy.DenySpells) == 0 || len(result.GetRaidMetrics().GetParties()) == 0 {
+		return problems
+	}
+	party := result.GetRaidMetrics().GetParties()[0]
+	if len(party.GetPlayers()) == 0 {
+		return problems
+	}
+	for _, action := range party.GetPlayers()[0].GetActions() {
+		reason, denied := policy.DenySpells[action.GetId().GetSpellId()]
+		if !denied {
+			continue
+		}
+		casts := int32(0)
+		for _, target := range action.GetTargets() {
+			casts += target.GetCasts()
+		}
+		if casts > 0 {
+			problems = append(problems, fmt.Sprintf("the rotation casts spell %d: %s", action.GetId().GetSpellId(), reason))
+		}
+	}
 	return problems
 }

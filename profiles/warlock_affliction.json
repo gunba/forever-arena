@@ -112,7 +112,7 @@
              "val": {
               "dotIsActive": {
                "spellId": {
-                "spellId": 25311
+                "spellId": 11672
                }
               }
              }
@@ -120,7 +120,7 @@
            },
            "castSpell": {
             "spellId": {
-             "spellId": 25311
+             "spellId": 11672
             }
            }
           }
@@ -164,7 +164,7 @@
              "val": {
               "dotIsActive": {
                "spellId": {
-                "spellId": 25309
+                "spellId": 11668
                }
               }
              }
@@ -172,7 +172,7 @@
            },
            "castSpell": {
             "spellId": {
-             "spellId": 25309
+             "spellId": 11668
             }
            }
           }
@@ -192,7 +192,7 @@
               {
                "dotIsActive": {
                 "spellId": {
-                 "spellId": 25311
+                 "spellId": 11672
                 }
                }
               },
@@ -206,7 +206,7 @@
               {
                "dotIsActive": {
                 "spellId": {
-                 "spellId": 25309
+                 "spellId": 11668
                 }
                }
               },
@@ -241,7 +241,7 @@
            },
            "castSpell": {
             "spellId": {
-             "spellId": 25307
+             "spellId": 11661
             }
            }
           }
@@ -257,7 +257,7 @@
            },
            "castSpell": {
             "spellId": {
-             "spellId": 25307
+             "spellId": 11661
             }
            }
           }
@@ -290,7 +290,7 @@
           "action": {
            "castSpell": {
             "spellId": {
-             "spellId": 25307
+             "spellId": 11661
             }
            }
           }
@@ -347,7 +347,7 @@
              {
               "dotRemainingTime": {
                "spellId": {
-                "spellId": 25311
+                "spellId": 11672
                }
               }
              },
@@ -483,7 +483,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "upstream_commit": "11755119a5b78bd1b3085c36c3a3f1521da50e22",
   "preset": "warlock__aff_wrack.json",
   "ui_path": "warlock/dps",
   "build": "Aff (Wrack)",
@@ -491,8 +491,13 @@
   "rotation": "build",
   "gear_preset": "defaults",
   "talents_preset": "Aff (Wrack)",
-  "imported_at": "2026-10-28T15:46:26+00:00",
-  "changes": []
+  "imported_at": "2026-10-29T09:16:01+00:00",
+  "changes": [
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "spell 25311 -> 11672",
+   "spell 25309 -> 11668",
+   "spell 25307 -> 11661"
+  ]
  },
  "history": []
 }

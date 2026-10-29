@@ -2280,7 +2280,7 @@
     "strengthOfEarthTotem": true,
     "graceOfAirTotem": true,
     "windfuryTotem": true,
-    "battleShout": "TristateEffectRegular",
+    "battleShout": 1,
     "leaderOfThePack": true,
     "moonkinAura": true
    },
@@ -2390,7 +2390,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "upstream_commit": "11755119a5b78bd1b3085c36c3a3f1521da50e22",
   "preset": "rogue__subtlety_bs.json",
   "ui_path": "rogue/dps",
   "build": "Subtlety BS",
@@ -2398,7 +2398,7 @@
   "rotation": "simple; generated",
   "gear_preset": "Backstab Subtlety",
   "talents_preset": "Subtlety BS",
-  "imported_at": "2026-10-29T05:41:29+00:00",
+  "imported_at": "2026-10-29T09:15:00+00:00",
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "shoulder: replaced item 272105 (Darkspear Pauldrons (272105) belongs to the other faction) with Theramore Pauldrons (271955)",

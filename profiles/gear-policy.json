@@ -1479,5 +1479,13 @@
   "commit": "0769b6722e80915b95d7e968d7b766352b96ebde",
   "pvp_rank": 9,
   "at": "2026-11-04T23:00:00+00:00"
+ },
+ "deny_spells": {
+  "25286": "Heroic Strike rank 9 is taught by Manual of Heroic Strike IX from the Ruins of Ahn'Qiraj, which has no announced date; the trainer's rank 8 is 11567",
+  "25289": "Battle Shout rank 7 is taught by Manual of Battle Shout VII from the Ruins of Ahn'Qiraj, which has no announced date; the trainer's rank 6 is 11551",
+  "25288": "Revenge rank 6 is taught by Manual of Revenge VI from the Ruins of Ahn'Qiraj, which has no announced date; the trainer's rank 5 is 11601",
+  "25307": "Shadow Bolt rank 10 is taught by Grimoire of Shadow Bolt X from the Ruins of Ahn'Qiraj, which has no announced date; the trainer's rank 9 is 11661",
+  "25309": "Immolate rank 8 is taught by Grimoire of Immolate VIII from the Ruins of Ahn'Qiraj, which has no announced date; the trainer's rank 7 is 11668",
+  "25311": "Corruption rank 7 is taught by Grimoire of Corruption VII from the Ruins of Ahn'Qiraj, which has no announced date; the trainer's rank 6 is 11672"
  }
 }

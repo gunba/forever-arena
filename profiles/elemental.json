@@ -689,7 +689,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "upstream_commit": "11755119a5b78bd1b3085c36c3a3f1521da50e22",
   "preset": "elemental__testing.json",
   "ui_path": "shaman/elemental",
   "build": "Testing",
@@ -697,10 +697,11 @@
   "rotation": "build",
   "gear_preset": "Testing",
   "talents_preset": "Testing",
-  "imported_at": "2026-10-28T15:46:26+00:00",
+  "imported_at": "2026-10-29T09:15:00+00:00",
   "changes": [
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "waist: replaced item 20047 (Highlander's Cloth Girdle (20047) belongs to the other faction) with Belt of the Archmage (18405)",
-   "finger2: replaced item 19147 (it only drops in a raid that is not open) with Elemental Focus Band (20682)"
+   "finger2: replaced item 19147 (listed as unobtainable) with Elemental Focus Band (20682)"
   ]
  },
  "history": []

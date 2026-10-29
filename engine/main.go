@@ -101,8 +101,10 @@ func runSim(args []string) {
 	if request.GetSimOptions().GetIterations() < 1 || request.GetSimOptions().GetIterations() > 100000 {
 		fail("iterations must be in [1, 100000]")
 	}
+	policy := Policy{}
 	if *policyPath != "" {
-		if problems := CheckRequest(request, readPolicy(*policyPath)); len(problems) > 0 {
+		policy = readPolicy(*policyPath)
+		if problems := CheckRequest(request, policy); len(problems) > 0 {
 			writeJSON(*outputPath, map[string]any{"error": map[string]any{"message": problems[0]}, "legality": problems})
 			fail(problems[0])
 		}
@@ -132,6 +134,10 @@ func runSim(args []string) {
 		}
 	}
 	result := core.CombineConcurrentSimResults(results, false)
+	if problems := CastProblems(result, policy); len(problems) > 0 {
+		writeJSON(*outputPath, map[string]any{"error": map[string]any{"message": problems[0]}, "legality": problems})
+		fail(problems[0])
+	}
 	encoded, err := protojson.Marshal(result)
 	if err != nil {
 		fail(err.Error())

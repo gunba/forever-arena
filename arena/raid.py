@@ -2,7 +2,8 @@
 
 WoWSims simulates only the player; the rest of the raid is the buffs and debuffs the request switches on, and the
 simulator itself resolves which of them stack. The arena adds no limit of its own on that choice: any combination
-WoWSims accepts is allowed, except effects that need a legendary nobody can have yet. The tables below name each
+WoWSims accepts is allowed, except effects that need a legendary nobody can have yet and ranks taught by books from
+raids that are not open. The tables below name each
 buff's usual provider, for describing a build. A profile's party is kept for the record but limits nothing.
 """
 
@@ -83,6 +84,11 @@ DEBUFFS = {
     'vindication': ('Paladin', 'paladin_spec', 'retribution'),
     'thunderfury': ('unavailable', None, None),
 }
+# Highest values of numbered buffs a raid can provide yet, with the reason. The raid's Battle Shout is 1 for the
+# trainer's rank 6, 2 for rank 7 and 3 for rank 7 with Battlegear of Wrath; rank 7 is taught by Manual of Battle
+# Shout VII from the Ruins of Ahn'Qiraj, which has no announced date.
+CAPS = {('raidBuffs', 'battleShout'): (1, "Battle Shout above 1 needs rank 7, taught by Manual of Battle Shout VII "
+                                          "from the Ruins of Ahn'Qiraj, which has no announced date")}
 # Raid buffs in WoWSims's terms that reach only the caster's party in the game.
 PARTY_SCOPE = {'battleShout', 'trueshotAura', 'furiousHowl', 'aspectOfTheWild', 'leaderOfThePack', 'moonkinAura',
                'strengthOfEarthTotem', 'graceOfAirTotem', 'windfuryTotem', 'flametongueTotem', 'fireResistanceTotem',
@@ -128,6 +134,8 @@ def _check(buffs, size, party):
     """Return (problems, overflow): the chosen effects no one can provide, and how many there are."""
     problems = [f'{field} needs a legendary item nobody can have yet'
                 for section, field, _ in chosen(buffs) if SECTIONS[section][field][0] == 'unavailable']
+    problems += [reason for (section, field), (cap, reason) in CAPS.items()
+                 if not isinstance((buffs.get(section) or {}).get(field), str) and (buffs.get(section) or {}).get(field, 0) > cap]
     return problems, len(problems)
 
 
@@ -140,6 +148,10 @@ def fit(buffs, size, party, player_class=None):
     """Drop chosen buffs, last listed first, until the raid can provide the rest. Returns (buffs, dropped)."""
     import copy
     buffs = copy.deepcopy(buffs);dropped = []
+    for (section, field), (cap, _) in CAPS.items():
+        value = (buffs.get(section) or {}).get(field)
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and value > cap:
+            buffs[section][field] = cap;dropped.append(f'{field} {value} -> {cap}')
     while True:
         problems, overflow = _check(buffs, size, party)
         if not problems:return buffs, dropped
@@ -170,4 +182,5 @@ def default_party(buffs, size=DEFAULT_SIZE):
 def describe(size, party):
     return (f'A {size_of(size)}-player raid. Any raid buffs, party buffs, individual buffs and debuffs WoWSims offers may be '
             'chosen in any combination; the simulator decides which of them stack. Only effects that need a legendary nobody '
-            'can have yet are refused. `./sim buffs` lists them.')
+            'can have yet are refused, and battleShout is at most 1 (the trainer\'s rank 6; ranks above it need a book from '
+            'the Ruins of Ahn\'Qiraj, which is not open). `./sim buffs` lists them.')

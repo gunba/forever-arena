@@ -167,6 +167,31 @@ def replacement(catalog, slot, removed, taken, player, build_stats):
     return max(options, key=lambda item: (round(projection(reference, useful(item)), 1), item['ilvl'], -item['id']), default=None)
 
 
+def trainer_ranks():
+    """Map each denied book rank to the trainer's rank its policy reason names: {book id: (trainer id, trainer rank)}."""
+    ranks = {}
+    for spell, reason in json.loads(POLICY.read_text()).get('deny_spells', {}).items():
+        match = re.search(r"the trainer's rank (\d+) is (\d+)", reason)
+        if match:ranks[int(spell)] = (int(match[2]), int(match[1]))
+    return ranks
+
+
+def fit_spell_ranks(value, notes=None):
+    """Return value (a request, candidate or rotation) with every reference to a denied book rank moved to the trainer's rank."""
+    ranks = trainer_ranks()
+    def visit(node):
+        if isinstance(node, dict):
+            spell = node.get('spellId')
+            if isinstance(spell, int) and spell in ranks:
+                trainer, rank = ranks[spell]
+                node = {**node, 'spellId': trainer, **({'rank': rank} if 'rank' in node else {})}
+                if notes is not None and f'spell {spell} -> {trainer}' not in notes:notes.append(f'spell {spell} -> {trainer}')
+            return {key: visit(child) for key, child in node.items()}
+        if isinstance(node, list):return [visit(child) for child in node]
+        return node
+    return visit(value)
+
+
 def make_legal(request, notes):
     """Replace illegal items and drop illegal enchants and consumables until the engine accepts the player."""
     player = request['raid']['parties'][0]['players'][0]
@@ -250,6 +275,7 @@ def import_presets(only=None):
         player['buffs'] = buffs['individualBuffs']
         request = {'raid': {'parties': [{'players': [player], 'buffs': buffs['partyBuffs']}], 'buffs': buffs['raidBuffs'],
                             'debuffs': buffs['debuffs']}, 'encounter': encounter}
+        request = fit_spell_ranks(request, notes)
         make_legal(request, notes)
         profile = {
             'key': key, 'label': f'{record["build"]} ({record["family"]})', 'class': player['class'], 'spec': record['spec'],

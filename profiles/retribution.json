@@ -1503,7 +1503,7 @@
     "prayerOfFortitude": true,
     "strengthOfEarthTotem": true,
     "windfuryTotem": true,
-    "battleShout": "TristateEffectRegular",
+    "battleShout": 1,
     "leaderOfThePack": true
    },
    "debuffs": {
@@ -1612,7 +1612,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "upstream_commit": "11755119a5b78bd1b3085c36c3a3f1521da50e22",
   "preset": "retribution__twist_of_light.json",
   "ui_path": "paladin/retribution",
   "build": "Twist of Light",
@@ -1620,7 +1620,7 @@
   "rotation": "defaults",
   "gear_preset": "Default",
   "talents_preset": "Twist of Light",
-  "imported_at": "2026-10-29T05:41:28+00:00",
+  "imported_at": "2026-10-29T09:14:59+00:00",
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "finger1: replaced item 21182 (listed as unobtainable) with Tracker's Signet of Brilliance (275973)"

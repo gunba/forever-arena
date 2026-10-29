@@ -466,7 +466,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "upstream_commit": "11755119a5b78bd1b3085c36c3a3f1521da50e22",
   "preset": "balance__default.json",
   "ui_path": "druid/balance",
   "build": "Default",
@@ -474,8 +474,9 @@
   "rotation": "first APL preset Default",
   "gear_preset": "defaults",
   "talents_preset": "defaults",
-  "imported_at": "2026-10-28T15:46:22+00:00",
+  "imported_at": "2026-10-29T09:14:56+00:00",
   "changes": [
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "trinket2: replaced item 272439 (Serenity Field (272439) shares a unique-equipped category with Weakness Analyzer (272438)) with Jewel of the Guard Captain (270225)"
   ]
  },

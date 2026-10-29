@@ -1574,7 +1574,7 @@
     "strengthOfEarthTotem": true,
     "graceOfAirTotem": true,
     "windfuryTotem": true,
-    "battleShout": "TristateEffectRegular",
+    "battleShout": 1,
     "leaderOfThePack": true
    },
    "debuffs": {
@@ -1686,7 +1686,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "upstream_commit": "11755119a5b78bd1b3085c36c3a3f1521da50e22",
   "preset": "hunter__sv_weave.json",
   "ui_path": "hunter/dps",
   "build": "SV Weave",
@@ -1694,7 +1694,7 @@
   "rotation": "build",
   "gear_preset": "P1",
   "talents_preset": "SV Weave",
-  "imported_at": "2026-10-29T05:41:25+00:00",
+  "imported_at": "2026-10-29T09:14:56+00:00",
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "neck: replaced item 19620 (listed as unobtainable) with Amulet of the Darkmoon (19491)"

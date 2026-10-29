@@ -174,11 +174,14 @@ Each score uses {args.fights} complete fights of the official WoWSims Forever si
   `./sim gear` to find items; `enchant` is the enchant's effect id from `./sim enchants`. A two-hander leaves the off hand empty.
 - `consumables`: flask, food, elixirs, potions, explosives, weapon stones and oils, in ConsumesSpec fields (`./sim consumes`).
 - `buffs`: `raidBuffs`, `partyBuffs`, `individualBuffs` and `debuffs`, field names as in `./sim buffs`. Any combination the
-  simulator offers is allowed; it decides which effects stack. Only effects needing a legendary nobody can have are refused.
+  simulator offers is allowed; it decides which effects stack. Only effects needing a legendary nobody can have are refused,
+  and `battleShout` is at most 1 (the trainer's rank).
 - `options`: class options ({options}).
 
 The encounter, the raid's size, distance and reaction time are fixed. Items must be obtainable now: the gear policy excludes raids that
-are not open and items above the current content's item level, and `./sim gear` only lists what the policy allows. The evaluator
+are not open and items above the current content's item level, and `./sim gear` only lists what the policy allows. Spell ranks
+taught by books from raids that are not open (Ruins of Ahn'Qiraj) are refused when a fight casts them; the refusal names the
+trainer's rank to cast instead. The evaluator
 checks class proficiency, faction, unique items, profession requirements, enchant slots, consumable stacking, talent tiers and
 prerequisites and new simulator warnings, and tells you what is wrong.
 

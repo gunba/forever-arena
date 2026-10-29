@@ -152,9 +152,37 @@
          },
          {
           "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Manual: Battle Shout VII"
+            }
+           },
            "castSpell": {
             "spellId": {
              "spellId": 25289
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-3s"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "not": {
+             "val": {
+              "variableRef": {
+               "name": "Manual: Battle Shout VII"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11551
             }
            }
           },
@@ -1074,6 +1102,11 @@
             "and": {
              "vals": [
               {
+               "variableRef": {
+                "name": "Manual: Heroic Strike IX"
+               }
+              },
+              {
                "not": {
                 "val": {
                  "isExecutePhase": {
@@ -1121,6 +1154,65 @@
          {
           "action": {
            "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Manual: Heroic Strike IX"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "90"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "talentIsKnown": {
+                  "talentId": {
+                   "spellId": 12862,
+                   "rank": 1
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11567,
+             "tag": 1
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
             "cmp": {
              "op": "OpLt",
              "lhs": {
@@ -1147,20 +1239,17 @@
              "vals": [
               {
                "variableRef": {
+                "name": "Manual: Battle Shout VII"
+               }
+              },
+              {
+               "variableRef": {
                 "name": "Delay Check"
                }
               },
               {
-               "not": {
-                "val": {
-                 "auraIsKnown": {
-                  "auraId": {
-                   "spellId": 25289,
-                   "tag": -1,
-                   "rank": 7
-                  }
-                 }
-                }
+               "variableRef": {
+                "name": "Battle Shout: No Raid Copy"
                }
               },
               {
@@ -1186,6 +1275,57 @@
            "castSpell": {
             "spellId": {
              "spellId": 25289
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Manual: Battle Shout VII"
+                 }
+                }
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Delay Check"
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Battle Shout: No Raid Copy"
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "auraRemainingTime": {
+                  "auraId": {
+                   "spellId": 11551
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "10s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11551
             }
            }
           }
@@ -1694,6 +1834,51 @@
         ],
         "valueVariables": [
          {
+          "name": "Manual: Heroic Strike IX",
+          "value": {
+           "const": {
+            "val": "false"
+           }
+          }
+         },
+         {
+          "name": "Manual: Battle Shout VII",
+          "value": {
+           "const": {
+            "val": "false"
+           }
+          }
+         },
+         {
+          "name": "Battle Shout: No Raid Copy",
+          "value": {
+           "not": {
+            "val": {
+             "or": {
+              "vals": [
+               {
+                "auraIsKnown": {
+                 "auraId": {
+                  "spellId": 11551,
+                  "tag": -1
+                 }
+                }
+               },
+               {
+                "auraIsKnown": {
+                 "auraId": {
+                  "spellId": 25289,
+                  "tag": -1
+                 }
+                }
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
           "name": "Delay Check",
           "value": {
            "and": {
@@ -1899,7 +2084,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "upstream_commit": "11755119a5b78bd1b3085c36c3a3f1521da50e22",
   "preset": "warrior__arms_pre_bis.json",
   "ui_path": "warrior/dps",
   "build": "Pre-BiS",
@@ -1907,8 +2092,10 @@
   "rotation": "simple; generated",
   "gear_preset": "Pre-BiS",
   "talents_preset": "Arms",
-  "imported_at": "2026-10-28T15:46:27+00:00",
-  "changes": []
+  "imported_at": "2026-10-29T09:15:01+00:00",
+  "changes": [
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s"
+  ]
  },
  "history": []
 }

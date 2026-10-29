@@ -167,7 +167,7 @@
           "action": {
            "castSpell": {
             "spellId": {
-             "spellId": 25309
+             "spellId": 11668
             }
            }
           },
@@ -350,13 +350,13 @@
           "action": {
            "strictMultidot": {
             "spellId": {
-             "spellId": 25309
+             "spellId": 11668
             },
             "maxDots": 10,
             "maxOverlap": {
              "spellCastTime": {
               "spellId": {
-               "spellId": 25309
+               "spellId": 11668
               }
              }
             }
@@ -367,13 +367,13 @@
           "action": {
            "strictMultidot": {
             "spellId": {
-             "spellId": 25311
+             "spellId": 11672
             },
             "maxDots": 10,
             "maxOverlap": {
              "spellCastTime": {
               "spellId": {
-               "spellId": 25311
+               "spellId": 11672
               }
              }
             }
@@ -385,7 +385,7 @@
            "condition": {
             "dotIsActive": {
              "spellId": {
-              "spellId": 25309
+              "spellId": 11668
              }
             }
            },
@@ -604,7 +604,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "upstream_commit": "11755119a5b78bd1b3085c36c3a3f1521da50e22",
   "preset": "warlock__destro.json",
   "ui_path": "warlock/dps",
   "build": "Destro",
@@ -612,9 +612,11 @@
   "rotation": "build",
   "gear_preset": "defaults",
   "talents_preset": "Destro",
-  "imported_at": "2026-10-29T05:41:29+00:00",
+  "imported_at": "2026-10-29T09:16:01+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s"
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "spell 25309 -> 11668",
+   "spell 25311 -> 11672"
   ]
  },
  "history": []

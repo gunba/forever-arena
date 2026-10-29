@@ -1572,7 +1572,7 @@
   "strengthOfEarthTotem": true,
   "graceOfAirTotem": true,
   "windfuryTotem": true,
-  "battleShout": "TristateEffectRegular",
+  "battleShout": 1,
   "leaderOfThePack": true
  },
  "debuffs": {

@@ -146,9 +146,37 @@
     },
     {
      "action": {
+      "condition": {
+       "variableRef": {
+        "name": "Manual: Battle Shout VII"
+       }
+      },
       "castSpell": {
        "spellId": {
         "spellId": 25289
+       }
+      }
+     },
+     "doAtValue": {
+      "const": {
+       "val": "-3s"
+      }
+     }
+    },
+    {
+     "action": {
+      "condition": {
+       "not": {
+        "val": {
+         "variableRef": {
+          "name": "Manual: Battle Shout VII"
+         }
+        }
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "spellId": 11551
        }
       }
      },
@@ -386,6 +414,13 @@
     },
     {
      "action": {
+      "groupReference": {
+       "groupName": "Overpower Weaving"
+      }
+     }
+    },
+    {
+     "action": {
       "condition": {
        "isExecutePhase": {
         "threshold": "E20"
@@ -422,6 +457,11 @@
       "condition": {
        "and": {
         "vals": [
+         {
+          "variableRef": {
+           "name": "Manual: Heroic Strike IX"
+          }
+         },
          {
           "cmp": {
            "op": "OpEq",
@@ -474,6 +514,71 @@
        "and": {
         "vals": [
          {
+          "not": {
+           "val": {
+            "variableRef": {
+             "name": "Manual: Heroic Strike IX"
+            }
+           }
+          }
+         },
+         {
+          "cmp": {
+           "op": "OpEq",
+           "lhs": {
+            "numberTargets": {}
+           },
+           "rhs": {
+            "const": {
+             "val": "1"
+            }
+           }
+          }
+         },
+         {
+          "not": {
+           "val": {
+            "isExecutePhase": {
+             "threshold": "E20"
+            }
+           }
+          }
+         },
+         {
+          "cmp": {
+           "op": "OpGe",
+           "lhs": {
+            "currentRage": {}
+           },
+           "rhs": {
+            "const": {
+             "val": "40"
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "spellId": 11567,
+        "tag": 1
+       }
+      }
+     }
+    },
+    {
+     "action": {
+      "condition": {
+       "and": {
+        "vals": [
+         {
+          "variableRef": {
+           "name": "Manual: Heroic Strike IX"
+          }
+         },
+         {
           "variableRef": {
            "name": "Delay Check"
           }
@@ -497,6 +602,49 @@
       "castSpell": {
        "spellId": {
         "spellId": 25286,
+        "tag": 1
+       }
+      }
+     }
+    },
+    {
+     "action": {
+      "condition": {
+       "and": {
+        "vals": [
+         {
+          "not": {
+           "val": {
+            "variableRef": {
+             "name": "Manual: Heroic Strike IX"
+            }
+           }
+          }
+         },
+         {
+          "variableRef": {
+           "name": "Delay Check"
+          }
+         },
+         {
+          "cmp": {
+           "op": "OpGt",
+           "lhs": {
+            "currentRage": {}
+           },
+           "rhs": {
+            "const": {
+             "val": "60"
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "spellId": 11567,
         "tag": 1
        }
       }
@@ -547,13 +695,6 @@
         "spellId": 20569,
         "tag": 1
        }
-      }
-     }
-    },
-    {
-     "action": {
-      "groupReference": {
-       "groupName": "Overpower Weaving"
       }
      }
     },
@@ -774,20 +915,17 @@
         "vals": [
          {
           "variableRef": {
+           "name": "Manual: Battle Shout VII"
+          }
+         },
+         {
+          "variableRef": {
            "name": "Delay Check"
           }
          },
          {
-          "not": {
-           "val": {
-            "auraIsKnown": {
-             "auraId": {
-              "spellId": 25289,
-              "tag": -1,
-              "rank": 7
-             }
-            }
-           }
+          "variableRef": {
+           "name": "Battle Shout: No Raid Copy"
           }
          },
          {
@@ -818,22 +956,52 @@
      }
     },
     {
-     "hide": true,
      "action": {
       "condition": {
-       "not": {
-        "val": {
-         "auraIsActive": {
-          "auraId": {
-           "spellId": 2458
+       "and": {
+        "vals": [
+         {
+          "not": {
+           "val": {
+            "variableRef": {
+             "name": "Manual: Battle Shout VII"
+            }
+           }
+          }
+         },
+         {
+          "variableRef": {
+           "name": "Delay Check"
+          }
+         },
+         {
+          "variableRef": {
+           "name": "Battle Shout: No Raid Copy"
+          }
+         },
+         {
+          "cmp": {
+           "op": "OpLe",
+           "lhs": {
+            "auraRemainingTime": {
+             "auraId": {
+              "spellId": 11551
+             }
+            }
+           },
+           "rhs": {
+            "const": {
+             "val": "10s"
+            }
+           }
           }
          }
-        }
+        ]
        }
       },
       "castSpell": {
        "spellId": {
-        "spellId": 2458
+        "spellId": 11551
        }
       }
      }
@@ -1358,6 +1526,51 @@
     }
    ],
    "valueVariables": [
+    {
+     "name": "Manual: Heroic Strike IX",
+     "value": {
+      "const": {
+       "val": "false"
+      }
+     }
+    },
+    {
+     "name": "Manual: Battle Shout VII",
+     "value": {
+      "const": {
+       "val": "false"
+      }
+     }
+    },
+    {
+     "name": "Battle Shout: No Raid Copy",
+     "value": {
+      "not": {
+       "val": {
+        "or": {
+         "vals": [
+          {
+           "auraIsKnown": {
+            "auraId": {
+             "spellId": 11551,
+             "tag": -1
+            }
+           }
+          },
+          {
+           "auraIsKnown": {
+            "auraId": {
+             "spellId": 25289,
+             "tag": -1
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
     {
      "name": "Delay Check",
      "value": {

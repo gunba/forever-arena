@@ -19,7 +19,7 @@ git -C upstream checkout --quiet --detach "$target"
 after=$(git -C upstream rev-parse HEAD)
 echo "upstream: ${before:0:10} -> ${after:0:10}"
 if [[ $before != "$after" ]]; then
-	git -C upstream log --oneline --no-merges "$before..$after" | head -40
+	git -C upstream log --oneline --no-merges --max-count=40 "$before..$after"
 fi
 
 # Profiles are checked against the engine they ran on before the update, so the DPS changes below are upstream's.

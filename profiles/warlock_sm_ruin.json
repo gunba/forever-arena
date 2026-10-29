@@ -287,7 +287,7 @@
            },
            "castSpell": {
             "spellId": {
-             "spellId": 25307
+             "spellId": 11661
             }
            }
           }
@@ -353,7 +353,7 @@
              "lhs": {
               "spellExpectedDpet": {
                "spellId": {
-                "spellId": 25311
+                "spellId": 11672
                }
               }
              },
@@ -366,13 +366,13 @@
            },
            "strictMultidot": {
             "spellId": {
-             "spellId": 25311
+             "spellId": 11672
             },
             "maxDots": 10,
             "maxOverlap": {
              "spellCastTime": {
               "spellId": {
-               "spellId": 25311
+               "spellId": 11672
               }
              }
             }
@@ -421,7 +421,7 @@
              "lhs": {
               "spellExpectedDpet": {
                "spellId": {
-                "spellId": 25309
+                "spellId": 11668
                }
               }
              },
@@ -434,13 +434,13 @@
            },
            "strictMultidot": {
             "spellId": {
-             "spellId": 25309
+             "spellId": 11668
             },
             "maxDots": 10,
             "maxOverlap": {
              "spellCastTime": {
               "spellId": {
-               "spellId": 25309
+               "spellId": 11668
               }
              }
             }
@@ -492,7 +492,7 @@
           "action": {
            "castSpell": {
             "spellId": {
-             "spellId": 25307
+             "spellId": 11661
             }
            }
           }
@@ -602,7 +602,7 @@
              {
               "spellExpectedDpet": {
                "spellId": {
-                "spellId": 25307
+                "spellId": 11661
                }
               }
              },
@@ -754,7 +754,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "20277619eb440205122d174e749080c280075edd",
+  "upstream_commit": "11755119a5b78bd1b3085c36c3a3f1521da50e22",
   "preset": "warlock__sm_ruin.json",
   "ui_path": "warlock/dps",
   "build": "SM/Ruin",
@@ -762,9 +762,12 @@
   "rotation": "build",
   "gear_preset": "defaults",
   "talents_preset": "SM/Ruin",
-  "imported_at": "2026-10-29T05:41:29+00:00",
+  "imported_at": "2026-10-29T09:16:01+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s"
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "spell 25307 -> 11661",
+   "spell 25311 -> 11672",
+   "spell 25309 -> 11668"
   ]
  },
  "history": []
