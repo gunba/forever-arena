@@ -268,6 +268,9 @@ func CheckRequest(request *proto.RaidSimRequest, policy Policy) []string {
 	return append(problems, consumableProblems(player, spec, policy)...)
 }
 
+// wellFedCategory is the spell category of foods that give Well Fed.
+const wellFedCategory = 11
+
 func consumableProblems(player *proto.Player, spec proto.Spec, policy Policy) []string {
 	consumables := player.GetConsumables()
 	if consumables == nil {
@@ -301,8 +304,9 @@ func consumableProblems(player *proto.Player, spec proto.Spec, policy Policy) []
 	problems := []string{}
 	groups := map[string]string{}
 	flasks := []string{}
-	// Foods without a stacking group of their own all give Well Fed, which only one can provide;
-	// upstream records no group for them, so a second food in extraIds would otherwise count.
+	// Foods in the food spell category give Well Fed, which only one can provide; upstream records no
+	// stacking group for them, so a second one in extraIds would otherwise count. Dragonbreath Chili and
+	// other foods outside the category stack with it.
 	wellFed := []string{}
 	for _, f := range fields {
 		for _, id := range f.ids {
@@ -336,7 +340,7 @@ func consumableProblems(player *proto.Player, spec proto.Spec, policy Policy) []
 			if c.Type == proto.ConsumableType_ConsumableTypeFlask {
 				flasks = append(flasks, c.Name)
 			}
-			if c.Type == proto.ConsumableType_ConsumableTypeFood && c.GroupKey == "" {
+			if c.Type == proto.ConsumableType_ConsumableTypeFood && c.GroupKey == "" && c.CategoryId == wellFedCategory {
 				wellFed = append(wellFed, c.Name)
 			}
 			if c.GroupKey != "" && f.name != "resourcePotId" && f.name != "offensivePotId" && f.name != "defensivePotId" && f.name != "potions" {
