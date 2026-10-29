@@ -1905,22 +1905,12 @@
   "tree_floors": [
    {
     "tree": 1,
-    "points": 32,
-    "anchor": 35
+    "points": 21,
+    "anchor": 35,
+    "fixed": true
    }
   ],
-  "tree_caps": [
-   {
-    "tree": 0,
-    "points": 12,
-    "anchor": 9
-   },
-   {
-    "tree": 2,
-    "points": 10,
-    "anchor": 7
-   }
-  ],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {

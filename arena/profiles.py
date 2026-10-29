@@ -45,6 +45,7 @@ RANGED_ONLY = {'name': 'melee attacks (Raptor Strike, Mongoose Bite, Wing Clip, 
 KEYS = {
     'balance__default': ('balance', {}),
     'feral__bearweave_45s_fights': ('feral_bearweave', {}),
+    'feral__default': ('feral', {}),
     'hunter__mm': ('hunter_mm', {'forbidden_actions': [RANGED_ONLY]}),
     'hunter__bm': ('hunter_bm', {'forbidden_actions': [RANGED_ONLY]}),
     'hunter__sv': ('hunter_sv', {'forbidden_actions': [RANGED_ONLY]}),
