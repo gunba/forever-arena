@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/wowsims/forever/assets/database"
@@ -32,6 +33,9 @@ type Policy struct {
 	// that are not open, with the reason. Upstream registers a trainer rank beside each of them and a
 	// rotation picks one by spell id, often behind a variable, so a rank is refused when the fight casts it.
 	DenySpells map[int32]string `json:"deny_spells"`
+	// CrafterOnly maps items that bind when picked up and are only made by one profession to that
+	// profession: only its crafter can wear one. Upstream records how items are made, not how they bind.
+	CrafterOnly map[string]proto.Profession `json:"crafter_only"`
 }
 
 // faction returns the item's faction restriction, from upstream's database or else the policy.
@@ -183,6 +187,9 @@ func ItemProblem(player *proto.Player, spec proto.Spec, slot proto.ItemSlot, ite
 	}
 	if !hasProfession(player, ui.RequiredProfession) {
 		return fmt.Sprintf("%s needs %s", name, ui.RequiredProfession)
+	}
+	if profession, ok := policy.CrafterOnly[strconv.Itoa(int(ui.Id))]; ok && !hasProfession(player, profession) {
+		return fmt.Sprintf("%s binds to its crafter and needs %s", name, profession)
 	}
 	if ok, why := policy.Obtainable(ui); !ok {
 		return fmt.Sprintf("%s is not obtainable: %s", name, why)

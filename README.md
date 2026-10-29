@@ -103,7 +103,9 @@ race, slot and equip tables plus `profiles/gear-policy.json`:
   Silithus Field Duty rewards), placeholder items, PvP gear above the rank a character can
   hold when raids open (rank 9 under the weekly cap; `--pvp-rank`), and the faction of honor-rank gear and
   battleground reputation rewards, which upstream does not record. The tool also carries the cases reported
-  by hand: placeholder enchants, items made from closed raids' materials, single-faction quest rewards. Run it
+  by hand: placeholder enchants, items made from closed raids' materials, single-faction quest rewards.
+  `tools/crafter-policy.py` fills `crafter_only`: items that bind when picked up and only one profession makes,
+  which need that profession (from Wowhead's Forever tooltips; upstream does not record binding). Run them
   again when content opens; `allow` overrides single cases;
 - enchants: must fit the item's slot and type, class and profession;
 - consumables: each field takes its own kind; consumables in the same stacking group (the simulator would

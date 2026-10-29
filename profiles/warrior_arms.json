@@ -61,7 +61,7 @@
           "id": 272409
          },
          {
-          "id": 249469
+          "id": 19120
          },
          {
           "id": 272437
@@ -159,7 +159,7 @@
            },
            "castSpell": {
             "spellId": {
-             "spellId": 25289
+             "spellId": 11551
             }
            }
           },
@@ -1145,7 +1145,7 @@
            },
            "castSpell": {
             "spellId": {
-             "spellId": 25286,
+             "spellId": 11567,
              "tag": 1
             }
            }
@@ -1258,7 +1258,7 @@
                 "lhs": {
                  "auraRemainingTime": {
                   "auraId": {
-                   "spellId": 25289
+                   "spellId": 11551
                   }
                  }
                 },
@@ -1274,7 +1274,7 @@
            },
            "castSpell": {
             "spellId": {
-             "spellId": 25289
+             "spellId": 11551
             }
            }
           }
@@ -1867,7 +1867,7 @@
                {
                 "auraIsKnown": {
                  "auraId": {
-                  "spellId": 25289,
+                  "spellId": 11551,
                   "tag": -1
                  }
                 }
@@ -2092,9 +2092,12 @@
   "rotation": "simple; generated",
   "gear_preset": "Pre-BiS",
   "talents_preset": "Arms",
-  "imported_at": "2026-10-29T09:15:01+00:00",
+  "imported_at": "2026-10-29T13:39:04+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s"
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "spell 25289 -> 11551",
+   "spell 25286 -> 11567",
+   "trinket1: replaced item 249469 (Frozen Heart of the Mountain (249469) binds to its crafter and needs Enchanting) with Rune of the Guard Captain (19120)"
   ]
  },
  "history": []

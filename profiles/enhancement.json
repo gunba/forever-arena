@@ -62,7 +62,7 @@
           "id": 272438
          },
          {
-          "id": 249469
+          "id": 19120
          },
          {
           "id": 9449,
@@ -870,9 +870,10 @@
   "rotation": "build",
   "gear_preset": "Testing",
   "talents_preset": "Testing",
-  "imported_at": "2026-10-29T09:15:00+00:00",
+  "imported_at": "2026-10-29T13:39:03+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s"
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "trinket2: replaced item 249469 (Frozen Heart of the Mountain (249469) binds to its crafter and needs Enchanting) with Rune of the Guard Captain (19120)"
   ]
  },
  "history": []
