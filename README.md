@@ -101,8 +101,10 @@ race, slot and equip tables plus `profiles/gear-policy.json`:
   `horde_only` from ForeverGear's availability data (Wowhead's Forever database): items and enchants that
   open only with content after launch (Onyxia's Lair quest rewards, Zul'Gurub and Ahn'Qiraj rewards, the
   Silithus Field Duty rewards), classic items with no known source, PvP gear above the rank a character can
-  hold when raids open (rank 9 under the weekly cap; `--pvp-rank`), and the faction of honor-rank gear, which
-  upstream does not record. Run it again when content opens; `allow` overrides single cases;
+  hold when raids open (rank 9 under the weekly cap; `--pvp-rank`), and the faction of honor-rank gear and
+  battleground reputation rewards, which upstream does not record. The tool also carries the cases reported
+  by hand: placeholder enchants, items made from closed raids' materials, single-faction quest rewards. Run it
+  again when content opens; `allow` overrides single cases;
 - enchants: must fit the item's slot and type, class and profession;
 - consumables: each field takes its own kind; consumables in the same stacking group (the simulator would
   silently keep only the first) are rejected, and only one flask;

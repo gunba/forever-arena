@@ -58,6 +58,25 @@ ALLIANCE = re.compile(r"\b(Private|Corporal|Master Sergeant|Sergeant Major|Knigh
 HORDE = re.compile(r"(?<![\w-])(Scout|Grunt|Senior Sergeant|First Sergeant|Stone Guard|Blood Guard|Legionnaire"
                    r"|Centurion|Champion|Lieutenant General|General|Warlord|High Warlord)'s\b")
 
+# Battleground reputation rewards carry no honor rank in their names, but each is sold by one faction's
+# quartermaster (Silverwing Sentinels and League of Arathor; Warsong Outriders and the Defilers) or given by
+# one side's Alterac Valley. Warsong Gulch's bracers and runes are sold to both sides and are not listed.
+ALLIANCE_REWARD = re.compile(r"^(Highlander's|Sentinel's|Protector's|Lorekeeper's|Caretaker's Cape|Outrunner's Bow"
+                             r"|Talisman of Arathor|Sageclaw|Cloak of the Honor Guard|Stormpike Insignia"
+                             r"|Insignia of the Alliance|Sergeant's Cape)")
+HORDE_REWARD = re.compile(r"^(Defiler's|Outrider's|Advisor's|Battle Healer's Cloak|Deathguard's Cloak|Mindfang"
+                          r"|Frostwolf Insignia|Insignia of the Horde|Sergeant's Cloak)")
+# Single items whose faction the names do not show: Ironbark Staff has an Alliance (20069) and a Horde (20220)
+# version, and Rune of the Guard Captain rewards the Revantusk Village quest Job Opening: Guard Captain.
+ALLIANCE_ITEMS = {20069}
+HORDE_ITEMS = {20220, 19120}
+# Items ForeverGear counts as obtainable that are not: Blackfury needs Lava and Fiery Cores, which only Molten
+# Core drops, and Cleansed Vilebranch Medallion has no source in Forever's data.
+DENY_ITEMS = {19167, 270275}
+# Enchants in upstream's leftover database that no player can apply: the placeholder Greater and Legendary
+# Arcane Amalgamations.
+DENY_ENCHANTS = {1523, 1524, 1525, 1526, 1527, 1528, 1529, 1530, 1532, 1543}
+
 
 def fetch(source, name):
     if source:
@@ -108,10 +127,14 @@ def main():
         ranked = any('PvP rank' in reason for _, reason in rows)
         if (name.startswith('Premier ') or ranked) and (title := TITLE.match(name)) and RANKS[title[1]] > args.pvp_rank:
             deny.add(item)
-        if ALLIANCE.search(name):
+        pvp_vendor = any(re.search('PvP|battleground', reason) for _, reason in rows)
+        if ALLIANCE.search(name) or (pvp_vendor and ALLIANCE_REWARD.match(name)):
             alliance.add(item)
-        elif HORDE.search(name):
+        elif HORDE.search(name) or (pvp_vendor and HORDE_REWARD.match(name)):
             horde.add(item)
+    deny |= DENY_ITEMS
+    alliance |= ALLIANCE_ITEMS
+    horde |= HORDE_ITEMS
 
     for row in csv.reader(io.StringIO(fetch(args.source, 'index')), delimiter='\t'):
         if not (row and row[0].isdigit()):
@@ -121,7 +144,7 @@ def main():
         if row[1].startswith('Premier ') and (title := TITLE.match(row[1])) and RANKS[title[1]] > args.pvp_rank:
             deny.add(int(row[0]))
 
-    deny_enchants = set()
+    deny_enchants = set(DENY_ENCHANTS)
     for line in fetch(args.source, 'enchants').splitlines():
         effect = re.search(r'\be=(\d+)', line)
         gate = re.search(r'\bg="(\w+)"', line)
