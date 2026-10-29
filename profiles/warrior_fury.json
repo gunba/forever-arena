@@ -16,34 +16,33 @@
         "items": [
          {
           "id": 12640,
-          "enchant": 2543
+          "enchant": 8691
          },
          {
-          "id": 19491
+          "id": 18404
          },
          {
-          "id": 10263,
-          "randomSuffix": 12727
+          "id": 272105,
+          "enchant": 2606
          },
          {
-          "id": 18511,
+          "id": 21187,
           "enchant": 7667
          },
          {
-          "id": 252483,
+          "id": 252484,
           "enchant": 1891
          },
          {
-          "id": 10147,
-          "randomSuffix": 12727,
-          "enchant": 7656
+          "id": 21184,
+          "enchant": 1885
          },
          {
-          "id": 21998,
-          "enchant": 8206
+          "id": 272095,
+          "enchant": 2563
          },
          {
-          "id": 19044
+          "id": 19823
          },
          {
           "id": 22385,
@@ -54,54 +53,60 @@
           "enchant": 1887
          },
          {
-          "id": 272408
+          "id": 19325
          },
          {
-          "id": 272409
+          "id": 21182
          },
          {
-          "id": 249469
+          "id": 21180
          },
          {
-          "id": 272437
+          "id": 19289
          },
          {
-          "id": 22384,
+          "id": 272592,
           "enchant": 1900
          },
          {
-          "id": 12798,
+          "id": 272684,
           "enchant": 1900
          },
          {
-          "id": 22347
+          "id": 272599
          }
         ]
        },
        "consumables": {
-        "foodId": 20452,
-        "explosiveId": 260817,
-        "mhImbueId": 12643,
-        "ohImbueId": 12404,
-        "extraIds": [
-         10646
-        ],
         "elixirIds": [
-         250350,
+         12820,
          13452,
-         12820
+         247755,
+         250350
         ],
+        "explosiveId": 260817,
+        "extraIds": [
+         4546,
+         5206,
+         8410,
+         10646,
+         22237
+        ],
+        "flaskId": 274273,
+        "foodId": 20452,
+        "mhImbueId": 18262,
+        "ohImbueId": 18262,
         "resourcePotId": 13442
        },
        "dpsWarrior": {
         "options": {
          "classOptions": {
-          "defaultStance": "WarriorStanceBerserker",
           "startingRage": 50,
           "stanceSnapshot": true,
           "hasBsT2": true,
-          "useBattleShout": true,
-          "queueDelay": 250
+          "queueDelay": 250,
+          "defaultStance": "WarriorStanceBerserker",
+          "useBattleShout": false
          }
         }
        },
@@ -136,21 +141,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-3s"
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 25289
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-3s"
+            "val": "-9s"
            }
           }
          },
@@ -169,7 +160,7 @@
         ],
         "priorityList": [
          {
-          "hide": true,
+          "hide": false,
           "action": {
            "groupReference": {
             "groupName": "Recklessness ON/OFF"
@@ -199,6 +190,28 @@
          },
          {
           "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "currentRage": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "70"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2687
+            }
+           }
+          }
+         },
+         {
+          "action": {
            "groupReference": {
             "groupName": "CD: Trinkets"
            }
@@ -222,7 +235,8 @@
            "groupReference": {
             "groupName": "Sunder Armor"
            }
-          }
+          },
+          "hide": true
          },
          {
           "hide": true,
@@ -277,16 +291,16 @@
          {
           "action": {
            "condition": {
-            "multipleCdUsages": {
-             "targetSpellId": {
-              "spellId": 12328
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "remainingTime": {}
              },
-             "offset": {
+             "rhs": {
               "const": {
-               "val": "0ms"
+               "val": "50s"
               }
-             },
-             "alignCdEnd": true
+             }
             }
            },
            "castSpell": {
@@ -299,27 +313,16 @@
          {
           "action": {
            "condition": {
-            "and": {
-             "vals": [
-              {
-               "actionGroupUsed": {
-                "name": "Recklessness ON/OFF"
-               }
-              },
-              {
-               "multipleCdUsages": {
-                "targetSpellId": {
-                 "spellId": 1719
-                },
-                "offset": {
-                 "const": {
-                  "val": "0ms"
-                 }
-                },
-                "alignCdEnd": true
-               }
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "remainingTime": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "40s"
               }
-             ]
+             }
             }
            },
            "castSpell": {
@@ -382,6 +385,22 @@
          },
          {
           "action": {
+           "groupReference": {
+            "groupName": "Overpower Weaving"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 23894
+            }
+           }
+          }
+         },
+         {
+          "action": {
            "condition": {
             "isExecutePhase": {
              "threshold": "E20"
@@ -400,15 +419,6 @@
             "spellId": {
              "spellId": 1680,
              "tag": 1
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 23894
             }
            }
           }
@@ -448,7 +458,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "40"
+                  "val": "45"
                  }
                 }
                }
@@ -543,13 +553,6 @@
              "spellId": 20569,
              "tag": 1
             }
-           }
-          }
-         },
-         {
-          "action": {
-           "groupReference": {
-            "groupName": "Overpower Weaving"
            }
           }
          },
@@ -764,56 +767,6 @@
           }
          },
          {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "variableRef": {
-                "name": "Delay Check"
-               }
-              },
-              {
-               "not": {
-                "val": {
-                 "auraIsKnown": {
-                  "auraId": {
-                   "spellId": 25289,
-                   "tag": -1,
-                   "rank": 7
-                  }
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpLe",
-                "lhs": {
-                 "auraRemainingTime": {
-                  "auraId": {
-                   "spellId": 25289
-                  }
-                 }
-                },
-                "rhs": {
-                 "const": {
-                  "val": "10s"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 25289
-            }
-           }
-          }
-         },
-         {
           "hide": true,
           "action": {
            "condition": {
@@ -1002,175 +955,41 @@
           "actions": [
            {
             "action": {
-             "condition": {
-              "multipleCdUsages": {
-               "targetSpellId": {
-                "spellId": 20572
-               },
-               "offset": {
-                "const": {
-                 "val": "0ms"
-                }
-               },
-               "alignCdEnd": true
-              }
-             },
              "castSpell": {
               "spellId": {
                "spellId": 20572
               }
-             }
-            }
-           },
-           {
-            "action": {
-             "condition": {
-              "multipleCdUsages": {
-               "targetSpellId": {
-                "spellId": 20554
-               },
-               "offset": {
-                "const": {
-                 "val": "0ms"
-                }
-               },
-               "alignCdEnd": true
-              }
              },
-             "castSpell": {
-              "spellId": {
-               "spellId": 20554
-              }
-             }
-            }
-           },
-           {
-            "action": {
              "condition": {
-              "multipleCdUsages": {
-               "targetSpellId": {
-                "spellId": 1259813
-               },
-               "offset": {
-                "const": {
-                 "val": "0ms"
-                }
-               },
-               "alignCdEnd": true
-              }
-             },
-             "castSpell": {
-              "spellId": {
-               "spellId": 1259813
-              }
-             }
-            }
-           },
-           {
-            "action": {
-             "condition": {
-              "and": {
+              "or": {
                "vals": [
-                {
-                 "not": {
-                  "val": {
-                   "actionGroupUsed": {
-                    "name": "Recklessness ON/OFF"
-                   }
-                  }
-                 }
-                },
-                {
-                 "multipleCdUsages": {
-                  "targetSpellId": {
-                   "spellId": 1259799
-                  },
-                  "offset": {
-                   "const": {
-                    "val": "0ms"
-                   }
-                  },
-                  "alignCdEnd": true
-                 }
-                }
-               ]
-              }
-             },
-             "castSpell": {
-              "spellId": {
-               "spellId": 1259799
-              }
-             }
-            }
-           },
-           {
-            "action": {
-             "condition": {
-              "and": {
-               "vals": [
-                {
-                 "actionGroupUsed": {
-                  "name": "Recklessness ON/OFF"
-                 }
-                },
-                {
-                 "auraIsInactive": {
-                  "auraId": {
-                   "spellId": 1719
-                  }
-                 }
-                },
                 {
                  "cmp": {
-                  "op": "OpGt",
+                  "op": "OpGe",
                   "lhs": {
                    "remainingTime": {}
                   },
                   "rhs": {
                    "const": {
-                    "val": "15s"
+                    "val": "100s"
                    }
                   }
                  }
                 },
                 {
-                 "or": {
-                  "vals": [
-                   {
-                    "cmp": {
-                     "op": "OpGt",
-                     "lhs": {
-                      "remainingTime": {}
-                     },
-                     "rhs": {
-                      "const": {
-                       "val": "195s"
-                      }
-                     }
-                    }
-                   },
-                   {
-                    "cmp": {
-                     "op": "OpLe",
-                     "lhs": {
-                      "remainingTime": {}
-                     },
-                     "rhs": {
-                      "const": {
-                       "val": "30s"
-                      }
-                     }
-                    }
+                 "cmp": {
+                  "op": "OpLe",
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "50s"
                    }
-                  ]
+                  }
                  }
                 }
                ]
-              }
-             },
-             "castSpell": {
-              "spellId": {
-               "spellId": 1259799
               }
              }
             }
@@ -1262,71 +1081,41 @@
           "actions": [
            {
             "action": {
-             "castAllStatBuffCooldowns": {
-              "statType2": 14,
-              "statType3": 19
-             }
-            }
-           },
-           {
-            "action": {
-             "castAllStatBuffCooldowns": {
-              "statType1": 18,
-              "statType2": 20,
-              "statType3": -1
-             }
-            }
-           },
-           {
-            "action": {
-             "castSpell": {
-              "spellId": {
-               "itemId": 21670
+             "condition": {
+              "or": {
+               "vals": [
+                {
+                 "cmp": {
+                  "op": "OpGe",
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "100s"
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpLe",
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "50s"
+                   }
+                  }
+                 }
+                }
+               ]
               }
-             }
-            }
-           },
-           {
-            "action": {
+             },
              "castSpell": {
               "spellId": {
-               "itemId": 23041
-              }
-             }
-            }
-           },
-           {
-            "action": {
-             "castSpell": {
-              "spellId": {
-               "itemId": 22954
-              }
-             }
-            }
-           },
-           {
-            "action": {
-             "castSpell": {
-              "spellId": {
-               "spellId": 29602
-              }
-             }
-            }
-           },
-           {
-            "action": {
-             "castSpell": {
-              "spellId": {
-               "itemId": 21891
-              }
-             }
-            }
-           },
-           {
-            "action": {
-             "castSpell": {
-              "spellId": {
-               "itemId": 274759
+               "itemId": 21180
               }
              }
             }
@@ -1442,7 +1231,7 @@
                },
                "rhs": {
                 "const": {
-                 "val": "73"
+                 "val": "60"
                 }
                }
               }
@@ -1534,22 +1323,30 @@
        }
       }
      ],
-     "buffs": {}
+     "buffs": {
+      "darkspear": true
+     }
     }
    ],
    "buffs": {
+    "battleShout": "TristateEffectImproved",
+    "furiousHowl": true,
     "giftOfTheWild": true,
+    "leaderOfThePack": true,
     "prayerOfFortitude": true,
     "strengthOfEarthTotem": true,
-    "windfuryTotem": true,
-    "leaderOfThePack": true
+    "trueshotAura": true,
+    "windfuryTotem": true
    },
    "debuffs": {
+    "armorShatter": true,
+    "curseOfElements": true,
     "curseOfRecklessness": true,
-    "faerieFire": true,
     "exposeArmor": true,
-    "sunderArmor": true,
-    "giftOfArthas": true
+    "faerieFire": true,
+    "giftOfArthas": true,
+    "huntersMark": true,
+    "sunderArmor": true
    }
   },
   "encounter": {
@@ -1627,7 +1424,9 @@
    "Paladin": 2,
    "Shaman": 1
   },
-  "party": []
+  "party": [
+   "Warrior"
+  ]
  },
  "identity": {
   "anchor_talents": "30305213002-15053105102210501",
@@ -1669,5 +1468,33 @@
    "waist: replaced item 20216 (item level 70 is above the current content's 66) with Might of the Timbermaw (19044)"
   ]
  },
- "history": []
+ "history": [
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/warrior_fury-20261029-r01",
+   "promoted_at": "2026-10-29T04:39:17+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1150.0084016416513,
+    "standard_error": 0.7788751697546985,
+    "fights": 5000,
+    "seed_start": 1295060778,
+    "warnings": [
+     "Pre-BiS (#1) does not know spell {SpellID: 12723}",
+     "Pre-BiS (#1) picks no potion for {OtherID: 26}"
+    ],
+    "prepull_damage_note": "",
+    "seconds": 0.4181161030428484,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/warrior_fury-20261029-r01/evaluations/7e370be7fc0eb804b31d3b661ef41e6c909221d80b88f289c67c8c0c7059e3d7/holdout-result.json",
+    "candidate_id": "7e370be7fc0eb804b31d3b661ef41e6c909221d80b88f289c67c8c0c7059e3d7",
+    "paired_gain": 359.97704933845006,
+    "paired_standard_error": 0.7309521884274002,
+    "agent": "agent-02",
+    "familywise_lower_bound": 358.09424127200555,
+    "familywise_upper_bound": 361.85985740489457,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.025,
+    "scope": "Approximate familywise 97.5% one-sided lower bound over 5 finalists"
+   }
+  }
+ ]
 }
