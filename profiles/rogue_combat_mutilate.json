@@ -25,7 +25,7 @@
           "id": 271955
          },
          {
-          "id": 21187,
+          "id": 18511,
           "enchant": 7667
          },
          {
@@ -55,7 +55,7 @@
           "id": 19325
          },
          {
-          "id": 21189
+          "id": 275981
          },
          {
           "id": 272437
@@ -2402,11 +2402,13 @@
   "rotation": "simple; generated",
   "gear_preset": "Mutilate",
   "talents_preset": "Combat Muti",
-  "imported_at": "2026-10-28T15:46:25+00:00",
+  "imported_at": "2026-10-29T03:09:29+00:00",
   "changes": [
    "buff dropped to fit the raid: greaterBlessingOfSalvation",
    "buff dropped to fit the raid: windfuryTotem",
-   "shoulder: replaced item 272105 (Darkspear Pauldrons (272105) belongs to the other faction) with Theramore Pauldrons (271955)"
+   "shoulder: replaced item 272105 (Darkspear Pauldrons (272105) belongs to the other faction) with Theramore Pauldrons (271955)",
+   "back: replaced item 21187 (listed as unobtainable) with Shifting Cloak (18511)",
+   "finger2: replaced item 21189 (listed as unobtainable) with Warden's Signet of Ferocity (275981)"
   ]
  },
  "history": []

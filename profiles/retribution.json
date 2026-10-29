@@ -53,7 +53,7 @@
           "enchant": 1887
          },
          {
-          "id": 21182
+          "id": 275973
          },
          {
           "id": 19325
@@ -1627,10 +1627,11 @@
   "rotation": "defaults",
   "gear_preset": "Default",
   "talents_preset": "Twist of Light",
-  "imported_at": "2026-10-28T15:46:25+00:00",
+  "imported_at": "2026-10-29T03:09:28+00:00",
   "changes": [
    "buff dropped to fit the raid: greaterBlessingOfSalvation",
-   "buff dropped to fit the raid: greaterBlessingOfWisdom"
+   "buff dropped to fit the raid: greaterBlessingOfWisdom",
+   "finger1: replaced item 21182 (listed as unobtainable) with Tracker's Signet of Brilliance (275973)"
   ]
  },
  "history": []
