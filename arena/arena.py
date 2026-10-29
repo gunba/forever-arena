@@ -352,10 +352,16 @@ class Arena:
         self.record.status('Running','Waiting for search proposals')
 
     def publish(self):
-        atomic_json(self.root/'leaderboard.json',{'baseline_dps':self.baseline['mean_dps'],'best':self.best,
-            'submissions':self.submissions,'agent_states':self.agent_states,'native_fights':self.native_fights,
-            'last_scored':self.last_scored,'phase':self.phase,'finalists':self.finalists,'finalist_count':self.finalist_count,'raid_best':self.raid_best,
-            'history':self.history,'updated_at':utc_now()})
+        # The leaderboard is rewritten after every score, so it stays compact: each candidate's changes are in
+        # evaluations/<id>/changes.json, and with them a 30-agent raid's board took longer to write than to simulate.
+        light=lambda row:{key:value for key,value in row.items() if key!='changes'}
+        atomic_json(self.root/'leaderboard.json',{'baseline_dps':self.baseline['mean_dps'],
+            'best':{agent:light(row) for agent,row in self.best.items()},
+            'submissions':{agent:{identity:light(row) for identity,row in rows.items()} for agent,rows in self.submissions.items()},
+            'agent_states':self.agent_states,'native_fights':self.native_fights,
+            'last_scored':self.last_scored,'phase':self.phase,'finalists':self.finalists,'finalist_count':self.finalist_count,
+            'raid_best':{agent:light(row) for agent,row in self.raid_best.items()},
+            'history':self.history,'updated_at':utc_now()},indent=None)
         atomic_json(self.root/'arena.json',{'phase':self.phase,'finalists':self.finalists,'eliminations':self.eliminations,
             'nudges':self.nudges,'leader_reports':self.leader_reports})
 

@@ -20,12 +20,12 @@ def file_hash(path):
     return digest.hexdigest()
 
 
-def atomic_json(path, data):
+def atomic_json(path, data, indent=2):
     """Replace a JSON document atomically; reject non-finite numeric values."""
     path = Path(path)
     temporary = path.with_name(path.name + '.partial')
     try:
-        temporary.write_text(json.dumps(data, indent=2, allow_nan=False) + '\n')
+        temporary.write_text(json.dumps(data, indent=indent, allow_nan=False) + '\n')
         temporary.replace(path)
     finally:
         temporary.unlink(missing_ok=True)

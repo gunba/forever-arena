@@ -35,11 +35,23 @@ LOG_KINDS = {'candidate_result', 'candidate_failed', 'agent_theory', 'agent_plat
              'leader_report', 'sudden_death', 'confirmation_result', 'agent_report', 'baseline_complete'}
 
 
+_PARSED = {}
+
+
 def load(path, default=None):
+    """A JSON file, parsed again only when it changes: a 30-agent leaderboard runs to tens of megabytes."""
     try:
-        if path.stat().st_size > 16 * 1024 * 1024:
+        status = path.stat()
+        if status.st_size > 512 * 1024 * 1024:
             return default
-        return json.loads(path.read_text())
+        key = str(path)
+        cached = _PARSED.get(key)
+        if cached and cached[0] == (status.st_mtime_ns, status.st_size):
+            return cached[1]
+        value = json.loads(path.read_text())
+        if status.st_size > 1024 * 1024:
+            _PARSED[key] = ((status.st_mtime_ns, status.st_size), value)
+        return value
     except (OSError, ValueError):
         return default
 
@@ -142,6 +154,16 @@ UPSTREAM = HERE.parent / 'upstream'
 THEMES = {}
 
 
+def changes_of(folder, row):
+    """A scored candidate's changes from the starting build (on the row in older runs)."""
+    if not row:
+        return []
+    if row.get('changes') is not None:
+        return row['changes']
+    identity = row.get('candidate_id', '')
+    return load(folder / 'evaluations' / identity / 'changes.json', []) if re.fullmatch(r'[a-f0-9]{64}', identity) else []
+
+
 def theme_of(folder, row):
     """Theme drift of a scored build against the run's starting build, cached by candidate."""
     identity = row.get('candidate_id') if row else None
@@ -238,9 +260,9 @@ def run_view(folder):
             'scored': len(submissions.get(agent, {})), 'last_scored': (board.get('last_scored') or {}).get(agent),
             'place': ranked.index(agent) + 1 if agent in ranked else None,
             'theory': theory.get('text'), 'theory_revisions': theory.get('revisions', 0), 'nudges': nudges[agent],
-            'best_changes': brief(row.get('changes') or []) if row else [],
+            'best_changes': brief(changes_of(folder, row)) if row else [],
             'last': {'dps': last.get('mean_dps'), 'gain': last.get('paired_gain'), 'note': (last.get('rationale') or '')[:240],
-                     'changes': brief(last.get('changes') or [], 3), 'eligible': last.get('promotion_eligible', True),
+                     'changes': brief(changes_of(folder, last), 3), 'eligible': last.get('promotion_eligible', True),
                      'review': last.get('promotion_note', ''),
                      'is_best': bool(row) and last.get('candidate_id') == row.get('candidate_id')} if last else None,
             'last_scored_at': (board.get('last_scored') or {}).get(agent),
@@ -291,7 +313,7 @@ def agent_view(folder, agent):
     scores = [{'id': row['candidate_id'], 'dps': row.get('mean_dps'), 'gain': row.get('paired_gain'),
                'se': row.get('paired_standard_error'), 'note': row.get('rationale', ''), 'phase': row.get('phase', 'raid'),
                'eligible': row.get('promotion_eligible', True), 'review': row.get('promotion_note', ''),
-               'changes': summarize(row.get('changes') or [], limit=6), 'brief': brief(row.get('changes') or [], 8),
+               'changes': summarize(changes_of(folder, row), limit=6), 'brief': brief(changes_of(folder, row), 8),
             'theme': theme_of(folder, row)}
               for row in (board.get('submissions') or {}).get(agent, {}).values()]
     sudden = workspace / 'sudden-death.txt'

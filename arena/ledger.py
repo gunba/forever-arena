@@ -64,6 +64,16 @@ def _annotate(value, key=None):
     return value
 
 
+def _changes(run, row):
+    """A candidate's changes: on the row in older runs, otherwise in its evaluation folder."""
+    if row.get('changes') is not None:
+        return row['changes']
+    try:
+        return json.loads((run / 'evaluations' / row['candidate_id'] / 'changes.json').read_text())
+    except (KeyError, OSError, ValueError):
+        return []
+
+
 def describe(changes, limit=3):
     """Summarize candidate changes with spell and item names."""
     named = [{**change, 'before': _annotate(change['before'], change['where'].rpartition('/')[2]),
@@ -141,7 +151,7 @@ def round_findings(run):
         notes = [_clip(row.get('rationale'), 160)] if row.get('rationale') else []
         theory = next((theories[a]['text'] for a in agents if isinstance(theories.get(a), dict)), '')
         findings.append({'kind': 'finding', 'round': round_index, 'run': run.name, 'agents': agents,
-            'idea': '; '.join(notes), 'theory': _clip(theory, 240), 'changes': describe(row.get('changes', [])),
+            'idea': '; '.join(notes), 'theory': _clip(theory, 240), 'changes': describe(_changes(run, row)),
             'search': _reading(row, fights), 'holdout': _reading(holdout, confirm_fights),
             'verdict': verdict, 'reason': reason, 'candidate_id': identity,
             'candidate_file': str(run / 'evaluations' / identity / 'candidate.json')})
@@ -158,7 +168,7 @@ def round_findings(run):
     failures.sort(key=lambda item: (-item[0], -item[1]))
     for count, _, identity, agents, row in failures[:REPEATED_FAILURES]:
         findings.append({'kind': 'finding', 'round': round_index, 'run': run.name, 'agents': sorted(agents),
-            'idea': _clip(row.get('rationale'), 160), 'theory': '', 'changes': describe(row.get('changes', [])),
+            'idea': _clip(row.get('rationale'), 160), 'theory': '', 'changes': describe(_changes(run, row)),
             'search': _reading(row, fights), 'holdout': None, 'verdict': 'rejected',
             'reason': f'lower DPS on the search bank; tried independently by {count} agents',
             'candidate_id': identity, 'candidate_file': str(run / 'evaluations' / identity / 'candidate.json')})
