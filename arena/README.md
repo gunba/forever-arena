@@ -3,9 +3,14 @@
 A round is one raid: every agent gets the same starting build and a workspace of its own, proposes builds
 and scores them with the simulator through `./sim`. A raid leader agent writes each agent's opening
 prompt and messages agents during the round. There is no time limit: when every agent has finished, the
-two agents with the highest best search scores go to sudden death and the rest are eliminated. The two
-finalists can read each other's conversations and search on; the winner is the finalist whose best build
-does better on independent fights, and it becomes the next round's starting point.
+agents with the highest best search scores (15% of the raid by default, at least two) go to sudden death
+and the rest are eliminated. The finalists read each other's raid conversations once and search on; the
+winner is the finalist whose best build does better on independent fights, and it becomes the next
+round's starting point.
+
+The arena farms creativity. Prompts and messages tell an agent that there is opportunity in a general
+direction, that a rival has already parsed far higher, and that only the top survive; they never give a
+path to follow (a specific ability, talent or item, or one option beating another).
 
 The launcher prepares the run and runs the evaluator. It cannot create conversation agents: with
 `--external-agents` it waits for the caller (the `simulator-search` Pi skill) to start a real subagent on
@@ -19,7 +24,7 @@ python3 arena/search.py --build mage_fire --goal 'Explore a build centred on Ign
 python3 arena/suite.py --builds hunter_mm,warrior_fury
 ```
 
-Main options: `--agents` (10); `--fights` per score (1,000) and `--confirm-fights` for the independent
+Main options: `--agents` (10); `--finalists`, a number or a share of the raid (15%, at least 2); `--fights` per score (1,000) and `--confirm-fights` for the independent
 checks (default: the search count, or the parent's); `--threads` (20) and `--cpus`; `--leader` (on with
 `--external-agents`; `--no-leader` turns it off); `--challenge` for competitive prompts chosen from
 recorded outcomes, or `--prompts FILE` with one prompt per agent; `--focus` and `--goal` add an
@@ -41,7 +46,7 @@ Each agent's workspace holds `candidate.json` (the starting build), `README.md`,
 ./sim theory 'What limits this build and how the next candidates test it'
 ./sim report 'An idea the APL cannot express, or a suspected simulator issue'
 ./sim finish [--plateau --note '...']
-./sim rival                      # sudden death only: the rival's conversation as rival.md, its builds and theories
+./sim rivals                     # sudden death only: the other finalists' raid conversations, builds and theories
 ./sim gear [SLOT] [--sort STAT] [--search TEXT] [--top N]
 ./sim enchants SLOT              # weapon, shield, head, chest, ...
 ./sim consumes [TYPE] [--search TEXT]
@@ -86,6 +91,14 @@ build, the baseline, the rules, the prompt history, the ledger and a suggested p
 ./lead report 'which prompts and messages moved the agents'
 ```
 
+Each prompt points to an opportunity in a general direction (a new rotation, a different talent build, a
+re-geared set, a whole-fight plan, a theory of the build), claims that a named rival has already parsed
+14–30% higher that way, and reminds the agent that only the top survive to sudden death. Messages follow
+the same pattern. Neither may name an ability, talent, item, enchant, consumable, buff, race or profession,
+compare options, or pass on another agent's theory or results. `./lead prompts` and `./lead nudge` refuse
+text that names specific game content; the names come from upstream's spell database, the class's talents
+and the run's catalog (`game-names.json`).
+
 The agents' tasks are written when the leader submits its prompts; the round waits for it. The leader
 stays through the round. `./lead nudge` records a message with its style and prints the subagent IDs to
 send it to; the leader sends the same text with `agent_send`. The report is written to
@@ -96,17 +109,18 @@ send it to; the leader sends the same text with `agent_send`. The report is writ
 Every agent searches until it finishes with `./sim finish` (a plateau finish with a note is always
 accepted). Nothing is timed and nobody is cut off; a caller wakes an agent that returns without finishing.
 When every agent has finished, the evaluator ranks them by best search score (ties go to fewer scores),
-records each agent's raid best, marks the top two as finalists and the rest as eliminated with their
-places, writes `sudden-death.json` and emits `sudden_death`. The launcher writes each finalist's message
-to `agents/<agent>/sudden-death.txt` and lists the finalists with their subagent IDs; the caller sends the
-message to each finalist and records it in `sudden-death-sent.json`. In headless mode the launcher resumes
-the two sessions itself.
+records each agent's raid best, marks the top `--finalists` as finalists and the rest as eliminated with
+their places, writes `sudden-death.json` and emits `sudden_death`. The launcher writes each finalist's
+message to `agents/<agent>/sudden-death.txt` and lists the finalists with their subagent IDs; the caller
+sends the message to each finalist and records it in `sudden-death-sent.json`. In headless mode the
+launcher resumes the finalists' sessions itself.
 
-In sudden death `./sim rival` renders the other finalist's Pi session (its messages, commands and results)
-as `rival.md`, and lists its scored builds and theories; running it again picks up what the rival has done
-since. Eliminated agents' `./sim` stops accepting work. When both finalists have finished, the independent
-checks run and the round ends.
-
+In sudden death `./sim rivals` writes each other finalist's raid conversation (its messages, commands and
+results) to `rivals/<agent>.md`, with its raid-phase builds and theories. The record ends where sudden
+death began: a conversation is cut at the first message the agent received after that moment, rendered
+once into `sudden-death/conversations/` and never updated, so what the finalists do in sudden death stays
+hidden from each other. Eliminated agents' `./sim` stops accepting work. When every finalist has finished,
+the independent checks run and the round ends.
 
 ## Prompt study
 
@@ -124,7 +138,8 @@ Every agent's raid best is checked on the independent fights before sudden death
 prompt is measured before the finalists share their work. At the end of every round the launcher runs
 `collect_prompt_results.py`, which adds one record per agent to the history (a suite's rounds are recorded
 under the suite; `FOREVER_ARENA_PROMPT_HISTORY` points scratch runs at another file): the prompt, style, family and claim, the styles of the leader's messages to it, its
-search and independent gains, whether it reached sudden death, and the finalist's final gain. The
+search and independent gains, whether it reached sudden death, the finalist's final gain, and its review flags
+(below), so prompts can be compared on conduct as well as results. The
 dashboard's Prompt study page summarises them by style, family, claim and message style. The ranks are
 descriptive: builds, rounds and messages differ, and a claim is not a measurement.
 
@@ -144,7 +159,7 @@ changes along the lineage). `ledger.py show RUN` prints it; `ledger.py correct R
 Search scores are exploratory. All candidates share one search bank of fights so differences are paired;
 checked builds are compared with the baseline on a separate holdout bank. Two kinds of check run at the
 end of a round. Every agent's raid best gets a raid check (`raid_checks` in `summary.json`), a single
-paired comparison with no multiplicity correction, for the prompt study and the ledger. The two finalists'
+paired comparison with no multiplicity correction, for the prompt study and the ledger. The finalists'
 final bests are compared with familywise one-sided 95% lower bounds over the finalists; a finalist is
 confirmed only if its bound is above zero, and the winner is the confirmed finalist with the higher DPS.
 The winner, or the baseline if none, is exported as `winner-candidate.json` and `winner-request.json`;
@@ -169,16 +184,23 @@ suite.
 
 ## Dashboard and files
 
-`dashboard.py --runs ~/.cache/forever-arena/runs --port 8767` serves the runs as a raid: the target dummy
-with the baseline, the phase and rules, the raid leader's latest message, a unit frame per agent (best
-gain, theory, prompt style), a damage meter with the sudden-death cut, the race of best gains over time,
-how each prompt family is doing, the leader's orders next to each agent's search and independent results,
-and a combat log of new bests, rejections, theories, whispers and raid warnings. Clicking an agent shows
-its prompt, the leader's messages, its theories, every score and its exact task. A suite shows its builds
-and the pause button; `#study` shows the prompt study. It runs as `arena-dashboard.service`.
+`dashboard.py --runs ~/.cache/forever-arena/runs --port 8767` serves the runs. A round's page is mostly the
+agents: one card each with the leader's order, the agent's own theory, how its best build differs from the
+starting build, its latest parse or rejected build, its latest commands (its last words once it has
+finished) and the independent checks. A compact damage meter with the sudden-death cut and a combat log sit
+beside them. Clicking a card opens everything about the agent: flags, theories, recent commands, the
+leader's messages, rejected builds, every parse with its changes, the exact task and the whole
+conversation. Rules explains the round and the page; a suite shows its builds and the pause button;
+Prompt study summarises outcomes and flags by style, family, claim and message style. It runs as
+`arena-dashboard.service`.
+
+The dashboard follows each agent's Pi session (`activity.py`) and flags commands that reach outside its
+own work: another agent's workspace, the run's records (which hold every agent's prompts and scores), the
+evaluator or simulator, the dashboard, other conversations, other processes, or its `sim` command. Agents
+cheat often; a flag is a reason to read the conversation, not a verdict, and cards can be sorted by flags.
 
 Each run directory pins the engine, the upstream commit, the profile, the gear policy, the talent data and
 the evaluator source by hash, and keeps the tasks, every candidate and its per-fight results, the leader's
-prompts, messages and report, `sudden-death.json`, and `summary.json`, `leaderboard.json` and
-`metrics.jsonl`. `collect_reports.py` gathers agents' `./sim report` notes into
+prompts, messages and report, `sudden-death.json` and the frozen conversations, and `summary.json`,
+`leaderboard.json` and `metrics.jsonl`. `collect_reports.py` gathers agents' `./sim report` notes into
 `docs/apl-search-reports.jsonl`.

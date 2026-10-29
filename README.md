@@ -115,9 +115,9 @@ raid boss, the roster, the distance to the target and the reaction time from ups
 ## Running the arena
 
 A round is one raid of agents on one build, led by a raid leader agent that writes their prompts and
-messages them. There is no time limit; when every agent has finished, the top two go to sudden death,
-read each other's conversations and search on, and the finalist whose build does better on independent
-fights wins. See `arena/README.md`. In short:
+messages them. There is no time limit; when every agent has finished, the top agents (15% by default) go to
+sudden death, read each other's raid conversations and search on, and the finalist whose build does better
+on independent fights wins. See `arena/README.md`. In short:
 
 ```sh
 python3 arena/search.py --list
