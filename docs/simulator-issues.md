@@ -27,7 +27,9 @@ fires; `upstream/tools/APL.md` lists the actions and values.
 - Upstream's database follows the live game's item cache, so an item the live files do not hold yet is
   missing altogether, and it stamps every item phase 1. Obtainability is therefore the arena's own rule
   (`profiles/gear-policy.json`): classic raids that are not open are excluded, classic items above item level
-  66 and new items above 71 are excluded, and so are legendaries. Items with no recorded source can still be
-  unobtainable; report one when you find it.
+  66 and new items above 71 are excluded, and so are legendaries. Rewards of content opening after launch,
+  classic items with no known source and the other faction's honor-rank gear are listed from ForeverGear's
+  data (`tools/forevergear-policy.py`). New Forever items without a recorded source are still allowed and can
+  be unobtainable; report one when you find it.
 - Raid buffs are limited by the profile's roster (see `arena/raid.py`); the simulator itself would accept any
   combination.

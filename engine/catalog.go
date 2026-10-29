@@ -115,7 +115,7 @@ func sourceLabels(item *proto.UIItem) []string {
 
 // BuildCatalog lists every item, enchant and consumable the player's class and spec may use under the
 // policy, whatever their race or professions; an entry that needs a profession or faction says so.
-func catalogEntry(ui *proto.UIItem, item *core.Item) CatalogItem {
+func catalogEntry(ui *proto.UIItem, item *core.Item, policy Policy) CatalogItem {
 	entry := CatalogItem{
 		ID: ui.Id, Name: ui.Name, ItemLevel: itemLevel(ui), Quality: strings.TrimPrefix(ui.Quality.String(), "ItemQuality"),
 		Stats: statMap(item.Stats[:]), Set: ui.SetName, Unique: ui.Unique, Suffixes: ui.RandomSuffixOptions,
@@ -142,8 +142,8 @@ func catalogEntry(ui *proto.UIItem, item *core.Item) CatalogItem {
 	if ui.RequiredProfession != proto.Profession_ProfessionUnknown {
 		entry.Profession = ui.RequiredProfession.String()
 	}
-	if ui.FactionRestriction != proto.UIItem_FACTION_RESTRICTION_UNSPECIFIED {
-		entry.Faction = strings.TrimSuffix(strings.TrimPrefix(ui.FactionRestriction.String(), "FACTION_RESTRICTION_"), "_ONLY")
+	if faction := policy.faction(ui); faction != proto.UIItem_FACTION_RESTRICTION_UNSPECIFIED {
+		entry.Faction = strings.TrimSuffix(strings.TrimPrefix(faction.String(), "FACTION_RESTRICTION_"), "_ONLY")
 	}
 	return entry
 }
@@ -182,7 +182,7 @@ func BuildCatalog(player *proto.Player, policy Policy) Catalog {
 	for _, ui := range uiDB.Items {
 		if equipped[ui.Id] && core.GetItemByID(ui.Id) != nil {
 			built := core.NewItem(core.ItemSpec{ID: ui.Id})
-			catalog.Equipped[ui.Id] = catalogEntry(ui, &built)
+			catalog.Equipped[ui.Id] = catalogEntry(ui, &built, policy)
 		}
 		if core.GetItemByID(ui.Id) == nil {
 			continue
@@ -203,7 +203,7 @@ func BuildCatalog(player *proto.Player, policy Policy) Catalog {
 			if ok, _ := classCanEquip(item, player.Class, spec, slot); !ok {
 				continue
 			}
-			entry := catalogEntry(ui, item)
+			entry := catalogEntry(ui, item, policy)
 			name := slotName(slot)
 			catalog.Slots[name] = append(catalog.Slots[name], entry)
 		}

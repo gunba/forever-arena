@@ -8,6 +8,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import secrets
 import shlex
 import shutil
@@ -303,6 +304,38 @@ def leader_task(build,args,leader,count):
         'results; do not report them as findings.')
 
 
+def carry_forward(request,candidate,profile):
+    """Fit a previous round's winner to the current gear policy.
+
+    An item or enchant the policy no longer admits (content found closed, an item of the other faction) goes
+    back to the lineage's starting build in that slot, so the new round starts from a build it can score.
+    Returns the changes made."""
+    policy=decode(profile_store.POLICY.read_text());denied=set(policy.get('deny_enchants',[]))
+    start=profile_store.load(profile)['request']['raid']['parties'][0]['players'][0]['equipment']['items'] if profile else []
+    start=start+[{}]*(len(candidate['equipment'])-len(start))
+    notes=[]
+    for _ in range(3):
+        items=candidate['equipment'];changed=False
+        for index,spec in enumerate(items):
+            if spec and spec.get('enchant') in denied:
+                fallback=start[index].get('enchant') if start[index].get('id')==spec.get('id') or start[index].get('enchant') not in denied else None
+                notes.append(f'{profile_store.SLOTS[index]}: enchant {spec["enchant"]} -> {fallback or "none"}')
+                if fallback and fallback not in denied:spec['enchant']=fallback
+                else:spec.pop('enchant',None)
+                changed=True
+        problems=profile_store.legality(candidates.apply(request,candidate))
+        for problem in problems:
+            match=re.search(r'\((\d+)\)',problem)
+            index=next((i for i,spec in enumerate(items) if match and spec and spec.get('id')==int(match[1])),None)
+            if index is None:continue
+            notes.append(f'{profile_store.SLOTS[index]}: {problem} -> item {start[index].get("id") or "none"}')
+            items[index]=dict(start[index]);changed=True
+        if not changed:
+            if problems:raise ValueError('The previous winner cannot be fitted to the gear policy: '+'; '.join(problems))
+            return notes
+    raise ValueError('The previous winner cannot be fitted to the gear policy')
+
+
 def leader_brief(root,args,request,baseline,suggestions,parent):
     """Write the leader's brief: build, schedule, suggested plan, style evidence, previous round, ledger and agent task."""
     player=request['raid']['parties'][0]['players'][0]
@@ -522,6 +555,11 @@ async def campaign(args):
     candidate=candidates.from_request(request,setup['party'])
     if args.candidate:
         overlay=decode(args.candidate.read_text());candidate.update({k:overlay[k] for k in candidates.FIELDS if k in overlay})
+    if parent:
+        carried=carry_forward(request,candidate,setup['profile'])
+        if carried:
+            request=candidates.apply(request,candidate)
+            print(json.dumps({'event':'carried_forward','run':str(root),'changes':carried}),flush=True)
     atomic_json(root/'base-request.json',request);atomic_json(root/'baseline-candidate.json',candidate)
     class_name=player['class'].removeprefix('Class').lower()
     shutil.copy2(UPSTREAM/'ui/sim/talents/trees'/f'{class_name}.json',root/'talents.json')

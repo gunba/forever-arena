@@ -24,6 +24,23 @@ type Policy struct {
 	Deny                 []int32  `json:"deny"`
 	DenyEnchants         []int32  `json:"deny_enchants"`
 	DenyConsumables      []int32  `json:"deny_consumables"`
+	// AllianceOnly and HordeOnly restrict items whose faction upstream's database does not record,
+	// such as honor-rank and battleground gear.
+	AllianceOnly []int32 `json:"alliance_only"`
+	HordeOnly    []int32 `json:"horde_only"`
+}
+
+// faction returns the item's faction restriction, from upstream's database or else the policy.
+func (policy Policy) faction(item *proto.UIItem) proto.UIItem_FactionRestriction {
+	switch {
+	case item.FactionRestriction != proto.UIItem_FACTION_RESTRICTION_UNSPECIFIED:
+		return item.FactionRestriction
+	case slices.Contains(policy.AllianceOnly, item.Id):
+		return proto.UIItem_FACTION_RESTRICTION_ALLIANCE_ONLY
+	case slices.Contains(policy.HordeOnly, item.Id):
+		return proto.UIItem_FACTION_RESTRICTION_HORDE_ONLY
+	}
+	return proto.UIItem_FACTION_RESTRICTION_UNSPECIFIED
 }
 
 var (
@@ -157,7 +174,7 @@ func ItemProblem(player *proto.Player, spec proto.Spec, slot proto.ItemSlot, ite
 	if len(ui.ClassAllowlist) > 0 && !slices.Contains(ui.ClassAllowlist, player.Class) {
 		return fmt.Sprintf("%s is restricted to other classes", name)
 	}
-	if ui.FactionRestriction != proto.UIItem_FACTION_RESTRICTION_UNSPECIFIED && ui.FactionRestriction != raceFaction(player.Race) {
+	if faction := policy.faction(ui); faction != proto.UIItem_FACTION_RESTRICTION_UNSPECIFIED && faction != raceFaction(player.Race) {
 		return fmt.Sprintf("%s belongs to the other faction", name)
 	}
 	if !hasProfession(player, ui.RequiredProfession) {

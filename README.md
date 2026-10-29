@@ -93,8 +93,11 @@ race, slot and equip tables plus `profiles/gear-policy.json`:
 - obtainability, which upstream does not model (its database stamps every item phase 1): classic raids not
   yet open (Molten Core, Blackwing Lair, both Ahn'Qirajs, Zul'Gurub, Naxxramas and the other listed zones)
   are excluded, as are classic items above item level 66, new Forever items (id 200000 and up) above 71,
-  and legendaries. `allow`, `deny`, `deny_enchants` and `deny_consumables` override single cases. This is a
-  heuristic for launch content and must be revised when raids open;
+  and legendaries. `tools/forevergear-policy.py` fills `deny`, `deny_enchants`, `alliance_only` and
+  `horde_only` from ForeverGear's availability data (Wowhead's Forever database): items and enchants that
+  open only with content after launch (Onyxia's Lair quest rewards, Zul'Gurub and Ahn'Qiraj rewards), classic
+  items with no known source, and the faction of honor-rank gear, which upstream does not record. Run it
+  again when content opens; `allow` overrides single cases;
 - enchants: must fit the item's slot and type, class and profession;
 - consumables: each field takes its own kind; consumables in the same stacking group (the simulator would
   silently keep only the first) are rejected, and only one flask;

@@ -57,10 +57,10 @@
           "id": 270225
          },
          {
-          "id": 272683
+          "id": 272856
          },
          {
-          "id": 272685
+          "id": 278158
          },
          {
           "id": 279246
@@ -669,15 +669,15 @@
   "rotation": "build",
   "gear_preset": "P1 Arcane",
   "talents_preset": "Fire",
-  "imported_at": "2026-10-28T15:46:24+00:00",
+  "imported_at": "2026-10-29T03:02:46+00:00",
   "changes": [
    "buff dropped to fit the raid: greaterBlessingOfSalvation",
-   "neck: replaced item 23057 (item level 92 is above the current content's 66) with Medallion of the Dawn (22659)",
-   "back: replaced item 21415 (item level 67 is above the current content's 66) with Hide of the Wild (18510)",
-   "trinket1: replaced item 18820 (it only drops in a raid that is not open) with Weakness Analyzer (272438)",
-   "trinket2: replaced item 19379 (item level 83 is above the current content's 66) with Serenity Field (272439)",
-   "mainhand: replaced item 23451 (item level 78 is above the current content's 66) with Premier High Warlord's Spellblade (272683)",
-   "offhand: replaced item 19366 (item level 83 is above the current content's 66) with Premier High Warlord's Tome of Destruction (272685)",
+   "neck: replaced item 23057 (listed as unobtainable) with Medallion of the Dawn (22659)",
+   "back: replaced item 21415 (listed as unobtainable) with Hide of the Wild (18510)",
+   "trinket1: replaced item 18820 (listed as unobtainable) with Weakness Analyzer (272438)",
+   "trinket2: replaced item 19379 (listed as unobtainable) with Serenity Field (272439)",
+   "mainhand: replaced item 23451 (item level 78 is above the current content's 66) with Premier Grand Marshal's Mageblade (272856)",
+   "offhand: replaced item 19366 (item level 83 is above the current content's 66) with Premier Grand Marshal's Tome of Power (278158)",
    "trinket2: replaced item 272439 (Serenity Field (272439) shares a unique-equipped category with Weakness Analyzer (272438)) with Jewel of the Guard Captain (270225)"
   ]
  },
