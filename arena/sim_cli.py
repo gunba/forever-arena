@@ -154,9 +154,10 @@ def main():
         print(json.dumps({'type':kind,'matching':len(rows),'consumables':rows[:args.top]},indent=1));return
     if args.command=='buffs':
         buffs=current.get('buffs',baseline['buffs']);party=current.get('party',baseline['party'])
-        print(json.dumps({'roster':rules['roster'],'party':party,'current':buffs,
-            'problems':raid.validate(buffs,rules['roster'],party),
-            'rules':raid.describe(rules['roster'],party),
+        size=raid.size_of(rules.get('raid_size') or rules.get('roster'))
+        print(json.dumps({'raid_size':size,'party':party,'current':buffs,
+            'problems':raid.validate(buffs,size,party),
+            'rules':raid.describe(size,party),
             'fields':{section:{field:{'provider':provider,**({'one_per_member':raid.GROUP_LABELS.get(group,group)} if group else {}),
                 **({'counts':True} if field in raid.COUNTED else {})} for field,(provider,group,role) in table.items()}
                 for section,table in raid.SECTIONS.items()}},indent=1));return

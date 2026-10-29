@@ -47,7 +47,7 @@ def choose_profile(args,parent=None):
         manifest=decode((parent/'manifest.json').read_text());rules=decode((parent/'rules.json').read_text())
         request=decode((parent/'winner-request.json').read_text());source=parent/'winner-request.json';name=manifest['build']
         winner=decode((parent/'winner-candidate.json').read_text())
-        setup={'identity':manifest.get('profile_identity') or rules.get('identity'),'roster':rules['roster'],
+        setup={'identity':manifest.get('profile_identity') or rules.get('identity'),'raid_size':raid.size_of(rules.get('raid_size') or rules.get('roster')),
             'party':winner.get('party',[]),'profile':manifest.get('profile')}
         # Talent bounds stay anchored to the lineage's first build; a weapon style added to the profile since then applies.
         if setup['identity'] and setup['profile'] and not setup['identity'].get('weapon_style'):
@@ -58,12 +58,12 @@ def choose_profile(args,parent=None):
         if not isinstance(request,dict) or 'raid' not in request or 'encounter' not in request:
             raise ValueError('--input must be a RaidSimRequest')
         name=args.build or 'custom'
-        setup={'identity':None,'roster':dict(raid.ROSTER_20),'party':[],'profile':None}
+        setup={'identity':None,'raid_size':raid.DEFAULT_SIZE,'party':[],'profile':None}
     else:
         if not args.build:raise ValueError('Choose --build (see --list), or supply --input')
         profile=profile_store.load(args.build.casefold().replace(' ','_'))
         request=copy.deepcopy(profile['request']);name=profile['key'];source=profile_store.PROFILES/f'{name}.json'
-        setup={'identity':profile['identity'],'roster':profile['raid']['roster'],'party':profile['raid']['party'],'profile':name}
+        setup={'identity':profile['identity'],'raid_size':profile['raid']['size'],'party':profile['raid']['party'],'profile':name}
     request.pop('simOptions',None)
     players=[player for party in request['raid']['parties'] for player in party.get('players',[])
              if player.get('class') not in (None,'ClassUnknown',0)]
@@ -138,7 +138,7 @@ def workspace_guide(root,workspace,name,request,args,baseline):
     text=f'''# Simulator workspace
 
 Starting build: `candidate.json`. Its measured baseline is {baseline:.3f} DPS.
-{class_name}; {request['encounter']['duration']:g} s encounter with {request['encounter'].get('durationVariation',0):g} s variation, in a {sum(rules['roster'].values())+1}-player raid.
+{class_name}; {request['encounter']['duration']:g} s encounter with {request['encounter'].get('durationVariation',0):g} s variation, in a {rules['raid_size']}-player raid.
 Each score uses {args.fights} complete fights of the official WoWSims Forever simulator.{stopping_rule}
 
 {raid_rules(args)}
@@ -157,7 +157,7 @@ Each score uses {args.fights} complete fights of the official WoWSims Forever si
 ./sim gear back --sort Agility --top 20      # one slot; --search TEXT filters by name, stat or source
 ./sim enchants weapon # enchants for a slot (weapon, shield, head, chest, ...)
 ./sim consumes        # current consumables and the types; ./sim consumes elixir --search agility
-./sim buffs           # the raid roster, your party, the chosen buffs and the rules they must fit
+./sim buffs           # the raid's size, your party, the chosen buffs and the rules they must fit
 ./sim races           # races and professions
 ./sim options         # the class options you may set
 ```
@@ -174,12 +174,14 @@ Each score uses {args.fights} complete fights of the official WoWSims Forever si
   `./sim gear` to find items; `enchant` is the enchant's effect id from `./sim enchants`. A two-hander leaves the off hand empty.
 - `consumables`: flask, food, elixirs, potions, explosives, weapon stones and oils, in ConsumesSpec fields (`./sim consumes`).
 - `buffs`: `raidBuffs`, `partyBuffs`, `individualBuffs` and `debuffs`, field names as in `./sim buffs`; and `party`, the four
-  other members of your party as class names. Each buff needs someone in the raid to provide it, and each member provides one
-  choice from each of their groups (one Greater Blessing per Paladin, one curse per Warlock, one totem of each element per
-  Shaman, and so on). The roster itself is fixed: {raid.describe(rules['roster'],[]).split('. Your party')[0].removeprefix('The rest of the raid: ')}.
+  other members of your party as class names. Who else is in the {rules['raid_size']}-player raid is up to you. Each buff needs
+  someone to provide it, and each member provides one choice from each of their groups (one Greater Blessing per Paladin, one
+  curse per Warlock, one totem of each element per Shaman, and so on). Effects that reach only the caster's party in the game
+  (Battle Shout, totems, Trueshot Aura, Furious Howl, Leader of the Pack, paladin auras, a carried Darkspear, ...) need the
+  provider in your party.
 - `options`: class options ({options}).
 
-The encounter, the roster, distance and reaction time are fixed. Items must be obtainable now: the gear policy excludes raids that
+The encounter, the raid's size, distance and reaction time are fixed. Items must be obtainable now: the gear policy excludes raids that
 are not open and items above the current content's item level, and `./sim gear` only lists what the policy allows. The evaluator
 checks class proficiency, faction, unique items, profession requirements, enchant slots, consumable stacking, talent tiers and
 prerequisites, the raid's buff capacity and new simulator warnings, and tells you what is wrong.
@@ -588,7 +590,7 @@ async def campaign(args):
             if not upstream:anchor=decode((cursor/'baseline-candidate.json').read_text())['talents']
             cursor=Path(upstream).resolve() if upstream else None
     settings={'agents':names,'fights':args.fights,'model':args.model,'reasoning':args.reasoning,
-        'theme_anchor':anchor,'tree_slack':args.tree_slack,'identity':setup['identity'],'roster':setup['roster'],
+        'theme_anchor':anchor,'tree_slack':args.tree_slack,'identity':setup['identity'],'raid_size':setup['raid_size'],
         'upstream_commit':upstream_commit,
         'threads':threads,'search_seed':search_seed,'final_seed':final_seed,'build':name,'goal':args.goal or '',
         'confirm_fights':args.confirm_fights,'min_gain_pct':args.min_gain_pct,

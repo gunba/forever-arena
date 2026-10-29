@@ -722,18 +722,11 @@
  },
  "raid": {
   "size": 20,
-  "roster": {
-   "Warrior": 4,
-   "Rogue": 2,
-   "Hunter": 2,
-   "Mage": 2,
-   "Warlock": 2,
-   "Priest": 2,
-   "Druid": 2,
-   "Paladin": 2,
-   "Shaman": 1
-  },
-  "party": []
+  "party": [
+   "Shaman",
+   "Warrior",
+   "Druid"
+  ]
  },
  "identity": {
   "anchor_talents": "1-00531500114-52225303000021005",

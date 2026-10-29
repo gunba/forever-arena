@@ -50,7 +50,7 @@ Each agent's workspace holds `candidate.json` (the starting build), `README.md`,
 ./sim gear [SLOT] [--sort STAT] [--search TEXT] [--top N]
 ./sim enchants SLOT              # weapon, shield, head, chest, ...
 ./sim consumes [TYPE] [--search TEXT]
-./sim buffs                      # roster, party, chosen buffs and the rules they must fit
+./sim buffs                      # raid size, party, chosen buffs and the rules they must fit
 ./sim races                      # races and professions
 ./sim options                    # the class options that may change
 ```
@@ -72,7 +72,7 @@ Before a candidate is simulated the evaluator checks the talent string against t
 identity bounds and forbidden actions, the option allow list, the raid budget (`raid.py`) and the engine's
 legality check (gear policy, equip rules, enchants, consumable stacking, race and professions). Each
 rejection names the rule. A candidate whose rotation adds simulator warnings the starting build did not
-have is rejected too. The encounter, roster and player scenario settings cannot change.
+have is rejected too. The encounter, raid size and player scenario settings cannot change.
 
 Every task asks the agent to keep a working theory of what limits the build and to record it with
 `./sim theory` before testing it; the dashboard shows it and the ledger quotes it.

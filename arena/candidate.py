@@ -13,7 +13,7 @@ A candidate is a JSON object with any of these fields; a missing field keeps the
     options      the class options this build may set (pet, ammo, armor, imbue, ...)
     label, hypothesis   free text
 
-The encounter, the raid's roster, distance, reaction time and simulation options are the scenario: fixed.
+The encounter, the raid's size, distance, reaction time and simulation options are the scenario: fixed.
 """
 import copy
 import json

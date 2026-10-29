@@ -240,9 +240,8 @@ def import_presets(only=None):
             encounter['duration'] = ENCOUNTER_SECONDS
         buffs = {'raidBuffs': record['raidBuffs'], 'partyBuffs': record['partyBuffs'], 'individualBuffs': player.pop('buffs', {}),
                  'debuffs': record['debuffs']}
-        roster = dict(raid.ROSTER_20)
-        party = raid.default_party(buffs, roster)
-        buffs, dropped = raid.fit(buffs, roster, party, player['class'])
+        party = raid.default_party(buffs)
+        buffs, dropped = raid.fit(buffs, raid.DEFAULT_SIZE, party, player['class'])
         notes += [f'buff dropped to fit the raid: {field}' for field in dropped]
         player['buffs'] = buffs['individualBuffs']
         request = {'raid': {'parties': [{'players': [player], 'buffs': buffs['partyBuffs']}], 'buffs': buffs['raidBuffs'],
@@ -251,7 +250,7 @@ def import_presets(only=None):
         profile = {
             'key': key, 'label': f'{record["build"]} ({record["family"]})', 'class': player['class'], 'spec': record['spec'],
             'request': request,
-            'raid': {'size': 20, 'roster': roster, 'party': party},
+            'raid': {'size': raid.DEFAULT_SIZE, 'party': party},
             'identity': identity(player['talentsString'], extra),
             'origin': {'source': 'upstream preset', 'upstream_commit': commit, 'preset': row['file'], 'ui_path': record['uiPath'],
                        'build': record['build'], 'group': record['group'], 'rotation': record['rotationSource'],

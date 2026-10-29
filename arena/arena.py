@@ -132,10 +132,10 @@ def prepare(root,binary,settings=None):
         'duration_seconds':base['encounter']['duration'],'duration_variation':base['encounter'].get('durationVariation',0),
         'fights_per_candidate':fights,'agents':list(agents),
         'tree_names':[tree['name'] for tree in trees],'identity':identity,
-        'roster':settings.get('roster') or dict(raid.ROSTER_20),
+        'raid_size':raid.size_of(settings.get('raid_size')),
         'option_fields':list(candidates.OPTION_FIELDS.get(player['class'],())),
-        'scope':'Gear, enchants, consumables, race, professions, raid buffs within the roster, class options, talents and the APL '
-            'are free within the rules; the encounter, roster, distance and reaction time are fixed.'}
+        'scope':'Gear, enchants, consumables, race, professions, the raid around the player and its buffs, class options, talents '
+            'and the APL are free within the rules; the encounter, raid size, distance and reaction time are fixed.'}
     atomic_json(root/'rules.json',rules)
     atomic_json(root/'manifest.json',{'format':'forever-arena-v1','created_at':utc_now(),
         'model':settings.get('model','openai-codex/gpt-6.1-terra'),'reasoning':settings.get('reasoning','high'),
@@ -230,7 +230,7 @@ def canonical(root,candidate):
     unknown=set(result['options'])-set(rules['option_fields'])
     if unknown:raise ValueError(f"These class options are part of the scenario, not choices: {', '.join(sorted(unknown))}. "
         f"Settable: {', '.join(rules['option_fields']) or 'none'}")
-    problems=raid.validate(result['buffs'],rules['roster'],result['party'],rules['class'])
+    problems=raid.validate(result['buffs'],rules.get('raid_size') or rules.get('roster'),result['party'],rules['class'])
     if problems:raise ValueError('The raid cannot provide these buffs: '+'; '.join(problems))
     return result,hashlib.sha256(candidates.identity_text(result).encode()).hexdigest()
 

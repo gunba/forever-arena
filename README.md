@@ -106,15 +106,19 @@ race, slot and equip tables plus `profiles/gear-policy.json`:
 
 ## Raid budget
 
-A profile plays in a 20-player raid. The other 19 members are fixed by the profile (by default 4 Warriors,
-2 each of Rogue, Hunter, Mage, Warlock, Priest, Druid and Paladin, and 1 Shaman). Each member provides
-one choice per exclusive group (one blessing per Paladin, one curse per Warlock, one totem per element
-per Shaman, one aspect and one pet per Hunter, and so on); party buffs need their provider in the
-player's party, which the agent picks (four of the 19). `arena/raid.py` holds the tables; `./sim buffs`
-shows them to agents.
+WoWSims simulates only the player; the rest of the raid is the buffs and debuffs the request switches on.
+A profile plays in a raid of a fixed size (20 by default) whose other members are the agent's choice: any
+mix of classes, as both factions play every class in Forever. Every buff and debuff needs a member to
+provide it, and each member provides one choice per exclusive group (one blessing per Paladin, one curse
+per Warlock, one totem per element per Shaman, one aspect and one pet per Hunter, and so on). Effects that
+reach only the caster's party in the game need the provider among the player's four party members, the
+agent's choice too, including those WoWSims files as raid buffs: Battle Shout, the totems, Trueshot Aura,
+Furious Howl, Leader of the Pack, Moonkin Aura, Aspect of the Wild and the resistance auras; Darkspear and
+Admiral's Hat need a party member to carry them. So the party's four places are the trade-off.
+`arena/raid.py` holds the tables; `./sim buffs` shows them to agents.
 
 The fight itself is fixed per profile: the 180-second (±5 s) single-target encounter against a level 63
-raid boss, the roster, the distance to the target and the reaction time from upstream's preset.
+raid boss, the raid's size, the distance to the target and the reaction time from upstream's preset.
 
 ## Running the arena
 
