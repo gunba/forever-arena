@@ -96,6 +96,30 @@
    "resourcePotId": 13444,
    "offensivePotId": 13442
   },
+  "itemSwap": {
+   "items": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {
+     "id": 9449,
+     "enchant": 1896
+    },
+    {},
+    {}
+   ]
+  },
   "buffs": {
    "greaterBlessingOfKings": true,
    "greaterBlessingOfMight": true,

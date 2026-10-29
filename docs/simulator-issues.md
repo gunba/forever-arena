@@ -37,6 +37,10 @@ fires; `upstream/tools/APL.md` lists the actions and values.
 - Stratholme Holy Water (13180) and Anthion's Holy Water (22151) damage only Undead in the game, but upstream
   registers them as ordinary explosives that hit any target, including the arena's mechanical boss. The policy
   denies both (`deny_consumables`).
+- Upstream's leftover database carries enchants and consumables that no player can obtain: the placeholder
+  Greater and Legendary Arcane Amalgamation leg and head enchants (1523–1530, 1532, 1543) and Fertile Bulb
+  (5013), an explosive with no loot, vendor or quest source. The policy denies them (`deny_enchants`,
+  `deny_consumables`).
 - The arena does not limit raid buffs, party buffs, individual buffs or debuffs beyond legendary-only effects
   and the raid's Battle Shout, which is at most 1 (the trainer's rank 6); the simulator decides what stacks.
   Counted buffs such as Power Infusion take any number.
