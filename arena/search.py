@@ -48,6 +48,10 @@ def choose_profile(args,parent=None):
         winner=decode((parent/'winner-candidate.json').read_text())
         setup={'identity':manifest.get('profile_identity') or rules.get('identity'),'roster':rules['roster'],
             'party':winner.get('party',[]),'profile':manifest.get('profile')}
+        # Talent bounds stay anchored to the lineage's first build; a weapon style added to the profile since then applies.
+        if setup['identity'] and setup['profile'] and not setup['identity'].get('weapon_style'):
+            style=profile_store.load(setup['profile'])['identity'].get('weapon_style')
+            if style:setup['identity']={**setup['identity'],'weapon_style':style}
     elif args.input:
         request=decode(args.input.read_text());source=args.input.resolve()
         if not isinstance(request,dict) or 'raid' not in request or 'encounter' not in request:
