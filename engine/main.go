@@ -1,8 +1,12 @@
 // Command arena-sim runs the upstream WoWSims Forever simulator for the arena: it simulates a request with
-// per-fight seeds, checks a candidate's player for legality, and lists what a class may equip and consume.
+// per-fight seeds, checks a candidate's player for legality, lists what a class may equip and consume, and
+// exports a build in the form the WoWSims web sim imports.
 package main
 
 import (
+	"bytes"
+	"compress/zlib"
+	"encoding/base64"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -13,11 +17,12 @@ import (
 	"github.com/wowsims/forever/sim/core"
 	"github.com/wowsims/forever/sim/core/proto"
 	"google.golang.org/protobuf/encoding/protojson"
+	goproto "google.golang.org/protobuf/proto"
 )
 
 func main() {
 	if len(os.Args) < 2 {
-		fail("usage: arena-sim sim|check|catalog [flags]")
+		fail("usage: arena-sim sim|check|catalog|export [flags]")
 	}
 	sim.RegisterAll()
 	switch os.Args[1] {
@@ -27,6 +32,8 @@ func main() {
 		runCheck(os.Args[2:])
 	case "catalog":
 		runCatalog(os.Args[2:])
+	case "export":
+		runExport(os.Args[2:])
 	default:
 		fail("unknown command " + os.Args[1])
 	}
@@ -191,4 +198,43 @@ func runCatalog(args []string) {
 	flags.Parse(args)
 	request, _ := readRequest(*requestPath)
 	writeJSON(*outputPath, BuildCatalog(request.Raid.Parties[0].Players[0], readPolicy(*policyPath)))
+}
+
+// runExport writes the request's first player, with its buffs, debuffs and encounter, as the
+// IndividualSimSettings the WoWSims web sim imports: JSON for Import > JSON, and the URL hash its share
+// links carry (base64 of the zlib-deflated binary message).
+func runExport(args []string) {
+	flags := flag.NewFlagSet("export", flag.ExitOnError)
+	requestPath := flags.String("request", "", "RaidSimRequest JSON file whose first player is exported")
+	jsonPath := flags.String("json", "", "file for the IndividualSimSettings JSON")
+	pageURL := flags.String("url", "https://www.wowsims.com/forever/", "sim page the link opens")
+	flags.Parse(args)
+	request, _ := readRequest(*requestPath)
+	party := request.Raid.Parties[0]
+	settings := &proto.IndividualSimSettings{
+		ApiVersion: core.GetCurrentProtoVersion(),
+		Player:     party.Players[0],
+		RaidBuffs:  request.Raid.Buffs,
+		PartyBuffs: party.Buffs,
+		Debuffs:    request.Raid.Debuffs,
+		Encounter:  request.Encounter,
+	}
+	if *jsonPath != "" {
+		encoded, err := protojson.MarshalOptions{Multiline: true}.Marshal(settings)
+		if err != nil {
+			fail(err.Error())
+		}
+		if err := os.WriteFile(*jsonPath, append(encoded, '\n'), 0o644); err != nil {
+			fail(err.Error())
+		}
+	}
+	binary, err := goproto.Marshal(settings)
+	if err != nil {
+		fail(err.Error())
+	}
+	var deflated bytes.Buffer
+	writer := zlib.NewWriter(&deflated)
+	writer.Write(binary)
+	writer.Close()
+	fmt.Println(*pageURL + "#" + base64.StdEncoding.EncodeToString(deflated.Bytes()))
 }

@@ -7,7 +7,7 @@ enchants, consumables, the raid buffs and debuffs its raid can provide, its part
 
 ```
 upstream/          wowsims/forever, pinned; never edited
-engine/            Go module around upstream: arena-sim sim | check | catalog
+engine/            Go module around upstream: arena-sim sim | check | catalog | export
 tools/             build.sh, update-upstream.sh, presets/ (exports upstream's preset builds)
 profiles/          the maintained build profiles, gear-policy.json, upstream-presets/ (their references)
 arena/             launcher, evaluator, leader, suite, ledger, dashboard; see arena/README.md
@@ -39,6 +39,10 @@ caches go to `~/.cache/go-mod` and `~/.cache/gopath`; Go itself comes from `PATH
 - `catalog --request R --policy P` lists what that player may use: items by slot with stats, sources and
   faction; enchants by slot; consumables by type and stacking group; races and professions; and the
   currently equipped items whether or not they are allowed.
+- `export --request R [--json J] [--url U]` prints a WoWSims link that opens the first player's build, with
+  its buffs, debuffs and encounter, in the web sim, and writes the same settings as JSON for Import > JSON.
+  `U` is the sim page, e.g. `https://www.wowsims.com/forever/warrior/dps/`. The web sim runs upstream's
+  latest master, so its DPS can differ from the pinned engine's.
 
 ## Keeping up with upstream
 
