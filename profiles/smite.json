@@ -48,7 +48,7 @@
           "id": 275738
          },
          {
-          "id": 19523
+          "id": 20682
          },
          {
           "id": 10659
@@ -517,9 +517,10 @@
   "rotation": "build",
   "gear_preset": "Smite Testing",
   "talents_preset": "Smite Testing",
-  "imported_at": "2026-10-29T09:14:59+00:00",
+  "imported_at": "2026-10-29T12:55:29+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s"
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "finger2: replaced item 19523 (Lorekeeper's Ring (19523) belongs to the other faction) with Elemental Focus Band (20682)"
   ]
  },
  "history": []

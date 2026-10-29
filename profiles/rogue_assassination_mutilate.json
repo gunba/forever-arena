@@ -61,7 +61,7 @@
           "id": 272437
          },
          {
-          "id": 19120
+          "id": 270275
          },
          {
           "id": 19324,
@@ -2398,12 +2398,13 @@
   "rotation": "simple; generated",
   "gear_preset": "Mutilate",
   "talents_preset": "Asn Muti",
-  "imported_at": "2026-10-29T09:14:59+00:00",
+  "imported_at": "2026-10-29T12:55:29+00:00",
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "shoulder: replaced item 272105 (Darkspear Pauldrons (272105) belongs to the other faction) with Theramore Pauldrons (271955)",
    "back: replaced item 21187 (listed as unobtainable) with Shifting Cloak (18511)",
-   "finger2: replaced item 21189 (listed as unobtainable) with Warden's Signet of Ferocity (275981)"
+   "finger2: replaced item 21189 (listed as unobtainable) with Warden's Signet of Ferocity (275981)",
+   "trinket2: replaced item 19120 (Rune of the Guard Captain (19120) belongs to the other faction) with Cleansed Vilebranch Medallion (270275)"
   ]
  },
  "history": []

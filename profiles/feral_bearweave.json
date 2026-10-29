@@ -59,7 +59,7 @@
           "id": 275981
          },
          {
-          "id": 19120
+          "id": 276337
          },
          {
           "id": 270275
@@ -1924,7 +1924,9 @@
   "gear_preset": "defaults",
   "talents_preset": "Cat",
   "imported_at": "2026-10-28T15:46:22+00:00",
-  "changes": []
+  "changes": [
+   "trinket1: replaced item 19120 (Rune of the Guard Captain (19120) belongs to the other faction) with Thaelemaches' Talisman (276337)"
+  ]
  },
  "history": []
 }

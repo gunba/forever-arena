@@ -31,17 +31,14 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   missing altogether, and it stamps every item phase 1. Obtainability is therefore the arena's own rule
   (`profiles/gear-policy.json`): classic raids that are not open are excluded, classic items above item level
   66 and new items above 71 are excluded, and so are legendaries. Rewards of content opening after launch,
-  classic items with no known source and the other faction's honor-rank gear and battleground reputation
-  rewards are listed from ForeverGear's
-  data (`tools/forevergear-policy.py`). New Forever items without a recorded source are still allowed and can
-  be unobtainable; report one when you find it.
+  placeholder items and the other faction's honor-rank gear and battleground reputation rewards are listed
+  from ForeverGear's data (`tools/forevergear-policy.py`). An item with no known source is allowed: Forever has
+  not launched, and many of its items have no source recorded yet.
 - Stratholme Holy Water (13180) and Anthion's Holy Water (22151) damage only Undead in the game, but upstream
   registers them as ordinary explosives that hit any target, including the arena's mechanical boss. The policy
   denies both (`deny_consumables`).
-- Upstream's leftover database carries enchants and consumables that no player can obtain: the placeholder
-  Greater and Legendary Arcane Amalgamation leg and head enchants (1523–1530, 1532, 1543) and Fertile Bulb
-  (5013), an explosive with no loot, vendor or quest source. The policy denies them (`deny_enchants`,
-  `deny_consumables`).
+- Upstream's leftover database carries the placeholder Greater and Legendary Arcane Amalgamation leg and head
+  enchants (1523–1530, 1532, 1543), named [PH] in the game's data. The policy denies them (`deny_enchants`).
 - ForeverGear counts crafted items as obtainable whatever their materials, so a recipe needing Molten Core's
   Lava or Fiery Cores (Blackfury) passes, and it has no faction for quest rewards (Rune of the Guard Captain is
   Horde-only). `tools/forevergear-policy.py` lists the cases found so far; more are likely.

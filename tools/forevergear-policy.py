@@ -2,8 +2,8 @@
 """Refresh profiles/gear-policy.json from ForeverGear's availability data.
 
 ForeverGear (gunba/wow-addons, projects/ForeverGear) records, from Wowhead's Forever database, which items
-have no known source and which open only with content that has a date or none yet. Enchants whose applying
-item is not in the game's data are denied too. This writes the policy's
+open only with content that has a date or none yet, and which are placeholders. An item with no known source
+stays allowed. Enchants whose applying item is not in the game's data are denied too. This writes the policy's
 `deny`, `deny_enchants`, `alliance_only` and `horde_only` lists from it, for builds as of --at (by default
 Forever's launch) and a PvP rank of at most --pvp-rank, and leaves the policy's other settings alone. Upstream's database has no source or
 faction data for most of these items, so the engine cannot tell on its own.
@@ -30,9 +30,6 @@ FILES = {'unavailable': 'data/unavailable.tsv', 'index': 'data/index.tsv', 'avai
 # Lorekeeper Lydros in Dire Maul gives these arcana (Rapidity, Focus, Protection) for its librams;
 # ForeverGear's pattern for Zul'Gurub enchants matches their names.
 DUNGEON_ENCHANTS = {2543, 2544, 2545}
-# New Forever items (ids from 200000) are often on Wowhead without a source yet, upstream's own presets
-# use some of them, so only classic items are denied for lacking one.
-NEW_ITEM_FLOOR = 200000
 
 # Rewards of Cenarion Hold's Battlegear quests, bought with Field Duty badges. Field Duty opens with the gates of
 # Ahn'Qiraj, which have no date, but the quests are in Silithus's category rather than the Ahn'Qiraj War
@@ -71,8 +68,8 @@ HORDE_REWARD = re.compile(r"^(Defiler's|Outrider's|Advisor's|Battle Healer's Clo
 ALLIANCE_ITEMS = {20069}
 HORDE_ITEMS = {20220, 19120}
 # Items ForeverGear counts as obtainable that are not: Blackfury needs Lava and Fiery Cores, which only Molten
-# Core drops, and Cleansed Vilebranch Medallion has no source in Forever's data.
-DENY_ITEMS = {19167, 270275}
+# Core drops.
+DENY_ITEMS = {19167}
 # Enchants in upstream's leftover database that no player can apply: the placeholder Greater and Legendary
 # Arcane Amalgamations.
 DENY_ENCHANTS = {1523, 1524, 1525, 1526, 1527, 1528, 1529, 1530, 1532, 1543}
@@ -116,7 +113,7 @@ def main():
         for _, reason in rows:
             kind, _, detail = reason.partition(': ')
             if kind != 'gated':
-                if 'placeholder' in reason or item < NEW_ITEM_FLOOR:
+                if 'placeholder' in reason:
                     deny.add(item)
                 continue
             whys = [why.strip() for why in detail.split(';')]

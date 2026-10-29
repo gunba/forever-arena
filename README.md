@@ -100,7 +100,7 @@ race, slot and equip tables plus `profiles/gear-policy.json`:
   and legendaries. `tools/forevergear-policy.py` fills `deny`, `deny_enchants`, `alliance_only` and
   `horde_only` from ForeverGear's availability data (Wowhead's Forever database): items and enchants that
   open only with content after launch (Onyxia's Lair quest rewards, Zul'Gurub and Ahn'Qiraj rewards, the
-  Silithus Field Duty rewards), classic items with no known source, PvP gear above the rank a character can
+  Silithus Field Duty rewards), placeholder items, PvP gear above the rank a character can
   hold when raids open (rank 9 under the weekly cap; `--pvp-rank`), and the faction of honor-rank gear and
   battleground reputation rewards, which upstream does not record. The tool also carries the cases reported
   by hand: placeholder enchants, items made from closed raids' materials, single-faction quest rewards. Run it
