@@ -771,7 +771,8 @@
        "distanceFromTarget": 20,
        "buffs": {
         "greaterBlessingOfKings": true,
-        "greaterBlessingOfWisdom": true
+        "greaterBlessingOfWisdom": true,
+        "greaterBlessingOfSalvation": true
        }
       }
      ],
@@ -784,6 +785,7 @@
     "giftOfTheWild": true,
     "prayerOfFortitude": true,
     "graceOfAirTotem": true,
+    "windfuryTotem": true,
     "leaderOfThePack": true,
     "moonkinAura": true
    },
@@ -862,6 +864,7 @@
   "size": 20,
   "party": [
    "Shaman",
+   "Shaman",
    "Druid",
    "Druid"
   ]
@@ -900,10 +903,9 @@
   "rotation": "build",
   "gear_preset": "defaults",
   "talents_preset": "Demo (Fire Brand)",
-  "imported_at": "2026-10-28T15:46:26+00:00",
+  "imported_at": "2026-10-29T05:41:29+00:00",
   "changes": [
-   "buff dropped to fit the raid: greaterBlessingOfSalvation",
-   "buff dropped to fit the raid: windfuryTotem"
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s"
   ]
  },
  "history": []

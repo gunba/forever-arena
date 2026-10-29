@@ -1484,7 +1484,9 @@
        "distanceFromTarget": 25,
        "buffs": {
         "greaterBlessingOfKings": true,
-        "greaterBlessingOfMight": true
+        "greaterBlessingOfMight": true,
+        "greaterBlessingOfWisdom": true,
+        "greaterBlessingOfSalvation": true
        }
       }
      ],
@@ -1617,10 +1619,9 @@
   "rotation": "defaults",
   "gear_preset": "Holy Shock",
   "talents_preset": "Holy Shock",
-  "imported_at": "2026-10-28T15:46:25+00:00",
+  "imported_at": "2026-10-29T05:41:28+00:00",
   "changes": [
-   "buff dropped to fit the raid: greaterBlessingOfSalvation",
-   "buff dropped to fit the raid: greaterBlessingOfWisdom"
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s"
   ]
  },
  "history": []

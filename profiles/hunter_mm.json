@@ -630,7 +630,8 @@
        "distanceFromTarget": 12,
        "buffs": {
         "greaterBlessingOfKings": true,
-        "greaterBlessingOfMight": true
+        "greaterBlessingOfMight": true,
+        "greaterBlessingOfWisdom": true
        }
       }
      ],
@@ -643,6 +644,7 @@
     "giftOfTheWild": true,
     "strengthOfEarthTotem": true,
     "graceOfAirTotem": true,
+    "windfuryTotem": true,
     "battleShout": "TristateEffectRegular",
     "leaderOfThePack": true
    },
@@ -724,6 +726,7 @@
   "size": 20,
   "party": [
    "Shaman",
+   "Shaman",
    "Warrior",
    "Druid"
   ]
@@ -789,11 +792,10 @@
   "rotation": "build",
   "gear_preset": "P1",
   "talents_preset": "MM",
-  "imported_at": "2026-10-28T15:46:23+00:00",
+  "imported_at": "2026-10-29T05:41:26+00:00",
   "changes": [
-   "buff dropped to fit the raid: greaterBlessingOfWisdom",
-   "buff dropped to fit the raid: windfuryTotem",
-   "neck: replaced item 19620 (item level 68 is above the current content's 66) with Amulet of the Darkmoon (19491)"
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "neck: replaced item 19620 (listed as unobtainable) with Amulet of the Darkmoon (19491)"
   ]
  },
  "history": []
