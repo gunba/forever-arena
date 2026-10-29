@@ -72,7 +72,7 @@ arena/profiles.py promote RUN        # write a run's confirmed winner into its p
 ```
 
 An import takes upstream's preset (its gear, talents, rotation or simple rotation, consumables, buffs and
-spec options), sets the standard 180-second fight, trims the buffs to the raid and replaces anything the
+spec options), sets the standard 300-second fight, trims the buffs to the raid and replaces anything the
 gear policy or the engine's legality check rejects. A replaced item gets the legal item of the same kind
 that gives most of the removed item's damage stats (healing power, armor and resistances ignored); an
 on-use item with no stats is matched against the whole build's stats. Every change is listed under
@@ -104,20 +104,14 @@ race, slot and equip tables plus `profiles/gear-policy.json`:
   silently keep only the first) are rejected, and only one flask;
 - race and professions: the class must be able to be that race, at most two professions.
 
-## Raid budget
+## Raid buffs
 
-WoWSims simulates only the player; the rest of the raid is the buffs and debuffs the request switches on.
-A profile plays in a raid of a fixed size (20 by default) whose other members are the agent's choice: any
-mix of classes, as both factions play every class in Forever. Every buff and debuff needs a member to
-provide it, and each member provides one choice per exclusive group (one blessing per Paladin, one curse
-per Warlock, one totem per element per Shaman, one aspect and one pet per Hunter, and so on). Effects that
-reach only the caster's party in the game need the provider among the player's four party members, the
-agent's choice too, including those WoWSims files as raid buffs: Battle Shout, the totems, Trueshot Aura,
-Furious Howl, Leader of the Pack, Moonkin Aura, Aspect of the Wild and the resistance auras; Darkspear and
-Admiral's Hat need a party member to carry them. So the party's four places are the trade-off.
-`arena/raid.py` holds the tables; `./sim buffs` shows them to agents.
+WoWSims simulates only the player; the rest of the raid is the buffs and debuffs the request switches on,
+and the simulator decides which of them stack. The arena adds no limit of its own: any combination is
+allowed except effects that need a legendary nobody can have yet (Atiesh, Thunderfury). `arena/raid.py`
+holds the tables; `./sim buffs` shows them to agents.
 
-The fight itself is fixed per profile: the 180-second (±5 s) single-target encounter against a level 63
+The fight itself is fixed per profile: the 300-second single-target encounter against a level 63
 raid boss, the raid's size, the distance to the target and the reaction time from upstream's preset.
 
 ## Running the arena

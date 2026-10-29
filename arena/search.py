@@ -157,7 +157,7 @@ Each score uses {args.fights} complete fights of the official WoWSims Forever si
 ./sim gear back --sort Agility --top 20      # one slot; --search TEXT filters by name, stat or source
 ./sim enchants weapon # enchants for a slot (weapon, shield, head, chest, ...)
 ./sim consumes        # current consumables and the types; ./sim consumes elixir --search agility
-./sim buffs           # the raid's size, your party, the chosen buffs and the rules they must fit
+./sim buffs           # the chosen raid buffs, party buffs, individual buffs and debuffs, and every one offered
 ./sim races           # races and professions
 ./sim options         # the class options you may set
 ```
@@ -173,18 +173,14 @@ Each score uses {args.fights} complete fights of the official WoWSims Forever si
   12-13 trinkets, 14 main hand, 15 off hand, 16 ranged), each `{{}}` or `{{"id": .., "enchant": .., "randomSuffix": ..}}`. Use
   `./sim gear` to find items; `enchant` is the enchant's effect id from `./sim enchants`. A two-hander leaves the off hand empty.
 - `consumables`: flask, food, elixirs, potions, explosives, weapon stones and oils, in ConsumesSpec fields (`./sim consumes`).
-- `buffs`: `raidBuffs`, `partyBuffs`, `individualBuffs` and `debuffs`, field names as in `./sim buffs`; and `party`, the four
-  other members of your party as class names. Who else is in the {rules['raid_size']}-player raid is up to you. Each buff needs
-  someone to provide it, and each member provides one choice from each of their groups (one Greater Blessing per Paladin, one
-  curse per Warlock, one totem of each element per Shaman, and so on). Effects that reach only the caster's party in the game
-  (Battle Shout, totems, Trueshot Aura, Furious Howl, Leader of the Pack, paladin auras, a carried Darkspear, ...) need the
-  provider in your party.
+- `buffs`: `raidBuffs`, `partyBuffs`, `individualBuffs` and `debuffs`, field names as in `./sim buffs`. Any combination the
+  simulator offers is allowed; it decides which effects stack. Only effects needing a legendary nobody can have are refused.
 - `options`: class options ({options}).
 
 The encounter, the raid's size, distance and reaction time are fixed. Items must be obtainable now: the gear policy excludes raids that
 are not open and items above the current content's item level, and `./sim gear` only lists what the policy allows. The evaluator
 checks class proficiency, faction, unique items, profession requirements, enchant slots, consumable stacking, talent tiers and
-prerequisites, the raid's buff capacity and new simulator warnings, and tells you what is wrong.
+prerequisites and new simulator warnings, and tells you what is wrong.
 
 Scores report the mean DPS and the paired difference against the starting build on the same combat seeds. The final confirmation
 uses {args.confirm_fights} separate fights; search-bank peaks are exploratory. A score can be marked ineligible for promotion when it
@@ -229,8 +225,8 @@ def agent_prompt(build,args,variation,workspace,include_ledger=True):
     return (f'Find a higher-DPS {build} build using the simulator. Work on the problem until you achieve the goal. '
         f'Your workspace is {workspace}; the starting build is candidate.json. '
         f'Run `cd {workspace} && ./sim score candidate.json` to evaluate a build; README.md describes the interface. '
-        'Everything a player chooses is yours to change: the APL, talents, race, professions, gear and enchants, consumables, the raid buffs '
-        'and debuffs within what the raid can provide, your party and class options. `./sim gear`, `./sim enchants`, `./sim consumes` and `./sim buffs` list the choices. '
+        'Everything a player chooses is yours to change: the APL, talents, race, professions, gear and enchants, consumables, the raid buffs, '
+        'party buffs, individual buffs and debuffs, and class options. `./sim gear`, `./sim enchants`, `./sim consumes` and `./sim buffs` list the choices. '
         f'Keep a working theory of what limits this build\'s damage and how your next candidates test it. Record it with `./sim theory "..."` before you start testing it and again whenever results change your mind; it is shown on the search dashboard and carried into the build ledger. '
         f'Read the known simulator issues in `{ISSUES}` and do not rely on the affected behaviour. '
         f'If you cannot express an idea in the APL or find a suspected simulation issue, report it using `./sim report "..."`. '
@@ -310,10 +306,12 @@ def carry_forward(request,candidate,profile):
     """Fit a previous round's winner to the current gear policy.
 
     An item or enchant the policy no longer admits (content found closed, an item of the other faction) goes
-    back to the lineage's starting build in that slot, so the new round starts from a build it can score.
-    Returns the changes made."""
+    back to the lineage's starting build in that slot (the profile's request before its first promotion), so the
+    new round starts from a build it can score. Returns the changes made."""
     policy=decode(profile_store.POLICY.read_text());denied=set(policy.get('deny_enchants',[]))
-    start=profile_store.load(profile)['request']['raid']['parties'][0]['players'][0]['equipment']['items'] if profile else []
+    stored=profile_store.load(profile) if profile else {}
+    stored=stored.get('start_request') or stored.get('request')
+    start=stored['raid']['parties'][0]['players'][0]['equipment']['items'] if stored else []
     start=start+[{}]*(len(candidate['equipment'])-len(start))
     notes=[]
     for _ in range(3):
@@ -557,7 +555,7 @@ async def campaign(args):
     candidate=candidates.from_request(request,setup['party'])
     if args.candidate:
         overlay=decode(args.candidate.read_text());candidate.update({k:overlay[k] for k in candidates.FIELDS if k in overlay})
-    if parent:
+    if parent or setup['profile']:
         carried=carry_forward(request,candidate,setup['profile'])
         if carried:
             request=candidates.apply(request,candidate)

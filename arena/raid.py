@@ -1,20 +1,9 @@
-"""The raid around the simulated player: who is in it, and which buffs and debuffs they can provide.
+"""The raid around the simulated player: the buffs and debuffs a request may switch on.
 
-WoWSims simulates only the player; the rest of the raid is the buffs and debuffs the request switches on. A profile
-sets the raid's size and the player's party (up to four others). Who else is in the raid is free: any mix of
-classes, as both factions can play every class in Forever. What binds is that every buff and debuff must have
-someone to provide it:
-
-- Each member provides one choice from each of their exclusive groups: a Paladin gives one Greater Blessing and
-  keeps one aura and one judgement up; a Warlock keeps one curse; a Shaman drops one totem of each element; a
-  Hunter has one pet, aspect and sting; a Druid is in one form. Providers beyond the party count against the raid's
-  size.
-- Effects that reach only the caster's party in the game need the provider in the player's party, including those
-  WoWSims files under raid buffs (PARTY_SCOPE): Battle Shout, the totems, Trueshot Aura, Furious Howl, Leader of the
-  Pack, Moonkin Aura, Aspect of the Wild and the resistance auras. Darkspear and Admiral's Hat need someone in the
-  party to carry them.
-
-So the party's four places are the real trade-off.
+WoWSims simulates only the player; the rest of the raid is the buffs and debuffs the request switches on, and the
+simulator itself resolves which of them stack. The arena adds no limit of its own on that choice: any combination
+WoWSims accepts is allowed, except effects that need a legendary nobody can have yet. The tables below name each
+buff's usual provider, for describing a build. A profile's party is kept for the record but limits nothing.
 """
 
 DEFAULT_SIZE = 20
@@ -136,50 +125,10 @@ def party_scope(section, field):
 
 
 def _check(buffs, size, party):
-    """Return (problems, overflow): the reasons, and how many choices beyond what the raid can provide they add up to."""
-    size = size_of(size)
-    problems, overflow = [], 0
-    party_count = {}
-    for member in party:
-        party_count[member] = party_count.get(member, 0) + 1
-    if len(party) > 4:
-        problems.append(f'A party holds the player and 4 others, not {len(party)}')
-    needed = {}  # class -> members the chosen buffs need in the whole raid
-    groups = {}
-    for section, field, value in chosen(buffs):
-        provider, group, role = SECTIONS[section][field]
-        in_party = party_scope(section, field)
-        if provider == 'unavailable':
-            problems.append(f'{field} needs a legendary item nobody can have yet');overflow += 1
-            continue
-        if provider == 'item':
-            if in_party and not party:
-                problems.append(f'{field} needs someone in your party to carry it, and the party is empty');overflow += 1
-            continue
-        if in_party and party_count.get(provider, 0) < 1:
-            problems.append(f'{field} reaches only its caster\'s party: it needs a {provider} in your party');overflow += 1
-            continue
-        count = int(value) if field in COUNTED and isinstance(value, (int, float)) else 1
-        if in_party and count > party_count.get(provider, 0):
-            problems.append(f'{field} asks for {count} but your party has {party_count.get(provider, 0)} {provider}s');overflow += 1
-        needed[provider] = max(needed.get(provider, 1), count)
-        if group:
-            entry = groups.setdefault((provider, group), {'roles': {}, 'party_roles': set()})
-            entry['roles'].setdefault(role or field, []).append(field)
-            if in_party:entry['party_roles'].add(role or field)
-    for (provider, group), entry in groups.items():
-        needed[provider] = max(needed.get(provider, 1), len(entry['roles']))
-        in_party = party_count.get(provider, 0)
-        if len(entry['party_roles']) > in_party:
-            problems.append(f'Your party needs {len(entry["party_roles"])} {provider}s for its {GROUP_LABELS.get(group, group)}s '
-                            f'(each provides one) but has {in_party}')
-            overflow += len(entry['party_roles']) - in_party
-    members = sum(max(count, party_count.get(cls, 0)) for cls, count in needed.items())
-    members += sum(count for cls, count in party_count.items() if cls not in needed)
-    if members > size - 1:
-        problems.append(f'The chosen buffs need {members} other players but a {size}-player raid has {size - 1}')
-        overflow += members - (size - 1)
-    return problems, overflow
+    """Return (problems, overflow): the chosen effects no one can provide, and how many there are."""
+    problems = [f'{field} needs a legendary item nobody can have yet'
+                for section, field, _ in chosen(buffs) if SECTIONS[section][field][0] == 'unavailable']
+    return problems, len(problems)
 
 
 def validate(buffs, size, party, player_class=None):
@@ -219,11 +168,6 @@ def default_party(buffs, size=DEFAULT_SIZE):
 
 
 def describe(size, party):
-    size = size_of(size)
-    return (f'A {size}-player raid; who else is in it is up to you (any classes; both factions play every class). Your party: '
-            f'{", ".join(party) or "nobody chosen yet"} (up to 4 others). Each buff or debuff needs someone to provide it; each '
-            'Paladin gives one Greater Blessing, one aura and one judgement; each Warlock one curse and one demon; each Shaman one '
-            'totem of each element; each Hunter one pet, aspect and sting; each Druid one form. Effects that reach only the '
-            'caster\'s party need the provider in your party: Battle Shout, totems, Trueshot Aura, Furious Howl, Leader of the '
-            'Pack, Moonkin Aura, Aspect of the Wild, paladin auras, Blood Pact, Mana Spring, Dark Inspiration, and someone '
-            'carrying Darkspear or Admiral\'s Hat. `./sim buffs` lists the rules.')
+    return (f'A {size_of(size)}-player raid. Any raid buffs, party buffs, individual buffs and debuffs WoWSims offers may be '
+            'chosen in any combination; the simulator decides which of them stack. Only effects that need a legendary nobody '
+            'can have yet are refused. `./sim buffs` lists them.')

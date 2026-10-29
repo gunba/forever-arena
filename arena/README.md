@@ -69,7 +69,7 @@ A candidate is JSON with any of these fields; a missing field keeps the starting
 | `options` | the class options in `./sim options` (pet, armor, curse, stance, imbues, ...) |
 
 Before a candidate is simulated the evaluator checks the talent string against the trees, the build's
-identity bounds and forbidden actions, the option allow list, the raid budget (`raid.py`) and the engine's
+identity bounds and forbidden actions, the option allow list, legendary-only buffs (`raid.py`) and the engine's
 legality check (gear policy, equip rules, enchants, consumable stacking, race and professions). Each
 rejection names the rule. A candidate whose rotation adds simulator warnings the starting build did not
 have is rejected too. The encounter, raid size and player scenario settings cannot change.

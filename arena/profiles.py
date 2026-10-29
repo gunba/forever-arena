@@ -80,7 +80,10 @@ KEYS = {
 # A tree with at least this many points in the starting build is part of the build's identity.
 IDENTITY_TREE_POINTS = 11
 TREE_SLACK = 3
-ENCOUNTER_SECONDS = 180
+# A fixed length: with a varied one WoWSims draws each fight's length up front and the APL's remaining time
+# and execute phase read it exactly, so a rotation could time its cooldowns to an end no player can know.
+ENCOUNTER_SECONDS = 300
+ENCOUNTER_VARIATION = 0
 
 
 def utc_now():
@@ -235,9 +238,10 @@ def import_presets(only=None):
         record = json.loads((EXPORTS / row['file']).read_text())
         player = record['player'];notes = []
         encounter = copy.deepcopy(record['encounter'])
-        if encounter.get('duration') != ENCOUNTER_SECONDS:
-            notes.append(f'encounter: {encounter.get("duration")} s preset fight replaced by the standard {ENCOUNTER_SECONDS} s')
-            encounter['duration'] = ENCOUNTER_SECONDS
+        if (encounter.get('duration'), encounter.get('durationVariation', 0)) != (ENCOUNTER_SECONDS, ENCOUNTER_VARIATION):
+            notes.append(f'encounter: {encounter.get("duration")} s (±{encounter.get("durationVariation", 0)}) preset fight replaced '
+                         f'by the standard {ENCOUNTER_SECONDS} s')
+            encounter['duration'], encounter['durationVariation'] = ENCOUNTER_SECONDS, ENCOUNTER_VARIATION
         buffs = {'raidBuffs': record['raidBuffs'], 'partyBuffs': record['partyBuffs'], 'individualBuffs': player.pop('buffs', {}),
                  'debuffs': record['debuffs']}
         party = raid.default_party(buffs)
@@ -289,6 +293,8 @@ def promote(run):
     profile = load(manifest['build'])
     winner = json.loads((run / 'winner-request.json').read_text())
     candidate = json.loads((run / 'winner-candidate.json').read_text())
+    # The lineage's first build, which a later round falls back on in slots the gear policy no longer admits.
+    profile.setdefault('start_request', profile['request'])
     profile['request'] = {k: v for k, v in winner.items() if k != 'simOptions'}
     if candidate.get('party') is not None:profile['raid']['party'] = candidate['party']
     profile['history'].append({'run': str(run), 'promoted_at': utc_now(), 'confirmed_gain': summary.get('confirmed_gain'),
