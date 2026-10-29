@@ -333,11 +333,17 @@ def carry_forward(request,candidate,profile):
         for problem in problems:
             match=re.search(r'\((\d+)\)',problem)
             index=next((i for i,spec in enumerate(items) if match and spec and spec.get('id')==int(match[1])),None)
-            if index is None:continue
+            if index is None or items[index]==start[index]:continue
             notes.append(f'{profile_store.SLOTS[index]}: {problem} -> item {start[index].get("id") or "none"}')
             items[index]=dict(start[index]);changed=True
         if not changed:
-            if problems:raise ValueError('The previous winner cannot be fitted to the gear policy: '+'; '.join(problems))
+            if problems:
+                # The starting build's item is not legal here either (the winner changed race to another
+                # faction, say), so pick a replacement the way imports do.
+                fitted=candidates.apply(request,candidate);profile_store.make_legal(fitted,notes)
+                candidate['equipment']=candidates.normalize_equipment(fitted['raid']['parties'][0]['players'][0]['equipment']['items'])
+                problems=profile_store.legality(candidates.apply(request,candidate))
+                if problems:raise ValueError('The previous winner cannot be fitted to the gear policy: '+'; '.join(problems))
             return notes
     raise ValueError('The previous winner cannot be fitted to the gear policy')
 
