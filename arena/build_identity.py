@@ -16,12 +16,14 @@ def tree_points(talents):
 
 
 def anchored(identity, anchor_talents, slack):
-    """Recompute the floors and caps of an identity for another anchor or slack, keeping its identity trees."""
+    """Recompute the floors and caps of an identity for another anchor or slack, keeping which trees have a floor,
+    which have a cap and which are free."""
     points = tree_points(anchor_talents)
-    trees = [floor['tree'] for floor in identity.get('tree_floors', [])]
+    floors = [floor['tree'] for floor in identity.get('tree_floors', [])]
+    caps = [cap['tree'] for cap in identity.get('tree_caps', [])]
     return {**identity, 'anchor_talents': anchor_talents, 'tree_slack': slack,
-            'tree_floors': [{'tree': i, 'points': max(0, points[i] - slack), 'anchor': points[i]} for i in trees],
-            'tree_caps': [{'tree': i, 'points': points[i] + slack, 'anchor': points[i]} for i in range(3) if i not in trees]}
+            'tree_floors': [{'tree': i, 'points': max(0, points[i] - slack), 'anchor': points[i]} for i in floors],
+            'tree_caps': [{'tree': i, 'points': points[i] + slack, 'anchor': points[i]} for i in caps]}
 
 
 def validate_talents(identity, talents, tree_names=TREE_NAMES_FALLBACK):
