@@ -122,7 +122,7 @@ const SORTS = {
   recent: (x, y) => String(y.activity?.last_at || y.last_scored_at || '').localeCompare(String(x.activity?.last_at || x.last_scored_at || '')),
 };
 
-function card(a, top, colour) {
+function card(a, top) {
   const width = Number.isFinite(a.gain) && a.gain > 0 ? Math.min(100, 100 * a.gain / top) : 0;
   const cls = ['card', a.state === 'Eliminated' ? 'dead' : '', a.finalist ? 'final' : '', a.winner ? 'winner' : '',
     a.state === 'Failed' ? 'failed' : '', drift(a) === 2 ? 'edge' : ''].join(' ');
@@ -137,7 +137,7 @@ function card(a, top, colour) {
     a.rejections ? `${a.rejections} rejected` : '', act ? `${act.calls} commands` : ''].filter(Boolean).join(' · ');
   const finished = ['Finished', 'Eliminated', 'Failed'].includes(a.state) && act?.last_text;
   return `<div class="${cls}" data-agent="${esc(a.id)}">
-    <div class="head"><i style="width:${width}%;background:${colour}"></i>
+    <div class="head"><i style="width:${width}%;background:${familyColour(a.family)}"></i>
       <span>${stateIcon(a)} ${esc(short(a.id))}${a.place ? ` <small>#${a.place}</small>` : ''}${drift(a) === 2 ? ' <span class="badge">theme edge</span>' : ''}</span>
       <b>${a.scored ? `${signed(a.gain)} <small>${num(a.best_dps)}</small>` : '—'}</b></div>
     <div class="row order" title="${esc(a.prompt)}"><span class="lbl">Order</span><div>${esc(a.prompt) || '<span class="dim">none</span>'}</div></div>
@@ -154,9 +154,8 @@ function card(a, top, colour) {
 
 function cards(d) {
   const top = Math.max(1e-9, ...d.agents.map(a => a.gain).filter(Number.isFinite));
-  const colour = CLASS[d.class] || '#aaa';
   const order = localStorage.getItem('arena-sort') || 'agent';
-  return [...d.agents].sort(SORTS[order] || SORTS.agent).map(a => card(a, top, colour)).join('');
+  return [...d.agents].sort(SORTS[order] || SORTS.agent).map(a => card(a, top)).join('');
 }
 
 function meter(d) {
