@@ -301,6 +301,9 @@ func consumableProblems(player *proto.Player, spec proto.Spec, policy Policy) []
 	problems := []string{}
 	groups := map[string]string{}
 	flasks := []string{}
+	// Foods without a stacking group of their own all give Well Fed, which only one can provide;
+	// upstream records no group for them, so a second food in extraIds would otherwise count.
+	wellFed := []string{}
 	for _, f := range fields {
 		for _, id := range f.ids {
 			if id == 0 {
@@ -333,6 +336,9 @@ func consumableProblems(player *proto.Player, spec proto.Spec, policy Policy) []
 			if c.Type == proto.ConsumableType_ConsumableTypeFlask {
 				flasks = append(flasks, c.Name)
 			}
+			if c.Type == proto.ConsumableType_ConsumableTypeFood && c.GroupKey == "" {
+				wellFed = append(wellFed, c.Name)
+			}
 			if c.GroupKey != "" && f.name != "resourcePotId" && f.name != "offensivePotId" && f.name != "defensivePotId" && f.name != "potions" {
 				if other, ok := groups[c.GroupKey]; ok && other != c.Name {
 					problems = append(problems, fmt.Sprintf("%s and %s do not stack (%s)", other, c.Name, c.GroupName))
@@ -343,6 +349,9 @@ func consumableProblems(player *proto.Player, spec proto.Spec, policy Policy) []
 	}
 	if len(flasks) > 1 {
 		problems = append(problems, fmt.Sprintf("only one flask applies: %s", strings.Join(flasks, ", ")))
+	}
+	if len(wellFed) > 1 {
+		problems = append(problems, fmt.Sprintf("only one Well Fed food applies: %s", strings.Join(wellFed, ", ")))
 	}
 	_ = spec
 	return problems
