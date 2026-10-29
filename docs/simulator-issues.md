@@ -39,6 +39,11 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   denies both (`deny_consumables`).
 - Upstream's leftover database carries the placeholder Greater and Legendary Arcane Amalgamation leg and head
   enchants (1523–1530, 1532, 1543), named [PH] in the game's data. The policy denies them (`deny_enchants`).
+- A pre-pull item swap only lasts into the fight when the rotation's last pre-pull `itemSwap` action is to the
+  main set. Otherwise upstream swaps back to the main set itself at -1 s (`APLRotation` in `sim/core/apl.go`),
+  so a set swapped to before the pull, such as Manual Crowd Pummeler's, is off again when the fight starts. A
+  final pre-pull swap to the main set whose condition is false (`not activeItemSwapSet Swap1`), as in
+  upstream's Feral rotation, keeps the swap set on.
 - ForeverGear counts crafted items as obtainable whatever their materials, so a recipe needing Molten Core's
   Lava or Fiery Cores (Blackfury) passes, and it has no faction for quest rewards (Rune of the Guard Captain is
   Horde-only). `tools/forevergear-policy.py` lists the cases found so far; more are likely.
