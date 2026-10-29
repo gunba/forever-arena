@@ -74,7 +74,7 @@ KEYS = {
     'warlock__destro': ('warlock_destruction', {}),
     'warlock__sm_ruin': ('warlock_sm_ruin', {}),
     'warlock__aff_wrack': ('warlock_affliction', {}),
-    'warrior__fury_pre_bis': ('warrior_fury', {}),
+    'warrior__fury_pre_bis': ('warrior_fury', {'weapon_style': 'dual wield'}),
     'warrior__arms_pre_bis': ('warrior_arms', {}),
 }
 # A tree with at least this many points in the starting build is part of the build's identity.
@@ -99,7 +99,8 @@ def identity(talents, extra=None, slack=TREE_SLACK):
     return {'anchor_talents': talents, 'tree_slack': slack,
             'tree_floors': [{'tree': i, 'points': max(0, points[i] - slack), 'anchor': points[i]} for i in trees],
             'tree_caps': [{'tree': i, 'points': points[i] + slack, 'anchor': points[i]} for i in range(3) if i not in trees],
-            'forbidden_actions': (extra or {}).get('forbidden_actions', [])}
+            'forbidden_actions': (extra or {}).get('forbidden_actions', []),
+            **({'weapon_style': extra['weapon_style']} if (extra or {}).get('weapon_style') else {})}
 
 
 def engine(*args, check=False):

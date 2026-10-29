@@ -8,9 +8,7 @@ the item or idea it was meant to build around, then stands out for review.
 import json
 from pathlib import Path
 
-from build_identity import _spell_ids, tree_points
-
-WEAPON_TYPES = ('Dagger', 'Sword', 'Axe', 'Mace', 'Fist')
+from build_identity import _spell_ids, tree_points, weapon_style
 _SPELL_NAMES = {}
 
 
@@ -31,18 +29,6 @@ def item_kinds(catalog):
         kinds.update({item['id']: item.get('kind', '') for item in items})
     kinds.update({int(key): item.get('kind', '') for key, item in (catalog.get('equipped') or {}).items()})
     return kinds
-
-
-def weapon_style(equipment, kinds):
-    main = kinds.get((equipment[14] if len(equipment) > 14 else {}).get('id'), '')
-    off = kinds.get((equipment[15] if len(equipment) > 15 else {}).get('id'), '')
-    if main.startswith('TwoHand'):
-        return 'two-hand'
-    if any(kind in off for kind in WEAPON_TYPES):
-        return 'dual wield'
-    if 'Shield' in off:
-        return 'one-hand and shield'
-    return 'one-hand and off-hand item' if off else 'one-hand' if main else 'no weapon'
 
 
 def compare(base, candidate, identity, tree_names, kinds, names):

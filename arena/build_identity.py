@@ -7,6 +7,8 @@ actions that would turn them into a sibling build (a ranged Hunter that starts w
 """
 
 TREE_NAMES_FALLBACK = ('first tree', 'second tree', 'third tree')
+WEAPON_TYPES = ('Dagger', 'Sword', 'Axe', 'Mace', 'Fist')
+MAIN_HAND, OFF_HAND = 14, 15
 
 
 def tree_points(talents):
@@ -63,6 +65,26 @@ def validate_actions(identity, result):
         if casts:raise ValueError(f"This build cannot use {rule['name']}")
 
 
+def weapon_style(equipment, kinds):
+    """The build's weapon style from the item kinds of its main and off hand."""
+    main = kinds.get((equipment[MAIN_HAND] if len(equipment) > MAIN_HAND else {}).get('id'), '')
+    off = kinds.get((equipment[OFF_HAND] if len(equipment) > OFF_HAND else {}).get('id'), '')
+    if main.startswith('TwoHand'):
+        return 'two-hand'
+    if any(kind in off for kind in WEAPON_TYPES):
+        return 'dual wield'
+    if 'Shield' in off:
+        return 'one-hand and shield'
+    return 'one-hand and off-hand item' if off else 'one-hand' if main else 'no weapon'
+
+
+def validate_weapons(identity, equipment, kinds):
+    """Reject gear that changes the weapon style the build is defined by (a dual-wield Fury build)."""
+    required = (identity or {}).get('weapon_style')
+    if required and weapon_style(equipment, kinds) != required:
+        raise ValueError(f'This build must stay {required}: its weapons are now {weapon_style(equipment, kinds)}')
+
+
 def describe(identity, tree_names=TREE_NAMES_FALLBACK):
     if not identity:return ''
     parts = []
@@ -72,4 +94,6 @@ def describe(identity, tree_names=TREE_NAMES_FALLBACK):
         parts.append('put at most ' + ', '.join(f"{x['points']} in {tree_names[x['tree']]}" for x in identity['tree_caps']))
     for rule in identity.get('forbidden_actions', []):
         parts.append(f"never use {rule['name']}")
+    if identity.get('weapon_style'):
+        parts.append(f"stay {identity['weapon_style']}")
     return '; '.join(parts) + '.' if parts else ''

@@ -27,7 +27,7 @@ from run_record import RunRecord,atomic_json,file_hash,utc_now
 from candidate_diff import compare,summarize
 import candidate as candidates
 import raid
-from build_identity import anchored,validate_talents,validate_actions,validate_forbidden
+from build_identity import anchored,validate_talents,validate_actions,validate_forbidden,validate_weapons
 
 FIGHTS=1000
 # States in which an agent's search has ended. Eliminated agents finished the raid outside the finalists.
@@ -202,6 +202,20 @@ def rotation_size(value,depth=0):
     return 1
 
 
+_KINDS={}
+
+
+def item_kinds(root):
+    """Item kinds (TwoHand Sword, OneHand Axe, Shield, ...) from the run's catalog, by item ID."""
+    key=str(root)
+    if key not in _KINDS:
+        catalog=decode((root/'catalog.json').read_text())
+        kinds={item['id']:item.get('kind','') for options in catalog['slots'].values() for item in options}
+        kinds.update({int(item_id):item.get('kind','') for item_id,item in (catalog.get('equipped') or {}).items()})
+        _KINDS[key]=kinds
+    return _KINDS[key]
+
+
 def canonical(root,candidate):
     """Normalize a candidate against the starting build and check every rule the engine does not."""
     original=decode((root/'baseline-candidate.json').read_text());rules=decode((root/'rules.json').read_text())
@@ -212,6 +226,7 @@ def canonical(root,candidate):
     validate_forbidden(rules.get('identity'),rotation)
     result['talents']=talents(root,result['talents'])
     validate_talents(rules.get('identity'),result['talents'],rules.get('tree_names'))
+    if (rules.get('identity') or {}).get('weapon_style'):validate_weapons(rules['identity'],result['equipment'],item_kinds(root))
     unknown=set(result['options'])-set(rules['option_fields'])
     if unknown:raise ValueError(f"These class options are part of the scenario, not choices: {', '.join(sorted(unknown))}. "
         f"Settable: {', '.join(rules['option_fields']) or 'none'}")

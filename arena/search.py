@@ -229,6 +229,7 @@ def agent_prompt(build,args,variation,workspace,include_ledger=True):
         f'If you cannot express an idea in the APL or find a suspected simulation issue, report it using `./sim report "..."`. '
         'Do not rely on hostile effects landing before the pull, except Hunter\'s Mark; ordinary pre-casts landing at the pull are fine. When you change talents or race, check that the rotation\'s conditions still resolve: a missing aura or spell can make a guarded action unconditional, and the simulator warns about it. '
         f'When you have a result, run `cd {workspace} && ./sim finish` and report what you found. '
+        'Do not message the coordinator or the leader with progress: `./sim` records every result and the dashboard shows it. '
         f'If you are blocked, explain why.{arena}{theme}{plateau}{goal}{framing}{focus}{coordination}{record}')
 
 
@@ -294,7 +295,7 @@ def leader_task(build,args,leader,count):
         '3. When `./lead status` shows phase sudden_death, the finalists have read each other\'s raid work and search on; you may goad them.\n'
         '4. When `./lead status` shows phase done, run `./lead report "which prompts and messages moved agents and what you would change '
         'next round"` and stop.\n'
-        'Do not score candidates, edit agent workspaces or start agents. The claims in your prompts and messages are provocations, not '
+        'Do not message the coordinator with progress; it reads `./lead status` and the dashboard. Do not score candidates, edit agent workspaces or start agents. The claims in your prompts and messages are provocations, not '
         'results; do not report them as findings.')
 
 

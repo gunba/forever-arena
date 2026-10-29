@@ -1651,7 +1651,8 @@
     "anchor": 0
    }
   ],
-  "forbidden_actions": []
+  "forbidden_actions": [],
+  "weapon_style": "dual wield"
  },
  "origin": {
   "source": "upstream preset",
