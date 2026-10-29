@@ -7,6 +7,7 @@ A candidate is a JSON object with any of these fields; a missing field keeps the
     race         'RaceOrc', ...
     professions  two profession names, e.g. ['Engineering', 'Blacksmithing']
     equipment    17 slots, each {} or {id, enchant?, randomSuffix?}
+    itemSwap     the swap set an APL's itemSwap action equips: 17 slots like equipment, empty for none
     consumables  a ConsumesSpec in protojson (flaskId, foodId, elixirIds, extraIds, potions, ...)
     buffs        {raidBuffs, partyBuffs, individualBuffs, debuffs}, each in protojson
     party        the 4 other members of the player's party, as class names
@@ -18,7 +19,9 @@ The encounter, the raid's size, distance, reaction time and simulation options a
 import copy
 import json
 
-FIELDS = ('rotation', 'talents', 'race', 'professions', 'equipment', 'consumables', 'buffs', 'party', 'options')
+FIELDS = ('rotation', 'talents', 'race', 'professions', 'equipment', 'itemSwap', 'consumables', 'buffs', 'party', 'options')
+# Values of fields a candidate from an older run may not have.
+DEFAULTS = {'itemSwap': []}
 METADATA = ('label', 'hypothesis')
 SLOTS = 17
 PROFESSIONS = ('Alchemy', 'Blacksmithing', 'Enchanting', 'Engineering', 'Herbalism', 'Leatherworking', 'Mining', 'Skinning',
@@ -59,6 +62,7 @@ def from_request(request, party):
         'race': player['race'],
         'professions': [p for p in (player.get('profession1'), player.get('profession2')) if p and p != 'ProfessionUnknown'],
         'equipment': normalize_equipment(player.get('equipment', {}).get('items', [])),
+        'itemSwap': normalize_swap(player.get('itemSwap', {}).get('items', [])),
         'consumables': normalize_consumables(player.get('consumables', {})),
         'buffs': normalize_buffs({'raidBuffs': raid.get('buffs', {}), 'partyBuffs': raid['parties'][0].get('buffs', {}),
                                   'individualBuffs': player.get('buffs', {}), 'debuffs': raid.get('debuffs', {})}),
@@ -80,6 +84,12 @@ def normalize_equipment(items):
             raise ValueError('equipment ids, enchants and random suffixes are non-negative integers')
         out.append({k: v for k, v in slot.items() if v} if slot.get('id') else {})
     return out
+
+
+def normalize_swap(items):
+    """A swap set in the equipment's form, or [] when it equips nothing."""
+    out = normalize_equipment(items)
+    return out if any(out) else []
 
 
 def normalize_consumables(consumables):
@@ -122,6 +132,8 @@ def apply(base, candidate):
     professions = list(candidate['professions']) + ['ProfessionUnknown'] * 2
     player['profession1'], player['profession2'] = professions[:2]
     player['equipment'] = {'items': candidate['equipment']}
+    if candidate.get('itemSwap'):player['itemSwap'], player['enableItemSwap'] = {'items': candidate['itemSwap']}, True
+    else:player.pop('itemSwap', None);player.pop('enableItemSwap', None)
     player['consumables'] = candidate['consumables']
     raid['buffs'] = candidate['buffs']['raidBuffs'];party['buffs'] = candidate['buffs']['partyBuffs']
     player['buffs'] = candidate['buffs']['individualBuffs'];raid['debuffs'] = candidate['buffs']['debuffs']
@@ -138,7 +150,7 @@ def merge(baseline, candidate):
     if not isinstance(candidate, dict):raise ValueError('A candidate is a JSON object')
     unknown = set(candidate) - set(FIELDS) - set(METADATA)
     if unknown:raise ValueError(f'Unknown candidate fields: {", ".join(sorted(unknown))}. Allowed: {", ".join(FIELDS + METADATA)}')
-    result = {field: copy.deepcopy(candidate.get(field, baseline[field])) for field in FIELDS}
+    result = {field: copy.deepcopy(candidate.get(field, baseline.get(field, DEFAULTS.get(field)))) for field in FIELDS}
     if not isinstance(result['talents'], str):raise ValueError('talents must be a string')
     if not isinstance(result['race'], str) or not result['race'].startswith('Race'):raise ValueError("race is a name such as 'RaceOrc'")
     professions = result['professions']
@@ -146,6 +158,7 @@ def merge(baseline, candidate):
         raise ValueError(f'professions lists up to two of {", ".join(PROFESSIONS)}')
     if len(set(professions)) != len(professions):raise ValueError('the two professions must differ')
     result['equipment'] = normalize_equipment(result['equipment'])
+    result['itemSwap'] = normalize_swap(result['itemSwap'])
     result['consumables'] = normalize_consumables(result['consumables'])
     if 'buffs' in candidate:
         # A partial buffs object changes only the sections it names.
@@ -160,4 +173,7 @@ def merge(baseline, candidate):
 
 
 def identity_text(candidate):
-    return json.dumps({field: candidate[field] for field in FIELDS}, sort_keys=True, separators=(',', ':'), allow_nan=False)
+    # A field at its default is left out, so candidates keep their identities when a field is added.
+    return json.dumps({field: candidate.get(field, DEFAULTS.get(field)) for field in FIELDS
+                       if field not in DEFAULTS or candidate.get(field, DEFAULTS[field]) != DEFAULTS[field]},
+                      sort_keys=True, separators=(',', ':'), allow_nan=False)

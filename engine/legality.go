@@ -269,6 +269,19 @@ func CheckRequest(request *proto.RaidSimRequest, policy Policy) []string {
 			}
 		}
 	}
+	swap := player.GetItemSwap().GetItems()
+	if len(swap) > int(core.NumItemSlots) {
+		problems = append(problems, fmt.Sprintf("the swap set lists %d slots; there are %d", len(swap), core.NumItemSlots))
+	} else {
+		for index, item := range swap {
+			if item == nil || item.Id == 0 {
+				continue
+			}
+			if problem := ItemProblem(player, spec, proto.ItemSlot(index), item, policy); problem != "" {
+				problems = append(problems, "swap set: "+problem)
+			}
+		}
+	}
 	return append(problems, consumableProblems(player, spec, policy)...)
 }
 

@@ -81,6 +81,7 @@ test('export DPS preset builds', () => {
 				class: PlayerSpecs.fromProto(spec).classID,
 				race: settings.race ?? other.race ?? PlayerClasses.fromProto(PlayerSpecs.fromProto(spec).classID).races[0],
 				equipment: build.gear?.gear ?? defaults.gear,
+				itemSwap: settings.itemSwap ?? defaults.itemSwap,
 				consumables: ConsumesSpec.clone(settings.consumables ?? defaults.consumables),
 				buffs: IndividualBuffs.clone(settings.buffs ?? defaults.individualBuffs),
 				talentsString: build.talents?.data?.talentsString ?? defaults.talents.talentsString,

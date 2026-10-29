@@ -96,6 +96,30 @@
         "resourcePotId": 13444,
         "offensivePotId": 13442
        },
+       "itemSwap": {
+        "items": [
+         {},
+         {},
+         {},
+         {},
+         {},
+         {},
+         {},
+         {},
+         {},
+         {},
+         {},
+         {},
+         {},
+         {},
+         {
+          "id": 9449,
+          "enchant": 1896
+         },
+         {},
+         {}
+        ]
+       },
        "feralCatDruid": {
         "options": {
          "classOptions": {},
@@ -2663,7 +2687,8 @@
         "greaterBlessingOfKings": true,
         "greaterBlessingOfMight": true,
         "greaterBlessingOfSalvation": true
-       }
+       },
+       "enableItemSwap": true
       }
      ],
      "buffs": {
@@ -2787,7 +2812,7 @@
   "rotation": "defaults",
   "gear_preset": "defaults",
   "talents_preset": "defaults",
-  "imported_at": "2026-10-29T11:43:24+00:00",
+  "imported_at": "2026-10-29T12:02:46+00:00",
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "shoulder: replaced item 271955 (Theramore Pauldrons (271955) belongs to the other faction) with Darkspear Pauldrons (272105)"

@@ -44,8 +44,8 @@ RANGED_ONLY = {'name': 'melee attacks (Raptor Strike, Mongoose Bite, Wing Clip, 
 # Upstream preset file stem -> (profile key, extra identity)
 KEYS = {
     'balance__default': ('balance', {}),
-    'feral__bearweave_45s_fights': ('feral_bearweave', {}),
-    'feral__default': ('feral', {}),
+    'feral__bearweave_45s_fights': ('feral_bearweave', {'floors': [(1, 21)]}),
+    'feral__default': ('feral', {'floors': [(1, 21)]}),
     'hunter__mm': ('hunter_mm', {'forbidden_actions': [RANGED_ONLY]}),
     'hunter__bm': ('hunter_bm', {'forbidden_actions': [RANGED_ONLY]}),
     'hunter__sv': ('hunter_sv', {'forbidden_actions': [RANGED_ONLY]}),
@@ -75,7 +75,7 @@ KEYS = {
     'warlock__destro': ('warlock_destruction', {}),
     'warlock__sm_ruin': ('warlock_sm_ruin', {}),
     'warlock__aff_wrack': ('warlock_affliction', {}),
-    'warrior__fury_pre_bis': ('warrior_fury', {'weapon_style': 'dual wield'}),
+    'warrior__fury_pre_bis': ('warrior_fury', {'weapon_style': 'dual wield', 'floors': [(1, 21)]}),
     'warrior__arms_pre_bis': ('warrior_arms', {}),
 }
 # A tree with at least this many points in the starting build is part of the build's identity.
@@ -99,6 +99,13 @@ def identity(talents, extra=None, slack=TREE_SLACK):
     """Talent bounds anchored at the given talents: identity trees keep their points less the slack, and the
     other trees may gain at most the slack, so a search cannot drift into another build."""
     points = tree_points(talents)
+    if (extra or {}).get('floors'):
+        # A fixed rule, such as more than 20 points in the spec's tree, instead of slack around the anchor.
+        return {'anchor_talents': talents, 'tree_slack': slack,
+                'tree_floors': [{'tree': tree, 'points': minimum, 'anchor': points[tree], 'fixed': True}
+                                for tree, minimum in extra['floors']],
+                'tree_caps': [], 'forbidden_actions': extra.get('forbidden_actions', []),
+                **({'weapon_style': extra['weapon_style']} if extra.get('weapon_style') else {})}
     trees = [i for i, value in enumerate(points) if value >= IDENTITY_TREE_POINTS] or [max(range(3), key=points.__getitem__)]
     return {'anchor_talents': talents, 'tree_slack': slack,
             'tree_floors': [{'tree': i, 'points': max(0, points[i] - slack), 'anchor': points[i]} for i in trees],
@@ -276,6 +283,7 @@ def import_presets(only=None):
         player['buffs'] = buffs['individualBuffs']
         request = {'raid': {'parties': [{'players': [player], 'buffs': buffs['partyBuffs']}], 'buffs': buffs['raidBuffs'],
                             'debuffs': buffs['debuffs']}, 'encounter': encounter}
+        if player.get('itemSwap'):player['enableItemSwap'] = True
         request = fit_spell_ranks(request, notes)
         make_legal(request, notes)
         profile = {

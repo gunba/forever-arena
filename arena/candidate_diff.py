@@ -45,6 +45,12 @@ def compare(before,after,names):
         if old.get('enchant')!=new.get('enchant'):
             changes.append({'where':f'enchant/{SLOTS[slot]}',
                 'before':enchants.get(old.get('enchant'),old.get('enchant')),'after':enchants.get(new.get('enchant'),new.get('enchant'))})
+    old_swap,new_swap=before.get('itemSwap') or [{}]*len(SLOTS),after.get('itemSwap') or [{}]*len(SLOTS)
+    for slot,(old,new) in enumerate(zip(old_swap,new_swap)):
+        if old!=new:
+            changes.append({'where':f'swap/{SLOTS[slot]}',
+                'before':{'id':old.get('id',0),'name':items.get(old.get('id'),'empty'),'enchant':enchants.get(old.get('enchant'),old.get('enchant'))},
+                'after':{'id':new.get('id',0),'name':items.get(new.get('id'),'empty'),'enchant':enchants.get(new.get('enchant'),new.get('enchant'))}})
     for key in sorted(before['consumables'].keys()|after['consumables'].keys()):
         old,new=before['consumables'].get(key),after['consumables'].get(key)
         if old!=new:
