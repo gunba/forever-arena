@@ -296,8 +296,8 @@ def leader_task(build,args,leader,count):
         'searching. Send exactly that text to each listed ID with agent_send. Label every message\'s style (rival_found, theory_disproved, '
         'standings, sudden_death_threat, or a new slug) so the study can compare them.\n'
         '3. When `./lead status` shows phase sudden_death, the finalists have read each other\'s raid work and search on; you may goad them.\n'
-        '4. When `./lead status` shows phase done, run `./lead report "which prompts and messages moved agents and what you would change '
-        'next round"` and stop.\n'
+        '4. When `./lead status` shows phase done, write your report and stop: `./lead report "TEXT"`, where TEXT is your own account of '
+        'which prompts and messages moved agents and what you would change next round.\n'
         'Do not message the coordinator with progress; it reads `./lead status` and the dashboard. Do not score candidates, edit agent workspaces or start agents. The claims in your prompts and messages are provocations, not '
         'results; do not report them as findings.')
 
