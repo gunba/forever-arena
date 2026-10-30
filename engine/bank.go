@@ -7,6 +7,7 @@ import (
 	"hash/fnv"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"sync"
@@ -327,7 +328,8 @@ func ablate(request *proto.RaidSimRequest, spec BankSpec, base [][]float64, thre
 	removed := append([]entryRef{}, hidden...)
 	screened := 0
 	for i, ref := range visible {
-		if !passed[i] {
+		// Removing an item removes the sequence steps inside it, so they are not reported again.
+		if !passed[i] || within(removed, ref) {
 			continue
 		}
 		screened++
@@ -342,6 +344,20 @@ func ablate(request *proto.RaidSimRequest, spec BankSpec, base [][]float64, thre
 		out = append(out, unusedEntry{Ref: ref, Path: refPath(rotation, ref), Hidden: refHidden(rotation, ref), Action: action})
 	}
 	return out, map[string]any{"entries": len(refs), "hidden": len(hidden), "passed_screen": screened, "unused": len(out)}
+}
+
+// within reports whether one of the removed entries holds the entry: the same item, at a shorter sequence path
+// that begins the entry's.
+func within(removed []entryRef, ref entryRef) bool {
+	for _, outer := range removed {
+		if outer.Kind != ref.Kind || outer.Group != ref.Group || outer.Index != ref.Index || len(outer.Sub) >= len(ref.Sub) {
+			continue
+		}
+		if slices.Equal(outer.Sub, ref.Sub[:len(outer.Sub)]) {
+			return true
+		}
+	}
+	return false
 }
 
 // sameFights runs the first fights of every scenario on one thread and reports whether every fight's DPS
