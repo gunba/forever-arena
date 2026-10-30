@@ -7,6 +7,7 @@ import (
 	"hash/fnv"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strconv"
 	"sync"
@@ -54,6 +55,8 @@ type unusedEntry struct {
 	Hidden bool            `json:"hidden"`
 	Action json.RawMessage `json:"action"`
 }
+
+var targetCap = regexp.MustCompile(`^Encounter only has \d+ targets\. Using that for Max (Dots|Shields) instead of \d+$`)
 
 func runBank(args []string) {
 	flags := flag.NewFlagSet("bank", flag.ExitOnError)
@@ -145,6 +148,11 @@ func runBank(args []string) {
 		scenarioOut = append(scenarioOut, row)
 		encounterData, _ := protojson.Marshal(input)
 		for _, w := range rotationWarnings(encounterData) {
+			// A multidot or multishield wider than a scenario's target count is capped at that count, as a
+			// rotation for any number of targets needs; the simulator's note about the cap is not a fault.
+			if targetCap.MatchString(w) {
+				continue
+			}
 			warnings[w] = true
 		}
 		mergeCasts(result, casts, &castOrder)
