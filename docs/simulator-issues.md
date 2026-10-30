@@ -22,6 +22,9 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
 - Rage does not decay out of combat in the simulator, so rage gained long before the pull is all kept at the
   pull. Candidates whose first fight gains rage more than 10 seconds before the pull are not promoted;
   Bloodrage keeps a warrior in combat for its 10 seconds, so a pre-pull Bloodrage at -10 s or later is real.
+- Thunder Clap's attack power share (0.07) is verified in game for rank 1 only; upstream carries it to ranks 2 to
+  6 unmeasured (`sim/warrior/thunder_clap.go`). A rotation whose gain rests on Thunder Clap's damage is flagged for
+  review, not refused.
 - Overlapping ranks of the same damage-over-time spell (Corruption, Frostfire Bolt) are not promoted: the
   game's rule for them is unverified.
 
