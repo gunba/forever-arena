@@ -52,8 +52,9 @@ fires; `upstream/tools/APL.md` lists the actions and values.
 - The arena does not limit raid buffs, party buffs, individual buffs or debuffs beyond legendary-only effects
   the raid's Battle Shout, which is at most 1 (the trainer's rank 6), and Power Infusion, which a raid's
   priests give to its spellcasters: at most 1 for a mage, warlock, shadow or smite priest, balance druid or
-  elemental shaman, and 0 for any other spec. The simulator decides what stacks. Other counted buffs
-  (Innervate, Mana Tide Totem) take any number.
+  elemental shaman, and 0 for any other spec. The simulator decides what stacks. Innervate and Mana Tide Totem
+  take up to 50 sources: each takes one of the 100 timers the simulator gives a character, and a count near
+  100 crashes it.
 - Spell ranks taught by books from the Ruins of Ahn'Qiraj (Heroic Strike 9, Battle Shout 7, Revenge 6, Shadow
   Bolt 10, Immolate 8, Corruption 7) are refused when a fight casts them (`deny_spells` in the gear policy).
   Upstream registers a trainer rank beside only these; other spells and raid buffs still use their highest

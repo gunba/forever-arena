@@ -95,9 +95,16 @@ CASTER_SPECS = {'mage', 'warlock', 'dpsPriest', 'balanceDruid', 'elementalShaman
 POWER_INFUSION = "a raid's priests give one Power Infusion to a spellcaster and none to other specs"
 
 
+# Each source of a counted buff takes one of the simulator's 100 timers a character has, and a count near that crashes it.
+COUNTED_LIMIT = 50
+
+
 def caps(spec=None):
     """The highest value of each numbered buff for a player of the spec (a request's spec key, such as 'mage')."""
-    return {**CAPS, ('individualBuffs', 'powerInfusions'): (1 if spec in CASTER_SPECS else 0, POWER_INFUSION)}
+    counted = {('individualBuffs', field): (COUNTED_LIMIT, f'{field} above {COUNTED_LIMIT} is more sources than the simulator '
+                                            'can register') for field in ('innervates', 'manaTideTotems')}
+    return {**CAPS, **counted,
+            ('individualBuffs', 'powerInfusions'): (1 if spec in CASTER_SPECS else 0, POWER_INFUSION)}
 
 
 # Raid buffs in WoWSims's terms that reach only the caster's party in the game.
