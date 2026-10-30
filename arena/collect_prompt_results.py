@@ -168,6 +168,13 @@ def rows_for_run(suite, path, manifest):
             'promotion_review': risk, 'searches_finished': summary.get('searches_finished'),
             'parent_run': manifest.get('parent_run'),
         })
+    # Each agent's independent gain as a share of the run's best agent's, so runs whose starting builds leave more or
+    # less to find compare on one scale. Undefined when no agent of the run gained.
+    gains = [row['holdout_gain_dps'] for row in records if isinstance(row['holdout_gain_dps'], (int, float))]
+    best = max(gains, default=None)
+    for row in records:
+        gain = row['holdout_gain_dps']
+        row['holdout_share_of_best'] = gain / best if isinstance(gain, (int, float)) and best and best > 0 else None
     return records
 
 

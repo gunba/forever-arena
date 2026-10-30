@@ -162,9 +162,10 @@ control that leaves the sentence out:
 Within a run each level of each factor goes to a third of the agents, independently across factors. The task and
 README leave out the raid's rules, and `./sim status` shows no standings until sudden death, so the sentences alone
 describe an agent's situation; the round itself runs as usual. The levels are recorded in the manifest's
-`prompt_metadata` and in each prompt-results record (`factors`). `prompt_experiment.py` ranks each run's agents by
-their raid best's independent gain and reports each level's mean rank and gain and the main effects of a least
-squares fit. The setting is inherited by `--continue-from` rounds.
+`prompt_metadata` and in each prompt-results record (`factors`). The outcome is an agent's raid best's independent
+gain as a share of the best such gain in its run (`holdout_share_of_best`, in every prompt-results record), so runs
+whose starting builds leave more or less to find weigh alike. `prompt_experiment.py` reports each level's mean share
+and within-run rank and the main effects of a least squares fit of the share. The setting is inherited by `--continue-from` rounds.
 
 ## Build ledger
 
