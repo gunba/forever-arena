@@ -95,17 +95,14 @@ CASTER_SPECS = {'mage', 'warlock', 'dpsPriest', 'balanceDruid', 'elementalShaman
 POWER_INFUSION = "a raid's priests give one Power Infusion to a spellcaster and none to other specs"
 # Mana Tide Totem reaches only its shaman's party, and a party has room for one shaman's.
 MANA_TIDE = 'one Mana Tide Totem reaches a party'
-
-
-# Each source of a counted buff takes one of the simulator's 100 timers a character has, and a count near that crashes it.
-COUNTED_LIMIT = 50
+# A raid's druids give Innervate to its healers and casters; a player gets one at most.
+INNERVATE = 'a raid\'s druids give a player one Innervate at most'
 
 
 def caps(spec=None):
     """The highest value of each numbered buff for a player of the spec (a request's spec key, such as 'mage')."""
     return {**CAPS,
-            ('individualBuffs', 'innervates'): (COUNTED_LIMIT, f'innervates above {COUNTED_LIMIT} is more sources than the '
-                                                'simulator can register'),
+            ('individualBuffs', 'innervates'): (1, INNERVATE),
             ('individualBuffs', 'manaTideTotems'): (1, MANA_TIDE),
             ('individualBuffs', 'powerInfusions'): (1 if spec in CASTER_SPECS else 0, POWER_INFUSION)}
 
@@ -207,5 +204,5 @@ def describe(size, party, spec=None):
             'the Ruins of Ahn\'Qiraj, which is not open). '
             + ('powerInfusions is at most 1, as a raid\'s priests give one to a spellcaster, ' if spec in CASTER_SPECS else
                'powerInfusions is 0, as a raid\'s priests give theirs to spellcasters, ')
-            + 'manaTideTotems at most 1 (one reaches a party) and innervates at most 50. '
+            + 'manaTideTotems and innervates at most 1 each. '
             + '`./sim buffs` lists them.')

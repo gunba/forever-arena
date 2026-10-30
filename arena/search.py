@@ -178,7 +178,7 @@ Each score uses {args.fights} complete fights of the official WoWSims Forever si
 - `buffs`: `raidBuffs`, `partyBuffs`, `individualBuffs` and `debuffs`, field names as in `./sim buffs`. Any combination the
   simulator offers is allowed; it decides which effects stack. Only effects needing a legendary nobody can have are refused,
   `battleShout` is at most 1 (the trainer's rank), `powerInfusions` at most 1 for a spellcaster spec and 0 for any
-  other (a raid's priests give theirs to its casters), and `manaTideTotems` at most 1 (one reaches a party).
+  other (a raid's priests give theirs to its casters), and `manaTideTotems` and `innervates` at most 1 each.
 - `options`: class options ({options}).
 
 The encounter, the raid's size, distance and reaction time are fixed. Items must be obtainable now: the gear policy excludes raids that
