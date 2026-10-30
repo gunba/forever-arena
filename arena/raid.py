@@ -93,6 +93,8 @@ CAPS = {('raidBuffs', 'battleShout'): (1, "Battle Shout above 1 needs rank 7, ta
 # for a damage-dealing caster spec, none for anyone else.
 CASTER_SPECS = {'mage', 'warlock', 'dpsPriest', 'balanceDruid', 'elementalShaman'}
 POWER_INFUSION = "a raid's priests give one Power Infusion to a spellcaster and none to other specs"
+# Mana Tide Totem reaches only its shaman's party, and a party has room for one shaman's.
+MANA_TIDE = 'one Mana Tide Totem reaches a party'
 
 
 # Each source of a counted buff takes one of the simulator's 100 timers a character has, and a count near that crashes it.
@@ -101,9 +103,10 @@ COUNTED_LIMIT = 50
 
 def caps(spec=None):
     """The highest value of each numbered buff for a player of the spec (a request's spec key, such as 'mage')."""
-    counted = {('individualBuffs', field): (COUNTED_LIMIT, f'{field} above {COUNTED_LIMIT} is more sources than the simulator '
-                                            'can register') for field in ('innervates', 'manaTideTotems')}
-    return {**CAPS, **counted,
+    return {**CAPS,
+            ('individualBuffs', 'innervates'): (COUNTED_LIMIT, f'innervates above {COUNTED_LIMIT} is more sources than the '
+                                                'simulator can register'),
+            ('individualBuffs', 'manaTideTotems'): (1, MANA_TIDE),
             ('individualBuffs', 'powerInfusions'): (1 if spec in CASTER_SPECS else 0, POWER_INFUSION)}
 
 
@@ -202,6 +205,7 @@ def describe(size, party, spec=None):
             'chosen in any combination; the simulator decides which of them stack. Only effects that need a legendary nobody '
             'can have yet are refused, and battleShout is at most 1 (the trainer\'s rank 6; ranks above it need a book from '
             'the Ruins of Ahn\'Qiraj, which is not open). '
-            + ('powerInfusions is at most 1, as a raid\'s priests give one to a spellcaster. ' if spec in CASTER_SPECS else
-               'powerInfusions is 0: a raid\'s priests give theirs to spellcasters. ')
+            + ('powerInfusions is at most 1, as a raid\'s priests give one to a spellcaster, ' if spec in CASTER_SPECS else
+               'powerInfusions is 0, as a raid\'s priests give theirs to spellcasters, ')
+            + 'manaTideTotems at most 1 (one reaches a party) and innervates at most 50. '
             + '`./sim buffs` lists them.')
