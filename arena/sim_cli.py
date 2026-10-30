@@ -172,7 +172,7 @@ def main():
         rows=list(reversed(list(board['submissions'][name].values())))
         def compact(row):
             return {key:row[key] for key in ('candidate_id','mean_dps','paired_gain','paired_standard_error',
-                'candidate_file','result_file','rationale','promotion_eligible','promotion_note') if key in row}
+                'candidate_file','result_file','rationale','promotion_eligible','promotion_note','unused_entry_penalty_pct') if key in row}
         theory=decode((root/'theories.json').read_text()).get('agents',{}).get(name) if (root/'theories.json').exists() else None
         print(json.dumps({'baseline_dps':board['baseline_dps'],'best':compact(board['best'][name]),
             'theory':theory['text'] if theory else None,'arena':standing(board,name),

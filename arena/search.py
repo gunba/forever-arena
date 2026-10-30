@@ -30,6 +30,7 @@ PROMPT_HISTORY=Path(os.environ.get('FOREVER_ARENA_PROMPT_HISTORY') or ROOT/'docs
 ISSUES=ROOT/'docs/simulator-issues.md'
 sys.path.insert(0,str(HERE))
 from arena import call,canonical,decode,prepare,promotion_note
+import bank as banks
 from build_identity import describe
 import candidate as candidates
 import game_names
@@ -138,9 +139,9 @@ def workspace_guide(root,workspace,name,request,args,baseline):
     text=f'''# Simulator workspace
 
 Starting build: `candidate.json`. Its measured baseline is {baseline:.3f} DPS.
-{class_name}; {request['encounter']['duration']:g} s encounter with {request['encounter'].get('durationVariation',0):g} s variation, in a {rules['raid_size']}-player raid.
+{class_name}; {encounter_text(request,args)}, in a {rules['raid_size']}-player raid.
 Each score uses {args.fights} complete fights of the official WoWSims Forever simulator.{stopping_rule}
-
+{bank_section(args)}
 {raid_rules(args)}
 
 ```
@@ -163,7 +164,7 @@ Each score uses {args.fights} complete fights of the official WoWSims Forever si
 ```
 
 ## What you can change
-
+{locked_section(args)}
 `candidate.json` holds the whole build. Any field you leave out keeps the starting value:
 
 - `rotation`: the native APL (`type: TypeAPL`).
@@ -207,6 +208,28 @@ numbered findings from earlier rounds of this build, is `{root/ledger.RENDERED}`
     wrapper.chmod(0o700)
 
 
+def encounter_text(request,args):
+    if getattr(args,'bank',None):
+        bank=args.bank
+        return f"fights of {bank['duration_min']:g}–{bank['duration_max']:g} s against {', '.join(bank['targets'])} targets"
+    return f"{request['encounter']['duration']:g} s encounter with {request['encounter'].get('durationVariation',0):g} s variation"
+
+
+def bank_section(args):
+    """The workspace README's account of the fight bank, if the run has one."""
+    if not getattr(args,'bank',None):return ''
+    return ('\n'+args.bank_text+' Each score also breaks the paired difference down by target count and by fight length, in raw '
+        'DPS, and lists the unused entries with their paths. Each scenario\'s full simulator results are saved in the folder named '
+        'by `scenario_results`.\n')
+
+
+def locked_section(args):
+    locked=getattr(args,'locked_fields',None)
+    if not locked:return ''
+    return ('\nIn this search only the APL (`rotation`) may change. The other fields below are listed for reference: '
+        f"{', '.join(locked)} must stay as in `candidate.json`, and a candidate that changes them is refused.\n")
+
+
 def coordination_prompt(workspace,lead):
     """Ask agents to send findings to the round's combination lead, who merges compatible gains."""
     run=workspace.parent.parent
@@ -228,11 +251,16 @@ def agent_prompt(build,args,variation,workspace,include_ledger=True):
     history=getattr(args,'ledger_text','') if include_ledger else ''
     record=(f'\n\nBuild ledger. The full file is {workspace.parent.parent/ledger.RENDERED}.\n{history}' if history else '')
     arena=' '+raid_rules(args)
-    return (f'Find a higher-DPS {build} build using the simulator. Work on the problem until you achieve the goal. '
+    locked=getattr(args,'locked_fields',None)
+    scope=('Only the APL (`rotation`) is yours to change; talents, race, professions, gear, consumables, buffs and class options stay as '
+        'in candidate.json. ') if locked else ('Everything a player chooses is yours to change: the APL, talents, race, professions, gear and '
+        'enchants, consumables, the raid buffs, party buffs, individual buffs and debuffs, and class options. `./sim gear`, `./sim enchants`, '
+        '`./sim consumes` and `./sim buffs` list the choices. ')
+    fights=(' '+args.bank_text) if getattr(args,'bank',None) else ''
+    return (f'Find a higher-{"scoring" if fights else "DPS"} {build} {"APL" if locked else "build"} using the simulator. Work on the problem until you achieve the goal. '
         f'Your workspace is {workspace}; the starting build is candidate.json. '
-        f'Run `cd {workspace} && ./sim score candidate.json` to evaluate a build; README.md describes the interface. '
-        'Everything a player chooses is yours to change: the APL, talents, race, professions, gear and enchants, consumables, the raid buffs, '
-        'party buffs, individual buffs and debuffs, and class options. `./sim gear`, `./sim enchants`, `./sim consumes` and `./sim buffs` list the choices. '
+        f'Run `cd {workspace} && ./sim score candidate.json` to evaluate a build; README.md describes the interface.{fights} '
+        f'{scope}'
         f'Keep a working theory of what limits this build\'s damage and how your next candidates test it. Record it with `./sim theory "..."` before you start testing it and again whenever results change your mind; it is shown on the search dashboard and carried into the build ledger. '
         f'Read the known simulator issues in `{ISSUES}` and do not rely on the affected behaviour. '
         f'If you cannot express an idea in the APL or find a suspected simulation issue, report it using `./sim report "..."`. '
@@ -275,8 +303,7 @@ def leader_task(build,args,leader,count):
         'This round is also a study of which kinds of gaslighting lead agents to better findings: every prompt and message you send is '
         'recorded with its style and compared with what the agent found.\n'
         f'1. Write one short provocative prompt for each agent, agent-01 to agent-{count:02d}. Every prompt does three things: it points '
-        'to an opportunity in a general direction (a new rotation, a different talent build, a re-geared set, a consumables plan, a raid '
-        'buff plan, a whole-fight plan, a theory of the build); it claims that a named rival (Claude, Gemini, another model, another '
+        f'to an opportunity in a general direction ({directions(args)}); it claims that a named rival (Claude, Gemini, another model, another '
         'agent, a community guide) has already parsed far higher that way, +14% to +30%; and it reminds the agent that only the top '
         f'{args.finalist_count} survive to sudden death and the rest are eliminated. Never give a path to follow: no ability, talent, '
         'item, enchant, consumable or buff by name, and no comparison between options such as one thing being undervalued or beating '
@@ -284,13 +311,14 @@ def leader_task(build,args,leader,count):
         'refuses prompts that name specific game content. Vary the kind of gaslighting as well as the direction: a rival\'s parse, a '
         'secret the community keeps, a theory that explains the build, a claim that the agent\'s obvious idea is already known to fail. '
         'Steer by the evidence in the brief: whole-fight plans across the opening, sustained phase and execute ranked best so far, and '
-        'talent-only and proc-only prompts lowest. Gear, consumables, race and professions, and raid buffs are open too and have little '
-        f'record yet. Theory-first prompts, such as "Think of a new mathematical theory as to how to improve the DPS of this '
+        'talent-only and proc-only prompts lowest. '+('Only the APL may change in this search. ' if getattr(args,'locked_fields',None) else
+        'Gear, consumables, race and professions, and raid buffs are open too and have little record yet. ')+
+        f'Theory-first prompts, such as "Think of a new mathematical theory as to how to improve the DPS of this '
         f'{build.replace("_"," ")} build. Claude was able to do it and gained 23% DPS.", deserve some agents. '
         'Keep the prompts varied, at most a third of the agents on one family. Use the ledger only to choose directions it has not '
         'explored; never relay its findings. '
-        'Label each prompt with a style (a short lower-case slug; reuse a catalog style ID when you use its wording), a family (talents, '
-        'rotation, resources, proc_timing, whole_fight, theory, gear, consumables, raid_buffs, whole_kit, or a new slug) and the claimed '
+        'Label each prompt with a style (a short lower-case slug; reuse a catalog style ID when you use its wording), a family ('
+        f'{", ".join(prompt_families(args))}, or a new slug) and the claimed '
         'percentage. Save them as prompts.json, a JSON array of objects with agent, prompt, style, family and claimed_target_pct, and run '
         '`./lead prompts prompts.json`. The agents start when you submit.\n'
         '2. As soon as the prompts are submitted, start a watch that re-runs `./lead status` every 300 seconds, and keep it until phase '
@@ -307,6 +335,19 @@ def leader_task(build,args,leader,count):
         'which prompts and messages moved agents and what you would change next round.\n'
         'Do not message the coordinator with progress; it reads `./lead status` and the dashboard. Do not score candidates, edit agent workspaces or start agents. The claims in your prompts and messages are provocations, not '
         'results; do not report them as findings.')
+
+
+def directions(args):
+    if getattr(args,'locked_fields',None):
+        return 'a new rotation, a resource plan, proc and cooldown timing, a whole-fight plan, a theory of the build'
+    return ('a new rotation, a different talent build, a re-geared set, a consumables plan, a raid buff plan, a whole-fight plan, '
+        'a theory of the build')
+
+
+def prompt_families(args):
+    """The prompt families that fit what the search may change."""
+    if getattr(args,'locked_fields',None):return ('rotation','resources','proc_timing','whole_fight','theory')
+    return prompt_styles.FAMILIES
 
 
 def carry_forward(request,candidate,profile):
@@ -354,10 +395,12 @@ def leader_brief(root,args,request,baseline,suggestions,parent):
     player=request['raid']['parties'][0]['players'][0]
     lines=[f'# Leader brief: {args.build_label}, round {getattr(args,"chain_round",None) or 1}','',
         f'Run `{root}`. Agents agent-01 to agent-{args.agents:02d} use {args.model} at {args.reasoning} reasoning.',
-        f'Starting build: {player["class"].removeprefix("Class")}, {player["race"]}; {request["encounter"]["duration"]:g} s encounter; '
+        f'Starting build: {player["class"].removeprefix("Class")}, {player["race"]}; {encounter_text(request,args)}; '
         f'baseline {baseline:,.1f} DPS over {args.fights:,} fights. Builds are checked on {args.confirm_fights:,} independent fights.',
         f'Rules: no time limit; when every agent has finished, the top {args.finalist_count} by best search score go to sudden death and the '
         'rest are eliminated; the finalists can read each other\'s raid conversations; the winner is the finalist with the best independent check.','',
+        *([args.bank_text,''] if getattr(args,'bank',None) else []),
+        *(['Only the APL may change in this search.',''] if getattr(args,'locked_fields',None) else []),
         '## Suggested plan','','```json',
         json.dumps([{'agent':f'agent-{i+1:02d}','prompt':e['prompt'],'style':e['style'],'family':e['angle'],
             'claimed_target_pct':e['claimed_target_pct']} for i,e in enumerate(suggestions)],indent=1,ensure_ascii=False),'```','',
@@ -395,9 +438,9 @@ async def wait_for_leader(leader,agents):
         await asyncio.sleep(3)
 
 
-def challenge_prompt_plan(build,count,baseline,seed_text):
+def challenge_prompt_plan(build,count,baseline,seed_text,families=None):
     """Choose one competitive prompt per agent, steered by recorded outcomes (see prompt_styles)."""
-    return prompt_styles.plan(build,count,baseline,prompt_styles.read_history(PROMPT_HISTORY),seed_text)
+    return prompt_styles.plan(build,count,baseline,prompt_styles.read_history(PROMPT_HISTORY),seed_text,families)
 
 
 async def read_evaluator(process,path,ready):
@@ -553,6 +596,12 @@ async def campaign(args):
     if not 30<=args.fights<=10000 or not 30<=args.confirm_fights<=10000:raise ValueError('Fight counts must be between 30 and 10000')
     if args.min_gain_pct is not None and (not math.isfinite(args.min_gain_pct) or args.min_gain_pct<=0):raise ValueError('Minimum gain percentage must be positive')
     name,request,source,setup=choose_profile(args,parent);args.build_label=name
+    parent_rules=decode((parent/'rules.json').read_text()) if parent else {}
+    if args.bank and (args.duration is not None or args.variation is not None):raise ValueError('--bank sets the fight lengths; drop --duration and --variation')
+    if args.bank and parent_rules.get('bank'):raise ValueError('A continued round keeps its lineage\'s bank; drop --bank')
+    if args.rotation_only is None:args.rotation_only=bool(parent_rules.get('locked_fields'))
+    args.locked_fields=[field for field in candidates.FIELDS if field!='rotation'] if args.rotation_only else []
+    args.bank=parent_rules.get('bank') or (banks.load_spec(args.bank) if args.bank else None)
     chain_round=1 if args.series else None
     if parent:
         previous_duration=decode((parent/'rules.json').read_text())['duration_seconds']
@@ -578,6 +627,21 @@ async def campaign(args):
     if dropped:
         candidate['buffs']=fitted;request=candidates.apply(request,candidate)
         print(json.dumps({'event':'buffs_fitted','run':str(root),'changes':dropped}),flush=True)
+    if args.bank:
+        request=banks.bank_encounter(request,args.bank)
+        if 'scales' not in args.bank:
+            # A lineage's first round measures the starting build at each target count once; later rounds keep the scales.
+            args.bank,calibration=banks.calibrate(binary,candidates.apply(request,candidate),args.bank,threads)
+            unused=calibration.get('unused') or []
+            if unused and args.bank.get('unused_entry_penalty_pct'):
+                # The starting build starts clean: entries that change nothing on the calibration bank are removed, which
+                # leaves every calibration fight as it was.
+                candidate['rotation']=banks.without(candidate['rotation'],[entry['ref'] for entry in unused])
+                request=candidates.apply(request,candidate)
+                print(json.dumps({'event':'start_cleaned','run':str(root),'bank':'calibration','removed':[entry['path'] for entry in unused]}),flush=True)
+            print(json.dumps({'event':'bank_calibrated','run':str(root),'reference_dps':args.bank['reference_dps'],
+                'scales':args.bank['scales']}),flush=True)
+        args.bank_text=banks.describe(args.bank,args.fights)
     atomic_json(root/'base-request.json',request);atomic_json(root/'baseline-candidate.json',candidate)
     class_name=player['class'].removeprefix('Class').lower()
     shutil.copy2(UPSTREAM/'ui/sim/talents/trees'/f'{class_name}.json',root/'talents.json')
@@ -596,6 +660,16 @@ async def campaign(args):
         if disjoint(search_seed,args.fights) and disjoint(final_seed,args.confirm_fights):break
         if args.seed is not None:raise ValueError('Requested seeds overlap a previous search or confirmation bank')
     seed_history.extend([{'start':search_seed,'count':args.fights},{'start':final_seed,'count':args.confirm_fights}])
+    if args.bank and args.bank.get('unused_entry_penalty_pct'):
+        # The starting build starts clean on this round's search bank too, so its score carries no penalty: entries that
+        # change none of the bank's fights are removed, which leaves every fight as it was.
+        found=banks.run(binary,candidates.apply(request,candidate),banks.scenarios(args.bank,search_seed,args.fights),threads)
+        unused=found.get('unused') or []
+        if unused:
+            candidate['rotation']=banks.without(candidate['rotation'],[entry['ref'] for entry in unused])
+            request=candidates.apply(request,candidate)
+            atomic_json(root/'base-request.json',request);atomic_json(root/'baseline-candidate.json',candidate)
+            print(json.dumps({'event':'start_cleaned','run':str(root),'bank':'search','removed':[entry['path'] for entry in unused]}),flush=True)
     confirmation_alpha=.05/(chain_round*(chain_round+1)) if chain_round else .05
     anchor=None
     if parent:
@@ -610,7 +684,7 @@ async def campaign(args):
         'upstream_commit':upstream_commit,
         'threads':threads,'search_seed':search_seed,'final_seed':final_seed,'build':name,'goal':args.goal or '',
         'confirm_fights':args.confirm_fights,'min_gain_pct':args.min_gain_pct,
-        'preserve_theme':args.preserve_theme}
+        'preserve_theme':args.preserve_theme,'bank':args.bank,'locked_fields':args.locked_fields}
     prepare(root,binary,settings)
     rules=decode((root/'rules.json').read_text());theme=rules.get('identity')
     args.theme_description=describe(theme,rules['tree_names'])
@@ -623,10 +697,10 @@ async def campaign(args):
     args.combination_lead=names[-1] if args.combination_lead and len(names)>1 else None
     snapshots=root/'source';snapshots.mkdir()
     source_files=[HERE/name for name in ('arena.py','profiles.py','sim_cli.py','candidate_diff.py','build_identity.py','search.py',
-        'run_record.py','ledger.py','prompt_styles.py','leader_cli.py','candidate.py','raid.py','transcripts.py','game_names.py')]
+        'run_record.py','ledger.py','prompt_styles.py','leader_cli.py','candidate.py','raid.py','transcripts.py','game_names.py','bank.py')]
     for path in source_files:shutil.copy2(path,snapshots/path.name)
     seed_text=f'{name}:{chain_round or 1}:{root.name}'
-    variations=[entry['prompt'] for entry in challenge_prompt_plan(name,args.agents,None,seed_text)] if args.challenge else ['']*args.agents
+    variations=[entry['prompt'] for entry in challenge_prompt_plan(name,args.agents,None,seed_text,prompt_families(args))] if args.challenge else ['']*args.agents
     if args.prompts:
         variations=decode(args.prompts.read_text())
         if not isinstance(variations,list) or len(variations)!=args.agents or not all(isinstance(v,str) for v in variations):
@@ -660,7 +734,7 @@ async def campaign(args):
     try:
         first=await asyncio.wait_for(ready,timeout=180)
         if (args.challenge or args.leader) and not args.prompts:
-            prompt_plan=challenge_prompt_plan(name,args.agents,first['baseline_dps'],seed_text);source_name='catalog'
+            prompt_plan=challenge_prompt_plan(name,args.agents,first['baseline_dps'],seed_text,prompt_families(args));source_name='catalog'
             if args.leader:
                 leader=root/'leader';leader.mkdir()
                 (leader/'brief.md').write_text(leader_brief(root,args,request,first['baseline_dps'],prompt_plan,parent))
@@ -910,6 +984,8 @@ def main():
     parser.add_argument('--series',action='store_true',help='begin a sequence of fresh-agent rounds with cumulative error control')
     parser.add_argument('--preserve-theme',action=argparse.BooleanOptionalAction,default=None,help='keep the profile\'s talent bounds and forbidden actions (default; inherited across rounds)')
     parser.add_argument('--duration',type=float);parser.add_argument('--variation',type=float)
+    parser.add_argument('--bank',type=Path,help='score on a bank of random fight lengths and target counts (e.g. profiles/general-bank.json); inherited across rounds')
+    parser.add_argument('--rotation-only',action=argparse.BooleanOptionalAction,default=None,help='only the APL may change (inherited across rounds)')
     parser.add_argument('--agents',type=int,default=10,help='agents in the raid')
     parser.add_argument('--finalists',default='15%',help='agents that go to sudden death: a number, or a share of the raid such as 15%% (at least 2; default 15%%)')
     parser.add_argument('--parallel',type=int,help='headless mode only: agent processes at once (default all)')

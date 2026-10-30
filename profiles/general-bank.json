@@ -1,0 +1,6 @@
+{
+ "duration": {"min": 60, "max": 360},
+ "targets": {"1": 0.5, "2": 0.125, "3": 0.125, "4": 0.125, "5": 0.125},
+ "unused_entry_penalty_pct": 0.5,
+ "screen_fights": 20
+}

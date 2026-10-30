@@ -143,27 +143,29 @@ def read_history(path):
         return []
 
 
-def plan(build, count, baseline, history, seed_text):
-    """Return one prompt per agent with its style, family, claim and selection evidence."""
+def plan(build, count, baseline, history, seed_text, families=None):
+    """Return one prompt per agent with its style, family, claim and selection evidence, from the given families (all
+    by default)."""
     rng = random.Random(int.from_bytes(hashlib.sha256(seed_text.encode()).digest()[:8], 'big'))
     ranks = outcomes(history)
-    stats = {style: posterior(ranks.get(style, [])) for style in STYLE_IDS}
+    styles = [entry for entry in STYLES if families is None or entry[1] in families]
+    stats = {style: posterior(ranks.get(style, [])) for style, _, _ in styles}
     cap = max(1, math.ceil(count / 3))
     used, per_family, result = set(), defaultdict(int), []
     claims = list(CLAIMS)
     rng.shuffle(claims)
     for index in range(count):
-        if len(used) == len(STYLES):
+        if len(used) == len(styles):
             used.clear()
         draws = []
-        for style, family, template in STYLES:
+        for style, family, template in styles:
             if style in used or per_family[family] >= cap:
                 continue
             mean, sd, _ = stats[style]
             draws.append((rng.gauss(mean, sd), style, family, template))
         if not draws:
             per_family.clear()
-            draws = [(rng.gauss(stats[s][0], stats[s][1]), s, f, t) for s, f, t in STYLES if s not in used]
+            draws = [(rng.gauss(stats[s][0], stats[s][1]), s, f, t) for s, f, t in styles if s not in used]
         _, style, family, template = max(draws)
         used.add(style)
         per_family[family] += 1

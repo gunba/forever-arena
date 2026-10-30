@@ -35,6 +35,14 @@ caches go to `~/.cache/go-mod` and `~/.cache/gopath`; Go itself comes from `PATH
 - `sim --request R --output O [--threads N] [--policy P]` runs the simulation (split across threads with
   upstream's own concurrency helpers) and adds the rotation warnings the UI would show. With a policy it first
   checks the character and writes `{"error", "legality"}` instead of simulating an illegal one.
+- `bank --request R --bank B --output O [--results DIR] [--threads N] [--policy P]` scores the request on a fight bank:
+  scenarios of N identical copies of the request's first target, each with fights of random length on consecutive
+  seeds, every fight's DPS multiplied by its scenario's scale. It reports each scenario's fights and their lengths
+  (recomputed from the simulator's labeled random stream), the rotation warnings and the casts. With `"ablate": true`
+  it also removes each APL entry in turn (pre-pull actions, priority list items, group items and sequence steps) and
+  lists the entries whose removal leaves every fight's DPS unchanged: each is screened alone on the first fights of
+  every scenario, then the survivors are removed together on the whole bank one at a time, so of two entries that
+  stand in for each other only one is listed. Hidden entries are always listed.
 - `check --request R --policy P` lists everything that makes the first player illegal.
 - `catalog --request R --policy P` lists what that player may use: items by slot with stats, sources and
   faction; enchants by slot; consumables by type and stacking group; races and professions; and the
@@ -121,6 +129,19 @@ holds the tables; `./sim buffs` shows them to agents.
 
 The fight itself is fixed per profile: the 300-second single-target encounter against a level 63
 raid boss, the raid's size, the distance to the target and the reaction time from upstream's preset.
+
+## General APLs
+
+A search with `--bank profiles/general-bank.json` scores every build on a bank of fights of random length
+(60–360 s) against 1–5 copies of the profile's target (half the fights single-target, an eighth at each other
+count), so an APL tuned to one fight length or one target count loses. A fight's score is its DPS times its target
+count's scale, the starting build's single-target DPS over its DPS at that count, measured once on a 25,000-fight
+calibration bank when a lineage starts (`reference_dps` and `scales` in `rules.json`), so the starting build scores
+its single-target DPS and each count weighs by its share of fights. Every APL entry whose removal changes no fight of
+the bank costs 0.5% of the score (`unused_entry_penalty_pct`); scores list those entries, and break the paired gain
+down by target count and by fight length. The starting build is cleaned of unused entries on the calibration bank
+and on the round's search bank before the round. `--rotation-only` fixes everything but the APL. Both settings are
+inherited by `--continue-from` rounds, with the lineage's scales.
 
 ## Running the arena
 

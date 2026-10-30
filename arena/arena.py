@@ -25,11 +25,14 @@ from urllib.error import HTTPError
 ROOT=Path(__file__).resolve().parents[1]
 from run_record import RunRecord,atomic_json,file_hash,utc_now
 from candidate_diff import compare,summarize
+import bank as banks
 import candidate as candidates
 import raid
 from build_identity import anchored,validate_talents,validate_actions,validate_forbidden,validate_weapons
 
 FIGHTS=1000
+# Per-fight data kept in memory and in the evaluation folders, not in leaderboard rows.
+HEAVY=('dps_values','bank_scenarios')
 # States in which an agent's search has ended. Eliminated agents finished the raid outside the finalists.
 TERMINAL=('Finished','Failed','Eliminated')
 # How many agents go on to sudden death once every agent has finished the raid.
@@ -128,14 +131,20 @@ def prepare(root,binary,settings=None):
     if identity and settings.get('preserve_theme',True):
         identity=anchored(identity,settings.get('theme_anchor') or identity['anchor_talents'],settings.get('tree_slack',identity.get('tree_slack',3)))
     else:identity=None
+    locked=list(settings.get('locked_fields') or [])
+    if set(locked)-set(candidates.FIELDS)-{'rotation'} or 'rotation' in locked:raise ValueError('Only fields other than the rotation can be fixed')
+    free=[field for field in candidates.FIELDS if field not in locked]
     rules={'class':player['class'],'spec':candidates.spec_key(player),
         'duration_seconds':base['encounter']['duration'],'duration_variation':base['encounter'].get('durationVariation',0),
         'fights_per_candidate':fights,'agents':list(agents),
         'tree_names':[tree['name'] for tree in trees],'identity':identity,
         'raid_size':raid.size_of(settings.get('raid_size')),
         'option_fields':list(candidates.OPTION_FIELDS.get(player['class'],())),
-        'scope':'Gear, enchants, consumables, race, professions, the raid around the player and its buffs, class options, talents '
-            'and the APL are free within the rules; the encounter, raid size, distance and reaction time are fixed.'}
+        'scope':('Gear, enchants, consumables, race, professions, the raid around the player and its buffs, class options, talents '
+            'and the APL are free within the rules; the encounter, raid size, distance and reaction time are fixed.') if not locked else
+            (f'Only {", ".join(free)} may change; the rest of the build, the encounter, raid size, distance and reaction time are fixed.')}
+    if locked:rules['locked_fields']=locked
+    if settings.get('bank'):rules['bank']=settings['bank']
     atomic_json(root/'rules.json',rules)
     atomic_json(root/'manifest.json',{'format':'forever-arena-v1','created_at':utc_now(),
         'model':settings.get('model','openai-codex/gpt-6.1-terra'),'reasoning':settings.get('reasoning','high'),
@@ -227,6 +236,12 @@ def canonical(root,candidate):
     result['talents']=talents(root,result['talents'])
     validate_talents(rules.get('identity'),result['talents'],rules.get('tree_names'))
     if (rules.get('identity') or {}).get('weapon_style'):validate_weapons(rules['identity'],result['equipment'],item_kinds(root))
+    locked=rules.get('locked_fields') or []
+    if locked:
+        start=candidates.merge(original,{})
+        changed=[field for field in locked if result[field]!=start[field]]
+        if changed:raise ValueError(f"Only the {', '.join(f for f in candidates.FIELDS if f not in locked)} may change in this search; "
+            f"{', '.join(changed)} must stay as in the starting build")
     unknown=set(result['options'])-set(rules['option_fields'])
     if unknown:raise ValueError(f"These class options are part of the scenario, not choices: {', '.join(sorted(unknown))}. "
         f"Settable: {', '.join(rules['option_fields']) or 'none'}")
@@ -273,6 +288,7 @@ class Arena:
         self.search_seed=self.manifest['search_seed'];self.final_seed=self.manifest['final_seed']
         self.agent_states={agent:'Starting' for agent in self.agents}
         self.finalist_count=max(2,int(self.manifest.get('finalist_count',2)))
+        self.bank=self.rules.get('bank')
         self.engine=root/'engine/arena-sim';self.jobs=queue.Queue();self.cache={};self.submissions={a:{} for a in self.agents}
         self.baseline=None;self.best={};self.confirmed={};self.reports=[];self.native_fights=0;self.started=time.monotonic()
         self.theories={};self.theory_history=[]
@@ -298,6 +314,12 @@ class Arena:
             if file_hash(self.root/'source'/name)!=expected:raise ValueError('Pinned evaluator source changed: '+name)
         folder=self.root/'evaluations'/identity;folder.mkdir(parents=True,exist_ok=True)
         request=candidates.apply(self.base,candidate)
+        if self.bank and label not in ('smoke','baseline-smoke'):return self.bank_native(candidate,identity,seed,count,label,folder,request)
+        if self.bank:
+            # The pre-pull check runs where hostile damage reaches most targets: the bank's most targets, its longest fight.
+            encounter=request['encounter'];most=max(int(k) for k in self.bank['targets'])
+            encounter['targets']=[copy.deepcopy(encounter['targets'][0]) for _ in range(most)]
+            encounter['duration'],encounter['durationVariation']=self.bank['duration_max'],0
         request['simOptions']={'iterations':count,'randomSeed':str(seed),'saveAllValues':True,'useLabeledRands':True}
         rotation=candidate['rotation']
         trace_prepull=label in ('smoke','baseline-smoke') and bool(rotation.get('prepullActions',rotation.get('prepull_actions',[])))
@@ -332,11 +354,47 @@ class Arena:
             'fights':count,'seed_start':seed,'dps_values':scores,'warnings':notices,'prepull_damage_note':trace_note,
             'seconds':time.monotonic()-started,'result_file':str(output_path),'candidate_id':identity}
 
+    def bank_native(self,candidate,identity,seed,count,label,folder,request):
+        """Score a candidate on the run's bank: each fight's DPS times its target count's scale, less the penalty for
+        APL entries that change no fight."""
+        spec=banks.scenarios(self.bank,seed,count)
+        input_path=folder/(label+'-request.json');bank_path=folder/(label+'-bank.json');output_path=folder/(label+'-result.json')
+        atomic_json(input_path,request);atomic_json(bank_path,spec);atomic_json(folder/'candidate.json',candidate)
+        started=time.monotonic()
+        process=subprocess.run([str(self.engine),'bank','--request',str(input_path),'--bank',str(bank_path),'--output',str(output_path),
+            '--results',str(folder/(label+'-scenarios')),'--threads',str(self.manifest['threads']),
+            '--policy',str(self.root/'gear-policy.json')],capture_output=True,text=True,timeout=1800)
+        (folder/(label+'-stderr.txt')).write_text(process.stderr)
+        if process.returncode:
+            try:legal=decode(output_path.read_text()).get('legality')
+            except (OSError,ValueError):legal=None
+            if legal:raise ValueError('Not a legal character: '+'; '.join(legal))
+            raise ValueError('Native simulation failed: '+process.stderr[-3000:])
+        result=decode(output_path.read_text())
+        values=result.get('raidMetrics',{}).get('dps',{}).get('allValues',[])
+        if len(values)!=count or not all(isinstance(x,(int,float)) and math.isfinite(x) for x in values):raise ValueError('Incomplete/nonfinite per-fight scores')
+        notices=warnings(result)
+        if self.baseline_warnings is not None and set(notices)-set(self.baseline_warnings):raise ValueError('New simulator/APL warnings: '+str(sorted(set(notices)-set(self.baseline_warnings))))
+        validate_actions(self.rules.get('identity'),result)
+        unused=result.get('unused',[]);penalty=self.bank.get('unused_entry_penalty_pct',0)*len(unused)
+        factor=max(0.0,1-penalty/100);scores=[value*factor for value in values]
+        self.native_fights+=count
+        average=statistics.mean(scores)
+        return {'mean_dps':average,'standard_error':statistics.stdev(scores)/math.sqrt(count) if count>1 else 0,
+            'fights':count,'seed_start':seed,'dps_values':scores,'warnings':notices,'prepull_damage_note':'',
+            'seconds':time.monotonic()-started,'result_file':str(output_path),'candidate_id':identity,
+            'score_before_penalty':statistics.mean(values),'unused_entry_penalty_pct':penalty,
+            'unused_entries':[{'path':entry['path'],**({'hidden':True} if entry.get('hidden') else {}),
+                'action':json.dumps(entry.get('action'),separators=(',',':'))[:200]} for entry in unused],
+            'scenario_results':str(folder/(label+'-scenarios')),
+            'bank_scenarios':[{key:row[key] for key in ('targets','fights','mean_dps','dps_values','durations')} for row in result['scenarios']]}
+
     def initialize(self):
         self.record.status('Running','Calibrating the starting build')
         build=self.manifest['build'];fights=self.fights;duration=self.rules['duration_seconds']
         atomic_json(self.root/'display.json',{'title':f'{build} · round {self.manifest.get("chain_round") or 1}',
-            'subtitle':f"{len(self.agents)} agents · {fights} fights per score · {duration:g} s encounter"})
+            'subtitle':f"{len(self.agents)} agents · {fights} fights per score · "+(
+                f"{self.bank['duration_min']:g}–{self.bank['duration_max']:g} s, {', '.join(self.bank['targets'])} targets" if self.bank else f"{duration:g} s encounter")})
         self.record.event('arena_started',model=self.manifest['model'],agents=self.agents,fights=self.fights)
         smoke=self.native(self.baseline_candidate,self.baseline_id,self.search_seed,min(8,self.fights),'baseline-smoke')
         if smoke.get('prepull_damage_note'):raise ValueError('Starting build requires review: '+smoke['prepull_damage_note'])
@@ -345,7 +403,7 @@ class Arena:
         self.cache[self.baseline_id]=self.baseline
         atomic_json(self.root/'baseline-search.json',self.baseline)
         self.record.event('baseline_complete',mean_dps=self.baseline['mean_dps'],standard_error=self.baseline['standard_error'],fights=self.fights,seconds=self.baseline['seconds'])
-        self.best={agent:{**{k:v for k,v in self.baseline.items() if k!='dps_values'},'agent':agent,
+        self.best={agent:{**{k:v for k,v in self.baseline.items() if k not in HEAVY},'agent':agent,
             'candidate_file':str(self.root/'evaluations'/self.baseline_id/'candidate.json'),
             'paired_gain':0,'paired_standard_error':0,'evaluations_used':0} for agent in self.agents}
         self.publish()
@@ -528,7 +586,8 @@ class Arena:
         note=promotion_note(candidate) or raw.get('prepull_damage_note','')
         previous_best=self.best.get(agent,{}).get('mean_dps',self.baseline['mean_dps'])
         best=max(raw['mean_dps'],previous_best) if not note else previous_best
-        row={k:v for k,v in raw.items() if k!='dps_values'}
+        row={k:v for k,v in raw.items() if k not in HEAVY}
+        if self.bank:row['breakdown']=banks.breakdown({'scenarios':raw['bank_scenarios']},{'scenarios':self.baseline['bank_scenarios']})
         row.update(agent=agent,paired_gain=gain,paired_standard_error=se,paired_lower95=gain-1.96*se,
             paired_upper95=gain+1.96*se,best_dps=best,cached=cached,
             candidate_file=str(self.root/'evaluations'/identity/'candidate.json'),
@@ -553,7 +612,8 @@ class Arena:
         if observed!=identity:raise ValueError('Finalist candidate no longer matches its evaluated hash')
         if identity not in cache:cache[identity]=self.native(candidate,identity,self.final_seed,count,'holdout')
         raw=cache[identity];diff=[x-y for x,y in zip(raw['dps_values'],baseline['dps_values'])]
-        row={k:v for k,v in raw.items() if k!='dps_values'}
+        row={k:v for k,v in raw.items() if k not in HEAVY}
+        if self.bank:row['breakdown']=banks.breakdown({'scenarios':raw['bank_scenarios']},{'scenarios':baseline['bank_scenarios']})
         row.update(paired_gain=statistics.mean(diff),paired_standard_error=statistics.stdev(diff)/math.sqrt(count))
         return row
 
@@ -587,7 +647,7 @@ class Arena:
             self.record.event('confirmation_result',**row)
         threshold=None if minimum is None else baseline['mean_dps']*minimum/100
         plateau=(bool(confirmed) and all(row['familywise_upper_bound']<threshold for row in confirmed.values())) if threshold is not None else None
-        result={'complete':True,'baseline':baseline,'confirmed':confirmed,'search_best':self.best,
+        result={'complete':True,'baseline':{k:v for k,v in baseline.items() if k!='bank_scenarios'},'confirmed':confirmed,'search_best':self.best,
             'raid_best':raid_best,'raid_checks':self.raid_checks,'finalists':self.finalists,'eliminations':self.eliminations,
             'plateau':plateau,'min_gain_pct':minimum,'practical_threshold_dps':threshold,
             'native_fights':self.native_fights,'goal':self.manifest.get('goal',''),
@@ -601,7 +661,7 @@ class Arena:
         result['winner']=winner
         atomic_json(self.root/'summary.json',result);self.record.status('Completed','Search and independent checks saved')
         self.phase='done';self.publish()
-        return {**result,'baseline':{k:v for k,v in baseline.items() if k!='dps_values'}}
+        return {**result,'baseline':{k:v for k,v in baseline.items() if k not in HEAVY}}
 
     def worker(self):
         while True:

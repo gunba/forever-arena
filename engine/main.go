@@ -22,12 +22,14 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fail("usage: arena-sim sim|check|catalog|export [flags]")
+		fail("usage: arena-sim sim|bank|check|catalog|export [flags]")
 	}
 	sim.RegisterAll()
 	switch os.Args[1] {
 	case "sim":
 		runSim(os.Args[2:])
+	case "bank":
+		runBank(os.Args[2:])
 	case "check":
 		runCheck(os.Args[2:])
 	case "catalog":

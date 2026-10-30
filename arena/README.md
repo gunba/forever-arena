@@ -24,7 +24,9 @@ python3 arena/search.py --build mage_fire --goal 'Explore a build centred on Ign
 python3 arena/suite.py --builds hunter_mm,warrior_fury
 ```
 
-Main options: `--agents` (10); `--finalists`, a number or a share of the raid (15%, at least 2); `--fights` per score (1,000) and `--confirm-fights` for the independent
+Main options: `--bank FILE` scores on a bank of random fight lengths and target counts with a penalty for APL
+entries that change nothing, and `--rotation-only` fixes everything but the APL (see General APLs in the top-level
+README; both are inherited by continued rounds); `--agents` (10); `--finalists`, a number or a share of the raid (15%, at least 2); `--fights` per score (1,000) and `--confirm-fights` for the independent
 checks (default: the search count, or the parent's); `--threads` (20) and `--cpus`; `--leader` (on with
 `--external-agents`; `--no-leader` turns it off); `--challenge` for competitive prompts chosen from
 recorded outcomes, or `--prompts FILE` with one prompt per agent; `--focus` and `--goal` add an
