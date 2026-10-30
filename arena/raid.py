@@ -103,7 +103,7 @@ def caps(spec=None):
     """The highest value of each numbered buff for a player of the spec (a request's spec key, such as 'mage')."""
     return {**CAPS,
             ('individualBuffs', 'innervates'): (1, INNERVATE),
-            ('individualBuffs', 'manaTideTotems'): (1, MANA_TIDE),
+            ('partyBuffs', 'manaTideTotems'): (1, MANA_TIDE),
             ('individualBuffs', 'powerInfusions'): (1 if spec in CASTER_SPECS else 0, POWER_INFUSION)}
 
 

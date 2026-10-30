@@ -605,7 +605,7 @@
       "darkInspiration": 5,
       "darkspear": true,
       "manaSpringTotem": "TristateEffectImproved",
-      "manaTideTotems": 20
+      "manaTideTotems": 1
      }
     }
    ],
@@ -726,9 +726,9 @@
    "agent": "agent-03",
    "candidate_id": "8eaa1673946268e22114079a6e4e73dc9c47d4839fb20acdc4b5e7a1c0d4288b",
    "promoted_at": "2026-10-30T04:20:49+00:00",
-   "confirmed_gain": 323.94,
-   "confirmed_dps": 1069.13,
-   "note": "finalist fitted to the rules made during the round (one Power Infusion and Innervate, no Zul'Gurub-crafted gear) and scored on the round's 5,000 confirmation fights; the round's own winner (agent-11) fitted the same way scored 1062.1"
+   "confirmed_gain": 285.38,
+   "confirmed_dps": 1030.57,
+   "note": "finalist fitted to the rules made during the round (one Power Infusion, Innervate and Mana Tide Totem, no Zul'Gurub-crafted gear) and scored on the round's 5,000 confirmation fights; the round's own winner (agent-11) fitted the same way scored 1024.9"
   }
  ],
  "start_request": {
