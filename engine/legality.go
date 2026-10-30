@@ -36,6 +36,9 @@ type Policy struct {
 	// CrafterOnly maps items that bind when picked up and are only made by one profession to that
 	// profession: only its crafter can wear one. Upstream records how items are made, not how they bind.
 	CrafterOnly map[string]proto.Profession `json:"crafter_only"`
+	// ClosedMaterials maps crafted items every recipe of which needs a material only closed content gives
+	// (Molten Core's Lava Core, Zul'Gurub's Bloodvine) to why. Upstream records recipes, not their materials.
+	ClosedMaterials map[string]string `json:"closed_materials"`
 }
 
 // faction returns the item's faction restriction, from upstream's database or else the policy.
@@ -90,6 +93,9 @@ func (policy Policy) Obtainable(item *proto.UIItem) (bool, string) {
 	}
 	if slices.Contains(policy.Deny, item.Id) {
 		return false, "listed as unobtainable"
+	}
+	if why, ok := policy.ClosedMaterials[strconv.Itoa(int(item.Id))]; ok {
+		return false, why
 	}
 	limit := policy.MaxItemLevel
 	if policy.NewItemIDFloor > 0 && item.Id >= policy.NewItemIDFloor && policy.MaxNewItemLevel > 0 {

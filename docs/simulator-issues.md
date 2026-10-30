@@ -44,9 +44,11 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   so a set swapped to before the pull, such as Manual Crowd Pummeler's, is off again when the fight starts. A
   final pre-pull swap to the main set whose condition is false (`not activeItemSwapSet Swap1`), as in
   upstream's Feral rotation, keeps the swap set on.
-- ForeverGear counts crafted items as obtainable whatever their materials, so a recipe needing Molten Core's
-  Lava or Fiery Cores (Blackfury) passes, and it has no faction for quest rewards (Rune of the Guard Captain is
-  Horde-only). `tools/forevergear-policy.py` lists the cases found so far; more are likely.
+- ForeverGear counts crafted items as obtainable whatever their materials and however they bind, and upstream
+  records neither. `tools/crafter-policy.py` reads both from Wowhead's Forever tooltips: items whose every
+  recipe needs a closed raid's material (Molten Core's cores, Zul'Gurub's Bloodvine, Naxxramas's Frozen Runes)
+  are refused, and items that bind when picked up need their profession. ForeverGear has no faction for quest
+  rewards either (Rune of the Guard Captain is Horde-only); `tools/forevergear-policy.py` lists those found.
 - The arena does not limit raid buffs, party buffs, individual buffs or debuffs beyond legendary-only effects
   and the raid's Battle Shout, which is at most 1 (the trainer's rank 6); the simulator decides what stacks.
   Counted buffs such as Power Infusion take any number.
