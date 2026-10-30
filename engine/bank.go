@@ -7,7 +7,6 @@ import (
 	"hash/fnv"
 	"os"
 	"path/filepath"
-	"regexp"
 	"sort"
 	"strconv"
 	"sync"
@@ -56,8 +55,6 @@ type unusedEntry struct {
 	Action json.RawMessage `json:"action"`
 }
 
-var targetCap = regexp.MustCompile(`^Encounter only has \d+ targets\. Using that for Max (Dots|Shields) instead of \d+$`)
-
 func runBank(args []string) {
 	flags := flag.NewFlagSet("bank", flag.ExitOnError)
 	requestPath := flags.String("request", "", "RaidSimRequest JSON file")
@@ -99,6 +96,10 @@ func runBank(args []string) {
 			writeJSON(*outputPath, map[string]any{"error": map[string]any{"message": problems[0]}, "legality": problems})
 			fail(problems[0])
 		}
+	}
+	mostTargets := 0
+	for _, s := range spec.Scenarios {
+		mostTargets = max(mostTargets, s.Targets)
 	}
 	started := time.Now()
 	scenarioOut := []map[string]any{}
@@ -146,14 +147,14 @@ func runBank(args []string) {
 			row["result"] = name
 		}
 		scenarioOut = append(scenarioOut, row)
-		encounterData, _ := protojson.Marshal(input)
-		for _, w := range rotationWarnings(encounterData) {
-			// A multidot or multishield wider than a scenario's target count is capped at that count, as a
-			// rotation for any number of targets needs; the simulator's note about the cap is not a fault.
-			if targetCap.MatchString(w) {
-				continue
+		// The rotation's warnings come from the scenarios with the most targets. With fewer targets a rotation
+		// written for any number of them meets notes that are not faults: a multidot capped at the targets
+		// present, a reference to a third target that is not there.
+		if s.Targets == mostTargets {
+			encounterData, _ := protojson.Marshal(input)
+			for _, w := range rotationWarnings(encounterData) {
+				warnings[w] = true
 			}
-			warnings[w] = true
 		}
 		mergeCasts(result, casts, &castOrder)
 	}
