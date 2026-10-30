@@ -10,7 +10,7 @@
      "players": [
       {
        "name": "Fire",
-       "race": "RaceHuman",
+       "race": "RaceGnome",
        "class": "ClassMage",
        "equipment": {
         "items": [
@@ -37,7 +37,7 @@
           "enchant": 7665
          },
          {
-          "id": 14146,
+          "id": 22066,
           "enchant": 2616
          },
          {
@@ -83,7 +83,7 @@
          250337,
          250348
         ],
-        "explosiveId": 15993,
+        "explosiveId": 277499,
         "extraIds": [
          8423,
          18284,
@@ -140,7 +140,7 @@
          {
           "doAtValue": {
            "const": {
-            "val": "-0.5s"
+            "val": "-0.8s"
            }
           },
           "action": {
@@ -177,7 +177,7 @@
              },
              "rhs": {
               "const": {
-               "val": "75%"
+               "val": "80%"
               }
              }
             }
@@ -199,7 +199,7 @@
              },
              "rhs": {
               "const": {
-               "val": "50%"
+               "val": "40%"
               }
              }
             }
@@ -333,26 +333,26 @@
           "action": {
            "condition": {
             "cmp": {
-             "op": "OpGe",
+             "op": "OpEq",
              "lhs": {
               "auraNumStacks": {
-               "sourceUnit": {
-                "type": "Target"
-               },
                "auraId": {
-                "spellId": 22959
-               },
-               "includeReactionTime": true
+                "spellId": 400625
+               }
               }
              },
              "rhs": {
               "const": {
-               "val": "4"
+               "val": "3"
               }
              }
             }
            },
-           "autocastOtherCooldowns": {}
+           "castSpell": {
+            "spellId": {
+             "itemId": 272438
+            }
+           }
           }
          },
          {
@@ -410,6 +410,23 @@
          {
           "action": {
            "condition": {
+            "auraIsActive": {
+             "auraId": {
+              "spellId": 400589
+             },
+             "includeReactionTime": true
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 10212
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
             "and": {
              "vals": [
               {
@@ -430,7 +447,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "5s"
+                  "val": "20s"
                  }
                 }
                }
@@ -441,23 +458,6 @@
            "castSpell": {
             "spellId": {
              "spellId": 10151
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "auraIsActive": {
-             "auraId": {
-              "spellId": 400589
-             },
-             "includeReactionTime": true
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 10212
             }
            }
           }
@@ -588,6 +588,32 @@
              "spellId": 10151
             }
            }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpGe",
+             "lhs": {
+              "auraNumStacks": {
+               "sourceUnit": {
+                "type": "Target"
+               },
+               "auraId": {
+                "spellId": 22959
+               },
+               "includeReactionTime": true
+              }
+             },
+             "rhs": {
+              "const": {
+               "val": "3"
+              }
+             }
+            }
+           },
+           "autocastOtherCooldowns": {}
           }
          },
          {
@@ -887,6 +913,14 @@
     "confirmation_alpha": 0.025,
     "scope": "Approximate familywise 97.5% one-sided lower bound over 5 finalists"
    }
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/mage-20261030-r03-fire",
+   "agent": "agent-02",
+   "candidate_id": "e9abebd89436da660a790ac5073cd26686cbed5591db31fa7363a852afa2f253",
+   "promoted_at": "2026-10-30T06:33:18+00:00",
+   "confirmed_gain": 2.89,
+   "note": "Fire group of round 3 (10/10/10 by starting spec); conjured Mana Ruby dropped; on a shared 5,000-fight bank it scored 1083.1, +1.4 \u00b1 0.87 over the previous profile, ahead of the Frost (1077.3) and Arcane (1074.5) groups' winners, both Fire builds"
   }
  ],
  "start_request": {
