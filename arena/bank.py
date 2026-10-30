@@ -1,6 +1,6 @@
 """Fight banks of random lengths and target counts, and the APL entries that change nothing in them.
 
-A bank spec (profiles/general-bank.json) gives the range of fight lengths, the share of fights at each
+A bank spec (profiles/banks/general.json) gives the range of fight lengths, the share of fights at each
 target count and the penalty for each unused APL entry. A run's bank also carries a scale per target count,
 the starting build's single-target DPS divided by its DPS at that count, measured once when a lineage
 starts; a fight's score is its DPS times its count's scale, so every target count weighs by its share of

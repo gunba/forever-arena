@@ -999,7 +999,7 @@ def main():
     parser.add_argument('--series',action='store_true',help='begin a sequence of fresh-agent rounds with cumulative error control')
     parser.add_argument('--preserve-theme',action=argparse.BooleanOptionalAction,default=None,help='keep the profile\'s talent bounds and forbidden actions (default; inherited across rounds)')
     parser.add_argument('--duration',type=float);parser.add_argument('--variation',type=float)
-    parser.add_argument('--bank',type=Path,help='score on a bank of random fight lengths and target counts (e.g. profiles/general-bank.json); inherited across rounds')
+    parser.add_argument('--bank',type=Path,help='score on a bank of random fight lengths and target counts (e.g. profiles/banks/general.json); inherited across rounds')
     parser.add_argument('--rotation-only',action='store_true',help='only the APL may change in this round (not carried over)')
     parser.add_argument('--prompt-experiment',action=argparse.BooleanOptionalAction,default=None,
         help='give each agent factorial instructions (claim, relation, stakes, approach) instead of a leader\'s prompts, with no leader '

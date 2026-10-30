@@ -136,7 +136,7 @@ raid boss, the raid's size, the distance to the target and the reaction time fro
 
 ## General APLs
 
-A search with `--bank profiles/general-bank.json` scores every build on a bank of fights of random length
+A search with `--bank profiles/banks/general.json` scores every build on a bank of fights of random length
 (60–360 s) against 1–5 copies of the profile's target (half the fights single-target, an eighth at each other
 count), so an APL tuned to one fight length or one target count loses. A fight's score is its DPS times its target
 count's scale, the starting build's single-target DPS over its DPS at that count, measured once on a 25,000-fight
