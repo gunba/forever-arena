@@ -37,6 +37,9 @@ fires; `upstream/tools/APL.md` lists the actions and values.
 - Stratholme Holy Water (13180) and Anthion's Holy Water (22151) damage only Undead in the game, but upstream
   registers them as ordinary explosives that hit any target, including the arena's mechanical boss. The policy
   denies both (`deny_consumables`).
+- A mage gets one of each conjured mana gem a fight from the class (`registerManaGems`). Picking a gem as the
+  conjured consumable as well registers a second, reusable copy on the same cooldown, about three Mana Rubies a
+  fight instead of one ruby, one citrine and part of a jade, so the policy denies the gems as consumables.
 - Upstream's leftover database carries the placeholder Greater and Legendary Arcane Amalgamation leg and head
   enchants (1523–1530, 1532, 1543), named [PH] in the game's data. The policy denies them (`deny_enchants`).
 - A pre-pull item swap only lasts into the fight when the rotation's last pre-pull `itemSwap` action is to the

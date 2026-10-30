@@ -202,6 +202,14 @@ def fit_spell_ranks(value, notes=None):
     return visit(value)
 
 
+def consumable_ids(player):
+    """Every item id among the player's consumables."""
+    ids = set()
+    for value in (player.get('consumables') or {}).values():
+        ids.update(value if isinstance(value, list) else [value])
+    return ids
+
+
 def make_legal(request, notes):
     """Replace illegal items and drop illegal enchants and consumables until the engine accepts the player."""
     player = request['raid']['parties'][0]['players'][0]
@@ -244,7 +252,8 @@ def make_legal(request, notes):
                     if spec and spec.get('enchant') and str(spec['enchant']) in problem:
                         spec.pop('enchant');changed = True
                 notes.append(f'dropped enchant: {problem}')
-            elif match and ('consumable' in problem.lower() or 'stack' in problem or 'belongs in' in problem or 'restricted' in problem):
+            elif match and ('consumable' in problem.lower() or 'stack' in problem or 'belongs in' in problem
+                            or 'restricted' in problem or item_id in consumable_ids(player)):
                 consumables = player.get('consumables', {})
                 for field, value in list(consumables.items()):
                     if isinstance(value, list) and item_id in value:
