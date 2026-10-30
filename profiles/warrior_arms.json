@@ -97,7 +97,6 @@
           "defaultStance": "WarriorStanceBerserker",
           "startingRage": 50,
           "stanceSnapshot": true,
-          "hasBsT2": true,
           "useBattleShout": true,
           "queueDelay": 250
          }
@@ -152,34 +151,6 @@
          },
          {
           "action": {
-           "condition": {
-            "variableRef": {
-             "name": "Manual: Battle Shout VII"
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 11551
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-3s"
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "not": {
-             "val": {
-              "variableRef": {
-               "name": "Manual: Battle Shout VII"
-              }
-             }
-            }
-           },
            "castSpell": {
             "spellId": {
              "spellId": 11551
@@ -287,16 +258,31 @@
          {
           "action": {
            "condition": {
-            "multipleCdUsages": {
-             "targetSpellId": {
-              "otherId": "OtherActionOffensivePotion"
-             },
-             "offset": {
-              "const": {
-               "val": "0ms"
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Offensive Potion: Rage"
+                 }
+                }
+               }
+              },
+              {
+               "multipleCdUsages": {
+                "targetSpellId": {
+                 "otherId": "OtherActionOffensivePotion"
+                },
+                "offset": {
+                 "const": {
+                  "val": "0ms"
+                 }
+                },
+                "alignCdEnd": true
+               }
               }
-             },
-             "alignCdEnd": true
+             ]
             }
            },
            "castSpell": {
@@ -314,30 +300,8 @@
               {
                "not": {
                 "val": {
-                 "or": {
-                  "vals": [
-                   {
-                    "selectedPotion": {
-                     "potionId": {
-                      "itemId": 5631
-                     }
-                    }
-                   },
-                   {
-                    "selectedPotion": {
-                     "potionId": {
-                      "itemId": 5633
-                     }
-                    }
-                   },
-                   {
-                    "selectedPotion": {
-                     "potionId": {
-                      "itemId": 13442
-                     }
-                    }
-                   }
-                  ]
+                 "variableRef": {
+                  "name": "Resource Potion: Rage"
                  }
                 }
                }
@@ -361,6 +325,39 @@
            "castSpell": {
             "spellId": {
              "otherId": "OtherActionResourcePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Offensive Potion: Rage"
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "15"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionOffensivePotion"
             }
            }
           }
@@ -503,6 +500,92 @@
          {
           "action": {
            "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Battle Stance: Swap Ready"
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 1282733
+                },
+                "includeReactionTime": true
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "auraRemainingTime": {
+                  "auraId": {
+                   "spellId": 1282733
+                  }
+                 }
+                },
+                "rhs": {
+                 "gcdTimeToReady": {}
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "spellTimeToReady": {
+                  "spellId": {
+                   "spellId": 11585
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "strictSequence": {
+            "actions": [
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 2457
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 11585
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
             "auraIsActive": {
              "auraId": {
               "spellId": 2457
@@ -570,7 +653,7 @@
                "spellIsReady": {
                 "spellId": {
                  "spellId": 1680,
-                 "tag": 1
+                 "tag": 14
                 }
                }
               }
@@ -617,7 +700,7 @@
            "castSpell": {
             "spellId": {
              "spellId": 1680,
-             "tag": 1
+             "tag": 14
             }
            }
           }
@@ -680,6 +763,71 @@
             "spellId": {
              "spellId": 11605
             }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Battle Stance: Swap Ready"
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "dotRemainingTime": {
+                  "spellId": {
+                   "spellId": 11574
+                  }
+                 }
+                },
+                "rhs": {
+                 "spellGcdHastedDuration": {
+                  "spellId": {
+                   "spellId": 11574
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "10"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "strictSequence": {
+            "actions": [
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 2457
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 11574
+               }
+              }
+             }
+            ]
            }
           }
          },
@@ -904,7 +1052,7 @@
            "castSpell": {
             "spellId": {
              "spellId": 1680,
-             "tag": 1
+             "tag": 14
             }
            }
           }
@@ -985,75 +1133,6 @@
             "and": {
              "vals": [
               {
-               "actionGroupUsed": {
-                "name": "Stance Dance ON/OFF"
-               }
-              },
-              {
-               "not": {
-                "val": {
-                 "isExecutePhase": {
-                  "threshold": "E20"
-                 }
-                }
-               }
-              },
-              {
-               "auraIsActive": {
-                "auraId": {
-                 "spellId": 2458
-                }
-               }
-              },
-              {
-               "or": {
-                "vals": [
-                 {
-                  "auraIsActive": {
-                   "auraId": {
-                    "spellId": 1282733
-                   },
-                   "includeReactionTime": true
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "op": "OpLe",
-                   "lhs": {
-                    "dotRemainingTime": {
-                     "spellId": {
-                      "spellId": 11574
-                     }
-                    }
-                   },
-                   "rhs": {
-                    "spellGcdHastedDuration": {
-                     "spellId": {
-                      "spellId": 11574
-                     }
-                    }
-                   }
-                  }
-                 }
-                ]
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 2457
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
                "cmp": {
                 "op": "OpGt",
                 "lhs": {
@@ -1101,70 +1180,6 @@
            "condition": {
             "and": {
              "vals": [
-              {
-               "variableRef": {
-                "name": "Manual: Heroic Strike IX"
-               }
-              },
-              {
-               "not": {
-                "val": {
-                 "isExecutePhase": {
-                  "threshold": "E20"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "currentRage": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "90"
-                 }
-                }
-               }
-              },
-              {
-               "not": {
-                "val": {
-                 "talentIsKnown": {
-                  "talentId": {
-                   "spellId": 12862,
-                   "rank": 1
-                  }
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 11567,
-             "tag": 1
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "not": {
-                "val": {
-                 "variableRef": {
-                  "name": "Manual: Heroic Strike IX"
-                 }
-                }
-               }
-              },
               {
                "not": {
                 "val": {
@@ -1239,68 +1254,12 @@
              "vals": [
               {
                "variableRef": {
-                "name": "Manual: Battle Shout VII"
-               }
-              },
-              {
-               "variableRef": {
                 "name": "Delay Check"
                }
               },
               {
                "variableRef": {
-                "name": "Battle Shout: No Raid Copy"
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpLe",
-                "lhs": {
-                 "auraRemainingTime": {
-                  "auraId": {
-                   "spellId": 11551
-                  }
-                 }
-                },
-                "rhs": {
-                 "const": {
-                  "val": "10s"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 11551
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "not": {
-                "val": {
-                 "variableRef": {
-                  "name": "Manual: Battle Shout VII"
-                 }
-                }
-               }
-              },
-              {
-               "variableRef": {
-                "name": "Delay Check"
-               }
-              },
-              {
-               "variableRef": {
-                "name": "Battle Shout: No Raid Copy"
+                "name": "Battle Shout: No Raid Buff"
                }
               },
               {
@@ -1834,23 +1793,7 @@
         ],
         "valueVariables": [
          {
-          "name": "Manual: Heroic Strike IX",
-          "value": {
-           "const": {
-            "val": "false"
-           }
-          }
-         },
-         {
-          "name": "Manual: Battle Shout VII",
-          "value": {
-           "const": {
-            "val": "false"
-           }
-          }
-         },
-         {
-          "name": "Battle Shout: No Raid Copy",
+          "name": "Battle Shout: No Raid Buff",
           "value": {
            "not": {
             "val": {
@@ -1921,7 +1864,7 @@
                    "spellTimeToReady": {
                     "spellId": {
                      "spellId": 1680,
-                     "tag": 1
+                     "tag": 14
                     }
                    }
                   },
@@ -1929,13 +1872,60 @@
                    "spellGcdHastedDuration": {
                     "spellId": {
                      "spellId": 1680,
-                     "tag": 1
+                     "tag": 14
                     }
                    }
                   }
                  }
                 }
                ]
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Battle Stance: Swap Ready",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "actionGroupUsed": {
+               "name": "Stance Dance ON/OFF"
+              }
+             },
+             {
+              "not": {
+               "val": {
+                "isExecutePhase": {
+                 "threshold": "E20"
+                }
+               }
+              }
+             },
+             {
+              "auraIsActive": {
+               "auraId": {
+                "spellId": 2458
+               }
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpLe",
+               "lhs": {
+                "spellTimeToReady": {
+                 "spellId": {
+                  "spellId": 2457
+                 }
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "0s"
+                }
+               }
               }
              }
             ]
@@ -1960,6 +1950,72 @@
             ]
            }
           }
+         },
+         {
+          "name": "Resource Potion: Rage",
+          "value": {
+           "or": {
+            "vals": [
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5631
+               },
+               "slot": "OtherActionResourcePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5633
+               },
+               "slot": "OtherActionResourcePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 13442
+               },
+               "slot": "OtherActionResourcePotion"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Offensive Potion: Rage",
+          "value": {
+           "or": {
+            "vals": [
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5631
+               },
+               "slot": "OtherActionOffensivePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5633
+               },
+               "slot": "OtherActionOffensivePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 13442
+               },
+               "slot": "OtherActionOffensivePotion"
+              }
+             }
+            ]
+           }
+          }
          }
         ]
        },
@@ -1978,6 +2034,7 @@
     "giftOfTheWild": true,
     "prayerOfFortitude": true,
     "strengthOfEarthTotem": true,
+    "graceOfAirTotem": true,
     "windfuryTotem": true,
     "leaderOfThePack": true
    },
@@ -2055,6 +2112,7 @@
   "size": 20,
   "party": [
    "Shaman",
+   "Shaman",
    "Druid"
   ]
  },
@@ -2084,7 +2142,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "11755119a5b78bd1b3085c36c3a3f1521da50e22",
+  "upstream_commit": "8ba6bcea56d7affe08cb465849f1718d8ea5de5e",
   "preset": "warrior__arms_pre_bis.json",
   "ui_path": "warrior/dps",
   "build": "Pre-BiS",
@@ -2092,11 +2150,10 @@
   "rotation": "simple; generated",
   "gear_preset": "Pre-BiS",
   "talents_preset": "Arms",
-  "imported_at": "2026-10-29T13:39:04+00:00",
+  "imported_at": "2026-10-30T06:47:50+00:00",
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "spell 25289 -> 11551",
-   "spell 25286 -> 11567",
    "trinket1: replaced item 249469 (Frozen Heart of the Mountain (249469) binds to its crafter and needs Enchanting) with Rune of the Guard Captain (19120)"
   ]
  },

@@ -432,7 +432,7 @@
            "castSpell": {
             "spellId": {
              "spellId": 1680,
-             "tag": 1
+             "tag": 14
             }
            }
           }
@@ -472,7 +472,7 @@
            "castSpell": {
             "spellId": {
              "spellId": 1680,
-             "tag": 1
+             "tag": 14
             }
            }
           }
@@ -1206,7 +1206,7 @@
                 "spellTimeToReady": {
                  "spellId": {
                   "spellId": 1680,
-                  "tag": 1
+                  "tag": 14
                  }
                 }
                },
@@ -1214,7 +1214,7 @@
                 "spellGcdHastedDuration": {
                  "spellId": {
                   "spellId": 1680,
-                  "tag": 1
+                  "tag": 14
                  }
                 }
                }
@@ -1329,7 +1329,7 @@
                 "spellTimeToReady": {
                  "spellId": {
                   "spellId": 1680,
-                  "tag": 1
+                  "tag": 14
                  }
                 }
                },
@@ -1500,7 +1500,8 @@
   "talents_preset": "Fury",
   "imported_at": "2026-10-28T15:46:27+00:00",
   "changes": [
-   "waist: replaced item 20216 (item level 70 is above the current content's 66) with Might of the Timbermaw (19044)"
+   "waist: replaced item 20216 (item level 70 is above the current content's 66) with Might of the Timbermaw (19044)",
+   "Whirlwind: upstream 8ba6bcea56 registers the main-hand strike as {1680, tag 14} (ActionID.WithHand); the rotation's {1680, tag 1} entries no longer matched and were dropped, so they now name tag 14"
   ]
  },
  "history": [
@@ -1931,7 +1932,7 @@
            "castSpell": {
             "spellId": {
              "spellId": 1680,
-             "tag": 1
+             "tag": 14
             }
            }
           }
@@ -1955,7 +1956,7 @@
            "castSpell": {
             "spellId": {
              "spellId": 1680,
-             "tag": 1
+             "tag": 14
             }
            }
           }
@@ -2941,7 +2942,7 @@
                 "spellTimeToReady": {
                  "spellId": {
                   "spellId": 1680,
-                  "tag": 1
+                  "tag": 14
                  }
                 }
                },
@@ -2949,7 +2950,7 @@
                 "spellGcdHastedDuration": {
                  "spellId": {
                   "spellId": 1680,
-                  "tag": 1
+                  "tag": 14
                  }
                 }
                }
