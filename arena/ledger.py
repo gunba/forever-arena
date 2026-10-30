@@ -23,8 +23,9 @@ FILENAME = 'ledger.jsonl'
 RENDERED = 'LEDGER.md'
 # Failed ideas listed per round, beyond the finalists.
 REPEATED_FAILURES = 5
-# Characters of ledger text placed in a task; the full ledger stays in the run directory.
-TASK_LIMIT = 30000
+# Characters of ledger text placed in a task; the full ledger stays in the run directory. A whole task must fit in
+# the 32,000 characters a subagent's task may hold, and the rest of it takes about 4,000.
+TASK_LIMIT = 24000
 
 
 def load(path, default=None):
