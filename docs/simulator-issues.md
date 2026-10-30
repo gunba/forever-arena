@@ -13,6 +13,10 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   `and`/`or`, which can make the guarded action unconditional. The simulator warns about it.
 - In a fixed-duration fight a target-health condition can resolve to a constant. Use the remaining-time or
   execute-phase values instead; candidates that test the target's health are not promoted.
+- A cast action can name a spell the character knows but a rotation may not cast: the simulator's spell lookup
+  falls back to such spells so that values can read them, and the cast then fires them directly. Heroic Strike's own
+  strike ({11567}, tag 0) cast outright skips the next-swing queue (tag 1) and adds an attack the game never makes.
+  The legality check refuses casts of spells the simulator does not mark castable, as the web sim's menus do.
 - Pre-pull actions cannot have conditions; the simulator skips them with a warning.
 - `autocastOtherCooldowns` as a pre-pull action crashes the simulator when the build has external cooldowns
   such as Power Infusion (`APLActionAutocastOtherCooldowns.Execute`, a nil major cooldown). Use it in the

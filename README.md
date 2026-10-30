@@ -118,7 +118,9 @@ race, slot and equip tables plus `profiles/gear-policy.json`:
 - enchants: must fit the item's slot and type, class and profession;
 - consumables: each field takes its own kind; consumables in the same stacking group (the simulator would
   silently keep only the first) are rejected, and only one flask;
-- race and professions: the class must be able to be that race, at most two professions.
+- race and professions: the class must be able to be that race, at most two professions;
+- the rotation: it may cast only spells the simulator marks castable from a rotation (the web sim's menus offer only
+  those); a spell the game casts itself, such as Heroic Strike's strike behind its next-swing queue, is refused.
 
 ## Raid buffs
 

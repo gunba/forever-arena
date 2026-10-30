@@ -295,7 +295,8 @@ func CheckRequest(request *proto.RaidSimRequest, policy Policy) []string {
 			}
 		}
 	}
-	return append(problems, consumableProblems(player, spec, policy)...)
+	problems = append(problems, consumableProblems(player, spec, policy)...)
+	return append(problems, UncastableProblems(request)...)
 }
 
 // wellFedCategory is the spell category of foods that give Well Fed.
