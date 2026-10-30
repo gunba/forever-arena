@@ -89,6 +89,17 @@ DEBUFFS = {
 # Shout VII from the Ruins of Ahn'Qiraj, which has no announced date.
 CAPS = {('raidBuffs', 'battleShout'): (1, "Battle Shout above 1 needs rank 7, taught by Manual of Battle Shout VII "
                                           "from the Ruins of Ahn'Qiraj, which has no announced date")}
+# Power Infusion raises magic damage by 20% for 15 seconds, and a raid's priests give it to its spellcasters: at most one
+# for a damage-dealing caster spec, none for anyone else.
+CASTER_SPECS = {'mage', 'warlock', 'dpsPriest', 'balanceDruid', 'elementalShaman'}
+POWER_INFUSION = "a raid's priests give one Power Infusion to a spellcaster and none to other specs"
+
+
+def caps(spec=None):
+    """The highest value of each numbered buff for a player of the spec (a request's spec key, such as 'mage')."""
+    return {**CAPS, ('individualBuffs', 'powerInfusions'): (1 if spec in CASTER_SPECS else 0, POWER_INFUSION)}
+
+
 # Raid buffs in WoWSims's terms that reach only the caster's party in the game.
 PARTY_SCOPE = {'battleShout', 'trueshotAura', 'furiousHowl', 'aspectOfTheWild', 'leaderOfThePack', 'moonkinAura',
                'strengthOfEarthTotem', 'graceOfAirTotem', 'windfuryTotem', 'flametongueTotem', 'fireResistanceTotem',
@@ -130,34 +141,34 @@ def party_scope(section, field):
     return section == 'partyBuffs' or field in PARTY_SCOPE
 
 
-def _check(buffs, size, party):
+def _check(buffs, size, party, spec=None):
     """Return (problems, overflow): the chosen effects no one can provide, and how many there are."""
     problems = [f'{field} needs a legendary item nobody can have yet'
                 for section, field, _ in chosen(buffs) if SECTIONS[section][field][0] == 'unavailable']
-    problems += [reason for (section, field), (cap, reason) in CAPS.items()
+    problems += [reason for (section, field), (cap, reason) in caps(spec).items()
                  if not isinstance((buffs.get(section) or {}).get(field), str) and (buffs.get(section) or {}).get(field, 0) > cap]
     return problems, len(problems)
 
 
-def validate(buffs, size, party, player_class=None):
+def validate(buffs, size, party, player_class=None, spec=None):
     """Return the reasons the raid cannot provide the chosen buffs."""
-    return _check(buffs, size, party)[0]
+    return _check(buffs, size, party, spec)[0]
 
 
-def fit(buffs, size, party, player_class=None):
+def fit(buffs, size, party, player_class=None, spec=None):
     """Drop chosen buffs, last listed first, until the raid can provide the rest. Returns (buffs, dropped)."""
     import copy
     buffs = copy.deepcopy(buffs);dropped = []
-    for (section, field), (cap, _) in CAPS.items():
+    for (section, field), (cap, _) in caps(spec).items():
         value = (buffs.get(section) or {}).get(field)
         if isinstance(value, (int, float)) and not isinstance(value, bool) and value > cap:
             buffs[section][field] = cap;dropped.append(f'{field} {value} -> {cap}')
     while True:
-        problems, overflow = _check(buffs, size, party)
+        problems, overflow = _check(buffs, size, party, spec)
         if not problems:return buffs, dropped
         for section, field, _ in reversed(list(chosen(buffs))):
             trial = copy.deepcopy(buffs);trial[section].pop(field)
-            if _check(trial, size, party)[1] < overflow:
+            if _check(trial, size, party, spec)[1] < overflow:
                 buffs = trial;dropped.append(field);break
         else:
             raise ValueError('cannot fit the buffs to the raid: ' + '; '.join(problems))
@@ -179,8 +190,11 @@ def default_party(buffs, size=DEFAULT_SIZE):
     return party[:4]
 
 
-def describe(size, party):
+def describe(size, party, spec=None):
     return (f'A {size_of(size)}-player raid. Any raid buffs, party buffs, individual buffs and debuffs WoWSims offers may be '
             'chosen in any combination; the simulator decides which of them stack. Only effects that need a legendary nobody '
             'can have yet are refused, and battleShout is at most 1 (the trainer\'s rank 6; ranks above it need a book from '
-            'the Ruins of Ahn\'Qiraj, which is not open). `./sim buffs` lists them.')
+            'the Ruins of Ahn\'Qiraj, which is not open). '
+            + ('powerInfusions is at most 1, as a raid\'s priests give one to a spellcaster. ' if spec in CASTER_SPECS else
+               'powerInfusions is 0: a raid\'s priests give theirs to spellcasters. ')
+            + '`./sim buffs` lists them.')

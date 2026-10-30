@@ -177,7 +177,8 @@ Each score uses {args.fights} complete fights of the official WoWSims Forever si
 - `consumables`: flask, food, elixirs, potions, explosives, weapon stones and oils, in ConsumesSpec fields (`./sim consumes`).
 - `buffs`: `raidBuffs`, `partyBuffs`, `individualBuffs` and `debuffs`, field names as in `./sim buffs`. Any combination the
   simulator offers is allowed; it decides which effects stack. Only effects needing a legendary nobody can have are refused,
-  and `battleShout` is at most 1 (the trainer's rank).
+  `battleShout` is at most 1 (the trainer's rank), and `powerInfusions` at most 1 for a spellcaster spec and 0 for any
+  other (a raid's priests give theirs to its casters).
 - `options`: class options ({options}).
 
 The encounter, the raid's size, distance and reaction time are fixed. Items must be obtainable now: the gear policy excludes raids that
@@ -572,6 +573,11 @@ async def campaign(args):
         if carried:
             request=candidates.apply(request,candidate)
             print(json.dumps({'event':'carried_forward','run':str(root),'changes':carried}),flush=True)
+    # A buff rule made after the starting build was found (Power Infusion's limit, say) lowers its buffs too.
+    fitted,dropped=raid.fit(candidate['buffs'],setup['raid_size'],candidate.get('party') or [],player['class'],candidates.spec_key(player))
+    if dropped:
+        candidate['buffs']=fitted;request=candidates.apply(request,candidate)
+        print(json.dumps({'event':'buffs_fitted','run':str(root),'changes':dropped}),flush=True)
     atomic_json(root/'base-request.json',request);atomic_json(root/'baseline-candidate.json',candidate)
     class_name=player['class'].removeprefix('Class').lower()
     shutil.copy2(UPSTREAM/'ui/sim/talents/trees'/f'{class_name}.json',root/'talents.json')

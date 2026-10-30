@@ -50,8 +50,10 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   are refused, and items that bind when picked up need their profession. ForeverGear has no faction for quest
   rewards either (Rune of the Guard Captain is Horde-only); `tools/forevergear-policy.py` lists those found.
 - The arena does not limit raid buffs, party buffs, individual buffs or debuffs beyond legendary-only effects
-  and the raid's Battle Shout, which is at most 1 (the trainer's rank 6); the simulator decides what stacks.
-  Counted buffs such as Power Infusion take any number.
+  the raid's Battle Shout, which is at most 1 (the trainer's rank 6), and Power Infusion, which a raid's
+  priests give to its spellcasters: at most 1 for a mage, warlock, shadow or smite priest, balance druid or
+  elemental shaman, and 0 for any other spec. The simulator decides what stacks. Other counted buffs
+  (Innervate, Mana Tide Totem) take any number.
 - Spell ranks taught by books from the Ruins of Ahn'Qiraj (Heroic Strike 9, Battle Shout 7, Revenge 6, Shadow
   Bolt 10, Immolate 8, Corruption 7) are refused when a fight casts them (`deny_spells` in the gear policy).
   Upstream registers a trainer rank beside only these; other spells and raid buffs still use their highest

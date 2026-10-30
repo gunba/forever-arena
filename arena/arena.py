@@ -230,7 +230,7 @@ def canonical(root,candidate):
     unknown=set(result['options'])-set(rules['option_fields'])
     if unknown:raise ValueError(f"These class options are part of the scenario, not choices: {', '.join(sorted(unknown))}. "
         f"Settable: {', '.join(rules['option_fields']) or 'none'}")
-    problems=raid.validate(result['buffs'],rules.get('raid_size') or rules.get('roster'),result['party'],rules['class'])
+    problems=raid.validate(result['buffs'],rules.get('raid_size') or rules.get('roster'),result['party'],rules['class'],rules.get('spec'))
     if problems:raise ValueError('The raid cannot provide these buffs: '+'; '.join(problems))
     return result,hashlib.sha256(candidates.identity_text(result).encode()).hexdigest()
 

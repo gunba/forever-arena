@@ -29,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import raid  # noqa: E402
+import candidate as candidates  # noqa: E402
 
 PROFILES = ROOT / 'profiles'
 POLICY = PROFILES / 'gear-policy.json'
@@ -279,7 +280,7 @@ def import_presets(only=None):
         buffs = {'raidBuffs': record['raidBuffs'], 'partyBuffs': record['partyBuffs'], 'individualBuffs': player.pop('buffs', {}),
                  'debuffs': record['debuffs']}
         party = raid.default_party(buffs)
-        buffs, dropped = raid.fit(buffs, raid.DEFAULT_SIZE, party, player['class'])
+        buffs, dropped = raid.fit(buffs, raid.DEFAULT_SIZE, party, player['class'], candidates.spec_key(player))
         notes += [f'buff dropped to fit the raid: {field}' for field in dropped]
         player['buffs'] = buffs['individualBuffs']
         request = {'raid': {'parties': [{'players': [player], 'buffs': buffs['partyBuffs']}], 'buffs': buffs['raidBuffs'],
