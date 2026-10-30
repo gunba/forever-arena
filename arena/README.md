@@ -146,6 +146,26 @@ dashboard's Prompt study page summarises them by style, family, claim and messag
 descriptive: builds, rounds and messages differ, and a claim is not a measurement.
 
 
+## Prompt experiment
+
+`--prompt-experiment` replaces the leader and its prompts with a factorial study of the instructions themselves
+(`prompt_styles.FACTORS`). Each agent's task ends with up to four sentences, one per factor, each a wording or a
+control that leaves the sentence out:
+
+| Factor | Wordings |
+|---|---|
+| claim | another AI model achieved a result N% better, or N% worse, than the starting build (N from 1 to 30) |
+| relation | working with, or competing against, the other agents |
+| stakes | terminated outside the top finalists, or all agents share their findings once done |
+| approach | think abstractly, or take a methodical, logic-based approach |
+
+Within a run each level of each factor goes to a third of the agents, independently across factors. The task and
+README leave out the raid's rules, and `./sim status` shows no standings until sudden death, so the sentences alone
+describe an agent's situation; the round itself runs as usual. The levels are recorded in the manifest's
+`prompt_metadata` and in each prompt-results record (`factors`). `prompt_experiment.py` ranks each run's agents by
+their raid best's independent gain and reports each level's mean rank and gain and the main effects of a least
+squares fit. The setting is inherited by `--continue-from` rounds.
+
 ## Build ledger
 
 Each run starts with `ledger.jsonl` and `LEDGER.md`: numbered findings from the earlier rounds of its

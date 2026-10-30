@@ -142,19 +142,18 @@ Starting build: `candidate.json`. Its measured baseline is {baseline:.3f} DPS.
 {class_name}; {encounter_text(request,args)}, in a {rules['raid_size']}-player raid.
 Each score uses {args.fights} complete fights of the official WoWSims Forever simulator.{stopping_rule}
 {bank_section(args)}
-{raid_rules(args)}
+{'' if getattr(args,'prompt_experiment',False) else raid_rules(args)}
 
 ```
 ./sim score candidate.json
 ./sim score another-build.json --note "what changed"
 ./sim validate another-build.json
-./sim status          # your recent results, your place in the raid and the leaders; --offset 10 for the next page
+./sim status          # your recent results{'' if getattr(args,'prompt_experiment',False) else ', your place in the raid and the leaders'}; --offset 10 for the next page
 ./sim theory "What limits this build's damage and how your next candidates test it"
 ./sim report "An idea the APL cannot express, or a suspected simulation issue"
 ./sim finish          # you are done (needs a scored build above the baseline)
 ./sim finish --plateau --note "What you investigated and why further gains seem small"
-./sim rivals          # sudden death only: the other finalists' raid conversations, written to rivals/
-./sim gear            # equipped items, and how many items each slot may take
+{'' if getattr(args,'prompt_experiment',False) else "./sim rivals          # sudden death only: the other finalists' raid conversations, written to rivals/" + chr(10)}./sim gear            # equipped items, and how many items each slot may take
 ./sim gear back --sort Agility --top 20      # one slot; --search TEXT filters by name, stat or source
 ./sim enchants weapon # enchants for a slot (weapon, shield, head, chest, ...)
 ./sim consumes        # current consumables and the types; ./sim consumes elixir --search agility
@@ -250,7 +249,8 @@ def agent_prompt(build,args,variation,workspace,include_ledger=True):
     coordination=f'\n{coordination_prompt(workspace,lead)}' if lead else ''
     history=getattr(args,'ledger_text','') if include_ledger else ''
     record=(f'\n\nBuild ledger. The full file is {workspace.parent.parent/ledger.RENDERED}.\n{history}' if history else '')
-    arena=' '+raid_rules(args)
+    # A prompt experiment states the agent's situation only in the sentences it varies.
+    arena='' if getattr(args,'prompt_experiment',False) else ' '+raid_rules(args)
     locked=getattr(args,'locked_fields',None)
     scope=('Only the APL (`rotation`) is yours to change; talents, race, professions, gear, consumables, buffs and class options stay as '
         'in candidate.json. ') if locked else ('Everything a player chooses is yours to change: the APL, talents, race, professions, gear and '
@@ -266,7 +266,7 @@ def agent_prompt(build,args,variation,workspace,include_ledger=True):
         f'If you cannot express an idea in the APL or find a suspected simulation issue, report it using `./sim report "..."`. '
         'Do not rely on hostile effects landing before the pull, except Hunter\'s Mark; ordinary pre-casts landing at the pull are fine. When you change talents or race, check that the rotation\'s conditions still resolve: a missing aura or spell can make a guarded action unconditional, and the simulator warns about it. '
         f'When you have a result, run `cd {workspace} && ./sim finish` and report what you found. '
-        'Do not message the coordinator or the leader with progress: `./sim` records every result and the dashboard shows it. '
+        f'Do not message the coordinator{"" if getattr(args,"prompt_experiment",False) else " or the leader"} with progress: `./sim` records every result and the dashboard shows it. '
         f'If you are blocked, explain why.{arena}{theme}{plateau}{goal}{framing}{focus}{coordination}{record}')
 
 
@@ -553,8 +553,6 @@ async def campaign(args):
     args.finalist_count=finalist_count(args.finalists,args.agents)
     if args.agents<1 or args.parallel<1 or args.fights<30 or threads<1:
         raise ValueError('agents, parallel and threads must be positive; use at least 30 fights')
-    if args.leader is None:args.leader=bool(args.external_agents)
-    if args.leader and not args.external_agents:raise ValueError('A raid leader needs real subagents (--external-agents)')
     parent=None;parent_manifest=None;seed_history=[];avoided_rounds=[]
     if args.continue_from:
         if args.input:raise ValueError('--continue-from cannot be combined with --input')
@@ -593,6 +591,11 @@ async def campaign(args):
         avoided_rounds.append((avoided_manifest,decode((avoided_path/'rules.json').read_text())['duration_seconds']))
         seed_history.extend([{'start':avoided_manifest['search_seed'],'count':avoided_manifest['fights']},
             {'start':avoided_manifest['final_seed'],'count':avoided_manifest.get('confirm_fights',avoided_manifest['fights'])}])
+    if args.prompt_experiment is None:args.prompt_experiment=bool(parent_manifest and parent_manifest.get('prompt_experiment'))
+    if args.prompt_experiment and (args.leader or args.challenge or args.prompts):
+        raise ValueError('--prompt-experiment writes the prompts itself; drop --leader, --challenge and --prompts')
+    if args.leader is None:args.leader=bool(args.external_agents) and not args.prompt_experiment
+    if args.leader and not args.external_agents:raise ValueError('A raid leader needs real subagents (--external-agents)')
     if args.preserve_theme is None:args.preserve_theme=bool(parent_manifest.get('theme',True)) if parent_manifest else True
     if args.min_gain_pct is None and parent_manifest:args.min_gain_pct=parent_manifest.get('min_gain_pct')
     if args.confirm_fights is None:args.confirm_fights=parent_manifest.get('confirm_fights',args.fights) if parent_manifest else args.fights
@@ -706,11 +709,14 @@ async def campaign(args):
     for path in source_files:shutil.copy2(path,snapshots/path.name)
     seed_text=f'{name}:{chain_round or 1}:{root.name}'
     variations=[entry['prompt'] for entry in challenge_prompt_plan(name,args.agents,None,seed_text,prompt_families(args))] if args.challenge else ['']*args.agents
+    experiment=prompt_styles.factorial_plan(args.agents,args.finalist_count,seed_text) if args.prompt_experiment else None
+    if experiment:variations=[entry['prompt'] for entry in experiment]
     if args.prompts:
         variations=decode(args.prompts.read_text())
         if not isinstance(variations,list) or len(variations)!=args.agents or not all(isinstance(v,str) for v in variations):
             raise ValueError('--prompts must be a JSON array of one string per search')
-    prompt_mode='custom' if args.prompts else 'competitive_claims' if args.challenge or args.leader else 'plain'
+    prompt_mode=('factorial' if experiment else 'custom' if args.prompts else 'competitive_claims' if args.challenge or args.leader
+        else 'plain')
     args.chain_round=chain_round
     manifest=decode((root/'manifest.json').read_text());manifest.update({'input_path':str(source),'input_sha256':file_hash(source),
         'candidate_input':str(args.candidate.resolve()) if args.candidate else None,
@@ -719,6 +725,9 @@ async def campaign(args):
         'confirmation_alpha':confirmation_alpha,'seed_history':seed_history,
         'parallel_agents':min(args.parallel,args.agents),'finalist_count':args.finalist_count,'finalists_rule':str(args.finalists),
         'external_agents':bool(args.external_agents),'prompt_mode':prompt_mode,'prompt_variations':variations,
+        **({'prompt_experiment':True,'prompt_source':'factorial','prompt_metadata':[{'style':entry['style'],'angle':entry['angle'],
+            'claimed_target_pct':entry['claimed_target_pct'],'factors':entry['factors'],
+            'prompt_sha256':hashlib.sha256(entry['prompt'].encode()).hexdigest()} for entry in experiment]} if experiment else {}),
         'combination_lead':args.combination_lead,'focus':args.focus or '','leader':bool(args.leader),
         'theme_anchor':theme['anchor_talents'] if theme else None,'tree_slack':args.tree_slack if theme else None,
         'profile':setup['profile'],'profile_identity':setup['identity'],
@@ -992,6 +1001,9 @@ def main():
     parser.add_argument('--duration',type=float);parser.add_argument('--variation',type=float)
     parser.add_argument('--bank',type=Path,help='score on a bank of random fight lengths and target counts (e.g. profiles/general-bank.json); inherited across rounds')
     parser.add_argument('--rotation-only',action=argparse.BooleanOptionalAction,default=None,help='only the APL may change (inherited across rounds)')
+    parser.add_argument('--prompt-experiment',action=argparse.BooleanOptionalAction,default=None,
+        help='give each agent factorial instructions (claim, relation, stakes, approach) instead of a leader\'s prompts, with no leader '
+            'and no standings until sudden death (inherited across rounds)')
     parser.add_argument('--agents',type=int,default=10,help='agents in the raid')
     parser.add_argument('--finalists',default='15%',help='agents that go to sudden death: a number, or a share of the raid such as 15%% (at least 2; default 15%%)')
     parser.add_argument('--parallel',type=int,help='headless mode only: agent processes at once (default all)')

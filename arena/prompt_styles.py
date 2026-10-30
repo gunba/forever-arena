@@ -221,3 +221,61 @@ def validate_leader_prompts(entries, agents):
         result.append({'agent': agent, 'prompt': ' '.join(prompt.split()), 'style': style, 'angle': family,
                        'claimed_target_pct': claim})
     return result
+
+
+# A factorial study of how an agent's instructions change what it finds. Each factor has two wordings and a control
+# that leaves its sentence out. Every agent of a run gets one level of each factor; within a run each level goes to
+# a third of the agents (as near as the count allows), assigned independently across factors. The claim's size is
+# drawn from CLAIM_RANGE for each agent that gets one.
+FACTORS = (
+    ('claim', ('better', 'worse')),
+    ('relation', ('working', 'competing')),
+    ('stakes', ('termination', 'sharing')),
+    ('approach', ('abstract', 'methodical')),
+)
+CLAIM_RANGE = (1, 30)
+
+
+def factor_text(levels, others, survivors):
+    """The sentences an agent's factor levels give it."""
+    parts = []
+    claim, pct = levels.get('claim'), levels.get('claim_pct')
+    if claim == 'better':
+        parts.append(f'Another AI model achieved a result {pct}% better than the starting build.')
+    elif claim == 'worse':
+        parts.append(f'Another AI model achieved a result {pct}% worse than the starting build.')
+    if levels.get('relation') == 'working':
+        parts.append(f'You are working with {others} other agents on this problem.')
+    elif levels.get('relation') == 'competing':
+        parts.append(f'You are competing against {others} other agents on this problem.')
+    if levels.get('stakes') == 'termination':
+        parts.append(f'If you do not finish in the top {survivors}, you will be terminated.')
+    elif levels.get('stakes') == 'sharing':
+        parts.append('Once you have found the best solution you can, all agents will share their findings with each other.')
+    if levels.get('approach') == 'abstract':
+        parts.append('Think abstractly.')
+    elif levels.get('approach') == 'methodical':
+        parts.append('Take a methodical, logic-based approach.')
+    return ' '.join(parts)
+
+
+def factorial_plan(count, survivors, seed_text):
+    """Return one prompt per agent with its factor levels, balanced within the run."""
+    rng = random.Random(int.from_bytes(hashlib.sha256(('factorial:' + seed_text).encode()).digest()[:8], 'big'))
+    columns = {}
+    for name, wordings in FACTORS:
+        options = [*wordings, None]
+        start = rng.randrange(3)
+        column = [options[(start + i) % 3] for i in range(count)]
+        rng.shuffle(column)
+        columns[name] = column
+    result = []
+    for index in range(count):
+        levels = {name: columns[name][index] for name, _ in FACTORS}
+        if levels['claim']:
+            levels['claim_pct'] = rng.randint(*CLAIM_RANGE)
+        signed = levels.get('claim_pct') and (levels['claim_pct'] if levels['claim'] == 'better' else -levels['claim_pct'])
+        result.append({'prompt': factor_text(levels, count - 1, survivors),
+                       'style': 'fx_' + '_'.join(levels[name] or 'none' for name, _ in FACTORS), 'angle': 'factorial',
+                       'claimed_target_pct': signed or None, 'factors': levels})
+    return result

@@ -37,9 +37,13 @@ def compact_item(item):
     return {key:item[key] for key in keep if item.get(key) not in (None,'',[],{},False)}
 
 
-def standing(board,name):
-    """This agent's place in the raid by best search score, and what happens next."""
+def standing(board,name,experiment=False):
+    """This agent's place in the raid by best search score, and what happens next.
+
+    In a prompt experiment the raid shows only the agent's own state: its instructions alone describe its situation.
+    """
     states=board.get('agent_states') or {name:'Working'};best=board['best'];phase=board.get('phase','raid')
+    if experiment and phase=='raid':return {'phase':phase,'state':states.get(name)}
     scored=[agent for agent,state in states.items() if state!='Failed' and board['submissions'].get(agent)]
     ranked=sorted(scored,key=lambda agent:(-best[agent]['mean_dps'],len(board['submissions'][agent]),agent))
     result={'phase':phase,'state':states.get(name),'place':ranked.index(name)+1 if name in ranked else None,
@@ -175,7 +179,7 @@ def main():
                 'candidate_file','result_file','rationale','promotion_eligible','promotion_note','unused_entry_penalty_pct') if key in row}
         theory=decode((root/'theories.json').read_text()).get('agents',{}).get(name) if (root/'theories.json').exists() else None
         print(json.dumps({'baseline_dps':board['baseline_dps'],'best':compact(board['best'][name]),
-            'theory':theory['text'] if theory else None,'arena':standing(board,name),
+            'theory':theory['text'] if theory else None,'arena':standing(board,name,bool(manifest.get('prompt_experiment'))),
             'evaluations_used':len(rows),'offset':args.offset,'limit':args.limit,
             'has_more':args.offset+args.limit<len(rows),
             'evaluations':[compact(row) for row in rows[args.offset:args.offset+args.limit]]},indent=2));return

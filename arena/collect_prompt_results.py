@@ -142,6 +142,7 @@ def rows_for_run(suite, path, manifest):
             'duration_seconds': duration, 'search_fights': manifest.get('fights'), 'confirmation_fights': manifest.get('confirm_fights'),
             'gear_locked': manifest.get('gear_locked'), 'prompt_mode': manifest.get('prompt_mode'), 'prompt': prompt,
             'angle': angle or 'unclassified', 'angle_source': 'recorded' if exact else 'inferred', 'claimed_target_pct': target,
+            'factors': meta.get('factors') if exact else None,
             'style': (meta.get('style') if exact else None) or prompt_styles.style_of({'prompt': prompt, 'build': manifest.get('build')}),
             'prompt_source': manifest.get('prompt_source') or ('catalog' if manifest.get('prompt_mode') == 'competitive_claims' else manifest.get('prompt_mode')),
             'eliminated_order': eliminated.get(agent), 'raid_rules': raid_rules,
