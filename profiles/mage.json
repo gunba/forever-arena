@@ -15,6 +15,734 @@
        "equipment": {
         "items": [
          {
+          "id": 22080,
+          "enchant": 2544
+         },
+         {
+          "id": 275736
+         },
+         {
+          "id": 19050
+         },
+         {
+          "id": 10249,
+          "randomSuffix": 12757
+         },
+         {
+          "id": 14152,
+          "enchant": 8492
+         },
+         {
+          "id": 19595,
+          "enchant": 7665
+         },
+         {
+          "id": 14146,
+          "enchant": 2616
+         },
+         {
+          "id": 18405
+         },
+         {
+          "id": 22752,
+          "enchant": 2544
+         },
+         {
+          "id": 22064,
+          "enchant": 8492
+         },
+         {
+          "id": 275982
+         },
+         {
+          "id": 19325
+         },
+         {
+          "id": 22678
+         },
+         {
+          "id": 272438
+         },
+         {
+          "id": 20069,
+          "enchant": 7941
+         },
+         {},
+         {
+          "id": 15283,
+          "randomSuffix": 12757
+         }
+        ]
+       },
+       "consumables": {
+        "elixirIds": [
+         6373,
+         13454,
+         20007,
+         250328,
+         250337,
+         250348
+        ],
+        "explosiveId": 15993,
+        "extraIds": [
+         8423,
+         22238,
+         23326,
+         23327
+        ],
+        "flaskId": 13512,
+        "foodId": 13935,
+        "mhImbueId": 20749,
+        "mhWeaponImbueId": 277500,
+        "offensivePotId": 250937
+       },
+       "mage": {
+        "options": {
+         "classOptions": {
+          "defaultMageArmor": "MageArmorMageArmor"
+         }
+        }
+       },
+       "talentsString": "0502042031-55500001230123031-003",
+       "profession1": "Engineering",
+       "profession2": "Tailoring",
+       "rotation": {
+        "type": "TypeAPL",
+        "prepullActions": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 18809
+            }
+           }
+          },
+          "doAtValue": {
+           "math": {
+            "op": "OpMul",
+            "lhs": {
+             "spellCastTime": {
+              "spellId": {
+               "spellId": 18809
+              }
+             }
+            },
+            "rhs": {
+             "const": {
+              "val": "-1"
+             }
+            }
+           }
+          }
+         }
+        ],
+        "priorityList": [
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "currentManaPercent": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "10%"
+              }
+             }
+            }
+           },
+           "groupReference": {
+            "groupName": "Evocation"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpLt",
+                   "lhs": {
+                    "auraNumStacks": {
+                     "sourceUnit": {
+                      "type": "Target"
+                     },
+                     "auraId": {
+                      "spellId": 22959
+                     }
+                    }
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "5"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLt",
+                   "lhs": {
+                    "auraRemainingTime": {
+                     "sourceUnit": {
+                      "type": "Target"
+                     },
+                     "auraId": {
+                      "spellId": 22959
+                     }
+                    }
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "9"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpLt",
+                   "lhs": {
+                    "auraNumStacks": {
+                     "sourceUnit": {
+                      "type": "Target"
+                     },
+                     "auraId": {
+                      "spellId": 22959
+                     }
+                    }
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "4"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "not": {
+                   "val": {
+                    "spellIsCasting": {
+                     "spellId": {
+                      "spellId": 10207
+                     }
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 10207
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpGe",
+             "lhs": {
+              "auraNumStacks": {
+               "sourceUnit": {
+                "type": "Target"
+               },
+               "auraId": {
+                "spellId": 22959
+               },
+               "includeReactionTime": true
+              }
+             },
+             "rhs": {
+              "const": {
+               "val": "4"
+              }
+             }
+            }
+           },
+           "autocastOtherCooldowns": {}
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "auraNumStacks": {
+                  "auraId": {
+                   "spellId": 400625
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "3"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "spellIsCasting": {
+                  "spellId": {
+                   "spellId": 18809
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 18809
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 10199
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "and": {
+                "vals": [
+                 {
+                  "or": {
+                   "vals": [
+                    {
+                     "auraIsInactive": {
+                      "auraId": {
+                       "spellId": 400573
+                      },
+                      "includeReactionTime": true
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpLt",
+                      "lhs": {
+                       "auraRemainingTime": {
+                        "auraId": {
+                         "spellId": 400573
+                        }
+                       }
+                      },
+                      "rhs": {
+                       "spellCastTime": {
+                        "spellId": {
+                         "spellId": 1239700
+                        }
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "not": {
+                   "val": {
+                    "spellIsCasting": {
+                     "spellId": {
+                      "spellId": 1239700
+                     }
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "20s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1239700
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "auraIsActive": {
+             "auraId": {
+              "spellId": 400589
+             },
+             "includeReactionTime": true
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 10212
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpGe",
+             "lhs": {
+              "spellTimeToReady": {
+               "spellId": {
+                "spellId": 10199
+               }
+              }
+             },
+             "rhs": {
+              "spellCastTime": {
+               "spellId": {
+                "spellId": 10151
+               }
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 10151
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 10207
+            }
+           }
+          }
+         }
+        ],
+        "groups": [
+         {
+          "name": "Evocation",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "auraIsActive": {
+                    "auraId": {
+                     "spellId": 1270842
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "spellIsKnown": {
+                  "spellId": {
+                   "spellId": 1259705
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             "strictSequence": {
+              "actions": [
+               {
+                "castSpell": {
+                 "spellId": {
+                  "spellId": 1259705
+                 }
+                }
+               },
+               {
+                "channelSpell": {
+                 "spellId": {
+                  "spellId": 12051
+                 },
+                 "interruptIf": {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentManaPercent": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "99%"
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              ]
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "or": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "spellIsKnown": {
+                    "spellId": {
+                     "spellId": 1259705
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "spellIsReady": {
+                    "spellId": {
+                     "spellId": 1259705
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "auraIsActive": {
+                  "auraId": {
+                   "spellId": 1270842
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             "channelSpell": {
+              "spellId": {
+               "spellId": 12051
+              },
+              "interruptIf": {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentManaPercent": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "99%"
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       "reactionTimeMs": 100,
+       "distanceFromTarget": 20,
+       "buffs": {
+        "greaterBlessingOfKings": true,
+        "greaterBlessingOfSalvation": true,
+        "greaterBlessingOfWisdom": true,
+        "innervates": 1,
+        "powerInfusions": 1
+       }
+      }
+     ],
+     "buffs": {
+      "darkInspiration": 5,
+      "darkspear": true,
+      "manaSpringTotem": "TristateEffectImproved",
+      "manaTideTotems": 20
+     }
+    }
+   ],
+   "buffs": {
+    "arcaneBrilliance": true,
+    "giftOfTheWild": true,
+    "moonkinAura": true,
+    "prayerOfFortitude": true,
+    "prayerOfSpirit": true
+   },
+   "debuffs": {
+    "curseOfElements": true,
+    "judgementOfWisdom": true
+   }
+  },
+  "encounter": {
+   "apiVersion": 2,
+   "duration": 300,
+   "durationVariation": 0,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "targets": [
+    {
+     "id": 31146,
+     "name": "Raid Target",
+     "level": 63,
+     "mobType": "MobTypeMechanical",
+     "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      3731,
+      0,
+      1428900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "minBaseDamage": 2601,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": true
+    }
+   ]
+  }
+ },
+ "raid": {
+  "size": 20,
+  "party": [
+   "Druid",
+   "Shaman",
+   "Priest"
+  ]
+ },
+ "identity": {
+  "anchor_talents": "0502052001001-55500001230133031-003",
+  "tree_slack": 3,
+  "tree_floors": [],
+  "tree_caps": [],
+  "forbidden_actions": []
+ },
+ "origin": {
+  "source": "upstream preset",
+  "upstream_commit": "8ba6bcea56d7affe08cb465849f1718d8ea5de5e",
+  "preset": "mage__fire_fire.json",
+  "ui_path": "mage/dps",
+  "build": "Fire",
+  "group": "Fire",
+  "rotation": "build",
+  "gear_preset": "P1 Arcane",
+  "talents_preset": "Fire",
+  "imported_at": "2026-10-30T03:23:16+00:00",
+  "changes": [
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "neck: replaced item 23057 (listed as unobtainable) with Medallion of the Dawn (22659)",
+   "back: replaced item 21415 (listed as unobtainable) with Hide of the Wild (18510)",
+   "trinket1: replaced item 18820 (listed as unobtainable) with Weakness Analyzer (272438)",
+   "trinket2: replaced item 19379 (listed as unobtainable) with Serenity Field (272439)",
+   "mainhand: replaced item 23451 (listed as unobtainable) with Sageclaw (20070)",
+   "offhand: replaced item 19366 (item level 83 is above the current content's 66) with Therazane's Touch (19315)",
+   "trinket2: replaced item 272439 (Serenity Field (272439) shares a unique-equipped category with Weakness Analyzer (272438)) with Jewel of the Guard Captain (270225)"
+  ]
+ },
+ "history": [
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/mage-20261030-r01",
+   "agent": "agent-03",
+   "candidate_id": "8eaa1673946268e22114079a6e4e73dc9c47d4839fb20acdc4b5e7a1c0d4288b",
+   "promoted_at": "2026-10-30T04:20:49+00:00",
+   "confirmed_gain": 323.94,
+   "confirmed_dps": 1069.13,
+   "note": "finalist fitted to the rules made during the round (one Power Infusion and Innervate, no Zul'Gurub-crafted gear) and scored on the round's 5,000 confirmation fights; the round's own winner (agent-11) fitted the same way scored 1062.1"
+  }
+ ],
+ "start_request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "Fire",
+       "race": "RaceHuman",
+       "class": "ClassMage",
+       "equipment": {
+        "items": [
+         {
           "id": 16686
          },
          {
@@ -645,43 +1373,5 @@
     }
    ]
   }
- },
- "raid": {
-  "size": 20,
-  "party": [
-   "Druid",
-   "Shaman",
-   "Priest"
-  ]
- },
- "identity": {
-  "anchor_talents": "0502052001001-55500001230133031-003",
-  "tree_slack": 3,
-  "tree_floors": [],
-  "tree_caps": [],
-  "forbidden_actions": []
- },
- "origin": {
-  "source": "upstream preset",
-  "upstream_commit": "8ba6bcea56d7affe08cb465849f1718d8ea5de5e",
-  "preset": "mage__fire_fire.json",
-  "ui_path": "mage/dps",
-  "build": "Fire",
-  "group": "Fire",
-  "rotation": "build",
-  "gear_preset": "P1 Arcane",
-  "talents_preset": "Fire",
-  "imported_at": "2026-10-30T03:23:16+00:00",
-  "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
-   "neck: replaced item 23057 (listed as unobtainable) with Medallion of the Dawn (22659)",
-   "back: replaced item 21415 (listed as unobtainable) with Hide of the Wild (18510)",
-   "trinket1: replaced item 18820 (listed as unobtainable) with Weakness Analyzer (272438)",
-   "trinket2: replaced item 19379 (listed as unobtainable) with Serenity Field (272439)",
-   "mainhand: replaced item 23451 (listed as unobtainable) with Sageclaw (20070)",
-   "offhand: replaced item 19366 (item level 83 is above the current content's 66) with Therazane's Touch (19315)",
-   "trinket2: replaced item 272439 (Serenity Field (272439) shares a unique-equipped category with Weakness Analyzer (272438)) with Jewel of the Guard Captain (270225)"
-  ]
- },
- "history": []
+ }
 }
