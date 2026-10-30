@@ -15,7 +15,7 @@
        "equipment": {
         "items": [
          {
-          "id": 22080,
+          "id": 22074,
           "enchant": 2544
          },
          {
@@ -48,11 +48,11 @@
           "enchant": 2544
          },
          {
-          "id": 22064,
+          "id": 23291,
           "enchant": 8492
          },
          {
-          "id": 275982
+          "id": 272407
          },
          {
           "id": 19325
@@ -75,6 +75,7 @@
         ]
        },
        "consumables": {
+        "conjuredId": 8008,
         "elixirIds": [
          6373,
          13454,
@@ -86,6 +87,7 @@
         "explosiveId": 15993,
         "extraIds": [
          8423,
+         18284,
          22238,
          23326,
          23327
@@ -94,7 +96,8 @@
         "foodId": 13935,
         "mhImbueId": 20749,
         "mhWeaponImbueId": 277500,
-        "offensivePotId": 250937
+        "offensivePotId": 250937,
+        "resourcePotId": 13444
        },
        "mage": {
         "options": {
@@ -103,7 +106,7 @@
          }
         }
        },
-       "talentsString": "0502042031-55500001230123031-003",
+       "talentsString": "0502052001002-55500001230123031-003",
        "profession1": "Engineering",
        "profession2": "Tailoring",
        "rotation": {
@@ -134,6 +137,34 @@
             }
            }
           }
+         },
+         {
+          "doAtValue": {
+           "const": {
+            "val": "-0.5s"
+           }
+          },
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "itemId": 250937
+            }
+           }
+          }
+         },
+         {
+          "doAtValue": {
+           "const": {
+            "val": "-0.2s"
+           }
+          },
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "itemId": 22678
+            }
+           }
+          }
          }
         ],
         "priorityList": [
@@ -147,7 +178,51 @@
              },
              "rhs": {
               "const": {
-               "val": "10%"
+               "val": "75%"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 8008
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "currentManaPercent": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "50%"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 13444
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "currentManaPercent": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "1%"
               }
              }
             }
@@ -200,7 +275,7 @@
                    },
                    "rhs": {
                     "const": {
-                     "val": "9"
+                     "val": "8"
                     }
                    }
                   }
@@ -339,6 +414,61 @@
             "and": {
              "vals": [
               {
+               "auraIsInactive": {
+                "sourceUnit": {
+                 "type": "Target"
+                },
+                "auraId": {
+                 "spellId": 10151
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 10151
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "auraIsActive": {
+             "auraId": {
+              "spellId": 400589
+             },
+             "includeReactionTime": true
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 10212
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
                "and": {
                 "vals": [
                  {
@@ -396,7 +526,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "20s"
+                  "val": "10s"
                  }
                 }
                }
@@ -414,16 +544,21 @@
          {
           "action": {
            "condition": {
-            "auraIsActive": {
-             "auraId": {
-              "spellId": 400589
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "remainingTime": {}
              },
-             "includeReactionTime": true
+             "rhs": {
+              "const": {
+               "val": "4s"
+              }
+             }
             }
            },
            "castSpell": {
             "spellId": {
-             "spellId": 10212
+             "spellId": 10207
             }
            }
           }
@@ -518,7 +653,7 @@
                    },
                    "rhs": {
                     "const": {
-                     "val": "99%"
+                     "val": "60%"
                     }
                    }
                   }
@@ -578,7 +713,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "99%"
+                  "val": "60%"
                  }
                 }
                }
@@ -687,8 +822,8 @@
   "size": 20,
   "party": [
    "Druid",
-   "Shaman",
-   "Priest"
+   "Priest",
+   "Shaman"
   ]
  },
  "identity": {
@@ -729,6 +864,30 @@
    "confirmed_gain": 285.38,
    "confirmed_dps": 1030.57,
    "note": "finalist fitted to the rules made during the round (one Power Infusion, Innervate and Mana Tide Totem, no Zul'Gurub-crafted gear) and scored on the round's 5,000 confirmation fights; the round's own winner (agent-11) fitted the same way scored 1024.9"
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/mage-20261030-r02",
+   "promoted_at": "2026-10-30T05:21:22+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1082.5930444897783,
+    "standard_error": 0.66546251249016,
+    "fights": 5000,
+    "seed_start": 1078794698,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 0.3648416369687766,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/mage-20261030-r02/evaluations/7a9c2bd7c677a35b6e7578086e9c4da342f78ccbb69f360946460df141389532/holdout-result.json",
+    "candidate_id": "7a9c2bd7c677a35b6e7578086e9c4da342f78ccbb69f360946460df141389532",
+    "paired_gain": 51.47972979630527,
+    "paired_standard_error": 0.7403590808988565,
+    "agent": "agent-13",
+    "familywise_lower_bound": 49.572691180577465,
+    "familywise_upper_bound": 53.38676841203308,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.025,
+    "scope": "Approximate familywise 97.5% one-sided lower bound over 5 finalists"
+   }
   }
  ],
  "start_request": {
