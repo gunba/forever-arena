@@ -102,6 +102,21 @@ def prepull_damage_note(logs):
     return ''
 
 
+# Rage gained earlier than this before the pull would decay out of combat, which the simulator does not model.
+# Bloodrage keeps a warrior in combat for its 10 seconds, so its whole effect inside this window is real.
+PREPULL_RAGE_SECONDS=10
+
+
+def prepull_rage_note(logs):
+    """Report the first rage gained more than PREPULL_RAGE_SECONDS before the pull, if any."""
+    for line in logs.splitlines():
+        stamp=re.match(r'^\[(-\d+(?:\.\d+)?)\]',line)
+        if stamp and float(stamp.group(1))<-PREPULL_RAGE_SECONDS and re.search(r'\] Gained [\d.]+ rage from',line):
+            return (f'Rage gained more than {PREPULL_RAGE_SECONDS} s before the pull is kept, since out-of-combat rage decay is '
+                'not simulated: '+line)
+    return ''
+
+
 def reject_constant(value):
     raise ValueError('Nonfinite JSON constant: '+value)
 
@@ -337,7 +352,7 @@ class Arena:
             raise ValueError('Native simulation failed: '+process.stderr[-3000:])
         result=decode(output_path.read_text())
         if result.get('error'):raise ValueError('Native simulation error: '+str(result['error']))
-        trace_note=prepull_damage_note(result.get('logs','')) if trace_prepull else ''
+        trace_note=(prepull_damage_note(result.get('logs','')) or prepull_rage_note(result.get('logs',''))) if trace_prepull else ''
         if trace_prepull:
             result.pop('logs',None)
             if trace_note:(folder/(label+'-prepull-violation.txt')).write_text(trace_note+'\n')

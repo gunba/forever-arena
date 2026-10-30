@@ -19,6 +19,9 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   priority list only.
 - Hostile effects must not land before the pull, except Hunter's Mark. Candidates whose first fight shows
   hostile damage before time zero are not promoted.
+- Rage does not decay out of combat in the simulator, so rage gained long before the pull is all kept at the
+  pull. Candidates whose first fight gains rage more than 10 seconds before the pull are not promoted;
+  Bloodrage keeps a warrior in combat for its 10 seconds, so a pre-pull Bloodrage at -10 s or later is real.
 - Overlapping ranks of the same damage-over-time spell (Corruption, Frostfire Bolt) are not promoted: the
   game's rule for them is unverified.
 
