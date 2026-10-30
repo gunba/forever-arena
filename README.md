@@ -91,7 +91,9 @@ on-use item with no stats is matched against the whole build's stats. Every chan
 `origin.changes`.
 
 Identity: a talent tree with at least 11 points keeps at least its points minus 3; every other tree may
-gain at most 3. Ranged Hunter profiles also forbid melee attacks and white swings; the weave and melee
+gain at most 3. Some profiles set their own rule instead: Fury and Feral keep at least 21 points in their tree (Fury
+also dual wields), and Arms may take any talents as long as it wields a two-hander. A continued round applies the
+profile's current rule. Ranged Hunter profiles also forbid melee attacks and white swings; the weave and melee
 Hunter builds are separate profiles. Promotion does not move the bounds: they stay anchored to the
 imported build, so a lineage cannot drift into another spec a few points per round.
 
@@ -142,8 +144,8 @@ calibration bank when a lineage starts (`reference_dps` and `scales` in `rules.j
 its single-target DPS and each count weighs by its share of fights. Every APL entry whose removal changes no fight of
 the bank costs 0.5% of the score (`unused_entry_penalty_pct`); scores list those entries, and break the paired gain
 down by target count and by fight length. The starting build is cleaned of unused entries on the calibration bank
-and on the round's search bank before the round. `--rotation-only` fixes everything but the APL. Both settings are
-inherited by `--continue-from` rounds, with the lineage's scales.
+and on the round's search bank before the round. The bank is inherited by `--continue-from` rounds, with the
+lineage's scales. `--rotation-only` fixes everything but the APL for one round; it is not carried over.
 
 ## Running the arena
 

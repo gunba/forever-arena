@@ -78,7 +78,7 @@ KEYS = {
     'warlock__sm_ruin': ('warlock_sm_ruin', {}),
     'warlock__aff_wrack': ('warlock_affliction', {}),
     'warrior__fury_pre_bis': ('warrior_fury', {'weapon_style': 'dual wield', 'floors': [(1, 21)]}),
-    'warrior__arms_pre_bis': ('warrior_arms', {}),
+    'warrior__arms_pre_bis': ('warrior_arms', {'weapon_style': 'two-hand', 'free_talents': True}),
 }
 # A tree with at least this many points in the starting build is part of the build's identity.
 IDENTITY_TREE_POINTS = 11
@@ -101,6 +101,11 @@ def identity(talents, extra=None, slack=TREE_SLACK):
     """Talent bounds anchored at the given talents: identity trees keep their points less the slack, and the
     other trees may gain at most the slack, so a search cannot drift into another build."""
     points = tree_points(talents)
+    if (extra or {}).get('free_talents'):
+        # Any talents: the build is held only by its weapon style and forbidden actions.
+        return {'anchor_talents': talents, 'tree_slack': slack, 'tree_floors': [], 'tree_caps': [],
+                'forbidden_actions': extra.get('forbidden_actions', []),
+                **({'weapon_style': extra['weapon_style']} if extra.get('weapon_style') else {})}
     if (extra or {}).get('floors'):
         # A fixed rule, such as more than 20 points in the spec's tree, instead of slack around the anchor.
         return {'anchor_talents': talents, 'tree_slack': slack,

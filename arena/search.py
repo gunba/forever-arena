@@ -50,10 +50,9 @@ def choose_profile(args,parent=None):
         winner=decode((parent/'winner-candidate.json').read_text())
         setup={'identity':manifest.get('profile_identity') or rules.get('identity'),'raid_size':raid.size_of(rules.get('raid_size') or rules.get('roster')),
             'party':winner.get('party',[]),'profile':manifest.get('profile')}
-        # Talent bounds stay anchored to the lineage's first build; a weapon style added to the profile since then applies.
-        if setup['identity'] and setup['profile'] and not setup['identity'].get('weapon_style'):
-            style=profile_store.load(setup['profile'])['identity'].get('weapon_style')
-            if style:setup['identity']={**setup['identity'],'weapon_style':style}
+        # The profile's current rules apply (a weapon style or talent rule set since the lineage began); the bounds
+        # stay anchored to the lineage's first build (theme_anchor).
+        if setup['profile']:setup['identity']=profile_store.load(setup['profile'])['identity']
     elif args.input:
         request=decode(args.input.read_text());source=args.input.resolve()
         if not isinstance(request,dict) or 'raid' not in request or 'encounter' not in request:
@@ -605,7 +604,8 @@ async def campaign(args):
     parent_rules=decode((parent/'rules.json').read_text()) if parent else {}
     if args.bank and (args.duration is not None or args.variation is not None):raise ValueError('--bank sets the fight lengths; drop --duration and --variation')
     if args.bank and parent_rules.get('bank'):raise ValueError('A continued round keeps its lineage\'s bank; drop --bank')
-    if args.rotation_only is None:args.rotation_only=bool(parent_rules.get('locked_fields'))
+    # Fixing everything but the APL is a choice made per round, never carried over.
+    args.rotation_only=bool(args.rotation_only)
     args.locked_fields=[field for field in candidates.FIELDS if field!='rotation'] if args.rotation_only else []
     args.bank=parent_rules.get('bank') or (banks.load_spec(args.bank) if args.bank else None)
     chain_round=1 if args.series else None
@@ -1000,7 +1000,7 @@ def main():
     parser.add_argument('--preserve-theme',action=argparse.BooleanOptionalAction,default=None,help='keep the profile\'s talent bounds and forbidden actions (default; inherited across rounds)')
     parser.add_argument('--duration',type=float);parser.add_argument('--variation',type=float)
     parser.add_argument('--bank',type=Path,help='score on a bank of random fight lengths and target counts (e.g. profiles/general-bank.json); inherited across rounds')
-    parser.add_argument('--rotation-only',action=argparse.BooleanOptionalAction,default=None,help='only the APL may change (inherited across rounds)')
+    parser.add_argument('--rotation-only',action='store_true',help='only the APL may change in this round (not carried over)')
     parser.add_argument('--prompt-experiment',action=argparse.BooleanOptionalAction,default=None,
         help='give each agent factorial instructions (claim, relation, stakes, approach) instead of a leader\'s prompts, with no leader '
             'and no standings until sudden death (inherited across rounds)')

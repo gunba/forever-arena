@@ -2119,26 +2119,10 @@
  "identity": {
   "anchor_talents": "30325213132515201-0505-2",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 36,
-    "anchor": 39
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 1,
-    "points": 13,
-    "anchor": 10
-   },
-   {
-    "tree": 2,
-    "points": 5,
-    "anchor": 2
-   }
-  ],
-  "forbidden_actions": []
+  "tree_floors": [],
+  "tree_caps": [],
+  "forbidden_actions": [],
+  "weapon_style": "two-hand"
  },
  "origin": {
   "source": "upstream preset",
@@ -2150,7 +2134,7 @@
   "rotation": "simple; generated",
   "gear_preset": "Pre-BiS",
   "talents_preset": "Arms",
-  "imported_at": "2026-10-30T06:47:50+00:00",
+  "imported_at": "2026-10-30T11:27:17+00:00",
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "spell 25289 -> 11551",
