@@ -401,9 +401,37 @@
     },
     {
      "action": {
+      "condition": {
+       "cmp": {
+        "op": "OpGe",
+        "lhs": {
+         "spellTimeToReady": {
+          "spellId": {
+           "spellId": 10199
+          }
+         }
+        },
+        "rhs": {
+         "spellCastTime": {
+          "spellId": {
+           "spellId": 10151
+          }
+         }
+        }
+       }
+      },
       "castSpell": {
        "spellId": {
         "spellId": 10151
+       }
+      }
+     }
+    },
+    {
+     "action": {
+      "castSpell": {
+       "spellId": {
+        "spellId": 10207
        }
       }
      }

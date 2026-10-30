@@ -93,7 +93,7 @@
     }
    }
   },
-  "talentsString": "050205203100311531-505103010001-003",
+  "talentsString": "050205203100311531-525000012001-003",
   "profession1": "Engineering",
   "profession2": "Tailoring",
   "rotation": {
@@ -372,6 +372,47 @@
     },
     {
      "action": {
+      "condition": {
+       "cmp": {
+        "op": "OpGe",
+        "lhs": {
+         "currentManaPercent": {}
+        },
+        "rhs": {
+         "math": {
+          "op": "OpAdd",
+          "lhs": {
+           "const": {
+            "val": "20%"
+           }
+          },
+          "rhs": {
+           "math": {
+            "op": "OpMul",
+            "lhs": {
+             "math": {
+              "op": "OpDiv",
+              "lhs": {
+               "remainingTime": {}
+              },
+              "rhs": {
+               "const": {
+                "val": "1s"
+               }
+              }
+             }
+            },
+            "rhs": {
+             "const": {
+              "val": "1.3%"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
       "castSpell": {
        "spellId": {
         "spellId": 1239700

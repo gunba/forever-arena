@@ -55,6 +55,7 @@ KEYS = {
     'hunter__sv_melee': ('hunter_sv_melee', {}),
     'mage__arcane_arcane_fire': ('mage_arcane_fire', {}),
     'mage__arcane_arcane_frost': ('mage_arcane_frost', {}),
+    'mage__arcane_arcane': ('mage_arcane', {}),
     'mage__ffb_ffb': ('mage_frostfire', {}),
     'mage__fire_fire': ('mage_fire', {}),
     'mage__frost_frost': ('mage_frost', {}),
