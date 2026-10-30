@@ -557,7 +557,10 @@ async def campaign(args):
     if args.leader and not args.external_agents:raise ValueError('A raid leader needs real subagents (--external-agents)')
     parent=None;parent_manifest=None;seed_history=[];avoided_rounds=[]
     if args.continue_from:
-        if args.input or args.candidate:raise ValueError('--continue-from cannot be combined with --input or --candidate')
+        if args.input:raise ValueError('--continue-from cannot be combined with --input')
+        # With --candidate, the previous winner refitted to rules made since (a pre-pull timing, say) replaces
+        # the fields it names.
+        args.refit=args.candidate
         parent=args.continue_from.resolve(strict=True)
         previous=decode((parent/'summary.json').read_text());parent_manifest=decode((parent/'manifest.json').read_text())
         winner=previous.get('winner')
@@ -615,8 +618,10 @@ async def campaign(args):
     root.mkdir(exist_ok=False);CACHE.mkdir(parents=True,exist_ok=True)
     player=request['raid']['parties'][0]['players'][0]
     candidate=candidates.from_request(request,setup['party'])
-    if args.candidate:
-        overlay=decode(args.candidate.read_text());candidate.update({k:overlay[k] for k in candidates.FIELDS if k in overlay})
+    for path in (args.candidate,getattr(args,'refit',None)):
+        if path:
+            overlay=decode(path.read_text());candidate.update({k:overlay[k] for k in candidates.FIELDS if k in overlay})
+    if getattr(args,'refit',None):request=candidates.apply(request,candidate)
     if parent or setup['profile']:
         carried=carry_forward(request,candidate,setup['profile'])
         if carried:
@@ -708,7 +713,8 @@ async def campaign(args):
     prompt_mode='custom' if args.prompts else 'competitive_claims' if args.challenge or args.leader else 'plain'
     args.chain_round=chain_round
     manifest=decode((root/'manifest.json').read_text());manifest.update({'input_path':str(source),'input_sha256':file_hash(source),
-        'candidate_input':str(args.candidate.resolve()) if args.candidate else None,'cpu_affinity':cores,
+        'candidate_input':str(args.candidate.resolve()) if args.candidate else None,
+        'refit_input':str(args.refit.resolve()) if getattr(args,'refit',None) else None,'cpu_affinity':cores,
         'parent_run':str(parent) if parent else None,'chain_round':chain_round,
         'confirmation_alpha':confirmation_alpha,'seed_history':seed_history,
         'parallel_agents':min(args.parallel,args.agents),'finalist_count':args.finalist_count,'finalists_rule':str(args.finalists),
@@ -977,7 +983,7 @@ def main():
     parser.add_argument('--list',action='store_true',help='list the build profiles')
     parser.add_argument('--build',help='profile key, e.g. hunter_mm, warrior_fury (see --list)')
     parser.add_argument('--input',type=Path,help='complete RaidSimRequest JSON instead of a profile')
-    parser.add_argument('--candidate',type=Path,help='optional candidate overrides for the selected input')
+    parser.add_argument('--candidate',type=Path,help='optional candidate overrides for the selected input; with --continue-from, the previous winner refitted to newer rules')
     parser.add_argument('--continue-from',type=Path,help='start from the previous confirmed winner or retained baseline')
     parser.add_argument('--allow-incomplete-parent',action='store_true',help='allow a finished agent’s independently confirmed winner from an incomplete round')
     parser.add_argument('--avoid-run',type=Path,action='append',default=[],help='avoid the seed banks of an interrupted run')
