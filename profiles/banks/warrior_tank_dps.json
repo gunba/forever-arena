@@ -1,0 +1,29 @@
+{
+ "metric": "dps",
+ "duration": {
+  "min": 1,
+  "max": 300
+ },
+ "targets": {
+  "1": 0.5,
+  "2": 0.125,
+  "3": 0.125,
+  "4": 0.125,
+  "5": 0.125
+ },
+ "unused_entry_penalty_pct": 0.5,
+ "screen_fights": 20,
+ "starting_rage": [
+  0,
+  10,
+  20,
+  30,
+  40,
+  50
+ ],
+ "parse": {
+  "seconds": 300,
+  "fights": 1000,
+  "tolerance_dps": 0
+ }
+}
