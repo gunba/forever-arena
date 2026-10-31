@@ -26,7 +26,8 @@ import (
 )
 
 // registerAll is upstream's sim.RegisterAll (sim/register_all.go), except that cat druids and rogues are
-// built by factories that also hold their combo points on a target (targetBoundComboPoints). Upstream
+// built by factories that also hold their combo points on a target (targetBoundComboPoints), and DPS
+// warriors by one that keeps them in combat while Bloodrage runs (bloodrageKeepsInCombat). Upstream
 // panics on a second factory for a spec, so the list is repeated here rather than amended;
 // tools/update-upstream.sh shows any change to upstream's list.
 func registerAll() {
@@ -85,7 +86,22 @@ func registerAll() {
 
 	warlock.RegisterWarlock()
 
-	DpsWarrior.RegisterDpsWarrior()
+	core.RegisterAgentFactory(
+		proto.Player_DpsWarrior{},
+		proto.Spec_SpecDpsWarrior,
+		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
+			agent := DpsWarrior.NewDpsWarrior(character, options)
+			bloodrageKeepsInCombat(agent.GetCharacter())
+			return agent
+		},
+		func(player *proto.Player, spec interface{}) {
+			playerSpec, ok := spec.(*proto.Player_DpsWarrior)
+			if !ok {
+				panic("Invalid spec value for Dps Warrior!")
+			}
+			player.Spec = playerSpec
+		},
+	)
 	protWarrior.RegisterProtectionWarrior()
 
 	common.RegisterAllEffects()

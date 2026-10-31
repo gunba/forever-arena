@@ -361,7 +361,7 @@ class Arena:
         if len(scores)!=count or not all(isinstance(x,(int,float)) and math.isfinite(x) for x in scores):raise ValueError('Incomplete/nonfinite per-fight scores')
         if not any(scores):
             raise ValueError('The character dealt no damage in any fight. Melee characters start out of range: a pre-pull '
-                'action that closes the distance must run before 0 s (Charge cannot be used in combat).')
+                'action that closes the distance must run before 0 s (Charge cannot be used in combat, and Bloodrage keeps the warrior in combat while it runs).')
         average=statistics.mean(scores)
         # JSON output omits a zero mean.
         if abs(average-result['raidMetrics']['dps'].get('avg',0.0))>1e-6:raise ValueError('Native mean disagrees with individual fight scores')

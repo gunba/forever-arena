@@ -295,7 +295,30 @@ func CheckRequest(request *proto.RaidSimRequest, policy Policy) []string {
 		}
 	}
 	problems = append(problems, consumableProblems(player, spec, policy)...)
+	problems = append(problems, shoutSetProblems(player, legal)...)
 	return append(problems, UncastableProblems(request)...)
+}
+
+// shoutSetProblems refuses the warrior option that adds Battlegear of Wrath's three-piece bonus (30 attack
+// power on the warrior's own Battle Shout) unless three pieces are worn. Upstream takes the option at its word,
+// and wearing the set sets it anyway.
+func shoutSetProblems(player *proto.Player, worn []*proto.ItemSpec) []string {
+	if !player.GetDpsWarrior().GetOptions().GetClassOptions().GetHasBsT2() {
+		return nil
+	}
+	pieces := 0
+	for _, spec := range worn {
+		if spec == nil {
+			continue
+		}
+		if item := core.GetItemByID(spec.Id); item != nil && item.SetName == "Battlegear of Wrath" {
+			pieces++
+		}
+	}
+	if pieces >= 3 {
+		return nil
+	}
+	return []string{"hasBsT2 (Battlegear of Wrath's 3-piece bonus on Battle Shout) needs three pieces of the set worn"}
 }
 
 // uniqueProblems reports items worn together against their unique-equipped rules: one copy of a unique item, and

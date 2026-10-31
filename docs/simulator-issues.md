@@ -17,7 +17,14 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   falls back to such spells so that values can read them, and the cast then fires them directly. Heroic Strike's own
   strike ({11567}, tag 0) cast outright skips the next-swing queue (tag 1) and adds an attack the game never makes.
   The legality check refuses casts of spells the simulator does not mark castable, as the web sim's menus do.
-- Pre-pull actions cannot have conditions; the simulator skips them with a warning.
+- A pre-pull action's condition is read when the action's time comes, and the action is skipped if it is false
+  (upstream since 540b98cbfa); for example `currentRage` there is the fight's starting rage plus what earlier
+  pre-pull actions gave.
+- Upstream counts every moment before the pull as out of combat, but Bloodrage keeps a warrior in combat for its
+  10 s ("The warrior is considered in combat for the duration"). The engine refuses Charge and the other
+  out-of-combat spells while Bloodrage runs (`engine/bloodrage.go`).
+- The warrior option `hasBsT2` adds Battlegear of Wrath's 3-piece bonus to the warrior's own Battle Shout whether
+  or not the set is worn; the legality check refuses it without three pieces (the set is not in the game files).
 - `autocastOtherCooldowns` as a pre-pull action crashes the simulator when the build has external cooldowns
   such as Power Infusion (`APLActionAutocastOtherCooldowns.Execute`, a nil major cooldown). Use it in the
   priority list only.

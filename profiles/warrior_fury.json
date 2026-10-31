@@ -107,7 +107,7 @@
          "classOptions": {
           "startingRage": 50,
           "stanceSnapshot": true,
-          "hasBsT2": true,
+          "hasBsT2": false,
           "queueDelay": 250,
           "defaultStance": "WarriorStanceBerserker",
           "useBattleShout": false
@@ -1656,7 +1656,7 @@
           "defaultStance": "WarriorStanceBerserker",
           "startingRage": 50,
           "stanceSnapshot": true,
-          "hasBsT2": true,
+          "hasBsT2": false,
           "useBattleShout": true,
           "queueDelay": 250
          }
