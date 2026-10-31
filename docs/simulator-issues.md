@@ -22,7 +22,9 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   pre-pull actions gave.
 - Upstream counts every moment before the pull as out of combat, but Bloodrage keeps a warrior in combat for its
   10 s ("The warrior is considered in combat for the duration"). The engine refuses Charge and the other
-  out-of-combat spells while Bloodrage runs (`engine/bloodrage.go`).
+  out-of-combat spells while Bloodrage runs (`engine/bloodrage.go`), and the legality check refuses a swap set
+  with armor or trinkets when a pre-pull swap, or the simulator's own return to the main set just before the
+  pull, falls inside a pre-pull Bloodrage's 10 s (`swapDuringBloodrage`).
 - The warrior option `hasBsT2` adds Battlegear of Wrath's 3-piece bonus to the warrior's own Battle Shout whether
   or not the set is worn; the legality check refuses it without three pieces (the set is not in the game files).
 - `autocastOtherCooldowns` as a pre-pull action crashes the simulator when the build has external cooldowns

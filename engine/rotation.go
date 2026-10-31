@@ -2,6 +2,9 @@ package main
 
 import (
 	"fmt"
+	"strconv"
+	"strings"
+	"time"
 
 	"github.com/wowsims/forever/sim/core"
 	"github.com/wowsims/forever/sim/core/proto"
@@ -107,6 +110,12 @@ func SwapProblems(player *proto.Player) []string {
 			inCombat = inCombat || swaps(item.GetAction())
 		}
 	}
+	reason := "the rotation swaps during the fight"
+	if !inCombat {
+		if at, ok := swapDuringBloodrage(rotation); ok {
+			inCombat, reason = true, fmt.Sprintf("a swap at %v falls while Bloodrage keeps the warrior in combat", at)
+		}
+	}
 	if !inCombat {
 		return nil
 	}
@@ -117,8 +126,80 @@ func SwapProblems(player *proto.Player) []string {
 			slot == proto.ItemSlot_ItemSlotRanged {
 			continue
 		}
-		problems = append(problems, fmt.Sprintf("only weapons can be swapped in combat: the swap set lists %s (%d) in %s, and the "+
-			"rotation swaps during the fight", uiItems[item.Id].Name, item.Id, slotName(slot)))
+		problems = append(problems, fmt.Sprintf("only weapons can be swapped in combat: the swap set lists %s (%d) in %s, and %s",
+			uiItems[item.Id].Name, item.Id, slotName(slot), reason))
 	}
 	return problems
+}
+
+// swapDuringBloodrage reports a pre-pull item swap made while a pre-pull Bloodrage keeps the warrior in combat
+// (its 10 s; see bloodrageKeepsInCombat). The swaps are the pre-pull itemSwap actions and, when none of them
+// returns to the main set, the simulator's own return just before the pull. Times that are not constants are
+// skipped.
+func swapDuringBloodrage(rotation *proto.APLRotation) (time.Duration, bool) {
+	const window = 10 * time.Second
+	var contains func(action *proto.APLAction, match func(*proto.APLAction) bool) bool
+	contains = func(action *proto.APLAction, match func(*proto.APLAction) bool) bool {
+		if action == nil {
+			return false
+		}
+		if match(action) {
+			return true
+		}
+		for _, child := range append(action.GetSequence().GetActions(), action.GetStrictSequence().GetActions()...) {
+			if contains(child, match) {
+				return true
+			}
+		}
+		return false
+	}
+	isBloodrage := func(a *proto.APLAction) bool { return a.GetCastSpell().GetSpellId().GetSpellId() == bloodrageID }
+	isSwap := func(a *proto.APLAction) bool { return a.GetItemSwap() != nil }
+	isMain := func(a *proto.APLAction) bool {
+		return a.GetItemSwap().GetSwapSet() == proto.APLActionItemSwap_Main
+	}
+	var bloodrages, swapTimes []time.Duration
+	returns := false
+	for _, item := range rotation.GetPrepullActions() {
+		if item.GetHide() {
+			continue
+		}
+		at, ok := constDuration(item.GetDoAtValue())
+		if !ok {
+			continue
+		}
+		if contains(item.GetAction(), isBloodrage) {
+			bloodrages = append(bloodrages, at)
+		}
+		if contains(item.GetAction(), isSwap) {
+			swapTimes = append(swapTimes, at)
+			returns = returns || contains(item.GetAction(), isMain)
+		}
+	}
+	if len(swapTimes) > 0 && !returns {
+		swapTimes = append(swapTimes, -time.Nanosecond)
+	}
+	for _, at := range swapTimes {
+		for _, start := range bloodrages {
+			if at >= start && at < start+window {
+				return at, true
+			}
+		}
+	}
+	return 0, false
+}
+
+// constDuration reads a constant APL value as a duration: a Go duration ("-1.5s") or a number of seconds.
+func constDuration(value *proto.APLValue) (time.Duration, bool) {
+	text := strings.TrimSpace(value.GetConst().GetVal())
+	if text == "" {
+		return 0, false
+	}
+	if d, err := time.ParseDuration(text); err == nil {
+		return d, true
+	}
+	if seconds, err := strconv.ParseFloat(text, 64); err == nil {
+		return time.Duration(seconds * float64(time.Second)), true
+	}
+	return 0, false
 }
