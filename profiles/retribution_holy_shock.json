@@ -38,7 +38,7 @@
          },
          {
           "id": 16672,
-          "enchant": 2617
+          "enchant": 931
          },
          {
           "id": 16723
@@ -1621,7 +1621,8 @@
   "talents_preset": "Holy Shock",
   "imported_at": "2026-10-29T09:14:59+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s"
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "2026-10-31 rules update: hands: Enchant Gloves - Healing Power (enchant 2617) is not obtainable; replaced with Enchant Gloves - Minor Haste (931)"
   ]
  },
  "history": [

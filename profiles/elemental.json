@@ -26,8 +26,7 @@
           "id": 19050
          },
          {
-          "id": 19526,
-          "enchant": 2621
+          "id": 19526
          },
          {
           "id": 10143,
@@ -702,7 +701,8 @@
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "waist: replaced item 20047 (Highlander's Cloth Girdle (20047) belongs to the other faction) with Belt of the Archmage (18405)",
    "finger2: replaced item 19147 (listed as unobtainable) with Elemental Focus Band (20682)",
-   "2026-10-31 rules update: back: replaced item 279270 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Battle Healer's Cloak (19526)"
+   "2026-10-31 rules update: back: replaced item 279270 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Battle Healer's Cloak (19526)",
+   "2026-10-31 rules update: back: Enchant Cloak - Subtlety (enchant 2621) is not obtainable; enchant dropped"
   ]
  },
  "history": [

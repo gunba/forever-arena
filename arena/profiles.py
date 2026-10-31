@@ -216,6 +216,40 @@ def consumable_ids(player):
     return ids
 
 
+def simulated_dps(request, fights=2000):
+    """The request's mean DPS on `fights` fights from seed 1, or None when it does not simulate."""
+    request = {**request, 'simOptions': {'iterations': fights, 'randomSeed': '1'}}
+    with tempfile.TemporaryDirectory() as folder:
+        source, output = Path(folder) / 'request.json', Path(folder) / 'result.json'
+        source.write_text(json.dumps(request))
+        result = engine('sim', '--request', source, '--output', output, '--threads', 16, '--policy', POLICY)
+        data = json.loads(output.read_text()) if output.exists() else {}
+    if result.returncode or data.get('error'):return None
+    return data['raidMetrics']['dps'].get('avg', 0.0)
+
+
+def best_enchant(request, index, refused):
+    """The legal enchant for the item at `index` that simulates best, or None (no enchant) when none beats that.
+
+    Every enchant the catalog offers for the slot is tried; `refused` is left out."""
+    items = request['raid']['parties'][0]['players'][0]['equipment']['items']
+    slot = SLOTS[index]
+    full = catalog_for(request)
+    kind = {'mainhand': 'weapon', 'finger1': None, 'finger2': None, 'trinket1': None, 'trinket2': None}.get(slot, slot)
+    if slot == 'offhand':kind = 'shield' if any(e.get('effect_id') for e in full['enchants'].get('shield', [])) else 'weapon'
+    options = [entry for entry in full['enchants'].get(kind or '', []) if entry['effect_id'] != refused]
+    best, best_dps = None, None
+    for entry in [None, *options]:
+        trial = copy.deepcopy(request)
+        spec = trial['raid']['parties'][0]['players'][0]['equipment']['items'][index]
+        spec.pop('enchant', None)
+        if entry:spec['enchant'] = entry['effect_id']
+        if entry and legality(trial):continue
+        dps = simulated_dps(trial)
+        if dps is not None and (best_dps is None or dps > best_dps):best, best_dps = entry, dps
+    return best
+
+
 def make_legal(request, notes):
     """Replace illegal items and drop illegal enchants and consumables until the engine accepts the player."""
     player = request['raid']['parties'][0]['players'][0]
@@ -254,10 +288,13 @@ def make_legal(request, notes):
                 notes.append(f'{slot}: replaced item {item_id} ({problem.split(": ", 1)[-1]}) with {choice["name"] if choice else "nothing"} ({choice["id"] if choice else 0})')
                 changed = True
             elif 'cannot go on' in problem or ('enchant' in problem.lower() and item_id is None):
-                for spec in items:
-                    if spec and spec.get('enchant') and str(spec['enchant']) in problem:
-                        spec.pop('enchant');changed = True
-                notes.append(f'dropped enchant: {problem}')
+                for index, spec in enumerate(items):
+                    if spec and spec.get('enchant') and re.search(rf'\b{spec["enchant"]}\b', problem):
+                        refused = spec.pop('enchant');changed = True
+                        choice = best_enchant(request, index, refused) if 'not obtainable' in problem else None
+                        if choice:spec['enchant'] = choice['effect_id']
+                        notes.append(f'{SLOTS[index]}: {problem}; ' + (f'replaced with {choice["name"]} ({choice["effect_id"]})'
+                            if choice else 'enchant dropped'))
             elif match and ('consumable' in problem.lower() or 'stack' in problem or 'belongs in' in problem
                             or 'restricted' in problem or item_id in consumable_ids(player)):
                 consumables = player.get('consumables', {})

@@ -218,7 +218,7 @@ func ItemProblem(player *proto.Player, spec proto.Spec, slot proto.ItemSlot, ite
 			return fmt.Sprintf("%s cannot go on %s", rows[0].Name, name)
 		}
 		if slices.Contains(policy.DenyEnchants, itemSpec.Enchant) {
-			return fmt.Sprintf("%s is not obtainable", rows[0].Name)
+			return fmt.Sprintf("%s (enchant %d) is not obtainable", rows[0].Name, itemSpec.Enchant)
 		}
 		if slices.Contains(policy.DenySlotEnchants[slotName(slot)], itemSpec.Enchant) {
 			return fmt.Sprintf("enchant %d is not obtainable on %s", itemSpec.Enchant, slotName(slot))
