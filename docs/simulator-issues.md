@@ -25,6 +25,10 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   out-of-combat spells while Bloodrage runs (`engine/bloodrage.go`), and the legality check refuses a swap set
   with armor or trinkets when a pre-pull swap, or the simulator's own return to the main set just before the
   pull, falls inside a pre-pull Bloodrage's 10 s (`swapDuringBloodrage`).
+- A pre-pull weapon swap changed the equipment and stats but left the auto attacks on the old weapons' damage
+  and speed (upstream `ItemSwap.swapItem` returns early before the pull). For warriors and rogues the engine
+  hands the auto attacks the worn weapons at the encounter's start (`engine/prepullswap.go`); the first off-hand
+  swing keeps the time the old weapon's speed set.
 - The warrior option `hasBsT2` adds Battlegear of Wrath's 3-piece bonus to the warrior's own Battle Shout whether
   or not the set is worn; the legality check refuses it without three pieces (the set is not in the game files).
 - Two pre-pull actions that reference the same group fail with "Group reference not found" and do nothing; put

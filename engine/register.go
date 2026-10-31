@@ -27,7 +27,9 @@ import (
 
 // registerAll is upstream's sim.RegisterAll (sim/register_all.go), except that cat druids and rogues are
 // built by factories that also hold their combo points on a target (targetBoundComboPoints), and DPS
-// warriors by one that keeps them in combat while Bloodrage runs (bloodrageKeepsInCombat). Upstream
+// warriors by one that keeps them in combat while Bloodrage runs (bloodrageKeepsInCombat); rogues and DPS
+// warriors also give their auto attacks the weapons a pre-pull swap equips (prepullSwapsRefreshAutoAttacks).
+// Upstream
 // panics on a second factory for a spec, so the list is repeated here rather than amended;
 // tools/update-upstream.sh shows any change to upstream's list.
 func registerAll() {
@@ -69,6 +71,7 @@ func registerAll() {
 		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
 			agent := rogue.NewRogue(character, options, options.TalentsString)
 			targetBoundComboPoints(agent.GetCharacter())
+			prepullSwapsRefreshAutoAttacks(agent.GetCharacter())
 			return agent
 		},
 		func(player *proto.Player, spec interface{}) {
@@ -92,6 +95,7 @@ func registerAll() {
 		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
 			agent := DpsWarrior.NewDpsWarrior(character, options)
 			bloodrageKeepsInCombat(agent.GetCharacter())
+			prepullSwapsRefreshAutoAttacks(agent.GetCharacter())
 			return agent
 		},
 		func(player *proto.Player, spec interface{}) {
