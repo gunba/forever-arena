@@ -39,9 +39,21 @@ def load_spec(path):
     rage = [float(v) for v in spec.get('starting_rage') or []]
     if any(not 0 <= v <= 100 for v in rage) or len(set(rage)) != len(rage):
         raise ValueError('Bank starting rages are distinct values from 0 to 100')
+    guard = spec.get('parse')
+    if guard is not None:
+        guard = {'seconds': float(guard.get('seconds', 300)), 'fights': int(guard.get('fights', 1000)),
+                 'tolerance_dps': float(guard.get('tolerance_dps', 0))}
+        if not 0 < guard['seconds'] <= 3600 or not 100 <= guard['fights'] <= 20000 or guard['tolerance_dps'] < 0:
+            raise ValueError('A parse guard needs 0-3600 seconds, 100-20000 fights and a nonnegative tolerance')
     return {'targets': {str(k): shares[k] for k in sorted(shares)}, 'duration_min': low, 'duration_max': high,
             'unused_entry_penalty_pct': penalty, 'screen_fights': int(spec.get('screen_fights', 20)),
-            **({'starting_rage': rage} if rage else {})}
+            **({'starting_rage': rage} if rage else {}), **({'parse': guard} if guard else {})}
+
+
+def parse_scenarios(guard, seed, count):
+    """The parse: one target for exactly guard['seconds'], at the request's own starting rage."""
+    return {'scenarios': [{'targets': 1, 'duration': guard['seconds'], 'variation': 0, 'fights': count, 'seed': seed,
+                           'scale': 1.0}], 'ablate': False}
 
 
 def split(count, parts):
@@ -218,6 +230,13 @@ def describe(bank, fights):
             f'seconds (uniform) against a random number of identical targets: {"; ".join(parts)}. A fight scores its DPS '
             'relative to the starting build\'s average DPS at its target count, scaled to single-target DPS, so each target '
             'count weighs by its share of fights.')
+    if bank.get('parse'):
+        guard = bank['parse']
+        text += (f' A build must also hold its own on the {guard["seconds"]:g}-second single-target parse (one target, exactly '
+                 f'{guard["seconds"]:g} s, the starting build\'s starting rage): when a score would become your best, the build is '
+                 f'also scored there over {guard["fights"]:,} fights paired with the starting build, and if it is reliably worse '
+                 '(its paired gain plus 1.96 standard errors is below '
+                 f'{-guard["tolerance_dps"] if guard["tolerance_dps"] else 0:g} DPS) it is not promoted. Each such score reports parse_gain and parse_standard_error.')
     if bank.get('starting_rage'):
         values = bank['starting_rage']
         text += (f' The warrior starts each fight with {", ".join(f"{v:g}" for v in values[:-1])} or {values[-1]:g} rage, '

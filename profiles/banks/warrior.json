@@ -19,5 +19,10 @@
   30,
   40,
   50
- ]
+ ],
+ "parse": {
+  "seconds": 300,
+  "fights": 1000,
+  "tolerance_dps": 0
+ }
 }

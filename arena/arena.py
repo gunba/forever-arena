@@ -303,7 +303,7 @@ class Arena:
         self.search_seed=self.manifest['search_seed'];self.final_seed=self.manifest['final_seed']
         self.agent_states={agent:'Starting' for agent in self.agents}
         self.finalist_count=max(2,int(self.manifest.get('finalist_count',2)))
-        self.bank=self.rules.get('bank')
+        self.bank=self.rules.get('bank');self.parse_cache={}
         self.engine=root/'engine/arena-sim';self.jobs=queue.Queue();self.cache={};self.submissions={a:{} for a in self.agents}
         self.baseline=None;self.best={};self.confirmed={};self.reports=[];self.native_fights=0;self.started=time.monotonic()
         self.theories={};self.theory_history=[]
@@ -607,6 +607,10 @@ class Arena:
         gain=statistics.mean(differences);se=statistics.stdev(differences)/math.sqrt(self.fights)
         note=promotion_note(candidate) or raw.get('prepull_damage_note','')
         previous_best=self.best.get(agent,{}).get('mean_dps',self.baseline['mean_dps'])
+        parse=self.parse_check(candidate,identity) if self.bank and self.bank.get('parse') and not note and raw['mean_dps']>previous_best else None
+        if parse and parse['parse_gain']+1.96*parse['parse_standard_error']<-self.bank['parse']['tolerance_dps']:
+            note=(f"Reliably worse than the starting build on the {self.bank['parse']['seconds']:g} s single-target parse: "
+                f"{parse['parse_gain']:+.1f} \u00b1 {parse['parse_standard_error']:.1f} DPS")
         best=max(raw['mean_dps'],previous_best) if not note else previous_best
         row={k:v for k,v in raw.items() if k not in HEAVY}
         if self.bank:row['breakdown']=banks.breakdown({'scenarios':raw['bank_scenarios']},{'scenarios':self.baseline['bank_scenarios']})
@@ -615,7 +619,7 @@ class Arena:
             candidate_file=str(self.root/'evaluations'/identity/'candidate.json'),
             evaluations_used=len(self.submissions[agent])+1,phase=self.phase,
             fights_per_second=self.fights/raw['seconds'],changes=changes,
-            promotion_eligible=not bool(note),promotion_note=note,
+            promotion_eligible=not bool(note),promotion_note=note,**(parse or {}),
             rationale=str(job.get('rationale',''))[:2000])
         self.submissions[agent][identity]=row
         improved=not note and (agent not in self.best or raw['mean_dps']>self.best[agent]['mean_dps'])
@@ -627,6 +631,26 @@ class Arena:
         self.record.status('Running','Waiting for search proposals')
         return row
 
+    def parse_values(self,candidate,identity,seed,count,label):
+        """Per-fight DPS on the bank's parse (one target, fixed length), cached by candidate and label."""
+        key=(identity,label)
+        if key not in self.parse_cache:
+            request=candidates.apply(self.base,candidate);(self.root/'evaluations'/identity).mkdir(parents=True,exist_ok=True)
+            output=banks.run(self.engine,request,banks.parse_scenarios(self.bank['parse'],seed,count),self.manifest['threads'],
+                policy=self.root/'gear-policy.json',folder=self.root/'evaluations'/identity)
+            self.parse_cache[key]=output['scenarios'][0]['dps_values']
+            self.native_fights+=count
+        return self.parse_cache[key]
+
+    def parse_check(self,candidate,identity,seed=None,count=None,label='parse'):
+        """The candidate's paired gain over the starting build on the parse."""
+        seed=self.search_seed+7_000_000 if seed is None else seed;count=count or self.bank['parse']['fights']
+        mine=self.parse_values(candidate,identity,seed,count,label)
+        start=self.parse_values(self.baseline_candidate,self.baseline_id,seed,count,label)
+        diff=[a-b for a,b in zip(mine,start)]
+        return {'parse_dps':statistics.mean(mine),'parse_gain':statistics.mean(diff),
+            'parse_standard_error':statistics.stdev(diff)/math.sqrt(len(diff)) if len(diff)>1 else 0.0}
+
     def holdout(self,cache,baseline,best,count):
         """Score a recorded best build on the independent bank and pair it with the baseline there."""
         identity=best['candidate_id'];candidate=decode(Path(best['candidate_file']).read_text())
@@ -637,6 +661,8 @@ class Arena:
         row={k:v for k,v in raw.items() if k not in HEAVY}
         if self.bank:row['breakdown']=banks.breakdown({'scenarios':raw['bank_scenarios']},{'scenarios':baseline['bank_scenarios']})
         row.update(paired_gain=statistics.mean(diff),paired_standard_error=statistics.stdev(diff)/math.sqrt(count))
+        if self.bank and self.bank.get('parse'):
+            row.update(self.parse_check(candidate,identity,self.final_seed+7_000_000,count,'parse-holdout'))
         return row
 
     def confirm(self):
