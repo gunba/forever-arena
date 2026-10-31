@@ -318,11 +318,15 @@ function renderSuite(s) {
 // The factorial prompt experiment. Runs can be left out (kept in localStorage); the server refits without them.
 const LEVEL = {better: '#5fd35f', worse: '#ff6b6b', working: '#4aa3ff', competing: '#ff9f40', termination: '#ff4a3d',
   sharing: '#33d6c4', abstract: '#b48ef0', methodical: '#e6cc80', none: '#777'};
-const studyExcluded = () => JSON.parse(localStorage.getItem('study-exclude') || '[]');
+// Runs flagged as noisy are left out unless ticked; other runs are in unless unticked.
+const studyChoice = () => JSON.parse(localStorage.getItem('study-runs') || '{}');
+let studyNoisy = [];
+const studyExcluded = () => { const c = studyChoice(); return [...new Set([...Object.keys(c).filter(r => c[r] === false), ...studyNoisy.filter(r => c[r] !== true)])]; };
 const shortRun = r => String(r).replace(/-20\d{6}-/, ' ').replace(/_/g, ' ');
 let studySort = 'share';
 
 async function loadStudy() {
+  if (!studyNoisy.length) studyNoisy = (await get('/api/study')).runs_table.filter(r => r.noisy).map(r => r.run);
   const exclude = studyExcluded();
   return renderStudy(await get(`/api/study${exclude.length ? `?exclude=${encodeURIComponent(exclude.join(','))}` : ''}`));
 }
@@ -407,9 +411,9 @@ function renderStudy(s) {
       <table><thead><tr><th>Run</th><th>Agent</th>${s.factors.map(f => `<th>${esc(f)}</th>`).join('')}<th class="num">Gain</th><th class="num">%</th><th class="num">Share</th><th class="num">Rank</th><th class="num">Scores</th></tr></thead>
       <tbody>${agentRows}</tbody></table></div>`;
   document.querySelectorAll('[data-study-run]').forEach(box => box.onchange = () => {
-    const out = new Set(studyExcluded());
-    box.checked ? out.delete(box.dataset.studyRun) : out.add(box.dataset.studyRun);
-    localStorage.setItem('study-exclude', JSON.stringify([...out]));
+    const choice = studyChoice();
+    choice[box.dataset.studyRun] = box.checked;
+    localStorage.setItem('study-runs', JSON.stringify(choice));
     loadStudy();
   });
   $('study-sort').onchange = event => { studySort = event.target.value; renderStudy(s); };

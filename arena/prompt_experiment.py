@@ -106,9 +106,9 @@ def summary(rows):
     return {'agents': len(rows), 'runs': len({row['run'] for row in rows}), 'levels': table, 'effects': effects(rows)}
 
 
-# A run whose best agent gained less than this on independent fights left little to find, so its agents' shares
-# of that gain are mostly noise.
-NOISY_BEST_GAIN_PCT = 1.0
+# A run whose best gain on independent fights is under this many times an agent's typical paired standard error left
+# little to find: an agent's share then carries a standard error above 1/NOISY_BEST_GAIN_SE from measurement alone.
+NOISY_BEST_GAIN_SE = 10
 
 
 def design():
@@ -131,11 +131,15 @@ def study(history, exclude=(), notes=None):
         gains = [row['holdout_gain_pct'] for row in group if isinstance(row.get('holdout_gain_pct'), (int, float))]
         dps = [row['holdout_gain_dps'] for row in group if isinstance(row.get('holdout_gain_dps'), (int, float))]
         best = max(gains) if gains else None
+        errors = sorted(row['holdout_paired_se'] for row in group if isinstance(row.get('holdout_paired_se'), (int, float)))
+        se = errors[len(errors) // 2] if errors else None
+        noisy = bool(dps and se and max(dps) < NOISY_BEST_GAIN_SE * se)
         remarks = list((notes or {}).get(run, []))
-        if best is not None and best < NOISY_BEST_GAIN_PCT:
-            remarks.append(f'best gain under {NOISY_BEST_GAIN_PCT:g}%: shares are mostly noise')
+        if noisy:
+            remarks.append(f'best gain {max(dps):.1f} DPS is under {NOISY_BEST_GAIN_SE}× an agent\'s measurement error '
+                           f'(±{se:.2f}): shares are mostly noise')
         runs.append({'run': run, 'build': group[0].get('build'), 'round': group[0].get('round'), 'agents': len(group),
-                     'best_gain_pct': best, 'best_gain_dps': max(dps) if dps else None,
+                     'best_gain_pct': best, 'best_gain_dps': max(dps) if dps else None, 'noisy': noisy,
                      'winner': next((row['agent'] for row in group if row.get('selected_winner')), None),
                      'included': run not in exclude, 'notes': remarks})
     rows = ranked([row for row in every if row['run'] not in exclude])
