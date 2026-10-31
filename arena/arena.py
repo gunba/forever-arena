@@ -645,6 +645,8 @@ class Arena:
         count=self.confirm_fights
         baseline=self.native(self.baseline_candidate,self.baseline_id,self.final_seed,count,'holdout')
         cache={self.baseline_id:baseline}
+        # Kept for the winner's stage, which scores its build on the same independent fights.
+        self.final_cache,self.final_baseline=cache,baseline
         raid_best=self.raid_best or self.best
         for agent in self.agents:
             if not self.submissions[agent] or self.agent_states[agent]=='Failed' and agent not in self.finalists:continue
@@ -684,6 +686,55 @@ class Arena:
         self.phase='done';self.publish()
         return {**result,'baseline':{k:v for k,v in baseline.items() if k not in HEAVY}}
 
+    def winner_stage(self,job):
+        """Reopen the search for the round's winner, who may read the other finalists' whole searches and improve on
+        its confirmed build. Called after confirm; a round without a winning finalist has no stage."""
+        if self.phase!='done':raise ValueError('The winner\'s stage follows the independent checks')
+        summary=decode((self.root/'summary.json').read_text())
+        agent=(summary.get('winner') or {}).get('agent')
+        if agent not in self.agents:return {'winner':None}
+        self.stage={'winner':agent,'rivals':[other for other in self.finalists if other!=agent],
+            'confirmed':{k:summary['winner'].get(k) for k in ('candidate_id','mean_dps','paired_gain','paired_standard_error')},
+            'started_at':utc_now()}
+        atomic_json(self.root/'winner-stage.json',self.stage)
+        self.agent_states[agent]='Working';self.phase='winner_stage';self.finished.clear()
+        self.record.status('Running',f'Winner\'s stage: {agent}');self.record.event('winner_stage',agent=agent)
+        self.publish()
+        return self.stage
+
+    def winner_confirm(self,job):
+        """Check the winner's stage on the round's independent fights: its best build replaces the confirmed winner
+        only if it beats it there, paired fight by fight, with a one-sided 95% lower bound above zero."""
+        if self.phase!='winner_stage':raise ValueError('There is no winner\'s stage to check')
+        if not all(state in TERMINAL for state in self.agent_states.values()):raise ValueError('The winner is still searching')
+        agent,previous=self.stage['winner'],self.stage['confirmed']['candidate_id']
+        self.phase='confirming';self.record.status('Evaluating','Independent check of the winner\'s stage');self.publish()
+        summary=decode((self.root/'summary.json').read_text())
+        outcome={'agent':agent,'previous_candidate':previous,'candidate_id':self.best[agent]['candidate_id'],
+            'scored':sum(row.get('phase')=='winner_stage' for row in self.submissions[agent].values()),'adopted':False}
+        if outcome['candidate_id']!=previous:
+            count=self.confirm_fights;cache,baseline=self.final_cache,self.final_baseline
+            row=self.holdout(cache,baseline,self.best[agent],count);row['agent']=agent
+            diff=[x-y for x,y in zip(cache[outcome['candidate_id']]['dps_values'],cache[previous]['dps_values'])]
+            gain,se=statistics.mean(diff),statistics.stdev(diff)/math.sqrt(count)
+            lower=gain-statistics.NormalDist().inv_cdf(.95)*se
+            outcome.update(gain_over_previous=gain,standard_error=se,lower_bound=lower,adopted=lower>0,
+                holdout_gain=row['paired_gain'],holdout_standard_error=row['paired_standard_error'])
+            if lower>0:
+                row.update(confirmed_improvement=True,winner_stage=True,familywise_lower_bound=row['paired_gain']-
+                    statistics.NormalDist().inv_cdf(.95)*row['paired_standard_error'],
+                    scope='One-sided 95% lower bound; the winner\'s stage build beat the confirmed winner on the same fights')
+                summary['winner_before_stage']=summary.get('winner');summary['winner']=row
+                candidate=decode(Path(self.best[agent]['candidate_file']).read_text())
+                atomic_json(self.root/'winner-candidate.json',candidate)
+                shutil.copy2(self.root/'evaluations'/outcome['candidate_id']/'holdout-request.json',self.root/'winner-request.json')
+        summary['winner_stage']=outcome
+        atomic_json(self.root/'summary.json',summary)
+        self.record.event('winner_stage_result',**outcome)
+        self.record.status('Completed','Search, independent checks and the winner\'s stage saved')
+        self.phase='done';self.publish()
+        return outcome
+
     def worker(self):
         while True:
             task=self.jobs.get()
@@ -692,7 +743,8 @@ class Arena:
             try:
                 answer['result']={'submit':self.submit,'report':self.report,'theory':self.theory,'finish':self.finish,
                     'steer':self.steer,'leader_report':self.leader_report,'sudden_death':self.sudden_death,
-                    'progress':self.progress,'confirm':lambda _:self.confirm()}[kind](payload)
+                    'progress':self.progress,'confirm':lambda _:self.confirm(),'winner_stage':self.winner_stage,
+                    'winner_confirm':self.winner_confirm}[kind](payload)
             except BaseException as exc:
                 answer['error']=str(exc);self.record.event('candidate_failed',agent=payload.get('agent','coordinator'),error=str(exc))
                 self.record.status('Running','Waiting for a valid proposal')
@@ -710,7 +762,7 @@ def serve(root,control_file):
         def log_message(self,*args):pass
         def do_POST(self):
             kind=self.path.strip('/')
-            token=arena.control_token if kind in ('confirm','progress','wait','sudden_death') else arena.token
+            token=arena.control_token if kind in ('confirm','progress','wait','sudden_death','winner_stage','winner_confirm') else arena.token
             if not hmac.compare_digest(self.headers.get('Authorization',''),'Bearer '+token):
                 self.send_error(403);return
             try:
@@ -722,7 +774,8 @@ def serve(root,control_file):
                     if timeout is not None and (not math.isfinite(timeout) or not 0<=timeout<=threading.TIMEOUT_MAX):
                         raise ValueError('Invalid wait timeout')
                     answer={'result':{'done':arena.finished.wait(timeout),'states':dict(arena.agent_states)}}
-                elif kind in ('submit','report','theory','finish','confirm','progress','steer','leader_report','sudden_death'):
+                elif kind in ('submit','report','theory','finish','confirm','progress','steer','leader_report','sudden_death',
+                        'winner_stage','winner_confirm'):
                     event=threading.Event();answer={};arena.jobs.put((kind,payload,event,answer));event.wait()
                 else:raise ValueError('Unknown operation')
                 body=json.dumps(answer,allow_nan=False).encode();self.send_response(200 if 'result' in answer else 400)

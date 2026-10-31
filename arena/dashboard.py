@@ -33,7 +33,8 @@ PAUSE_FILE = 'pause.json'
 SUITE_FORMAT = 'dps-agent-suite-v1'
 # Event kinds shown in the run's log, newest last.
 LOG_KINDS = {'candidate_result', 'candidate_failed', 'agent_theory', 'agent_plateau', 'agent_finish', 'search_status', 'leader_nudge',
-             'leader_report', 'sudden_death', 'confirmation_result', 'agent_report', 'baseline_complete'}
+             'leader_report', 'sudden_death', 'confirmation_result', 'agent_report', 'baseline_complete', 'winner_stage',
+             'winner_stage_result'}
 
 
 # Large parsed files, most recently used last. A parsed leaderboard takes several times its file size, and the service
@@ -150,6 +151,13 @@ def log_line(row):
         return {**base, 'text': row.get('reason', '')[:300]}
     if kind == 'search_status':
         return {**base, 'text': row.get('state')}
+    if kind == 'winner_stage':
+        return base
+    if kind == 'winner_stage_result':
+        gain, se = row.get('gain_over_previous'), row.get('standard_error')
+        text = ('no new build' if gain is None else f'{gain:+.2f} ± {se:.2f} DPS over its winning build on the independent fights, '
+                + ('adopted' if row.get('adopted') else 'not adopted'))
+        return {**base, 'text': text}
     if kind == 'leader_nudge':
         return {**base, 'text': row.get('message'), 'style': row.get('style')}
     if kind in ('leader_report', 'agent_report'):

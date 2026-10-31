@@ -9,7 +9,8 @@ const CLASS = {Warrior: '#C69B6D', Paladin: '#F48CBA', Hunter: '#AAD372', Rogue:
 const FAMILY = {talents: '#b48ef0', rotation: '#4aa3ff', resources: '#5fd35f', proc_timing: '#ff9f40', whole_fight: '#e6cc80',
   theory: '#ff6b9d', gear: '#33d6c4', consumables: '#c6e04a', raid_buffs: '#f0a6d0', whole_kit: '#ffd100'};
 const familyColour = f => FAMILY[f] || '#9a9a9a';
-const PHASE = {preparing: 'Preparing', raid: 'Raid', sudden_death: 'Sudden death', confirming: 'Independent checks', done: 'Done'};
+const PHASE = {preparing: 'Preparing', raid: 'Raid', sudden_death: 'Sudden death', confirming: 'Independent checks',
+  winner_stage: "Winner's stage", done: 'Done'};
 
 const DUMMY = `<svg viewBox="0 0 58 58"><rect width="58" height="58" fill="#2a2116"/>
 <rect x="27" y="30" width="4" height="28" fill="#6b4a2b"/><rect x="14" y="34" width="30" height="4" fill="#6b4a2b"/>
@@ -78,6 +79,7 @@ function banner(d) {
       : `<div class="title">No confirmed gain</div><div class="sub">The starting build stands</div>`;
   }
   if (d.phase === 'confirming') return `<div class="title">Independent checks</div><div class="sub">${num(d.confirm_fights, 0)} fresh fights per build</div>`;
+  if (d.phase === 'winner_stage') return `<div class="title win">Winner's stage</div><div class="sub">${esc(short(d.agents.find(a => a.state === 'Working')?.id || ''))} improves on its winning build</div>`;
   if (d.phase === 'sudden_death') return `<div class="title sd">Sudden death</div><div class="sub">${d.finalists.map(a => esc(short(a))).join(' · ')}</div>`;
   if (d.leader && !d.tasks_ready) return `<div class="title">The raid assembles</div><div class="sub">The raid leader is writing ${d.agents.length} orders</div>`;
   return `<div class="title">Raid</div><div class="sub">${searching} of ${d.agents.length} searching · top ${d.finalist_count} go to sudden death</div>`;
@@ -211,6 +213,8 @@ function logLines(d) {
       case 'leader_report': line = `<p class="rw">${time(r)}[Raid Leader]: ${esc(r.text)}</p>`; break;
       case 'sudden_death': line = `<p class="rw">${time(r)}SUDDEN DEATH: ${esc((r.finalists || []).map(short).join(', '))}. ${(r.eliminated || []).length} eliminated.</p>`; break;
       case 'confirmation_result': line = `<p class="sys">${time(r)}Independent check · ${who}: ${signed(r.gain, 2)} ± ${num(r.se, 2)} — ${r.confirmed ? 'CONFIRMED' : 'not confirmed'}</p>`; break;
+      case 'winner_stage': line = `<p class="rw">${time(r)}WINNER'S STAGE: ${who} reads the other finalists' searches and improves on its build.</p>`; break;
+      case 'winner_stage_result': line = `<p class="sys">${time(r)}Winner's stage · ${who}: ${r.text}</p>`; break;
       case 'agent_report': line = `<p class="sys">${time(r)}${who} reports a simulator issue: ${esc(r.text)}</p>`; break;
     }
     if (line) out.push(line);

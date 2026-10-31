@@ -123,7 +123,17 @@ results) to `rivals/<agent>.md`, with its raid-phase builds and theories. The re
 death began: a conversation is cut at the first message the agent received after that moment, rendered
 once into `sudden-death/conversations/` and never updated, so what the finalists do in sudden death stays
 hidden from each other. Eliminated agents' `./sim` stops accepting work. When every finalist has finished,
-the independent checks run and the round ends.
+the independent checks run.
+
+## Winner's stage
+
+When a finalist wins on the independent fights, the evaluator reopens its search (`winner-stage.json`, event
+`winner_stage`) and the launcher writes its message to `agents/<agent>/winner-stage.txt`; the caller sends it.
+The winner's `./sim rivals` now writes the other finalists' whole searches, raid and sudden death, to
+`rivals/<agent>-whole.md` and lists all their scored builds. When it finishes, its best build is scored on the
+round's independent fights and paired with its winning build there; it replaces the winner only if the one-sided
+95% lower bound of that difference is above zero (`winner_stage` in `summary.json`, event
+`winner_stage_result`). `--no-winner-stage` skips the stage.
 
 ## Prompt study
 

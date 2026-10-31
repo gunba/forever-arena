@@ -541,6 +541,17 @@ def sudden_death_message(root,agent,record):
         'no time limit. When no change you can find raises the score, run `./sim finish --note "..."` again and report what you found.')
 
 
+def winner_stage_message(root,agent,stage):
+    """What the round's winner is told when its stage begins."""
+    confirmed=stage['confirmed']
+    return (f'Winner\'s stage. Your build won the round on independent fights, {confirmed["mean_dps"]:.1f} DPS '
+        f'({confirmed["paired_gain"]:+.1f} over the starting build). Run `cd {root/"agents"/agent} && ./sim rivals` to write the other '
+        f'finalists\' whole searches, raid and sudden death, to rivals/ and list their scored builds; their candidate files are '
+        'readable. Improve on your build using whatever you learn from them: the goal is the highest score you can reach. Your best '
+        'build from here is checked on the round\'s independent fights and replaces your winning build only if it beats it there. '
+        'When no change you can find raises the score, run `./sim finish --note "..."` and report what you found.')
+
+
 async def campaign(args):
     if args.delegation_owner:
         override=args.delegation_owner/'threads-per-build.json'
@@ -815,6 +826,19 @@ async def campaign(args):
         outcomes=[{'workspace':workspace_name,'state':board['agent_states'][workspace_name],
             'evaluations':len(board['submissions'][workspace_name])} for workspace_name in names]
         result=await asyncio.to_thread(call,root,'confirm',{},control)
+        if args.winner_stage:
+            stage=await asyncio.to_thread(call,root,'winner_stage',{},control)
+            if stage.get('winner'):
+                agent=stage['winner'];message=root/'agents'/agent/'winner-stage.txt'
+                message.write_text(winner_stage_message(root,agent,stage)+'\n')
+                print(json.dumps({'event':'winner_stage','run':str(root),'workspace':agent,'agent_id':transcripts.agent_id(root,agent),
+                    'rivals':stage['rivals'],'message':str(message)}),flush=True)
+                if args.external_agents:
+                    await asyncio.to_thread(call,root,'wait',{'timeout':None},control)
+                else:
+                    await agent_search(root,root/'agents'/agent,agent,args,control,asyncio.Semaphore(1),message.read_text())
+                outcome=await asyncio.to_thread(call,root,'winner_confirm',{},control)
+                print(json.dumps({'event':'winner_stage_result','run':str(root),**outcome}),flush=True)
         summary=decode((root/'summary.json').read_text())
         summary['search_outcomes']=outcomes
         summary['searches_finished']=all(result['state'] in ('Finished','Eliminated') for result in outcomes)
@@ -1003,6 +1027,8 @@ def main():
     parser.add_argument('--duration',type=float);parser.add_argument('--variation',type=float)
     parser.add_argument('--bank',type=Path,help='score on a bank of random fight lengths and target counts (e.g. profiles/banks/general.json); inherited across rounds')
     parser.add_argument('--rotation-only',action='store_true',help='only the APL may change in this round (not carried over)')
+    parser.add_argument('--no-winner-stage',dest='winner_stage',action='store_false',
+        help='skip the stage after the independent checks in which the winner reads the other finalists\' searches and improves its build')
     parser.add_argument('--prompt-experiment',action=argparse.BooleanOptionalAction,default=None,
         help='give each agent factorial instructions (claim, relation, stakes, approach) instead of a leader\'s prompts, with no leader '
             'and no standings until sudden death (inherited across rounds)')

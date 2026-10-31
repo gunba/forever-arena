@@ -67,27 +67,34 @@ def rivals(root,workspace,name):
     Everything shown stops where sudden death began; what the finalists do afterwards stays hidden.
     """
     record=decode((root/'sudden-death.json').read_text()) if (root/'sudden-death.json').exists() else {}
-    others=(record.get('rivals') or {}).get(name)
+    stage=decode((root/'winner-stage.json').read_text()) if (root/'winner-stage.json').exists() else {}
+    # The round's winner, in its stage, reads the other finalists' whole searches, sudden death included.
+    winner=stage.get('winner')==name
+    others=stage['rivals'] if winner else (record.get('rivals') or {}).get(name)
     if not others:raise ValueError('Only sudden-death finalists can read the other finalists\' conversations')
     if isinstance(others,str):others=[others]
-    started=record['started_at']
+    started=stage['started_at'] if winner else record['started_at']
     board=decode((root/'leaderboard.json').read_text())
     theories=decode((root/'theories.json').read_text()) if (root/'theories.json').exists() else {}
     folder=workspace/'rivals';folder.mkdir(exist_ok=True)
     result=[]
     for other in others:
         source=transcripts.snapshot(root,other,started)
-        output=folder/f'{other}.md'
+        output=folder/(f'{other}-whole.md' if winner else f'{other}.md')
         if not output.exists():shutil.copyfile(source,output)
         raid_best=(board.get('raid_best') or {}).get(other) or board['best'][other]
         scored=[{'candidate_id':row['candidate_id'][:12],'gain':round(row['paired_gain'],2),'mean_dps':round(row['mean_dps'],2),
             'note':row.get('rationale',''),'candidate_file':row['candidate_file']}
-            for row in board['submissions'][other].values() if row.get('phase','raid')=='raid']
+            for row in board['submissions'][other].values() if winner or row.get('phase','raid')=='raid']
         result.append({'rival':other,'conversation':str(output),'characters':output.stat().st_size,
             'raid_best':{key:raid_best.get(key) for key in ('mean_dps','paired_gain','candidate_file')},
+            **({'final_best':{key:board['best'][other].get(key) for key in ('mean_dps','paired_gain','candidate_file')}} if winner else {}),
             'theories':[entry['text'] for entry in theories.get('history',[])
                 if entry.get('agent')==other and entry.get('recorded_at','')<started][-8:],
             'scored':sorted(scored,key=lambda row:-row['gain'])[:25]})
+    if winner:
+        return {'rivals':result,'note':('These are the other finalists\' whole searches, raid and sudden death: their conversations, '
+            'scored builds and theories. Candidate files are readable.')}
     return {'rivals':result,
         'note':('These are the other finalists\' conversations, builds and theories from the raid, as they stood when sudden death '
             'began. They do not change: what the finalists do in sudden death, yours included, stays hidden. Candidate files are readable.')}
