@@ -145,7 +145,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-3s"
+            "val": "-0.8s"
            }
           }
          },
@@ -2138,7 +2138,8 @@
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "spell 25289 -> 11551",
-   "trinket1: replaced item 249469 (Frozen Heart of the Mountain (249469) binds to its crafter and needs Enchanting) with Rune of the Guard Captain (19120)"
+   "trinket1: replaced item 249469 (Frozen Heart of the Mountain (249469) binds to its crafter and needs Enchanting) with Rune of the Guard Captain (19120)",
+   "2026-10-31 rules update: pre-pull Bloodrage moved from -3 s to -0.8 s, after Charge: Bloodrage counts as combat, which refuses Charge"
   ]
  },
  "history": []

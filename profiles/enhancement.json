@@ -26,7 +26,7 @@
           "id": 19050
          },
          {
-          "id": 279270,
+          "id": 19526,
           "enchant": 849
          },
          {
@@ -872,7 +872,8 @@
   "imported_at": "2026-10-29T13:39:03+00:00",
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
-   "trinket2: replaced item 249469 (Frozen Heart of the Mountain (249469) binds to its crafter and needs Enchanting) with Rune of the Guard Captain (19120)"
+   "trinket2: replaced item 249469 (Frozen Heart of the Mountain (249469) binds to its crafter and needs Enchanting) with Rune of the Guard Captain (19120)",
+   "2026-10-31 rules update: back: replaced item 279270 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Battle Healer's Cloak (19526)"
   ]
  },
  "history": [

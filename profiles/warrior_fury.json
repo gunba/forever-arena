@@ -68,7 +68,7 @@
           "enchant": 1900
          },
          {
-          "id": 279261,
+          "id": 19104,
           "enchant": 1900
          },
          {
@@ -86,7 +86,6 @@
         ],
         "explosiveId": 11566,
         "extraIds": [
-         4546,
          5206,
          8410,
          10646,
@@ -1501,7 +1500,9 @@
   "imported_at": "2026-10-28T15:46:27+00:00",
   "changes": [
    "waist: replaced item 20216 (item level 70 is above the current content's 66) with Might of the Timbermaw (19044)",
-   "Whirlwind: upstream 8ba6bcea56 registers the main-hand strike as {1680, tag 14} (ActionID.WithHand); the rotation's {1680, tag 1} entries no longer matched and were dropped, so they now name tag 14"
+   "Whirlwind: upstream 8ba6bcea56 registers the main-hand strike as {1680, tag 14} (ActionID.WithHand); the rotation's {1680, tag 1} entries no longer matched and were dropped, so they now name tag 14",
+   "2026-10-31 rules update: offhand: replaced item 279261 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Stormstrike Hammer (19104)",
+   "2026-10-31 rules update: dropped consumable: Call of the Raptor (4546) is not obtainable"
   ]
  },
  "history": [

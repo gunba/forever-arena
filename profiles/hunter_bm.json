@@ -70,7 +70,7 @@
          },
          {},
          {
-          "id": 279273
+          "id": 16007
          }
         ]
        },
@@ -747,7 +747,8 @@
   "imported_at": "2026-10-29T09:14:57+00:00",
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
-   "neck: replaced item 19620 (listed as unobtainable) with Amulet of the Darkmoon (19491)"
+   "neck: replaced item 19620 (listed as unobtainable) with Amulet of the Darkmoon (19491)",
+   "2026-10-31 rules update: ranged: replaced item 279273 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Flawless Arcanite Rifle (16007)"
   ]
  },
  "history": [
