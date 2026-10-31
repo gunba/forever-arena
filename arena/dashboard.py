@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Serve the arena's runs to the dashboard. Read-only, apart from the suite pause control."""
 import argparse
-from collections import defaultdict
+from collections import OrderedDict, defaultdict
 import json
 import os
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import re
+import threading
 import time
 from urllib.parse import parse_qs, urlparse
 
@@ -35,22 +36,34 @@ LOG_KINDS = {'candidate_result', 'candidate_failed', 'agent_theory', 'agent_plat
              'leader_report', 'sudden_death', 'confirmation_result', 'agent_report', 'baseline_complete'}
 
 
-_PARSED = {}
+# Large parsed files, most recently used last. A parsed leaderboard takes several times its file size, and the service
+# is capped at 1 GB, so only PARSED_BYTES of files are kept and each file is parsed by one request at a time.
+_PARSED = OrderedDict()
+PARSED_BYTES = 48 * 1024 * 1024
+_PARSING = threading.Lock()
 
 
 def load(path, default=None):
     """A JSON file, parsed again only when it changes: a 30-agent leaderboard runs to tens of megabytes."""
     try:
         status = path.stat()
-        if status.st_size > 512 * 1024 * 1024:
+        # Parsing a file this large would take most of the service's memory on its own (a 150 MB leaderboard of
+        # one early run); its page shows what the smaller files hold.
+        if status.st_size > 64 * 1024 * 1024:
             return default
-        key = str(path)
-        cached = _PARSED.get(key)
-        if cached and cached[0] == (status.st_mtime_ns, status.st_size):
-            return cached[1]
-        value = json.loads(path.read_text())
-        if status.st_size > 1024 * 1024:
-            _PARSED[key] = ((status.st_mtime_ns, status.st_size), value)
+        if status.st_size <= 1024 * 1024:
+            return json.loads(path.read_text())
+        key, stamp = str(path), (status.st_mtime_ns, status.st_size)
+        with _PARSING:
+            cached = _PARSED.get(key)
+            if cached and cached[0] == stamp:
+                _PARSED.move_to_end(key)
+                return cached[1]
+            _PARSED.pop(key, None)
+            value = json.loads(path.read_text())
+            _PARSED[key] = (stamp, value)
+            while len(_PARSED) > 1 and sum(entry[0][1] for entry in _PARSED.values()) > PARSED_BYTES:
+                _PARSED.popitem(last=False)
         return value
     except (OSError, ValueError):
         return default
@@ -189,31 +202,37 @@ class EvaluatorFlags:
 
     def __init__(self):
         self.state = {}
+        self.lock = threading.Lock()
 
     def get(self, folder):
         path = folder / 'metrics.jsonl'
-        entry = self.state.setdefault(str(folder), {'offset': 0, 'rest': b'', 'inode': None, 'rejected': defaultdict(list)})
-        try:
-            status = path.stat()
-        except OSError:
-            return entry['rejected']
-        if status.st_ino != entry['inode'] or status.st_size < entry['offset']:
-            entry.update(offset=0, rest=b'', inode=status.st_ino, rejected=defaultdict(list))
-        if status.st_size > entry['offset']:
+        with self.lock:
+            entry = self.state.setdefault(str(folder), {'offset': 0, 'rest': b'', 'inode': None, 'rejected': defaultdict(list)})
+            try:
+                status = path.stat()
+            except OSError:
+                return entry['rejected']
+            if status.st_ino != entry['inode'] or status.st_size < entry['offset']:
+                entry.update(offset=0, rest=b'', inode=status.st_ino, rejected=defaultdict(list))
+            # A run's log reaches tens of megabytes of progress records; it is read in pieces, and only rejection
+            # records are parsed.
             with path.open('rb') as stream:
                 stream.seek(entry['offset'])
-                data = stream.read()
-            entry['offset'] += len(data)
-            lines = (entry['rest'] + data).split(b'\n')
-            entry['rest'] = lines.pop()
-            for line in lines:
-                try:
-                    row = json.loads(line)
-                except ValueError:
-                    continue
-                if row.get('kind') == 'candidate_failed' and row.get('agent') not in (None, 'coordinator'):
-                    entry['rejected'][row['agent']].append({'at': row.get('recorded_at'), 'text': (row.get('error') or '')[:400]})
-        return entry['rejected']
+                while data := stream.read(4 * 1024 * 1024):
+                    entry['offset'] += len(data)
+                    lines = (entry['rest'] + data).split(b'\n')
+                    entry['rest'] = lines.pop()
+                    for line in lines:
+                        if b'"candidate_failed"' not in line:
+                            continue
+                        try:
+                            row = json.loads(line)
+                        except ValueError:
+                            continue
+                        if row.get('kind') == 'candidate_failed' and row.get('agent') not in (None, 'coordinator'):
+                            entry['rejected'][row['agent']].append({'at': row.get('recorded_at'),
+                                                                    'text': (row.get('error') or '')[:400]})
+            return entry['rejected']
 
 
 EVALUATOR_FLAGS = EvaluatorFlags()
