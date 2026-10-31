@@ -90,10 +90,7 @@
          8410,
          10646,
          12217,
-         12460,
-         22237,
-         22238,
-         23326
+         12460
         ],
         "flaskId": 274276,
         "foodId": 20452,
@@ -1502,7 +1499,10 @@
    "waist: replaced item 20216 (item level 70 is above the current content's 66) with Might of the Timbermaw (19044)",
    "Whirlwind: upstream 8ba6bcea56 registers the main-hand strike as {1680, tag 14} (ActionID.WithHand); the rotation's {1680, tag 1} entries no longer matched and were dropped, so they now name tag 14",
    "2026-10-31 rules update: offhand: replaced item 279261 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Stormstrike Hammer (19104)",
-   "2026-10-31 rules update: dropped consumable: Call of the Raptor (4546) is not obtainable"
+   "2026-10-31 rules update: dropped consumable: Call of the Raptor (4546) is not obtainable",
+   "2026-10-31 rules update: dropped consumable: Dark Desire (22237) is not obtainable",
+   "2026-10-31 rules update: dropped consumable: Very Berry Cream (22238) is not obtainable",
+   "2026-10-31 rules update: dropped consumable: Midsummer Sausage (23326) is not obtainable"
   ]
  },
  "history": [

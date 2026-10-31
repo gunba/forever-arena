@@ -92,10 +92,7 @@
          8410,
          10646,
          12217,
-         12460,
-         22237,
-         22238,
-         23326
+         12460
         ],
         "flaskId": 274273,
         "foodId": 20452,
@@ -2635,7 +2632,12 @@
  "origin": {
   "source": "arena winner",
   "run": "/home/jordan/.cache/forever-arena/runs/warrior_fury_general-20261030-r02",
-  "profile": "warrior_fury"
+  "profile": "warrior_fury",
+  "changes": [
+   "2026-10-31 rules update: dropped consumable: Dark Desire (22237) is not obtainable",
+   "2026-10-31 rules update: dropped consumable: Very Berry Cream (22238) is not obtainable",
+   "2026-10-31 rules update: dropped consumable: Midsummer Sausage (23326) is not obtainable"
+  ]
  },
  "history": [
   {

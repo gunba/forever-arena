@@ -86,10 +86,7 @@
         "explosiveId": 277499,
         "extraIds": [
          8423,
-         18284,
-         22238,
-         23326,
-         23327
+         18284
         ],
         "flaskId": 13512,
         "foodId": 13935,
@@ -878,7 +875,10 @@
    "mainhand: replaced item 23451 (listed as unobtainable) with Sageclaw (20070)",
    "offhand: replaced item 19366 (item level 83 is above the current content's 66) with Therazane's Touch (19315)",
    "trinket2: replaced item 272439 (Serenity Field (272439) shares a unique-equipped category with Weakness Analyzer (272438)) with Jewel of the Guard Captain (270225)",
-   "2026-10-31 rules update: hands: Enchant Gloves - Fire Power (enchant 2616) is not obtainable; replaced with Mystic Rugged Armor Kit (8492)"
+   "2026-10-31 rules update: hands: Enchant Gloves - Fire Power (enchant 2616) is not obtainable; replaced with Mystic Rugged Armor Kit (8492)",
+   "2026-10-31 rules update: dropped consumable: Very Berry Cream (22238) is not obtainable",
+   "2026-10-31 rules update: dropped consumable: Midsummer Sausage (23326) is not obtainable",
+   "2026-10-31 rules update: dropped consumable: Fire-toasted Bun (23327) is not obtainable"
   ]
  },
  "history": [
