@@ -140,7 +140,8 @@ raid boss, the raid's size, the distance to the target and the reaction time fro
 
 A search with `--bank profiles/banks/general.json` scores every build on a bank of fights of random length
 (1–300 s, so openers and short fights count as they do in the game; lineages begun before 31 October 2026 used
-60–360 s) against 1–5 copies of the profile's target (half the fights single-target, an eighth at each other
+60–360 s; `profiles/banks/warrior.json` also starts a sixth of each target count's fights at each of 0, 10, 20, 30,
+40 and 50 rage) against 1–5 copies of the profile's target (half the fights single-target, an eighth at each other
 count), so an APL tuned to one fight length or one target count loses. A fight's score is its DPS times its target
 count's scale, the starting build's single-target DPS over its DPS at that count, measured once on a 25,000-fight
 calibration bank when a lineage starts (`reference_dps` and `scales` in `rules.json`), so the starting build scores

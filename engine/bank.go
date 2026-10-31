@@ -29,6 +29,8 @@ type BankScenario struct {
 	Fights    int32   `json:"fights"`
 	Seed      int64   `json:"seed"`
 	Scale     float64 `json:"scale"`
+	// StartingRage, when set, is the warrior's rage when the fight begins in this scenario's fights.
+	StartingRage *float64 `json:"starting_rage,omitempty"`
 }
 
 // BankSpec lists the scenarios of a bank. With Ablate, every APL entry is also removed in turn to find the
@@ -85,6 +87,10 @@ func runBank(args []string) {
 		if s.Targets < 1 || s.Targets > 20 || s.Fights < 1 || s.Duration <= 0 || s.Variation < 0 || s.Variation >= s.Duration || s.Scale <= 0 {
 			fail(fmt.Sprintf("invalid scenario %+v", s))
 		}
+		if s.StartingRage != nil && (*s.StartingRage < 0 || *s.StartingRage > 100 ||
+			request.GetRaid().GetParties()[0].GetPlayers()[0].GetDpsWarrior() == nil) {
+			fail("a scenario's starting rage is 0-100 and needs a DPS warrior")
+		}
 		total += s.Fights
 	}
 	if total > 100000 {
@@ -133,6 +139,9 @@ func runBank(args []string) {
 		row := map[string]any{"targets": s.Targets, "duration": s.Duration, "variation": s.Variation, "fights": s.Fights,
 			"seed": s.Seed, "scale": s.Scale, "mean_dps": sum / float64(len(fights)), "dps_values": fights,
 			"durations": fightDurations(s)}
+		if s.StartingRage != nil {
+			row["starting_rage"] = *s.StartingRage
+		}
 		if *resultsDir != "" {
 			name := fmt.Sprintf("scenario-%02d-targets-%d.json", i+1, s.Targets)
 			encoded, err := protojson.Marshal(result)
@@ -190,6 +199,16 @@ func scenarioRequest(request *proto.RaidSimRequest, s BankScenario, seed int64, 
 	}
 	input.Encounter.Duration = s.Duration
 	input.Encounter.DurationVariation = s.Variation
+	if s.StartingRage != nil {
+		warrior := input.Raid.Parties[0].Players[0].GetDpsWarrior()
+		if warrior.Options == nil {
+			warrior.Options = &proto.DpsWarrior_Options{}
+		}
+		if warrior.Options.ClassOptions == nil {
+			warrior.Options.ClassOptions = &proto.WarriorOptions{}
+		}
+		warrior.Options.ClassOptions.StartingRage = *s.StartingRage
+	}
 	input.SimOptions = &proto.SimOptions{Iterations: fights, RandomSeed: seed, SaveAllValues: true, UseLabeledRands: true}
 	return input
 }

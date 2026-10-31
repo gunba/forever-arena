@@ -17,7 +17,8 @@ import tempfile
 from pathlib import Path
 
 # Each length band reported to agents, in seconds.
-BAND_SECONDS = 60
+# Fight-length bands for the breakdown, in seconds: short fights get narrow bands, where openers decide them.
+BANDS = (0, 10, 30, 60, 120, 180, 240, 300, 360, 420)
 CALIBRATION_SEED = 7000000000
 
 
@@ -35,8 +36,17 @@ def load_spec(path):
     penalty = float(spec.get('unused_entry_penalty_pct', 0))
     if not 0 <= penalty < 10:
         raise ValueError('The unused-entry penalty is a percentage below 10')
+    rage = [float(v) for v in spec.get('starting_rage') or []]
+    if any(not 0 <= v <= 100 for v in rage) or len(set(rage)) != len(rage):
+        raise ValueError('Bank starting rages are distinct values from 0 to 100')
     return {'targets': {str(k): shares[k] for k in sorted(shares)}, 'duration_min': low, 'duration_max': high,
-            'unused_entry_penalty_pct': penalty, 'screen_fights': int(spec.get('screen_fights', 20))}
+            'unused_entry_penalty_pct': penalty, 'screen_fights': int(spec.get('screen_fights', 20)),
+            **({'starting_rage': rage} if rage else {})}
+
+
+def split(count, parts):
+    """count fights shared as evenly as possible among parts, the first ones taking any remainder."""
+    return [count // parts + (i < count % parts) for i in range(parts)]
 
 
 def scenarios(bank, seed, count, ablate=True):
@@ -50,12 +60,15 @@ def scenarios(bank, seed, count, ablate=True):
     middle = (bank['duration_min'] + bank['duration_max']) / 2
     spread = (bank['duration_max'] - bank['duration_min']) / 2
     scales = {int(k): v for k, v in (bank.get('scales') or {}).items()}
+    # A bank with starting rages shares each target count's fights evenly among them.
+    rages = bank.get('starting_rage') or [None]
     out, next_seed = [], seed
     for k in sorted(shares):
-        if fights[k]:
-            out.append({'targets': k, 'duration': middle, 'variation': spread, 'fights': fights[k], 'seed': next_seed,
-                        'scale': scales.get(k, 1.0)})
-            next_seed += fights[k]
+        for rage, n in zip(rages, split(fights[k], len(rages))):
+            if n:
+                out.append({'targets': k, 'duration': middle, 'variation': spread, 'fights': n, 'seed': next_seed,
+                            'scale': scales.get(k, 1.0), **({'starting_rage': rage} if rage is not None else {})})
+                next_seed += n
     return {'scenarios': out, 'ablate': ablate, 'screen_fights': bank.get('screen_fights', 20)}
 
 
@@ -99,7 +112,11 @@ def calibrate(binary, request, bank, threads, fights=5000):
     counts = sorted(int(k) for k in bank['targets'])
     even = {**bank, 'targets': {str(k): 1 / len(counts) for k in counts}, 'scales': {}}
     output = run(binary, request, scenarios(even, CALIBRATION_SEED, fights * len(counts)), threads)
-    reference = {str(row['targets']): row['mean_dps'] for row in output['scenarios']}
+    totals = {}
+    for row in output['scenarios']:
+        total = totals.setdefault(str(row['targets']), [0.0, 0])
+        total[0] += row['mean_dps'] * row['fights']; total[1] += row['fights']
+    reference = {k: value / n for k, (value, n) in totals.items()}
     scales = {k: reference['1'] / value for k, value in reference.items()}
     return {**bank, 'reference_dps': reference, 'scales': scales, 'calibration_seed': CALIBRATION_SEED,
             'calibration_fights': fights}, output
@@ -163,17 +180,26 @@ def breakdown(candidate, baseline):
     """Paired differences by target count and by length band, from two results of the same bank.
 
     Differences are in raw DPS (before scaling and the unused-entry penalty)."""
-    rows, bands = [], {}
+    targets, bands, rages = {}, {}, {}
     for mine, theirs in zip(candidate['scenarios'], baseline['scenarios']):
         diff = [a - b for a, b in zip(mine['dps_values'], theirs['dps_values'])]
-        rows.append({'targets': mine['targets'], 'fights': mine['fights'], 'dps': round(mine['mean_dps'], 2),
-                     'gain': round(sum(diff) / len(diff), 2)})
+        group = targets.setdefault(mine['targets'], {'diff': [], 'dps': 0.0})
+        group['diff'] += diff; group['dps'] += mine['mean_dps'] * mine['fights']
+        if mine.get('starting_rage') is not None:
+            rages.setdefault(mine['starting_rage'], []).extend(diff)
         for d, seconds in zip(diff, mine['durations']):
-            low = int(seconds // BAND_SECONDS * BAND_SECONDS)
+            low = max(b for b in BANDS if b <= max(seconds, 0))
             bands.setdefault(low, []).append(d)
-    lengths = [{'seconds': f'{low}-{low + BAND_SECONDS}', 'fights': len(values), 'gain': round(sum(values) / len(values), 2)}
+    rows = [{'targets': k, 'fights': len(g['diff']), 'dps': round(g['dps'] / len(g['diff']), 2),
+             'gain': round(sum(g['diff']) / len(g['diff']), 2)} for k, g in sorted(targets.items())]
+    upper = lambda low: next((b for b in BANDS if b > low), low + 60)
+    lengths = [{'seconds': f'{low}-{upper(low)}', 'fights': len(values), 'gain': round(sum(values) / len(values), 2)}
                for low, values in sorted(bands.items())]
-    return {'by_targets': rows, 'by_length': lengths}
+    result = {'by_targets': rows, 'by_length': lengths}
+    if rages:
+        result['by_starting_rage'] = [{'rage': rage, 'fights': len(values), 'gain': round(sum(values) / len(values), 2)}
+                                      for rage, values in sorted(rages.items())]
+    return result
 
 
 def describe(bank, fights):
@@ -192,6 +218,10 @@ def describe(bank, fights):
             f'seconds (uniform) against a random number of identical targets: {"; ".join(parts)}. A fight scores its DPS '
             'relative to the starting build\'s average DPS at its target count, scaled to single-target DPS, so each target '
             'count weighs by its share of fights.')
+    if bank.get('starting_rage'):
+        values = bank['starting_rage']
+        text += (f' The warrior starts each fight with {", ".join(f"{v:g}" for v in values[:-1])} or {values[-1]:g} rage, '
+                 'in equal shares of each target count\'s fights.')
     if bank.get('unused_entry_penalty_pct'):
         text += (f' Every APL entry (a priority-list item, a pre-pull action, a group\'s item or a step of a sequence) whose '
                  'removal changes nothing in any fight of the bank, hidden entries included, costs '

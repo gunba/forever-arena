@@ -218,7 +218,7 @@ def encounter_text(request,args):
 def bank_section(args):
     """The workspace README's account of the fight bank, if the run has one."""
     if not getattr(args,'bank',None):return ''
-    return ('\n'+args.bank_text+' Each score also breaks the paired difference down by target count and by fight length, in raw '
+    return ('\n'+args.bank_text+' Each score also breaks the paired difference down by target count, by fight length and (when fights vary it) by starting rage, in raw '
         'DPS, and lists the unused entries with their paths. Each scenario\'s full simulator results are saved in the folder named '
         'by `scenario_results`.\n')
 

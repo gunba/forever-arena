@@ -1564,7 +1564,7 @@
          }
         ]
        },
-       "reactionTimeMs": 100,
+       "reactionTimeMs": 0,
        "distanceFromTarget": 25,
        "buffs": {
         "greaterBlessingOfKings": true,
