@@ -443,6 +443,25 @@ func consumableProblems(player *proto.Player, spec proto.Spec, policy Policy) []
 	if len(wellFed) > 1 {
 		problems = append(problems, fmt.Sprintf("only one Well Fed food applies: %s", strings.Join(wellFed, ", ")))
 	}
+	// Upstream skips a stone or oil whose item masks refuse the weapon (applyTemporaryEnchant), so it would
+	// score nothing; name the mismatch instead.
+	for _, hand := range []struct {
+		field string
+		id    int32
+		slot  proto.ItemSlot
+	}{{"mhImbueId", consumables.MhImbueId, proto.ItemSlot_ItemSlotMainHand}, {"ohImbueId", consumables.OhImbueId, proto.ItemSlot_ItemSlotOffHand}} {
+		if hand.id == 0 || uiConsumable[hand.id] == nil {
+			continue
+		}
+		consumable := core.GetConsumableByID(hand.id)
+		var item *core.Item
+		if items := player.GetEquipment().GetItems(); int(hand.slot) < len(items) && items[hand.slot].GetId() != 0 {
+			item = core.GetItemByID(items[hand.slot].Id)
+		}
+		if consumable.TemporaryEnchant != nil && item != nil && !consumable.TakesItem(hand.slot, *item) {
+			problems = append(problems, fmt.Sprintf("%s: %s (%d) cannot go on %s", hand.field, uiConsumable[hand.id].Name, hand.id, item.Name))
+		}
+	}
 	_ = spec
 	return problems
 }

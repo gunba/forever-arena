@@ -250,6 +250,21 @@ def best_enchant(request, index, refused):
     return best
 
 
+def best_imbue(request, field, refused):
+    """The legal stone or oil for `field` (mhImbueId or ohImbueId) that simulates best, or None when none beats none."""
+    options = [entry for entry in catalog_for(request)['consumables'].get('imbue', []) if entry['id'] != refused]
+    best, best_dps = None, None
+    for entry in [None, *options]:
+        trial = copy.deepcopy(request)
+        consumables = trial['raid']['parties'][0]['players'][0].setdefault('consumables', {})
+        consumables.pop(field, None)
+        if entry:consumables[field] = entry['id']
+        if entry and legality(trial):continue
+        dps = simulated_dps(trial)
+        if dps is not None and (best_dps is None or dps > best_dps):best, best_dps = entry, dps
+    return best
+
+
 def make_legal(request, notes):
     """Replace illegal items and drop illegal enchants and consumables until the engine accepts the player."""
     player = request['raid']['parties'][0]['players'][0]
@@ -287,6 +302,12 @@ def make_legal(request, notes):
                 if choice and old.get('enchant'):items[index]['enchant'] = old['enchant']
                 notes.append(f'{slot}: replaced item {item_id} ({problem.split(": ", 1)[-1]}) with {choice["name"] if choice else "nothing"} ({choice["id"] if choice else 0})')
                 changed = True
+            elif re.match(r'(mh|oh)ImbueId: .* cannot go on ', problem):
+                field = problem.split(':', 1)[0];consumables = player.setdefault('consumables', {})
+                refused = consumables.pop(field);changed = True
+                choice = best_imbue(request, field, refused)
+                if choice:consumables[field] = choice['id']
+                notes.append(f'{problem}; ' + (f'replaced with {choice["name"]} ({choice["id"]})' if choice else 'dropped'))
             elif 'cannot go on' in problem or ('enchant' in problem.lower() and item_id is None):
                 for index, spec in enumerate(items):
                     if spec and spec.get('enchant') and re.search(rf'\b{spec["enchant"]}\b', problem):

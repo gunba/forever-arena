@@ -79,7 +79,6 @@
        "consumables": {
         "foodId": 250072,
         "conjuredId": 7676,
-        "mhImbueId": 12643,
         "ohImbueId": 12404,
         "elixirIds": [
          13452,
@@ -89,7 +88,8 @@
         ],
         "mhWeaponImbueId": 8928,
         "ohWeaponImbueId": 8985,
-        "offensivePotId": 250943
+        "offensivePotId": 250943,
+        "mhImbueId": 12404
        },
        "rogue": {
         "options": {
@@ -2405,7 +2405,8 @@
    "back: replaced item 21187 (listed as unobtainable) with Shifting Cloak (18511)",
    "finger2: replaced item 21189 (listed as unobtainable) with Warden's Signet of Ferocity (275981)",
    "trinket2: replaced item 19120 (Rune of the Guard Captain (19120) belongs to the other faction) with Cleansed Vilebranch Medallion (270275)",
-   "offhand: replaced item 19166 (its recipe needs Fiery Core (Molten Core), Lava Core (Molten Core)) with Glacial Blade (19099)"
+   "offhand: replaced item 19166 (its recipe needs Fiery Core (Molten Core), Lava Core (Molten Core)) with Glacial Blade (19099)",
+   "2026-10-31 rules update: mhImbueId: Dense Weightstone (12643) cannot go on The Lobotomizer; replaced with Dense Sharpening Stone (12404)"
   ]
  },
  "history": [
