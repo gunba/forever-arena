@@ -102,7 +102,7 @@ def main():
     parser.add_argument('--note',default='')
     parser.add_argument('--limit',type=int,default=10,help='number of recent status results to show')
     parser.add_argument('--offset',type=int,default=0,help='skip this many recent status results')
-    parser.add_argument('--plateau',action='store_true',help='finish after explaining that further gains appear too small')
+    parser.add_argument('--plateau',action='store_true',help='finish: no build above the starting one was found (implied when none was)')
     parser.add_argument('--sort',help='gear: sort by this stat (e.g. AttackPower, SpellPower, Agility) instead of item level')
     parser.add_argument('--search',help='gear, enchants, consumes: only entries whose text contains this')
     parser.add_argument('--top',type=int,default=40,help='gear, enchants, consumes: entries to show')

@@ -567,19 +567,21 @@ class Arena:
                 'reason':f'You finished outside the top {self.finalist_count} and were eliminated; your search has ended.'}
         if self.agent_states[agent] in TERMINAL:
             return {'state':self.agent_states[agent],'finished':True,'evaluations':count,'best':best}
-        if job.get('plateau'):
-            reason=job.get('reason','')
-            if not count or not isinstance(reason,str) or not reason.strip():
-                raise ValueError('A scored build and a brief explanation are required to report a plateau')
-            self.record.event('agent_plateau',agent=agent,reason=reason.strip()[:4000],phase=self.phase)
-            self.progress({'agent':agent,'state':'Finished'})
-            return {'state':'Finished','finished':True,'plateau':True,'evaluations':count,'best':best,'phase':self.phase}
-        achieved=count>0 and (bool(self.manifest.get('goal')) or best['mean_dps']>self.baseline['mean_dps'])
-        if achieved:
-            self.progress({'agent':agent,'state':'Finished'})
-            return {'state':'Finished','finished':True,'evaluations':count,'best':best,'phase':self.phase}
-        return {'state':'Working','finished':False,'evaluations':count,'best':best,
-            'reason':'No higher-DPS build has been scored yet. Keep searching, or finish with --plateau and a note on what you tried.'}
+        # The goal is the highest score an agent can reach, so finishing takes a note on what was tried and why
+        # nothing more helps; a search that found nothing above the baseline finishes as a plateau.
+        reason=job.get('reason','')
+        if not count:
+            return {'state':'Working','finished':False,'evaluations':0,'best':best,
+                'reason':'No build has been scored yet. Score builds before finishing.'}
+        if not isinstance(reason,str) or not reason.strip():
+            return {'state':'Working','finished':False,'evaluations':count,'best':best,
+                'reason':'Finish with --note "what you tried and why no further change raises the score". The goal is the highest '
+                    'score you can reach; keep searching if a change might still raise it.'}
+        plateau=bool(job.get('plateau')) or not (bool(self.manifest.get('goal')) or best['mean_dps']>self.baseline['mean_dps'])
+        self.record.event('agent_plateau' if plateau else 'agent_finish',agent=agent,reason=reason.strip()[:4000],phase=self.phase)
+        self.progress({'agent':agent,'state':'Finished'})
+        return {'state':'Finished','finished':True,**({'plateau':True} if plateau else {}),'evaluations':count,'best':best,
+            'phase':self.phase}
 
     def submit(self,job):
         agent=job['agent']

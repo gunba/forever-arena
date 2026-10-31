@@ -47,7 +47,7 @@ Each agent's workspace holds `candidate.json` (the starting build), `README.md`,
 ./sim status [--offset 10]       # recent results, phase, place and the top five
 ./sim theory 'What limits this build and how the next candidates test it'
 ./sim report 'An idea the APL cannot express, or a suspected simulator issue'
-./sim finish [--plateau --note '...']
+./sim finish --note 'what was tried and why no further change raises the score'
 ./sim rivals                     # sudden death only: the other finalists' raid conversations, builds and theories
 ./sim gear [SLOT] [--sort STAT] [--search TEXT] [--top N]
 ./sim enchants SLOT              # weapon, shield, head, chest, ...
@@ -108,8 +108,9 @@ send it to; the leader sends the same text with `agent_send`. The report is writ
 
 ## Raid and sudden death
 
-Every agent searches until it finishes with `./sim finish` (a plateau finish with a note is always
-accepted). Nothing is timed and nobody is cut off; a caller wakes an agent that returns without finishing.
+An agent's goal is the highest score it can reach, not merely one above the starting build: it searches until
+no change it can find raises the score, then finishes with `./sim finish --note` saying what it tried and why
+nothing more helps (a finish with no build above the start is recorded as a plateau). Nothing is timed and nobody is cut off; a caller wakes an agent that returns without finishing.
 When every agent has finished, the evaluator ranks them by best search score (ties go to fewer scores),
 records each agent's raid best, marks the top `--finalists` as finalists and the rest as eliminated with
 their places, writes `sudden-death.json` and emits `sudden_death`. The launcher writes each finalist's

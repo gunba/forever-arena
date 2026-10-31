@@ -31,7 +31,7 @@ STATIC = {'/': ('index.html', 'text/html; charset=utf-8'),
 PAUSE_FILE = 'pause.json'
 SUITE_FORMAT = 'dps-agent-suite-v1'
 # Event kinds shown in the run's log, newest last.
-LOG_KINDS = {'candidate_result', 'candidate_failed', 'agent_theory', 'agent_plateau', 'search_status', 'leader_nudge',
+LOG_KINDS = {'candidate_result', 'candidate_failed', 'agent_theory', 'agent_plateau', 'agent_finish', 'search_status', 'leader_nudge',
              'leader_report', 'sudden_death', 'confirmation_result', 'agent_report', 'baseline_complete'}
 
 
@@ -131,7 +131,7 @@ def log_line(row):
         return {**base, 'text': (row.get('error') or '')[:300]}
     if kind == 'agent_theory':
         return {**base, 'text': row.get('theory')}
-    if kind in ('agent_plateau',):
+    if kind in ('agent_plateau', 'agent_finish'):
         return {**base, 'text': row.get('reason', '')[:300]}
     if kind == 'search_status':
         return {**base, 'text': row.get('state')}

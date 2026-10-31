@@ -150,8 +150,7 @@ Each score uses {args.fights} complete fights of the official WoWSims Forever si
 ./sim status          # your recent results{'' if getattr(args,'prompt_experiment',False) else ', your place in the raid and the leaders'}; --offset 10 for the next page
 ./sim theory "What limits this build's damage and how your next candidates test it"
 ./sim report "An idea the APL cannot express, or a suspected simulation issue"
-./sim finish          # you are done (needs a scored build above the baseline)
-./sim finish --plateau --note "What you investigated and why further gains seem small"
+./sim finish --note "What you tried and why no further change raises the score"
 {'' if getattr(args,'prompt_experiment',False) else "./sim rivals          # sudden death only: the other finalists' raid conversations, written to rivals/" + chr(10)}./sim gear            # equipped items, and how many items each slot may take
 ./sim gear back --sort Agility --top 20      # one slot; --search TEXT filters by name, stat or source
 ./sim enchants weapon # enchants for a slot (weapon, shield, head, chest, ...)
@@ -243,7 +242,6 @@ def agent_prompt(build,args,variation,workspace,include_ledger=True):
     framing=f'\n{variation}' if variation else ''
     focus=f'\n{args.focus}' if getattr(args,'focus','') else ''
     theme=f" Stay within the build's bounds: {args.theme_description}" if getattr(args,'theme_description','') else ''
-    plateau=' If further gains appear too small, use `./sim finish --plateau --note "what you found"`.'
     lead=getattr(args,'combination_lead',None)
     coordination=f'\n{coordination_prompt(workspace,lead)}' if lead else ''
     history=getattr(args,'ledger_text','') if include_ledger else ''
@@ -256,7 +254,8 @@ def agent_prompt(build,args,variation,workspace,include_ledger=True):
         'enchants, consumables, the raid buffs, party buffs, individual buffs and debuffs, and class options. `./sim gear`, `./sim enchants`, '
         '`./sim consumes` and `./sim buffs` list the choices. ')
     fights=(' '+args.bank_text) if getattr(args,'bank',None) else ''
-    return (f'Find a higher-{"scoring" if fights else "DPS"} {build} {"APL" if locked else "build"} using the simulator. Work on the problem until you achieve the goal. '
+    return (f'Find the highest-{"scoring" if fights else "DPS"} {build} {"APL" if locked else "build"} you can using the simulator. The goal is '
+        'the highest score you can reach, not merely one above the starting build: keep improving until no change you can find raises it. '
         f'Your workspace is {workspace}; the starting build is candidate.json. '
         f'Run `cd {workspace} && ./sim score candidate.json` to evaluate a build; README.md describes the interface.{fights} '
         f'{scope}'
@@ -264,9 +263,9 @@ def agent_prompt(build,args,variation,workspace,include_ledger=True):
         f'Read the known simulator issues in `{ISSUES}` and do not rely on the affected behaviour. '
         f'If you cannot express an idea in the APL or find a suspected simulation issue, report it using `./sim report "..."`. '
         'Do not rely on hostile effects landing before the pull, except Hunter\'s Mark; ordinary pre-casts landing at the pull are fine. When you change talents or race, check that the rotation\'s conditions still resolve: a missing aura or spell can make a guarded action unconditional, and the simulator warns about it. '
-        f'When you have a result, run `cd {workspace} && ./sim finish` and report what you found. '
+        f'When no change you can find raises the score, run `cd {workspace} && ./sim finish --note "what you tried and why nothing more helps"` and report what you found. '
         f'Do not message the coordinator{"" if getattr(args,"prompt_experiment",False) else " or the leader"} with progress: `./sim` records every result and the dashboard shows it. '
-        f'If you are blocked, explain why.{arena}{theme}{plateau}{goal}{framing}{focus}{coordination}{record}')
+        f'If you are blocked, explain why.{arena}{theme}{goal}{framing}{focus}{coordination}{record}')
 
 
 def finalist_count(spec,agents):
@@ -292,7 +291,7 @@ def raid_rules(args):
 
 def leader_task(build,args,leader,count):
     """The task of a round's raid leader, who writes the agents' prompts and keeps them under pressure."""
-    return (f'You are the raid leader of {count} agents searching for a higher-DPS {build} build in the simulator arena. You write each '
+    return (f'You are the raid leader of {count} agents searching for the highest-DPS {build} build in the simulator arena. You write each '
         'agent\'s opening prompt and keep the pressure on until the round ends. '
         f'Your workspace is {leader}. Start with `cd {leader} && ./lead brief`: it shows the build, the ledger of earlier findings, the evidence '
         'on which prompt styles led to independently confirmed gains, a suggested plan and the task every agent receives.\n'
@@ -536,7 +535,7 @@ def sudden_death_message(root,agent,record):
         'commands, results, notes and theories) and list their scored builds. The others can read your raid conversation the same way. '
         'These records end where sudden death began: nobody sees what the others do from here on. Keep searching from your best build, '
         'using whatever you learn from the others. The winner is the finalist whose build does better on independent fights. There is '
-        'no time limit. When you are done, run `./sim finish` again and report what you found.')
+        'no time limit. When no change you can find raises the score, run `./sim finish --note "..."` again and report what you found.')
 
 
 async def campaign(args):
