@@ -92,7 +92,8 @@ def run_list(available):
     for name, folder in available.items():
         manifest = load(folder / 'manifest.json', {})
         status, live = run_state(folder)
-        board = load(folder / 'leaderboard.json', {}) or {}
+        # arena.json carries the phase too; a finished run's leaderboard can be 150 MB, and this list is polled.
+        board = load(folder / 'arena.json', {}) or {}
         suite = manifest.get('format') == SUITE_FORMAT
         prefix = name.partition('--')[0] if '--' in name else None
         rows.append({'id': name, 'kind': 'suite' if suite else 'run', 'build': manifest.get('build'),
