@@ -2006,5 +2006,10 @@
   "22671": "its recipe needs Frozen Rune (Naxxramas)",
   "22756": "its recipe needs Bloodvine (Zul'Gurub)",
   "22759": "its recipe needs Bloodvine (Zul'Gurub)"
+ },
+ "deny_slot_enchants": {
+  "hands": [
+   2564
+  ]
  }
 }

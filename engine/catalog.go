@@ -239,6 +239,9 @@ func BuildCatalog(player *proto.Player, policy Policy) Catalog {
 		for _, itemType := range append([]proto.ItemType{enchant.Type}, enchant.ExtraTypes...) {
 			slot := core.ItemTypeToSlot(itemType)
 			name := slotName(slot)
+			if slices.Contains(policy.DenySlotEnchants[name], enchant.EffectId) {
+				continue
+			}
 			if itemType == proto.ItemType_ItemTypeWeapon {
 				name = "weapon"
 				if enchant.EnchantType == proto.EnchantType_EnchantTypeShield {

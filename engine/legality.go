@@ -24,7 +24,10 @@ type Policy struct {
 	Allow                []int32  `json:"allow"`
 	Deny                 []int32  `json:"deny"`
 	DenyEnchants         []int32  `json:"deny_enchants"`
-	DenyConsumables      []int32  `json:"deny_consumables"`
+	// DenySlotEnchants refuses enchant effects on one slot (a slot name such as "hands") where the effect is
+	// legal elsewhere: Enchant Gloves - Superior Agility shares its effect with Enchant Weapon - Agility.
+	DenySlotEnchants map[string][]int32 `json:"deny_slot_enchants"`
+	DenyConsumables  []int32            `json:"deny_consumables"`
 	// AllianceOnly and HordeOnly restrict items whose faction upstream's database does not record,
 	// such as honor-rank and battleground gear.
 	AllianceOnly []int32 `json:"alliance_only"`
@@ -216,6 +219,9 @@ func ItemProblem(player *proto.Player, spec proto.Spec, slot proto.ItemSlot, ite
 		}
 		if slices.Contains(policy.DenyEnchants, itemSpec.Enchant) {
 			return fmt.Sprintf("%s is not obtainable", rows[0].Name)
+		}
+		if slices.Contains(policy.DenySlotEnchants[slotName(slot)], itemSpec.Enchant) {
+			return fmt.Sprintf("enchant %d is not obtainable on %s", itemSpec.Enchant, slotName(slot))
 		}
 		if len(rows[0].ClassAllowlist) > 0 && !slices.Contains(rows[0].ClassAllowlist, player.Class) {
 			return fmt.Sprintf("%s is restricted to other classes", rows[0].Name)
