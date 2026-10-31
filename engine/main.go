@@ -13,7 +13,6 @@ import (
 	"os"
 	"sync"
 
-	"github.com/wowsims/forever/sim"
 	"github.com/wowsims/forever/sim/core"
 	"github.com/wowsims/forever/sim/core/proto"
 	"google.golang.org/protobuf/encoding/protojson"
@@ -24,7 +23,7 @@ func main() {
 	if len(os.Args) < 2 {
 		fail("usage: arena-sim sim|bank|check|catalog|export [flags]")
 	}
-	sim.RegisterAll()
+	registerAll()
 	switch os.Args[1] {
 	case "sim":
 		runSim(os.Args[2:])

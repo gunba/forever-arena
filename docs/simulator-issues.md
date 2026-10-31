@@ -31,6 +31,11 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   review, not refused.
 - Overlapping ranks of the same damage-over-time spell (Corruption, Frostfire Bolt) are not promoted: the
   game's rule for them is unverified.
+- Upstream keeps combo points in one pool for the character, so points built on several enemies (a multidot
+  Rake) could fund a finisher on any of them. In Forever they belong to the enemy they were built on: they survive
+  a target switch, points built on another enemy replace them, and a finisher needs points on its own target. The
+  engine applies that to cat druids and rogues (`engine/combopoints.go`); a finisher at an enemy without the points
+  cannot be cast.
 
 `upstream/.github/skills/wowsims-apl/SKILL.md` explains preset lines, timing, values and why a cast never
 fires; `upstream/tools/APL.md` lists the actions and values.

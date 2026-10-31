@@ -33,7 +33,8 @@ caches go to `~/.cache/go-mod` and `~/.cache/gopath`; Go itself comes from `PATH
 `build/arena-sim` takes protojson `RaidSimRequest` files:
 
 - `sim --request R --output O [--threads N] [--policy P]` runs the simulation (split across threads with
-  upstream's own concurrency helpers) and adds the rotation warnings the UI would show. With a policy it first
+  upstream's own concurrency helpers) and adds the rotation warnings the UI would show. Cat druids' and rogues'
+  combo points stay on the enemy they were built on, as in the game (`engine/combopoints.go`; upstream pools them). With a policy it first
   checks the character and writes `{"error", "legality"}` instead of simulating an illegal one.
 - `bank --request R --bank B --output O [--results DIR] [--threads N] [--policy P]` scores the request on a fight bank:
   scenarios of N identical copies of the request's first target, each with fights of random length on consecutive

@@ -20,6 +20,10 @@ after=$(git -C upstream rev-parse HEAD)
 echo "upstream: ${before:0:10} -> ${after:0:10}"
 if [[ $before != "$after" ]]; then
 	git -C upstream log --oneline --no-merges --max-count=40 "$before..$after"
+	if ! git -C upstream diff --quiet "$before" "$after" -- sim/register_all.go; then
+		echo "upstream's spec registration changed; engine/register.go repeats it:" >&2
+		git -C upstream diff "$before" "$after" -- sim/register_all.go >&2
+	fi
 fi
 
 # Profiles are checked against the engine they ran on before the update, so the DPS changes below are upstream's.
