@@ -7,7 +7,6 @@ import os
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import re
-import statistics
 import time
 from urllib.parse import parse_qs, urlparse
 
@@ -16,6 +15,7 @@ import theme
 import transcripts
 from build_identity import describe
 from candidate_diff import brief, summarize
+import prompt_experiment
 import prompt_styles
 from run_record import atomic_json, observed_status, utc_now
 
@@ -352,31 +352,14 @@ def suite_view(folder, available):
                       'available': bool(manifest.get('pause_control')) and live}}
 
 
-def study():
-    """What the prompt history says about which kinds of pressure led to better independently checked builds."""
+def study(root, exclude=()):
+    """The factorial prompt experiment: what each instruction changed in what agents found."""
     rows = prompt_styles.read_history(PROMPT_HISTORY)
-    checked = [row for row in rows if isinstance(row.get('holdout_gain_pct'), (int, float)) and not row.get('promotion_review')]
-
-    def table(key_of):
-        groups = defaultdict(list)
-        for row in checked:
-            for key in key_of(row):
-                groups[key].append(row['holdout_gain_pct'])
-        return sorted(({'group': key, 'agents': len(values), 'mean_gain_pct': statistics.mean(values),
-                        'median_gain_pct': statistics.median(values),
-                        'positive_share': sum(v > 0 for v in values) / len(values)}
-                       for key, values in groups.items()),
-                      key=lambda row: -row['mean_gain_pct'])
-
-    claim = lambda row: [format(row['claimed_target_pct'], 'g') + '%'] if isinstance(row.get('claimed_target_pct'), (int, float)) else ['none']
-    followups = lambda row: sorted({style or 'unlabelled' for style in row.get('followup_styles') or []}) or ['none']
-    # Styles without outcomes sit at the prior; list them after the measured ones.
-    styles = sorted(prompt_styles.summary(rows), key=lambda row: not row.get('outcomes'))
-    return {'records': len(rows), 'checked': len(checked), 'styles': styles,
-            'families': table(lambda row: [row.get('angle') or 'unclassified']), 'claims': table(claim),
-            'followups': table(followups),
-            'note': ('Ranks compare agents with the other agents of the same run by independently checked gain (0.5 is average). '
-                     'Descriptive only: builds, rounds and messages differ, and a claim is not a measurement.')}
+    notes = {}
+    for run in {row.get('run') for row in rows if row.get('prompt_mode') == 'factorial'}:
+        if run and (root / run / 'goal-correction.json').is_file():
+            notes[run] = ['goal corrected mid-round: every agent was told to aim for the highest DPS']
+    return prompt_experiment.study(rows, exclude=set(exclude), notes=notes)
 
 
 def make_handler(root):
@@ -403,7 +386,7 @@ def make_handler(root):
             if parsed.path == '/api/runs':
                 return self.send(200, {'runs': run_list(available)})
             if parsed.path == '/api/study':
-                return self.send(200, study())
+                return self.send(200, study(root, [run for run in query.get('exclude', '').split(',') if run]))
             if folder is None:
                 return self.send(404, b'No such run', 'text/plain')
             if parsed.path == '/api/run':

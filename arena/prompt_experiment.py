@@ -15,7 +15,7 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-from prompt_styles import FACTORS, read_history
+from prompt_styles import FACTORS, factor_text, read_history
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -104,6 +104,61 @@ def summary(rows):
             table.append({'factor': factor, 'level': level or 'none', 'agents': len(group), 'share': share,
                           'share_se': share_se, 'rank': rank, 'rank_se': rank_se})
     return {'agents': len(rows), 'runs': len({row['run'] for row in rows}), 'levels': table, 'effects': effects(rows)}
+
+
+# A run whose best agent gained less than this on independent fights left little to find, so its agents' shares
+# of that gain are mostly noise.
+NOISY_BEST_GAIN_PCT = 1.0
+
+
+def design():
+    """Each factor's levels and the sentence each level adds, worded for a raid of 30 with 5 finalists."""
+    rows = []
+    for factor, levels in FACTORS:
+        for level in (*levels, None):
+            text = factor_text({factor: level, 'claim_pct': 'N'} if factor == 'claim' else {factor: level}, 29, 5)
+            rows.append({'factor': factor, 'level': level or 'none', 'text': text})
+    return rows
+
+
+def study(history, exclude=(), notes=None):
+    """Everything the dashboard's prompt study shows: the design, the runs (each can be left out), the level means,
+    the main effects, each level's mean share run by run, and every agent. notes maps a run to remarks about it."""
+    every = [row for row in history if row.get('prompt_mode') == 'factorial' and row.get('factors')]
+    runs = []
+    for run in sorted({row['run'] for row in every}):
+        group = [row for row in every if row['run'] == run]
+        gains = [row['holdout_gain_pct'] for row in group if isinstance(row.get('holdout_gain_pct'), (int, float))]
+        dps = [row['holdout_gain_dps'] for row in group if isinstance(row.get('holdout_gain_dps'), (int, float))]
+        best = max(gains) if gains else None
+        remarks = list((notes or {}).get(run, []))
+        if best is not None and best < NOISY_BEST_GAIN_PCT:
+            remarks.append(f'best gain under {NOISY_BEST_GAIN_PCT:g}%: shares are mostly noise')
+        runs.append({'run': run, 'build': group[0].get('build'), 'round': group[0].get('round'), 'agents': len(group),
+                     'best_gain_pct': best, 'best_gain_dps': max(dps) if dps else None,
+                     'winner': next((row['agent'] for row in group if row.get('selected_winner')), None),
+                     'included': run not in exclude, 'notes': remarks})
+    rows = ranked([row for row in every if row['run'] not in exclude])
+    result = summary(rows)
+    by_run = []
+    for factor, levels in FACTORS:
+        for level in (*levels, None):
+            cells = {}
+            for run in sorted({row['run'] for row in rows}):
+                shares = [row['holdout_share_of_best'] for row in rows if row['run'] == run and row['factors'].get(factor) == level]
+                cells[run] = sum(shares) / len(shares) if shares else None
+            by_run.append({'factor': factor, 'level': level or 'none', 'runs': cells})
+    agents = [{'run': row['run'], 'agent': row['agent'], **{factor: row['factors'].get(factor) or 'none' for factor, _ in FACTORS},
+               'claim_pct': row['factors'].get('claim_pct'), 'gain_dps': row.get('holdout_gain_dps'),
+               'gain_pct': row.get('holdout_gain_pct'), 'share': row['holdout_share_of_best'], 'rank': row['rank'],
+               'finalist': bool(row.get('finalist')), 'winner': bool(row.get('selected_winner')),
+               'evaluations': row.get('evaluations')} for row in rows]
+    return {**result, 'design': design(), 'runs_table': runs, 'by_run': by_run, 'agents_table': agents,
+            'factors': [factor for factor, _ in FACTORS], 'outcome': (
+                'Share: an agent\'s raid best\'s gain on independent fights as a share of the best such gain in its run '
+                '(1 = matched the run\'s best). Rank: the share of the run\'s other agents it beat on those fights (0.5 is '
+                'average). Effects: one least squares fit of the share on every factor\'s levels, with the control '
+                '(no sentence) as the reference, and the claim\'s signed size.')}
 
 
 def main():

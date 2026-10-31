@@ -136,3 +136,19 @@ td:first-child{white-space:nowrap}
 #rules dt{color:var(--gold);font-weight:700;margin-top:6px}#rules dd{margin:0 0 0 0;color:#d8d2c4}
 #rules .close{float:right;background:none;border:1px solid var(--edge);color:var(--text);cursor:pointer;padding:1px 8px}
 #drawer h2.bad{color:var(--bad)}
+
+/* prompt study */
+.study2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.study4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:1100px){.study2,.study4{grid-template-columns:1fr}}
+td.wide,th.wide{width:40%}
+.ci{position:relative;height:14px}
+.ci i{position:absolute;top:6px;height:2px}
+.ci .whisk{background:#cfc6b4;opacity:.6}
+.ci .dot{top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;box-shadow:0 0 0 1px #000}
+.ci .zero{top:0;bottom:0;height:auto;width:1px;background:var(--dim)}
+td.heat{color:#fff;text-shadow:0 0 2px #000}
+tr.win td{background:#1eff0014}
+svg.scatter{width:100%;height:auto}
+svg.scatter text{fill:var(--dim);font:10px var(--sans)}
+svg.scatter .axis{stroke:#555}svg.scatter line.ref{stroke:var(--gold);stroke-dasharray:4 3}svg.scatter text.ref{fill:var(--gold)}

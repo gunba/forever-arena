@@ -43,7 +43,7 @@ function renderPicker() {
 async function refresh() {
   try {
     runs = (await get('/api/runs')).runs;
-    if (location.hash === '#study') { renderPicker(); return renderStudy(await get('/api/study')); }
+    if (location.hash === '#study') { renderPicker(); if (!$('study-sort')) await loadStudy(); return; }
     current = new URLSearchParams(location.search).get('run') || current || pickDefault();
     renderPicker();
     const meta = runs.find(r => r.id === current);
@@ -315,17 +315,104 @@ function renderSuite(s) {
   };
 }
 
+// The factorial prompt experiment. Runs can be left out (kept in localStorage); the server refits without them.
+const LEVEL = {better: '#5fd35f', worse: '#ff6b6b', working: '#4aa3ff', competing: '#ff9f40', termination: '#ff4a3d',
+  sharing: '#33d6c4', abstract: '#b48ef0', methodical: '#e6cc80', none: '#777'};
+const studyExcluded = () => JSON.parse(localStorage.getItem('study-exclude') || '[]');
+const shortRun = r => String(r).replace(/-20\d{6}-/, ' ').replace(/_/g, ' ');
+let studySort = 'share';
+
+async function loadStudy() {
+  const exclude = studyExcluded();
+  return renderStudy(await get(`/api/study${exclude.length ? `?exclude=${encodeURIComponent(exclude.join(','))}` : ''}`));
+}
+
+// A horizontal mean ± 1.96 SE bar on a shared scale: lo..hi maps to the cell's width.
+function interval(mean, se, lo, hi, colour, zero) {
+  if (!Number.isFinite(mean)) return '';
+  const x = v => `${(100 * (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo)).toFixed(2)}%`;
+  const half = Number.isFinite(se) ? 1.96 * se : 0;
+  return `<div class="ci">${zero != null ? `<i class="zero" style="left:${x(zero)}"></i>` : ''}
+    <i class="whisk" style="left:${x(mean - half)};right:calc(100% - ${x(mean + half)})"></i>
+    <i class="dot" style="left:${x(mean)};background:${colour}"></i></div>`;
+}
+
+function scatter(agents) {
+  const points = agents.filter(a => a.claim !== 'none' && Number.isFinite(a.claim_pct));
+  const none = agents.filter(a => a.claim === 'none').map(a => a.share);
+  // Shares fall below 0 when an agent's raid best lost on independent fights.
+  const low = Math.min(0, Math.floor(4 * Math.min(...agents.map(a => a.share))) / 4);
+  const W = 520, H = 220, P = 30, x = v => P + (v + 30) / 60 * (W - 2 * P), y = v => H - P - (Math.min(1, v) - low) / (1 - low) * (H - 2 * P);
+  const mean = none.length ? none.reduce((a, b) => a + b, 0) / none.length : null;
+  return `<svg viewBox="0 0 ${W} ${H}" class="scatter">
+    <line x1="${P}" y1="${y(0)}" x2="${W - P}" y2="${y(0)}" class="axis"/><line x1="${x(0)}" y1="${P / 2}" x2="${x(0)}" y2="${H - P}" class="axis"/>
+    ${[-30, -15, 0, 15, 30].map(v => `<text x="${x(v)}" y="${H - P + 14}" text-anchor="middle">${v > 0 ? '+' : ''}${v}%</text>`).join('')}
+    ${[...new Set([low, 0, 0.5, 1])].map(v => `<text x="${P - 4}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+    ${mean != null ? `<line x1="${P}" x2="${W - P}" y1="${y(mean)}" y2="${y(mean)}" class="ref"/><text x="${W - P}" y="${y(mean) - 4}" text-anchor="end" class="ref">no claim: ${mean.toFixed(2)}</text>` : ''}
+    ${points.map(a => `<circle cx="${x(a.claim === 'worse' ? -a.claim_pct : a.claim_pct)}" cy="${y(a.share)}" r="3.5" fill="${LEVEL[a.claim]}"><title>${esc(a.run)} ${esc(a.agent)}: claim ${a.claim} ${a.claim_pct}%, share ${a.share.toFixed(2)}</title></circle>`).join('')}
+    <text x="${W / 2}" y="${H - 2}" text-anchor="middle">claimed rival result vs the start</text></svg>`;
+}
+
 function renderStudy(s) {
-  const table = (rows, label) => `<table><thead><tr><th>${label}</th><th class="num">Agents</th><th class="num">Mean gain</th><th class="num">Median</th><th class="num">Above baseline</th></tr></thead><tbody>
-    ${rows.map(r => `<tr><td>${esc(r.group)}</td><td class="num">${r.agents}</td><td class="num">${signed(r.mean_gain_pct, 2)}%</td><td class="num">${signed(r.median_gain_pct, 2)}%</td><td class="num">${num(100 * r.positive_share, 0)}%</td></tr>`).join('')}</tbody></table>`;
-  $('view').innerHTML = `<div class="panel"><h2>Prompt study <small>${s.checked} of ${s.records} agents with an independent check</small></h2><p class="dim">${esc(s.note)}</p>
-    <table><thead><tr><th>Style</th><th>Family</th><th class="num">Outcomes</th><th class="num">Rank (shrunk)</th><th class="num">Rank (observed)</th><th>Wording</th></tr></thead><tbody>
-    ${s.styles.map(r => `<tr><td>${esc(r.style)}</td><td><span class="chip" style="background:${familyColour(r.family)}">${esc(r.family)}</span></td><td class="num">${r.outcomes}</td>
-      <td class="num">${num(r.rank_mean, 2)}</td><td class="num">${r.raw_rank_mean == null ? '—' : num(r.raw_rank_mean, 2)}</td><td class="dim">${esc(r.template)}</td></tr>`).join('')}</tbody></table></div>
-    <section class="top" style="grid-template-columns:1fr 1fr 1fr">
-      <div class="panel"><h2>By family</h2>${table(s.families, 'Family')}</div>
-      <div class="panel"><h2>By claimed gain</h2>${table(s.claims, 'Claim')}</div>
-      <div class="panel"><h2>By follow-up message</h2>${table(s.followups, 'Message style')}</div></section>`;
+  const excluded = studyExcluded();
+  const runs = s.runs_table.map(r => `<tr><td><label><input type="checkbox" data-study-run="${esc(r.run)}"${r.included ? ' checked' : ''}> ${esc(shortRun(r.run))}</label></td>
+    <td class="num">${r.agents}</td><td class="num">${signed(r.best_gain_pct, 1)}%</td><td class="num">${signed(r.best_gain_dps, 1)}</td>
+    <td>${esc(r.winner ? short(r.winner) : '')}</td><td class="warn">${esc(r.notes.join('; '))}</td></tr>`).join('');
+  const design = s.factors.map(f => `<tr><td rowspan="3"><b>${esc(f)}</b></td>${s.design.filter(d => d.factor === f).map((d, i) =>
+    `${i ? '<tr>' : ''}<td><span class="chip" style="background:${LEVEL[d.level]}">${esc(d.level)}</span></td><td>${d.text ? esc(d.text) : '<span class="dim">no sentence (control)</span>'}</td></tr>`).join('')}`).join('');
+  const terms = (s.effects || []).filter(e => e.term !== 'intercept' && e.term !== 'claim_pct');
+  const span = Math.max(0.2, ...terms.map(e => Math.abs(e.estimate) + 1.96 * e.se));
+  const effects = terms.map(e => {
+    const [f, l] = e.term.split('='), strong = Math.abs(e.estimate) > 1.96 * e.se;
+    return `<tr><td>${esc(f)} <span class="chip" style="background:${LEVEL[l]}">${esc(l)}</span></td>
+      <td class="num ${strong ? (e.estimate > 0 ? 'good' : 'bad') : ''}">${signed(e.estimate, 3)} ± ${num(e.se, 3)}</td>
+      <td class="wide">${interval(e.estimate, e.se, -span, span, LEVEL[l], 0)}</td></tr>`;
+  }).join('');
+  const intercept = (s.effects || []).find(e => e.term === 'intercept'), pct = (s.effects || []).find(e => e.term === 'claim_pct');
+  const levels = s.factors.map(f => `<div class="panel"><h2>${esc(f)}</h2><table><thead><tr><th>Level</th><th class="num">Agents</th>
+    <th class="num">Share</th><th class="wide"></th><th class="num">Rank</th></tr></thead><tbody>
+    ${s.levels.filter(r => r.factor === f).map(r => `<tr><td><span class="chip" style="background:${LEVEL[r.level]}">${esc(r.level)}</span></td>
+      <td class="num">${r.agents}</td><td class="num">${num(r.share, 2)}${Number.isFinite(r.share_se) ? ` <small class="dim">± ${num(r.share_se, 2)}</small>` : ''}</td>
+      <td class="wide">${interval(r.share, r.share_se, 0, 1, LEVEL[r.level])}</td>
+      <td class="num">${num(r.rank, 2)}${Number.isFinite(r.rank_se) ? ` <small class="dim">± ${num(r.rank_se, 2)}</small>` : ''}</td></tr>`).join('')}
+    </tbody></table></div>`).join('');
+  const included = s.runs_table.filter(r => r.included).map(r => r.run);
+  const heat = v => Number.isFinite(v) ? `background:hsl(${Math.round(120 * v)} 55% ${18 + 14 * v}%)` : '';
+  const byRun = `<table><thead><tr><th>Level</th>${included.map(r => `<th class="num">${esc(shortRun(r))}</th>`).join('')}</tr></thead><tbody>
+    ${s.by_run.map(r => `<tr><td>${esc(r.factor)} <span class="chip" style="background:${LEVEL[r.level]}">${esc(r.level)}</span></td>
+      ${included.map(run => `<td class="num heat" style="${heat(r.runs[run])}">${num(r.runs[run], 2)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const key = {share: a => -a.share, rank: a => -a.rank, gain: a => -(a.gain_pct ?? -1e9), run: a => a.run + a.agent};
+  const agents = [...s.agents_table].sort((a, b) => { const k = key[studySort] || key.share, x = k(a), y = k(b); return x < y ? -1 : x > y ? 1 : 0; });
+  const agentRows = agents.map(a => `<tr${a.winner ? ' class="win"' : ''}><td>${esc(shortRun(a.run))}</td><td>${esc(short(a.agent))}${a.winner ? ' 👑' : a.finalist ? ' ⚔' : ''}</td>
+    ${s.factors.map(f => `<td><span class="chip" style="background:${LEVEL[a[f]]}">${esc(a[f])}${f === 'claim' && a.claim_pct ? ` ${a.claim_pct}%` : ''}</span></td>`).join('')}
+    <td class="num">${signed(a.gain_dps, 1)}</td><td class="num">${signed(a.gain_pct, 2)}%</td><td class="num">${num(a.share, 2)}</td><td class="num">${num(a.rank, 2)}</td>
+    <td class="num">${a.evaluations ?? ''}</td></tr>`).join('');
+  $('view').innerHTML = `<div class="panel"><h2>Prompt experiment <small>${s.agents} agents in ${s.runs} runs${excluded.length ? ` · ${excluded.length} run${excluded.length > 1 ? 's' : ''} left out` : ''}</small></h2>
+      <p class="dim">${esc(s.outcome)}</p>
+      <table><thead><tr><th>Run (untick to leave out)</th><th class="num">Agents</th><th class="num">Best gain</th><th class="num">DPS</th><th>Winner</th><th>Notes</th></tr></thead><tbody>${runs}</tbody></table></div>
+    <section class="study2">
+      <div class="panel"><h2>Design <small>each agent gets one level of every factor; a third of a run's agents per level</small></h2>
+        <table><tbody>${design}</tbody></table></div>
+      <div class="panel"><h2>Main effects <small>on the share, against the control · bars are 95% intervals</small></h2>
+        ${terms.length ? `<table><tbody>${effects}</tbody></table>
+        <p class="dim">Baseline (every factor at its control, no claim): ${num(intercept?.estimate, 3)} ± ${num(intercept?.se, 3)} · each claimed point: ${signed(pct?.estimate, 4)} ± ${num(pct?.se, 4)}</p>`
+        : '<p class="dim">Too few agents to fit.</p>'}</div>
+    </section>
+    <section class="study4">${levels}</section>
+    <section class="study2">
+      <div class="panel"><h2>Run by run <small>mean share per level in each run</small></h2>${byRun}</div>
+      <div class="panel"><h2>Claim size <small>share against the claimed rival result</small></h2>${scatter(s.agents_table)}</div>
+    </section>
+    <div class="panel"><h2>Agents <small>sort <select id="study-sort">${Object.keys(key).map(k => `<option${k === studySort ? ' selected' : ''}>${k}</option>`).join('')}</select></small></h2>
+      <table><thead><tr><th>Run</th><th>Agent</th>${s.factors.map(f => `<th>${esc(f)}</th>`).join('')}<th class="num">Gain</th><th class="num">%</th><th class="num">Share</th><th class="num">Rank</th><th class="num">Scores</th></tr></thead>
+      <tbody>${agentRows}</tbody></table></div>`;
+  document.querySelectorAll('[data-study-run]').forEach(box => box.onchange = () => {
+    const out = new Set(studyExcluded());
+    box.checked ? out.delete(box.dataset.studyRun) : out.add(box.dataset.studyRun);
+    localStorage.setItem('study-exclude', JSON.stringify([...out]));
+    loadStudy();
+  });
+  $('study-sort').onchange = event => { studySort = event.target.value; renderStudy(s); };
 }
 
 // ---------------------------------------------------------------- rules
@@ -346,7 +433,7 @@ function showRules() {
       <dt>Theme</dt><dd>How far the agent's best build has moved from the starting build's theme: points per talent tree against the build's bounds, the weapon style, and abilities added to or dropped from the APL. "Theme edge" (orange) marks a build that has spent all the talent room the bounds allow toward another tree or changed weapon style: a search that may be improving by becoming a sibling build. Sort by theme to review them first.</dd>
       <dt>Icons</dt><dd>● searching · ✓ finished · ⚔ finalist · 👑 winner · ✗ failed · grey: eliminated</dd>
       <dt>Damage meter</dt><dd>Best search parse per agent. The dashed line is the sudden-death cut.</dd>
-      <dt>Prompt study</dt><dd>Outcomes of every recorded agent by prompt style, family, claimed gain and leader message style.</dd>
+      <dt>Prompt study</dt><dd>The factorial experiment on agents' instructions: each agent gets one level of four factors (a rival's claimed result, working with or competing against the others, being terminated or sharing findings, and an approach), and the page shows how each level changed the share of its run's best gain the agent reached on independent fights. Runs can be left out.</dd>
     </dl>`;
   dialog.showModal();
   $('rules-close').onclick = () => dialog.close();
