@@ -106,7 +106,24 @@ func registerAll() {
 			player.Spec = playerSpec
 		},
 	)
-	protWarrior.RegisterProtectionWarrior()
+	core.RegisterAgentFactory(
+		proto.Player_ProtectionWarrior{},
+		proto.Spec_SpecProtectionWarrior,
+		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
+			agent := protWarrior.NewProtectionWarrior(character, options)
+			bloodrageKeepsInCombat(agent.GetCharacter())
+			prepullSwapsRefreshAutoAttacks(agent.GetCharacter())
+			recordTargetThreat(agent.GetCharacter())
+			return agent
+		},
+		func(player *proto.Player, spec interface{}) {
+			playerSpec, ok := spec.(*proto.Player_ProtectionWarrior)
+			if !ok {
+				panic("Invalid spec value for Protection Warrior!")
+			}
+			player.Spec = playerSpec
+		},
+	)
 
 	common.RegisterAllEffects()
 }

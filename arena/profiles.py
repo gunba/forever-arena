@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The arena's maintained build profiles.
 
-A profile is a full simulator request for one DPS build plus what keeps a search on that build (its identity)
+A profile is a full simulator request for one DPS or tank build plus what keeps a search on that build (its identity)
 and where it came from. Profiles start as imports of the upstream UI's preset builds, made legal under the
 gear policy and the raid's buff budget, and then change only when an arena winner is promoted into them.
 
@@ -79,6 +79,7 @@ KEYS = {
     'warlock__aff_wrack': ('warlock_affliction', {}),
     'warrior__fury_pre_bis': ('warrior_fury', {'weapon_style': 'dual wield', 'floors': [(1, 21)]}),
     'warrior__arms_pre_bis': ('warrior_arms', {'weapon_style': 'two-hand', 'free_talents': True}),
+    'warrior_protection__default': ('warrior_tank', {}),
 }
 # A tree with at least this many points in the starting build is part of the build's identity.
 IDENTITY_TREE_POINTS = 11
@@ -299,6 +300,7 @@ def import_presets(only=None):
         player['buffs'] = buffs['individualBuffs']
         request = {'raid': {'parties': [{'players': [player], 'buffs': buffs['partyBuffs']}], 'buffs': buffs['raidBuffs'],
                             'debuffs': buffs['debuffs']}, 'encounter': encounter}
+        if record.get('tanks'):request['raid']['tanks'] = record['tanks']
         if player.get('itemSwap'):player['enableItemSwap'] = True
         request = fit_spell_ranks(request, notes)
         make_legal(request, notes)
@@ -372,7 +374,7 @@ def check(fights):
             if result.returncode or data.get('error'):
                 row['problems'] = [str(data.get('error') or result.stderr.strip()[-500:])]
             else:
-                row['dps'] = data['raidMetrics']['dps']['avg']
+                row['dps'] = data['raidMetrics']['dps'].get('avg', 0.0)
                 row['warnings'] = (data.get('rotationStats') or {}).get('warnings', [])
         old = previous.get('profiles', {}).get(key, {}).get('dps')
         line = f'{key:32} '

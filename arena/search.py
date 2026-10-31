@@ -79,6 +79,15 @@ def choose_profile(args,parent=None):
     return name,request,source,setup
 
 
+# The label of the round's score; texts say DPS and are converted when a bank scores something else (bank.METRICS).
+SCORE_LABEL='DPS'
+
+
+def in_unit(text):
+    """The text with its DPS wording in the round's score unit."""
+    return text if SCORE_LABEL=='DPS' else re.sub(r'\bDPS\b',SCORE_LABEL,text)
+
+
 def configure_affinity(text):
     allowed=sorted(os.sched_getaffinity(0))
     if text:
@@ -198,7 +207,7 @@ References: `{UPSTREAM/'tools/APL.md'}`, `{UPSTREAM/'proto/apl.proto'}`, `{UPSTR
 `talents.json`, `rules.json` and `catalog.json`. Native full results are saved with each scored candidate. The build ledger,
 numbered findings from earlier rounds of this build, is `{root/ledger.RENDERED}`.
 '''
-    (workspace/'README.md').write_text(text)
+    (workspace/'README.md').write_text(in_unit(text))
     shutil.copy2(root/'baseline-candidate.json',workspace/'candidate.json')
     shutil.copy2(root/'talents.json',workspace/'talents.json')
     (workspace/'rules.json').symlink_to(root/'rules.json')
@@ -621,6 +630,8 @@ async def campaign(args):
     args.rotation_only=bool(args.rotation_only)
     args.locked_fields=[field for field in candidates.FIELDS if field!='rotation'] if args.rotation_only else []
     args.bank=parent_rules.get('bank') or (banks.load_spec(args.bank) if args.bank else None)
+    global SCORE_LABEL
+    SCORE_LABEL=banks.unit(args.bank)
     chain_round=1 if args.series else None
     if parent:
         previous_duration=decode((parent/'rules.json').read_text())['duration_seconds']
@@ -752,7 +763,7 @@ async def campaign(args):
     if args.external_agents:atomic_json(root/'subagents.json',[])
     for workspace_name,variation in zip(names,variations):
         workspace=root/'agents'/workspace_name;workspace.mkdir(parents=True)
-        (workspace/'task.txt').write_text(agent_prompt(args.build_label,args,variation,workspace)+'\n')
+        (workspace/'task.txt').write_text(in_unit(agent_prompt(args.build_label,args,variation,workspace))+'\n')
     control=CACHE/(root.name+'-control.json');ready=asyncio.get_running_loop().create_future()
     process=await asyncio.create_subprocess_exec(sys.executable,'-u',str(root/'source/arena.py'),'serve','--run',str(root),
         '--control-file',str(control),stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.STDOUT,
@@ -765,8 +776,8 @@ async def campaign(args):
             prompt_plan=challenge_prompt_plan(name,args.agents,first['baseline_dps'],seed_text,prompt_families(args));source_name='catalog'
             if args.leader:
                 leader=root/'leader';leader.mkdir()
-                (leader/'brief.md').write_text(leader_brief(root,args,request,first['baseline_dps'],prompt_plan,parent))
-                (leader/'task.txt').write_text(leader_task(args.build_label,args,leader,args.agents)+'\n')
+                (leader/'brief.md').write_text(in_unit(leader_brief(root,args,request,first['baseline_dps'],prompt_plan,parent)))
+                (leader/'task.txt').write_text(in_unit(leader_task(args.build_label,args,leader,args.agents))+'\n')
                 wrapper=leader/'lead'
                 wrapper.write_text('#!/bin/sh\nexec '+shlex.quote(sys.executable)+' '+
                     shlex.quote(str(root/'source/leader_cli.py'))+' '+shlex.quote(str(leader))+' "$@"\n')
@@ -780,7 +791,7 @@ async def campaign(args):
                 **({'style_rank_mean':entry['style_rank_mean'],'style_outcomes':entry['style_outcomes']} if 'style_rank_mean' in entry else {}),
                 'prompt_sha256':hashlib.sha256(entry['prompt'].encode()).hexdigest()} for entry in prompt_plan]
             for workspace_name,variation in zip(names,variations):
-                (root/'agents'/workspace_name/'task.txt').write_text(agent_prompt(args.build_label,args,variation,root/'agents'/workspace_name)+'\n')
+                (root/'agents'/workspace_name/'task.txt').write_text(in_unit(agent_prompt(args.build_label,args,variation,root/'agents'/workspace_name))+'\n')
         manifest=decode((root/'manifest.json').read_text())|{key:manifest[key] for key in ('prompt_variations','prompt_metadata','prompt_source') if key in manifest}
         manifest['tasks_ready']=True;atomic_json(root/'manifest.json',manifest)
         for workspace_name in names:
@@ -811,7 +822,7 @@ async def campaign(args):
             jobs=[]
             for agent in record['finalists']:
                 message=root/'agents'/agent/'sudden-death.txt'
-                message.write_text(sudden_death_message(root,agent,record)+'\n')
+                message.write_text(in_unit(sudden_death_message(root,agent,record))+'\n')
                 jobs.append({'workspace':agent,'agent_id':transcripts.agent_id(root,agent),'rivals':record['rivals'][agent],
                     'message':str(message)})
             print(json.dumps({'event':'sudden_death','run':str(root),'finalists':jobs,'eliminated':record['eliminated']}),flush=True)
@@ -830,7 +841,7 @@ async def campaign(args):
             stage=await asyncio.to_thread(call,root,'winner_stage',{},control)
             if stage.get('winner'):
                 agent=stage['winner'];message=root/'agents'/agent/'winner-stage.txt'
-                message.write_text(winner_stage_message(root,agent,stage)+'\n')
+                message.write_text(in_unit(winner_stage_message(root,agent,stage))+'\n')
                 print(json.dumps({'event':'winner_stage','run':str(root),'workspace':agent,'agent_id':transcripts.agent_id(root,agent),
                     'rivals':stage['rivals'],'message':str(message)}),flush=True)
                 if args.external_agents:

@@ -40,6 +40,10 @@ type BankSpec struct {
 	Scenarios    []BankScenario `json:"scenarios"`
 	Ablate       bool           `json:"ablate"`
 	ScreenFights int32          `json:"screen_fights"`
+	// Metric is what a fight scores: "dps" (the default), "tps" (the first player's threat per second over all
+	// targets), "tps_min" (its threat per second on the least-threatened target, for a tank holding a pack) or
+	// "dtps" (damage it takes per second).
+	Metric string `json:"metric"`
 }
 
 // entryRef locates one APL entry: a pre-pull action, a priority list item, a group's item, or an action
@@ -88,13 +92,22 @@ func runBank(args []string) {
 			fail(fmt.Sprintf("invalid scenario %+v", s))
 		}
 		if s.StartingRage != nil && (*s.StartingRage < 0 || *s.StartingRage > 100 ||
-			request.GetRaid().GetParties()[0].GetPlayers()[0].GetDpsWarrior() == nil) {
-			fail("a scenario's starting rage is 0-100 and needs a DPS warrior")
+			warriorClassOptions(request.GetRaid().GetParties()[0].GetPlayers()[0]) == nil) {
+			fail("a scenario's starting rage is 0-100 and needs a warrior")
 		}
 		total += s.Fights
 	}
 	if total > 100000 {
 		fail("a bank holds at most 100000 fights")
+	}
+	switch spec.Metric {
+	case "", "dps", "tps", "dtps":
+	case "tps_min":
+		if request.GetRaid().GetParties()[0].GetPlayers()[0].GetProtectionWarrior() == nil {
+			fail("the tps_min metric needs a protection warrior, the spec that records threat by target")
+		}
+	default:
+		fail(fmt.Sprintf("unknown metric %q", spec.Metric))
 	}
 	policy := Policy{}
 	if *policyPath != "" {
@@ -117,7 +130,8 @@ func runBank(args []string) {
 	castOrder := []string{}
 	for i, s := range spec.Scenarios {
 		input := scenarioRequest(request, s, s.Seed, s.Fights)
-		result := runSplit(input, *threads)
+		result, seeds := runSplit(input, *threads)
+		targetThreat := takeTargetThreat(seeds)
 		if result.Error != nil {
 			writeJSON(*outputPath, map[string]any{"error": map[string]any{"message": result.Error.Message}})
 			fail(result.Error.Message)
@@ -126,17 +140,17 @@ func runBank(args []string) {
 			writeJSON(*outputPath, map[string]any{"error": map[string]any{"message": problems[0]}, "legality": problems})
 			fail(problems[0])
 		}
-		fights := result.GetRaidMetrics().GetDps().GetAllValues()
+		fights := scoreValues(result, spec.Metric, targetThreat)
 		if int32(len(fights)) != s.Fights {
 			fail("a scenario returned the wrong number of fights")
 		}
-		base[i] = fights
+		base[i] = fingerprint(result)
 		sum := 0.0
 		for _, v := range fights {
 			values = append(values, v*s.Scale)
 			sum += v
 		}
-		row := map[string]any{"targets": s.Targets, "duration": s.Duration, "variation": s.Variation, "fights": s.Fights,
+		row := map[string]any{"metric": metricName(spec.Metric), "targets": s.Targets, "duration": s.Duration, "variation": s.Variation, "fights": s.Fights,
 			"seed": s.Seed, "scale": s.Scale, "mean_dps": sum / float64(len(fights)), "dps_values": fights,
 			"durations": fightDurations(s)}
 		if s.StartingRage != nil {
@@ -200,14 +214,7 @@ func scenarioRequest(request *proto.RaidSimRequest, s BankScenario, seed int64, 
 	input.Encounter.Duration = s.Duration
 	input.Encounter.DurationVariation = s.Variation
 	if s.StartingRage != nil {
-		warrior := input.Raid.Parties[0].Players[0].GetDpsWarrior()
-		if warrior.Options == nil {
-			warrior.Options = &proto.DpsWarrior_Options{}
-		}
-		if warrior.Options.ClassOptions == nil {
-			warrior.Options.ClassOptions = &proto.WarriorOptions{}
-		}
-		warrior.Options.ClassOptions.StartingRage = *s.StartingRage
+		warriorClassOptions(input.Raid.Parties[0].Players[0]).StartingRage = *s.StartingRage
 	}
 	input.SimOptions = &proto.SimOptions{Iterations: fights, RandomSeed: seed, SaveAllValues: true, UseLabeledRands: true}
 	return input
@@ -235,10 +242,16 @@ func fightDurations(s BankScenario) []float64 {
 }
 
 // runSplit simulates the request across threads; fight i keeps seed RandomSeed+i.
-func runSplit(request *proto.RaidSimRequest, threads int) *proto.RaidSimResult {
+// runSplit runs the request's fights across threads. It also returns each part's starting seed, in the order
+// the combined result lists the parts' fights.
+func runSplit(request *proto.RaidSimRequest, threads int) (*proto.RaidSimResult, []int64) {
 	parts := core.SplitSimRequestForConcurrency(request, int32(threads))
 	if parts.ErrorResult != "" {
-		return &proto.RaidSimResult{Error: &proto.ErrorOutcome{Message: parts.ErrorResult}}
+		return &proto.RaidSimResult{Error: &proto.ErrorOutcome{Message: parts.ErrorResult}}, nil
+	}
+	seeds := make([]int64, len(parts.Requests))
+	for i, part := range parts.Requests {
+		seeds[i] = part.SimOptions.RandomSeed
 	}
 	results := make([]*proto.RaidSimResult, len(parts.Requests))
 	var workers sync.WaitGroup
@@ -252,13 +265,73 @@ func runSplit(request *proto.RaidSimRequest, threads int) *proto.RaidSimResult {
 	workers.Wait()
 	for _, result := range results {
 		if result == nil {
-			return &proto.RaidSimResult{Error: &proto.ErrorOutcome{Message: "simulation returned no result"}}
+			return &proto.RaidSimResult{Error: &proto.ErrorOutcome{Message: "simulation returned no result"}}, seeds
 		}
 		if result.Error != nil {
-			return result
+			return result, seeds
 		}
 	}
-	return core.CombineConcurrentSimResults(results, false)
+	return core.CombineConcurrentSimResults(results, false), seeds
+}
+
+func metricName(metric string) string {
+	if metric == "" {
+		return "dps"
+	}
+	return metric
+}
+
+// scoreValues is each fight's score under the metric. targetThreat holds the fights' threat per second on each
+// target, in the result's fight order; only tps_min reads it.
+func scoreValues(result *proto.RaidSimResult, metric string, targetThreat [][]float64) []float64 {
+	player := result.GetRaidMetrics().GetParties()[0].GetPlayers()[0]
+	switch metric {
+	case "tps":
+		return player.GetThreat().GetAllValues()
+	case "dtps":
+		return player.GetDtps().GetAllValues()
+	case "tps_min":
+		values := make([]float64, len(targetThreat))
+		for i, targets := range targetThreat {
+			values[i] = slices.Min(targets)
+		}
+		return values
+	}
+	return result.GetRaidMetrics().GetDps().GetAllValues()
+}
+
+// fingerprint is what must stay the same, fight by fight, for an APL entry to count as unused: the first
+// player's damage, threat and damage taken. A tank's defensive cooldowns can change only the damage it takes.
+func fingerprint(result *proto.RaidSimResult) []float64 {
+	player := result.GetRaidMetrics().GetParties()[0].GetPlayers()[0]
+	values := slices.Clone(result.GetRaidMetrics().GetDps().GetAllValues())
+	values = append(values, player.GetThreat().GetAllValues()...)
+	return append(values, player.GetDtps().GetAllValues()...)
+}
+
+// warriorClassOptions is the first player's warrior options, created if missing, or nil for another class.
+func warriorClassOptions(player *proto.Player) *proto.WarriorOptions {
+	var options **proto.WarriorOptions
+	switch {
+	case player.GetDpsWarrior() != nil:
+		spec := player.GetDpsWarrior()
+		if spec.Options == nil {
+			spec.Options = &proto.DpsWarrior_Options{}
+		}
+		options = &spec.Options.ClassOptions
+	case player.GetProtectionWarrior() != nil:
+		spec := player.GetProtectionWarrior()
+		if spec.Options == nil {
+			spec.Options = &proto.ProtectionWarrior_Options{}
+		}
+		options = &spec.Options.ClassOptions
+	default:
+		return nil
+	}
+	if *options == nil {
+		*options = &proto.WarriorOptions{}
+	}
+	return *options
 }
 
 type actionCasts struct {
@@ -385,7 +458,8 @@ func sameFights(request *proto.RaidSimRequest, spec BankSpec, base [][]float64, 
 	for i, s := range spec.Scenarios {
 		count := min(fights, s.Fights)
 		result := core.RunRaidSim(scenarioRequest(request, s, s.Seed, count))
-		if result.Error != nil || !equalFights(result.GetRaidMetrics().GetDps().GetAllValues(), base[i][:count]) {
+		takeTargetThreat([]int64{s.Seed})
+		if result.Error != nil || !equalFights(fingerprint(result), prefixFingerprint(base[i], s.Fights, count)) {
 			return false
 		}
 	}
@@ -394,12 +468,22 @@ func sameFights(request *proto.RaidSimRequest, spec BankSpec, base [][]float64, 
 
 func sameFightsSplit(request *proto.RaidSimRequest, spec BankSpec, base [][]float64, threads int) bool {
 	for i, s := range spec.Scenarios {
-		result := runSplit(scenarioRequest(request, s, s.Seed, s.Fights), threads)
-		if result.Error != nil || !equalFights(result.GetRaidMetrics().GetDps().GetAllValues(), base[i]) {
+		result, seeds := runSplit(scenarioRequest(request, s, s.Seed, s.Fights), threads)
+		takeTargetThreat(seeds)
+		if result.Error != nil || !equalFights(fingerprint(result), base[i]) {
 			return false
 		}
 	}
 	return true
+}
+
+// prefixFingerprint is the part of a fingerprint of all fights that covers the first count of them.
+func prefixFingerprint(full []float64, fights int32, count int32) []float64 {
+	out := []float64{}
+	for part := int32(0); part < 3; part++ {
+		out = append(out, full[part*fights:part*fights+count]...)
+	}
+	return out
 }
 
 func equalFights(a []float64, b []float64) bool {

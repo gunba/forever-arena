@@ -20,6 +20,23 @@ from pathlib import Path
 # Fight-length bands for the breakdown, in seconds: short fights get narrow bands, where openers decide them.
 BANDS = (0, 10, 30, 60, 120, 180, 240, 300, 360, 420)
 CALIBRATION_SEED = 7000000000
+# What a fight can score (engine/bank.go): the label agents read and a description. Every score field keeps
+# its dps_ name whatever the metric.
+METRICS = {
+    'dps': ('DPS', 'damage per second'),
+    'tps': ('TPS', 'threat per second over all targets'),
+    'tps_min': ('TPS', 'threat per second on the least-threatened target, which with one target is all its threat per second'),
+    'dtps': ('DTPS', 'damage taken per second'),
+}
+
+
+def unit(bank):
+    """The label of the bank's score, such as DPS or TPS."""
+    return METRICS[(bank or {}).get('metric', 'dps')][0]
+
+
+def guard_unit(guard):
+    return METRICS[guard.get('metric', 'dps')][0]
 
 
 def load_spec(path):
@@ -39,21 +56,43 @@ def load_spec(path):
     rage = [float(v) for v in spec.get('starting_rage') or []]
     if any(not 0 <= v <= 100 for v in rage) or len(set(rage)) != len(rage):
         raise ValueError('Bank starting rages are distinct values from 0 to 100')
-    guard = spec.get('parse')
-    if guard is not None:
+    metric = spec.get('metric', 'dps')
+    if metric not in METRICS or metric == 'dtps':
+        raise ValueError(f'A bank scores dps, tps or tps_min, not {metric}')
+    reference = spec.get('scale_reference', 'own')
+    if reference not in ('own', 'even_share') or (reference == 'even_share' and metric != 'tps_min'):
+        raise ValueError('scale_reference is own, or even_share for the tps_min metric')
+    guard_list = []
+    for guard in guards({'parse': spec.get('parse')}):
+        guard_metric = guard.get('metric', 'dps')
+        if guard_metric not in METRICS:
+            raise ValueError(f'Unknown parse metric {guard_metric}')
+        # A guard on damage taken holds when the build takes no more than the starting build.
         guard = {'seconds': float(guard.get('seconds', 300)), 'fights': int(guard.get('fights', 1000)),
-                 'tolerance_dps': float(guard.get('tolerance_dps', 0))}
+                 'tolerance_dps': float(guard.get('tolerance_dps', 0)), 'metric': guard_metric,
+                 'lower_is_better': bool(guard.get('lower_is_better', guard_metric == 'dtps'))}
         if not 0 < guard['seconds'] <= 3600 or not 100 <= guard['fights'] <= 20000 or guard['tolerance_dps'] < 0:
             raise ValueError('A parse guard needs 0-3600 seconds, 100-20000 fights and a nonnegative tolerance')
-    return {'targets': {str(k): shares[k] for k in sorted(shares)}, 'duration_min': low, 'duration_max': high,
+        guard_list.append(guard)
+    return {'metric': metric, 'targets': {str(k): shares[k] for k in sorted(shares)}, 'duration_min': low, 'duration_max': high,
             'unused_entry_penalty_pct': penalty, 'screen_fights': int(spec.get('screen_fights', 20)),
-            **({'starting_rage': rage} if rage else {}), **({'parse': guard} if guard else {})}
+            **({'scale_reference': reference} if reference != 'own' else {}),
+            **({'starting_rage': rage} if rage else {}),
+            **({'parse': guard_list[0] if len(guard_list) == 1 else guard_list} if guard_list else {})}
+
+
+def guards(bank):
+    """The bank's single-target guards: its `parse`, one guard or a list of them."""
+    guard = (bank or {}).get('parse')
+    if not guard:
+        return []
+    return list(guard) if isinstance(guard, list) else [guard]
 
 
 def parse_scenarios(guard, seed, count):
     """The parse: one target for exactly guard['seconds'], at the request's own starting rage."""
     return {'scenarios': [{'targets': 1, 'duration': guard['seconds'], 'variation': 0, 'fights': count, 'seed': seed,
-                           'scale': 1.0}], 'ablate': False}
+                           'scale': 1.0}], 'ablate': False, 'metric': guard.get('metric', 'dps')}
 
 
 def split(count, parts):
@@ -81,7 +120,7 @@ def scenarios(bank, seed, count, ablate=True):
                 out.append({'targets': k, 'duration': middle, 'variation': spread, 'fights': n, 'seed': next_seed,
                             'scale': scales.get(k, 1.0), **({'starting_rage': rage} if rage is not None else {})})
                 next_seed += n
-    return {'scenarios': out, 'ablate': ablate, 'screen_fights': bank.get('screen_fights', 20)}
+    return {'scenarios': out, 'ablate': ablate, 'screen_fights': bank.get('screen_fights', 20), 'metric': bank.get('metric', 'dps')}
 
 
 def run(binary, request, spec, threads, policy=None, results=None, folder=None):
@@ -118,16 +157,25 @@ def bank_encounter(request, bank):
 
 
 def calibrate(binary, request, bank, threads, fights=5000):
-    """Measure the request's mean DPS at each target count on a calibration bank and set the scales.
+    """Measure the request's mean score at each target count on a calibration bank and set the scales.
+
+    With `scale_reference: even_share` (tps_min), a count's reference is the starting build's threat per second
+    over all its targets divided by their number: what each target would get if the build spread its threat
+    evenly, rather than the starting build's own least-threatened target.
 
     Returns the bank with `reference_dps` and `scales`, and the engine output (with the unused entries)."""
     counts = sorted(int(k) for k in bank['targets'])
     even = {**bank, 'targets': {str(k): 1 / len(counts) for k in counts}, 'scales': {}}
-    output = run(binary, request, scenarios(even, CALIBRATION_SEED, fights * len(counts)), threads)
+    spec = scenarios(even, CALIBRATION_SEED, fights * len(counts))
+    output = run(binary, request, spec, threads)
+    measured = output
+    if bank.get('scale_reference') == 'even_share':
+        measured = run(binary, request, {**spec, 'ablate': False, 'metric': 'tps'}, threads)
     totals = {}
-    for row in output['scenarios']:
+    for row in measured['scenarios']:
         total = totals.setdefault(str(row['targets']), [0.0, 0])
-        total[0] += row['mean_dps'] * row['fights']; total[1] += row['fights']
+        share = 1 / row['targets'] if bank.get('scale_reference') == 'even_share' else 1
+        total[0] += row['mean_dps'] * share * row['fights']; total[1] += row['fights']
     reference = {k: value / n for k, (value, n) in totals.items()}
     scales = {k: reference['1'] / value for k, value in reference.items()}
     return {**bank, 'reference_dps': reference, 'scales': scales, 'calibration_seed': CALIBRATION_SEED,
@@ -226,17 +274,38 @@ def describe(bank, fights):
                          if len(multi) > 1 else f'{multi[0]} targets {share_text(shares[multi[0]])}')
         else:
             parts += [f'{k} targets {share_text(shares[k])}' for k in multi]
+    label, meaning = METRICS[bank.get('metric', 'dps')]
     text = (f'Every score covers {fights:,} fights. Each fight lasts a random {bank["duration_min"]:g}–{bank["duration_max"]:g} '
-            f'seconds (uniform) against a random number of identical targets: {"; ".join(parts)}. A fight scores its DPS '
-            'relative to the starting build\'s average DPS at its target count, scaled to single-target DPS, so each target '
-            'count weighs by its share of fights.')
-    if bank.get('parse'):
-        guard = bank['parse']
-        text += (f' A build must also hold its own on the {guard["seconds"]:g}-second single-target parse (one target, exactly '
-                 f'{guard["seconds"]:g} s, the starting build\'s starting rage): when a score would become your best, the build is '
-                 f'also scored there over {guard["fights"]:,} fights paired with the starting build, and if it is reliably worse '
-                 '(its paired gain plus 1.96 standard errors is below '
-                 f'{-guard["tolerance_dps"] if guard["tolerance_dps"] else 0:g} DPS) it is not promoted. Each such score reports parse_gain and parse_standard_error.')
+            f'seconds (uniform) against a random number of identical targets: {"; ".join(parts)}. A fight scores its {label} '
+            f'({meaning}) relative to the starting build\'s average {label} at its target count, scaled to single-target {label}, '
+            'so each target count weighs by its share of fights.')
+    if label != 'DPS':
+        text += f' Every score, gain and field named dps in this round is {label}.'
+    if bank.get('scale_reference') == 'even_share':
+        text += (' At two or more targets the scale compares the least-threatened target with an even share of the starting '
+                 'build\'s threat: its threat per second over all the targets divided by their number.')
+    for guard in guards(bank):
+        guard_label, guard_meaning = METRICS[guard.get('metric', 'dps')]
+        if guard.get('lower_is_better'):
+            text += (f' A build must also take no more damage than the starting build on the {guard["seconds"]:g}-second '
+                     f'single-target fight (one target, exactly {guard["seconds"]:g} s, the starting build\'s starting rage): when a '
+                     f'score would become your best, the build\'s {guard_label} ({guard_meaning}) is measured there over '
+                     f'{guard["fights"]:,} fights paired with the starting build, and if it reliably takes more (its paired '
+                     'reduction in damage taken plus 1.96 standard errors is below '
+                     f'{-guard["tolerance_dps"] if guard["tolerance_dps"] else 0:g} {guard_label}) it is not promoted.')
+        else:
+            text += (f' A build must also hold its own on the {guard["seconds"]:g}-second single-target fight (one target, exactly '
+                     f'{guard["seconds"]:g} s, the starting build\'s starting rage) in {guard_label} ({guard_meaning}): when a score '
+                     f'would become your best, the build is also scored there over {guard["fights"]:,} fights paired with the '
+                     'starting build, and if it is reliably worse (its paired gain plus 1.96 standard errors is below '
+                     f'{-guard["tolerance_dps"] if guard["tolerance_dps"] else 0:g} {guard_label}) it is not promoted.')
+    if len(guards(bank)) == 1:
+        text += (' Each such score reports parse_dps (the build\'s value there), parse_gain (its paired improvement, the '
+                 'starting build\'s value minus its own for damage taken) and parse_standard_error.')
+    elif guards(bank):
+        text += (' Each such score lists these checks under guards, in this order, each with its metric, parse_dps (the '
+                 'build\'s value there), parse_gain (its paired improvement, the starting build\'s value minus its own for '
+                 'damage taken) and parse_standard_error.')
     if bank.get('starting_rage'):
         values = bank['starting_rage']
         text += (f' The warrior starts each fight with {", ".join(f"{v:g}" for v in values[:-1])} or {values[-1]:g} rage, '

@@ -309,7 +309,8 @@ func CheckRequest(request *proto.RaidSimRequest, policy Policy) []string {
 // power on the warrior's own Battle Shout) unless three pieces are worn. Upstream takes the option at its word,
 // and wearing the set sets it anyway.
 func shoutSetProblems(player *proto.Player, worn []*proto.ItemSpec) []string {
-	if !player.GetDpsWarrior().GetOptions().GetClassOptions().GetHasBsT2() {
+	if !player.GetDpsWarrior().GetOptions().GetClassOptions().GetHasBsT2() &&
+		!player.GetProtectionWarrior().GetOptions().GetClassOptions().GetHasBsT2() {
 		return nil
 	}
 	pieces := 0

@@ -1,4 +1,4 @@
-// Writes every DPS preset build of the upstream UI as a full player request, so arena profiles start from
+// Writes every DPS and tank preset build of the upstream UI as a full player request, so arena profiles start from
 // exactly what the official sim offers. Run through tools/presets/export.sh; vitest supplies the UI aliases.
 import { Debuffs, IndividualBuffs, PartyBuffs, RaidBuffs } from '@generated/proto/buffs';
 import { APLRotation, APLRotation_Type } from '@generated/proto/apl';
@@ -21,6 +21,7 @@ import ElementalSpec from '@specs/shaman/elemental/spec';
 import EnhancementSpec from '@specs/shaman/enhancement/spec';
 import WarlockSpec from '@specs/warlock/dps/spec';
 import WarriorSpec from '@specs/warrior/dps/spec';
+import ProtectionWarriorSpec from '@specs/warrior/protection/spec';
 
 const SPECS: Array<[string, string, any]> = [
 	['balance', 'druid/balance', BalanceSpec],
@@ -34,7 +35,10 @@ const SPECS: Array<[string, string, any]> = [
 	['enhancement', 'shaman/enhancement', EnhancementSpec],
 	['warlock', 'warlock/dps', WarlockSpec],
 	['warrior', 'warrior/dps', WarriorSpec],
+	['warrior_protection', 'warrior/protection', ProtectionWarriorSpec],
 ];
+// Specs the UI runs as the raid's main tank: the encounter's targets attack the player.
+const TANK_SPECS = new Set(['warrior_protection']);
 
 const out = process.env.PRESET_EXPORT_DIR as string;
 
@@ -44,7 +48,7 @@ const slug = (text: string) =>
 		.replace(/[^a-z0-9]+/g, '_')
 		.replace(/^_|_$/g, '');
 
-test('export DPS preset builds', () => {
+test('export DPS and tank preset builds', () => {
 	fs.mkdirSync(out, { recursive: true });
 	const index: any[] = [];
 	for (const [family, dir, def] of SPECS) {
@@ -91,7 +95,9 @@ test('export DPS preset builds', () => {
 				reactionTimeMs: playerOptions.reactionTimeMs ?? other.reactionTime ?? 100,
 				channelClipDelayMs: playerOptions.channelClipDelayMs ?? other.channelClipDelay ?? 0,
 				distanceFromTarget: playerOptions.distanceFromTarget ?? other.distanceFromTarget ?? 0,
-				inFrontOfTarget: playerOptions.inFrontOfTarget ?? false,
+				// A tank faces the boss, so the boss can parry and block its attacks (as upstream's tank tests set it).
+				inFrontOfTarget: playerOptions.inFrontOfTarget ?? TANK_SPECS.has(family),
+				healingModel: other.healingModel,
 			});
 			player = withSpec(spec, player, specOptions);
 			const encounter: EncounterProto = build.encounter?.encounter ?? defaults.encounter?.encounter ?? Encounter.defaultEncounterProto();
@@ -110,6 +116,8 @@ test('export DPS preset builds', () => {
 				raidBuffs: RaidBuffs.toJson(settings.raidBuffs ?? defaults.raidBuffs),
 				debuffs: Debuffs.toJson(settings.debuffs ?? defaults.debuffs),
 				encounter: EncounterProto.toJson(encounter),
+				// The UI makes a tank spec's player the raid's only tank (settings/model/apply_defaults.ts).
+				tanks: TANK_SPECS.has(family) ? [{ type: 'Player', index: 0 }] : [],
 			};
 			const file = `${family}__${slug([build.group, build.name].filter(Boolean).join(' '))}.json`;
 			fs.writeFileSync(path.join(out, file), JSON.stringify(record, null, 1) + '\n');

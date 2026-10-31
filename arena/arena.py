@@ -607,10 +607,13 @@ class Arena:
         gain=statistics.mean(differences);se=statistics.stdev(differences)/math.sqrt(self.fights)
         note=promotion_note(candidate) or raw.get('prepull_damage_note','')
         previous_best=self.best.get(agent,{}).get('mean_dps',self.baseline['mean_dps'])
-        parse=self.parse_check(candidate,identity) if self.bank and self.bank.get('parse') and not note and raw['mean_dps']>previous_best else None
-        if parse and parse['parse_gain']+1.96*parse['parse_standard_error']<-self.bank['parse']['tolerance_dps']:
-            note=(f"Reliably worse than the starting build on the {self.bank['parse']['seconds']:g} s single-target parse: "
-                f"{parse['parse_gain']:+.1f} \u00b1 {parse['parse_standard_error']:.1f} DPS")
+        parse=self.guard_checks(candidate,identity) if self.bank and banks.guards(self.bank) and not note and raw['mean_dps']>previous_best else None
+        for guard,check in zip(banks.guards(self.bank),(parse or {}).get('guards',[])):
+            if check['parse_gain']+1.96*check['parse_standard_error']<-guard['tolerance_dps']:
+                note=(f"Reliably worse than the starting build on the {guard['seconds']:g} s single-target "
+                    +("fight" if len(banks.guards(self.bank))>1 else "parse")+": "
+                    f"{check['parse_gain']:+.1f} \u00b1 {check['parse_standard_error']:.1f} {banks.guard_unit(guard)}"
+                    +(" less damage taken" if guard.get('lower_is_better') else ""));break
         best=max(raw['mean_dps'],previous_best) if not note else previous_best
         row={k:v for k,v in raw.items() if k not in HEAVY}
         if self.bank:row['breakdown']=banks.breakdown({'scenarios':raw['bank_scenarios']},{'scenarios':self.baseline['bank_scenarios']})
@@ -631,23 +634,32 @@ class Arena:
         self.record.status('Running','Waiting for search proposals')
         return row
 
-    def parse_values(self,candidate,identity,seed,count,label):
-        """Per-fight DPS on the bank's parse (one target, fixed length), cached by candidate and label."""
-        key=(identity,label)
+    def guard_checks(self,candidate,identity,seed=None,count=None,label='parse'):
+        """The candidate against every guard: the first guard's result as parse_* fields, and all of them under
+        guards when there are several."""
+        checks=[self.parse_check(candidate,identity,seed,count,label,guard) for guard in range(len(banks.guards(self.bank)))]
+        if len(checks)==1:return checks[0]
+        return {**checks[0],'guards':[{'metric':g.get('metric','dps'),**c} for g,c in zip(banks.guards(self.bank),checks)]}
+
+    def parse_values(self,candidate,identity,seed,count,label,guard=0):
+        """Per-fight values on one of the bank's guards (one target, fixed length), cached by candidate, label and guard."""
+        key=(identity,label,guard)
         if key not in self.parse_cache:
             request=candidates.apply(self.base,candidate);(self.root/'evaluations'/identity).mkdir(parents=True,exist_ok=True)
-            output=banks.run(self.engine,request,banks.parse_scenarios(self.bank['parse'],seed,count),self.manifest['threads'],
+            output=banks.run(self.engine,request,banks.parse_scenarios(banks.guards(self.bank)[guard],seed,count),self.manifest['threads'],
                 policy=self.root/'gear-policy.json',folder=self.root/'evaluations'/identity)
             self.parse_cache[key]=output['scenarios'][0]['dps_values']
             self.native_fights+=count
         return self.parse_cache[key]
 
-    def parse_check(self,candidate,identity,seed=None,count=None,label='parse'):
-        """The candidate's paired gain over the starting build on the parse."""
-        seed=self.search_seed+7_000_000 if seed is None else seed;count=count or self.bank['parse']['fights']
-        mine=self.parse_values(candidate,identity,seed,count,label)
-        start=self.parse_values(self.baseline_candidate,self.baseline_id,seed,count,label)
-        diff=[a-b for a,b in zip(mine,start)]
+    def parse_check(self,candidate,identity,seed=None,count=None,label='parse',guard=0):
+        """The candidate's paired gain over the starting build on the parse: its own value less the starting build's, or
+        for a lower-is-better guard such as damage taken, the starting build's less its own."""
+        rule=banks.guards(self.bank)[guard]
+        seed=self.search_seed+7_000_000 if seed is None else seed;count=count or rule['fights']
+        mine=self.parse_values(candidate,identity,seed,count,label,guard)
+        start=self.parse_values(self.baseline_candidate,self.baseline_id,seed,count,label,guard)
+        diff=[b-a for a,b in zip(mine,start)] if rule.get('lower_is_better') else [a-b for a,b in zip(mine,start)]
         return {'parse_dps':statistics.mean(mine),'parse_gain':statistics.mean(diff),
             'parse_standard_error':statistics.stdev(diff)/math.sqrt(len(diff)) if len(diff)>1 else 0.0}
 
@@ -661,8 +673,8 @@ class Arena:
         row={k:v for k,v in raw.items() if k not in HEAVY}
         if self.bank:row['breakdown']=banks.breakdown({'scenarios':raw['bank_scenarios']},{'scenarios':baseline['bank_scenarios']})
         row.update(paired_gain=statistics.mean(diff),paired_standard_error=statistics.stdev(diff)/math.sqrt(count))
-        if self.bank and self.bank.get('parse'):
-            row.update(self.parse_check(candidate,identity,self.final_seed+7_000_000,count,'parse-holdout'))
+        if self.bank and banks.guards(self.bank):
+            row.update(self.guard_checks(candidate,identity,self.final_seed+7_000_000,count,'parse-holdout'))
         return row
 
     def confirm(self):
