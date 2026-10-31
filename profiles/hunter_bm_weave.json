@@ -80,7 +80,7 @@
         "foodId": 250072,
         "conjuredId": 12662,
         "explosiveId": 18588,
-        "mhImbueId": 12404,
+        "mhImbueId": 18262,
         "extraIds": [
          10646,
          10310,
@@ -1705,6 +1705,10 @@
   {
    "at": "2026-10-31",
    "change": "Raid-gated consumables and enchants replaced: hands enchant 2564->8206; mhImbueId 18262->12404"
+  },
+  {
+   "at": "2026-10-31",
+   "change": "Elemental Sharpening Stone restored: world bosses are open content and the Dragons of Nightmare drop its plans"
   }
  ]
 }

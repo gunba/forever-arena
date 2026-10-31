@@ -98,7 +98,7 @@
         ],
         "flaskId": 274276,
         "foodId": 20452,
-        "mhImbueId": 12643,
+        "mhImbueId": 18262,
         "ohImbueId": 3824,
         "resourcePotId": 13442
        },
@@ -1562,6 +1562,10 @@
   {
    "at": "2026-10-31",
    "change": "Raid-gated consumables and enchants replaced: mhImbueId 18262->12643"
+  },
+  {
+   "at": "2026-10-31",
+   "change": "Elemental Sharpening Stone restored: world bosses are open content and the Dragons of Nightmare drop its plans"
   }
  ],
  "start_request": {
