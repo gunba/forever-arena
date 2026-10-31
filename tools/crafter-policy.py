@@ -24,7 +24,8 @@ DATABASE = ROOT / 'upstream' / 'assets' / 'database' / 'db.json'
 TOOLTIP = 'https://nether.wowhead.com/forever/tooltip/item/{}'
 SPELL_TOOLTIP = 'https://nether.wowhead.com/forever/tooltip/spell/{}'
 # Materials only raids that have not opened give, by the raid. Enchanted Elementium Bar is made from Elementium
-# Ore. Onyxia's Lair opens on 9 December; the others have no date.
+# Ore. Onyxia's Lair opens on 9 December, as do Hyjal Summit and Barrow Deeps, whose items disenchant into Malleable
+# Essence of Nature; the others have no date.
 CLOSED = {17011: 'Lava Core (Molten Core)', 17010: 'Fiery Core (Molten Core)', 17012: 'Core Leather (Molten Core)',
           17203: 'Sulfuron Ingot (Molten Core)', 18562: 'Elementium Ore (Blackwing Lair)',
           17771: 'Enchanted Elementium Bar (Blackwing Lair)', 19726: "Bloodvine (Zul'Gurub)",
@@ -32,7 +33,8 @@ CLOSED = {17011: 'Lava Core (Molten Core)', 17010: 'Fiery Core (Molten Core)', 1
           19768: "Primal Tiger Leather (Zul'Gurub)", 15410: "Scale of Onyxia (Onyxia's Lair)",
           22682: 'Frozen Rune (Naxxramas)', 22373: 'Wartorn Leather Scrap (Naxxramas)',
           22374: 'Wartorn Chain Scrap (Naxxramas)', 22375: 'Wartorn Plate Scrap (Naxxramas)',
-          22376: 'Wartorn Cloth Scrap (Naxxramas)'}
+          22376: 'Wartorn Cloth Scrap (Naxxramas)',
+          274030: 'Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)'}
 
 
 def binding(item):
