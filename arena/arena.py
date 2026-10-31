@@ -312,6 +312,8 @@ class Arena:
         self.phase='raid';self.finalists=[];self.raid_best={};self.history=[];self.raid_checks={}
         self.token=secrets.token_urlsafe(32);self.control_token=secrets.token_urlsafe(32)
         self.finished=threading.Event()
+        # Unix time after which the current phase refuses new scores (search.py sets it per phase), or None.
+        self.deadline=None
         self.names=names(root)
         self.baseline_candidate,self.baseline_id=canonical(root,decode((root/'baseline-candidate.json').read_text()))
         note=promotion_note(self.baseline_candidate)
@@ -442,6 +444,13 @@ class Arena:
             'history':self.history,'updated_at':utc_now()},indent=None)
         atomic_json(self.root/'arena.json',{'phase':self.phase,'finalists':self.finalists,'eliminations':self.eliminations,
             'nudges':self.nudges,'leader_reports':self.leader_reports})
+
+    def set_deadline(self,job):
+        """Refuse new scores after job['at'] (Unix time), or lift the limit with None."""
+        at=job.get('at')
+        if at is not None and (not isinstance(at,(int,float)) or not math.isfinite(at)):raise ValueError('Invalid deadline')
+        self.deadline=at;self.record.event('deadline',phase=self.phase,at=at);self.publish()
+        return {'phase':self.phase,'deadline':at}
 
     def progress(self,job):
         agent=job['agent'];state=job['state']
@@ -591,6 +600,10 @@ class Arena:
             raise ValueError(f'You finished outside the top {self.finalist_count} and were eliminated. Your search has ended: stop and report what you found.')
         if self.agent_states[agent] in TERMINAL:
             raise ValueError('You have finished. ' + (f'Wait: when every agent has finished, the top {self.finalist_count} go on to sudden death.' if self.phase=='raid' else 'This search has ended.'))
+        if self.deadline is not None and time.time()>self.deadline:
+            ended=datetime.fromtimestamp(self.deadline).astimezone().strftime('%H:%M')
+            raise ValueError(f'Time is up: this {self.phase.replace("_"," ")} ended at {ended} and new scores are refused. Your best scored '
+                'build stands; run ./sim finish --note "..." now with what you found.')
         if self.agent_states[agent]=='Starting':self.progress({'agent':agent,'state':'Working'})
         candidate,identity=canonical(self.root,job['candidate'])
         if identity in self.submissions[agent]:return {**self.submissions[agent][identity],'duplicate':True}
@@ -783,7 +796,7 @@ class Arena:
                 answer['result']={'submit':self.submit,'report':self.report,'theory':self.theory,'finish':self.finish,
                     'steer':self.steer,'leader_report':self.leader_report,'sudden_death':self.sudden_death,
                     'progress':self.progress,'confirm':lambda _:self.confirm(),'winner_stage':self.winner_stage,
-                    'winner_confirm':self.winner_confirm}[kind](payload)
+                    'winner_confirm':self.winner_confirm,'deadline':self.set_deadline}[kind](payload)
             except BaseException as exc:
                 answer['error']=str(exc);self.record.event('candidate_failed',agent=payload.get('agent','coordinator'),error=str(exc))
                 self.record.status('Running','Waiting for a valid proposal')
@@ -801,7 +814,7 @@ def serve(root,control_file):
         def log_message(self,*args):pass
         def do_POST(self):
             kind=self.path.strip('/')
-            token=arena.control_token if kind in ('confirm','progress','wait','sudden_death','winner_stage','winner_confirm') else arena.token
+            token=arena.control_token if kind in ('confirm','progress','wait','sudden_death','winner_stage','winner_confirm','deadline') else arena.token
             if not hmac.compare_digest(self.headers.get('Authorization',''),'Bearer '+token):
                 self.send_error(403);return
             try:
@@ -814,7 +827,7 @@ def serve(root,control_file):
                         raise ValueError('Invalid wait timeout')
                     answer={'result':{'done':arena.finished.wait(timeout),'states':dict(arena.agent_states)}}
                 elif kind in ('submit','report','theory','finish','confirm','progress','steer','leader_report','sudden_death',
-                        'winner_stage','winner_confirm'):
+                        'winner_stage','winner_confirm','deadline'):
                     event=threading.Event();answer={};arena.jobs.put((kind,payload,event,answer));event.wait()
                 else:raise ValueError('Unknown operation')
                 body=json.dumps(answer,allow_nan=False).encode();self.send_response(200 if 'result' in answer else 400)

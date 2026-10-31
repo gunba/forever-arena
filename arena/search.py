@@ -273,6 +273,7 @@ def agent_prompt(build,args,variation,workspace,include_ledger=True):
         f'{scope}'
         f'Keep a working theory of what limits this build\'s damage and how your next candidates test it. Record it with `./sim theory "..."` before you start testing it and again whenever results change your mind; it is shown on the search dashboard and carried into the build ledger. '
         f'Read the known simulator issues in `{ISSUES}` and do not rely on the affected behaviour. '
+        f'{time_limit_text(getattr(args,"raid_minutes",0))}'
         f'If you cannot express an idea in the APL or find a suspected simulation issue, report it using `./sim report "..."`. '
         'Do not rely on hostile effects landing before the pull, except Hunter\'s Mark; ordinary pre-casts landing at the pull are fine. When you change talents or race, check that the rotation\'s conditions still resolve: a missing aura or spell can make a guarded action unconditional, and the simulator warns about it. '
         f'When no change you can find raises the score, run `cd {workspace} && ./sim finish --note "what you tried and why nothing more helps"` and report what you found. '
@@ -535,7 +536,14 @@ async def agent_search(root,workspace,name,args,control,gate,message=None):
         return result
 
 
-def sudden_death_message(root,agent,record):
+def time_limit_text(minutes):
+    """The sentence that tells an agent how long its phase lasts (none without a limit)."""
+    if not minutes:return ''
+    return (f'You have {minutes:g} minutes from the start of this phase: after that `./sim` refuses new scores and your best scored '
+        'build stands, so run `./sim finish --note "..."` before then. ')
+
+
+def sudden_death_message(root,agent,record,minutes=0):
     """What a finalist is told when the raid ends."""
     others=record['rivals'][agent];standings={row['agent']:row for row in record['standings']}
     mine=standings[agent]
@@ -546,11 +554,12 @@ def sudden_death_message(root,agent,record):
         f'Run `cd {root/"agents"/agent} && ./sim rivals` to write the other finalists\' conversations from the raid to rivals/ (their '
         'commands, results, notes and theories) and list their scored builds. The others can read your raid conversation the same way. '
         'These records end where sudden death began: nobody sees what the others do from here on. Keep searching from your best build, '
-        'using whatever you learn from the others. The winner is the finalist whose build does better on independent fights. There is '
-        'no time limit. When no change you can find raises the score, run `./sim finish --note "..."` again and report what you found.')
+        'using whatever you learn from the others. The winner is the finalist whose build does better on independent fights. '
+        +(time_limit_text(minutes) or 'There is no time limit. ')+
+        'When no change you can find raises the score, run `./sim finish --note "..."` again and report what you found.')
 
 
-def winner_stage_message(root,agent,stage):
+def winner_stage_message(root,agent,stage,minutes=0):
     """What the round's winner is told when its stage begins."""
     confirmed=stage['confirmed']
     return (f'Winner\'s stage. Your build won the round on independent fights, {confirmed["mean_dps"]:.1f} DPS '
@@ -558,7 +567,27 @@ def winner_stage_message(root,agent,stage):
         f'finalists\' whole searches, raid and sudden death, to rivals/ and list their scored builds; their candidate files are '
         'readable. Improve on your build using whatever you learn from them: the goal is the highest score you can reach. Your best '
         'build from here is checked on the round\'s independent fights and replaces your winning build only if it beats it there. '
-        'When no change you can find raises the score, run `./sim finish --note "..."` and report what you found.')
+        f'{time_limit_text(minutes)}When no change you can find raises the score, run `./sim finish --note "..."` and report what you found.')
+
+
+async def timed_wait(root,control,minutes,phase):
+    """Wait for every agent to finish the phase, at most `minutes` (none when 0). When time is up the arena refuses new
+    scores, the agents still searching are marked finished, and a time_up event lists them so the coordinator stops them."""
+    if not minutes:
+        await asyncio.to_thread(call,root,'wait',{'timeout':None},control)
+        return
+    at=time.time()+minutes*60
+    await asyncio.to_thread(call,root,'deadline',{'at':at},control)
+    print(json.dumps({'event':'deadline','run':str(root),'phase':phase,'minutes':minutes,
+        'at':datetime.fromtimestamp(at).astimezone().isoformat(timespec='seconds')}),flush=True)
+    answer=await asyncio.to_thread(call,root,'wait',{'timeout':minutes*60},control)
+    if not answer.get('done'):
+        working=[agent for agent,state in answer['states'].items() if state not in ('Finished','Failed','Eliminated')]
+        print(json.dumps({'event':'time_up','run':str(root),'phase':phase,
+            'agents':[{'workspace':agent,'agent_id':transcripts.agent_id(root,agent)} for agent in working]}),flush=True)
+        for agent in working:
+            await asyncio.to_thread(call,root,'progress',{'agent':agent,'state':'Finished'},control)
+    await asyncio.to_thread(call,root,'deadline',{'at':None},control)
 
 
 async def campaign(args):
@@ -748,7 +777,9 @@ async def campaign(args):
         'parent_run':str(parent) if parent else None,'chain_round':chain_round,
         'confirmation_alpha':confirmation_alpha,'seed_history':seed_history,
         'parallel_agents':min(args.parallel,args.agents),'finalist_count':args.finalist_count,'finalists_rule':str(args.finalists),
-        'external_agents':bool(args.external_agents),'prompt_mode':prompt_mode,'prompt_variations':variations,
+        'external_agents':bool(args.external_agents),
+        'time_limits_minutes':({'raid':args.raid_minutes,'sudden_death':args.sudden_death_minutes,'winner_stage':args.winner_stage_minutes}
+            if args.external_agents else None),'prompt_mode':prompt_mode,'prompt_variations':variations,
         **({'prompt_experiment':True,'prompt_source':'factorial','prompt_metadata':[{'style':entry['style'],'angle':entry['angle'],
             'claimed_target_pct':entry['claimed_target_pct'],'factors':entry['factors'],
             'prompt_sha256':hashlib.sha256(entry['prompt'].encode()).hexdigest()} for entry in experiment]} if experiment else {}),
@@ -805,7 +836,7 @@ async def campaign(args):
             'parent_run':str(parent) if parent else None,'chain_round':chain_round,
             'prompt_mode':prompt_mode}),flush=True)
         if args.external_agents:
-            await asyncio.to_thread(call,root,'wait',{'timeout':None},control)
+            await timed_wait(root,control,args.raid_minutes,'raid')
         else:
             gate=asyncio.Semaphore(args.parallel)
             tasks=[asyncio.create_task(agent_search(root,root/'agents'/name,name,args,control,gate))
@@ -822,12 +853,12 @@ async def campaign(args):
             jobs=[]
             for agent in record['finalists']:
                 message=root/'agents'/agent/'sudden-death.txt'
-                message.write_text(in_unit(sudden_death_message(root,agent,record))+'\n')
+                message.write_text(in_unit(sudden_death_message(root,agent,record,args.sudden_death_minutes))+'\n')
                 jobs.append({'workspace':agent,'agent_id':transcripts.agent_id(root,agent),'rivals':record['rivals'][agent],
                     'message':str(message)})
             print(json.dumps({'event':'sudden_death','run':str(root),'finalists':jobs,'eliminated':record['eliminated']}),flush=True)
             if args.external_agents:
-                await asyncio.to_thread(call,root,'wait',{'timeout':None},control)
+                await timed_wait(root,control,args.sudden_death_minutes,'sudden_death')
             else:
                 gate=asyncio.Semaphore(max(1,min(args.parallel,len(record['finalists']))))
                 tasks=[asyncio.create_task(agent_search(root,root/'agents'/agent,agent,args,control,gate,
@@ -841,11 +872,11 @@ async def campaign(args):
             stage=await asyncio.to_thread(call,root,'winner_stage',{},control)
             if stage.get('winner'):
                 agent=stage['winner'];message=root/'agents'/agent/'winner-stage.txt'
-                message.write_text(in_unit(winner_stage_message(root,agent,stage))+'\n')
+                message.write_text(in_unit(winner_stage_message(root,agent,stage,args.winner_stage_minutes))+'\n')
                 print(json.dumps({'event':'winner_stage','run':str(root),'workspace':agent,'agent_id':transcripts.agent_id(root,agent),
                     'rivals':stage['rivals'],'message':str(message)}),flush=True)
                 if args.external_agents:
-                    await asyncio.to_thread(call,root,'wait',{'timeout':None},control)
+                    await timed_wait(root,control,args.winner_stage_minutes,'winner_stage')
                 else:
                     await agent_search(root,root/'agents'/agent,agent,args,control,asyncio.Semaphore(1),message.read_text())
                 outcome=await asyncio.to_thread(call,root,'winner_confirm',{},control)
@@ -1047,6 +1078,9 @@ def main():
     parser.add_argument('--finalists',default='15%',help='agents that go to sudden death: a number, or a share of the raid such as 15%% (at least 2; default 15%%)')
     parser.add_argument('--parallel',type=int,help='headless mode only: agent processes at once (default all)')
     parser.add_argument('--fights',type=int,default=1000)
+    parser.add_argument('--raid-minutes',type=float,default=120,help='with --external-agents: the raid ends after this many minutes (0: no limit)')
+    parser.add_argument('--sudden-death-minutes',type=float,default=45,help='with --external-agents: sudden death ends after this many minutes (0: no limit)')
+    parser.add_argument('--winner-stage-minutes',type=float,default=30,help='with --external-agents: the winner\'s stage ends after this many minutes (0: no limit)')
     parser.add_argument('--confirm-fights',type=int,help='fights for the independent checks')
     parser.add_argument('--min-gain-pct',type=float,help='stop when finalist upper bounds are below this DPS percentage')
     parser.add_argument('--model',default='openai-codex/gpt-6.1-terra')
