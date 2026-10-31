@@ -172,7 +172,9 @@ Each score uses {args.fights} complete fights of the official WoWSims Forever si
   `./sim gear` to find items; `enchant` is the enchant's effect id from `./sim enchants`. A two-hander leaves the off hand empty.
 - `itemSwap`: the swap set the APL's `itemSwap` action equips, 17 slots in the same form as `equipment` (`[]` for none); its
   items must be as obtainable as the equipment. A swap replaces only the slots it lists, and what is worn while swapped
-  must keep the unique-equipped rules (one copy of a unique item, one item per unique-equipped category).
+  must keep the unique-equipped rules (one copy of a unique item, one item per unique-equipped category). Only weapons
+  (main hand, off hand, ranged) can be changed in combat: a swap set listing any other slot is refused unless every
+  `itemSwap` action is a pre-pull action.
 - `consumables`: flask, food, elixirs, potions, explosives, weapon stones and oils, in ConsumesSpec fields (`./sim consumes`).
 - `buffs`: `raidBuffs`, `partyBuffs`, `individualBuffs` and `debuffs`, field names as in `./sim buffs`. Any combination the
   simulator offers is allowed; it decides which effects stack. Only effects needing a legendary nobody can have are refused,

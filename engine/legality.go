@@ -291,6 +291,7 @@ func CheckRequest(request *proto.RaidSimRequest, policy Policy) []string {
 		}
 		if swapped {
 			problems = append(problems, uniqueProblems(worn, "while swapped: ")...)
+			problems = append(problems, SwapProblems(player)...)
 		}
 	}
 	problems = append(problems, consumableProblems(player, spec, policy)...)

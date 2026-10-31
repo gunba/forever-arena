@@ -72,3 +72,53 @@ func UncastableProblems(request *proto.RaidSimRequest) []string {
 	}
 	return problems
 }
+
+// SwapProblems lists swap-set items the game would not let the rotation equip. Only weapons (main hand, off hand,
+// ranged) can be changed in combat, so a swap set that lists any other slot is refused when the rotation swaps
+// during the fight: an item swap in the priority list or in a group. Swaps among the pre-pull actions happen out of
+// combat and may change any slot.
+func SwapProblems(player *proto.Player) []string {
+	swap := player.GetItemSwap().GetItems()
+	rotation := player.GetRotation()
+	if len(swap) == 0 || rotation == nil || rotation.GetType() != proto.APLRotation_TypeAPL {
+		return nil
+	}
+	var swaps func(action *proto.APLAction) bool
+	swaps = func(action *proto.APLAction) bool {
+		if action == nil {
+			return false
+		}
+		if action.GetItemSwap() != nil {
+			return true
+		}
+		for _, child := range append(action.GetSequence().GetActions(), action.GetStrictSequence().GetActions()...) {
+			if swaps(child) {
+				return true
+			}
+		}
+		return false
+	}
+	inCombat := false
+	for _, item := range rotation.GetPriorityList() {
+		inCombat = inCombat || swaps(item.GetAction())
+	}
+	for _, group := range rotation.GetGroups() {
+		for _, item := range group.GetActions() {
+			inCombat = inCombat || swaps(item.GetAction())
+		}
+	}
+	if !inCombat {
+		return nil
+	}
+	problems := []string{}
+	for index, item := range swap {
+		slot := proto.ItemSlot(index)
+		if item == nil || item.Id == 0 || slot == proto.ItemSlot_ItemSlotMainHand || slot == proto.ItemSlot_ItemSlotOffHand ||
+			slot == proto.ItemSlot_ItemSlotRanged {
+			continue
+		}
+		problems = append(problems, fmt.Sprintf("only weapons can be swapped in combat: the swap set lists %s (%d) in %s, and the "+
+			"rotation swaps during the fight", uiItems[item.Id].Name, item.Id, slotName(slot)))
+	}
+	return problems
+}
