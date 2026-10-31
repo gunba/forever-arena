@@ -250,30 +250,18 @@ func CheckRequest(request *proto.RaidSimRequest, policy Policy) []string {
 		problems = append(problems, fmt.Sprintf("equipment lists %d slots; there are %d", len(items), core.NumItemSlots))
 		return problems
 	}
-	seen := map[int32]int{}
-	limits := map[int32]string{}
+	legal := make([]*proto.ItemSpec, len(items))
 	for index, item := range items {
 		if item == nil || item.Id == 0 {
 			continue
 		}
-		slot := proto.ItemSlot(index)
-		if problem := ItemProblem(player, spec, slot, item, policy); problem != "" {
+		if problem := ItemProblem(player, spec, proto.ItemSlot(index), item, policy); problem != "" {
 			problems = append(problems, problem)
 			continue
 		}
-		ui := uiItems[item.Id]
-		name := fmt.Sprintf("%s (%d)", ui.Name, ui.Id)
-		seen[item.Id]++
-		if ui.Unique && seen[item.Id] > 1 {
-			problems = append(problems, fmt.Sprintf("%s is unique-equipped", name))
-		}
-		if ui.LimitCategory != 0 {
-			if other, ok := limits[ui.LimitCategory]; ok {
-				problems = append(problems, fmt.Sprintf("%s shares a unique-equipped category with %s", name, other))
-			}
-			limits[ui.LimitCategory] = name
-		}
+		legal[index] = item
 	}
+	problems = append(problems, uniqueProblems(legal, "")...)
 	if len(items) > int(proto.ItemSlot_ItemSlotOffHand) {
 		mainHand, offHand := items[proto.ItemSlot_ItemSlotMainHand], items[proto.ItemSlot_ItemSlotOffHand]
 		if mainHand != nil && mainHand.Id != 0 && offHand != nil && offHand.Id != 0 {
@@ -286,17 +274,53 @@ func CheckRequest(request *proto.RaidSimRequest, policy Policy) []string {
 	if len(swap) > int(core.NumItemSlots) {
 		problems = append(problems, fmt.Sprintf("the swap set lists %d slots; there are %d", len(swap), core.NumItemSlots))
 	} else {
+		// A swap replaces only the slots it lists, so what is worn while swapped is the equipment with those
+		// slots replaced, and it must keep the unique-equipped rules too.
+		worn := append(make([]*proto.ItemSpec, 0, core.NumItemSlots), legal...)
+		worn = append(worn, make([]*proto.ItemSpec, int(core.NumItemSlots)-len(worn))...)
+		swapped := false
 		for index, item := range swap {
 			if item == nil || item.Id == 0 {
 				continue
 			}
 			if problem := ItemProblem(player, spec, proto.ItemSlot(index), item, policy); problem != "" {
 				problems = append(problems, "swap set: "+problem)
+				continue
 			}
+			worn[index], swapped = item, true
+		}
+		if swapped {
+			problems = append(problems, uniqueProblems(worn, "while swapped: ")...)
 		}
 	}
 	problems = append(problems, consumableProblems(player, spec, policy)...)
 	return append(problems, UncastableProblems(request)...)
+}
+
+// uniqueProblems reports items worn together against their unique-equipped rules: one copy of a unique item, and
+// one item of each unique-equipped category.
+func uniqueProblems(items []*proto.ItemSpec, prefix string) []string {
+	problems := []string{}
+	seen := map[int32]int{}
+	limits := map[int32]string{}
+	for _, item := range items {
+		if item == nil || item.Id == 0 {
+			continue
+		}
+		ui := uiItems[item.Id]
+		name := fmt.Sprintf("%s (%d)", ui.Name, ui.Id)
+		seen[item.Id]++
+		if ui.Unique && seen[item.Id] > 1 {
+			problems = append(problems, fmt.Sprintf("%s%s is unique-equipped", prefix, name))
+		}
+		if ui.LimitCategory != 0 {
+			if other, ok := limits[ui.LimitCategory]; ok {
+				problems = append(problems, fmt.Sprintf("%s%s shares a unique-equipped category with %s", prefix, name, other))
+			}
+			limits[ui.LimitCategory] = name
+		}
+	}
+	return problems
 }
 
 // wellFedCategory is the spell category of foods that give Well Fed.
