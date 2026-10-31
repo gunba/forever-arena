@@ -28,6 +28,8 @@ type CatalogItem struct {
 	Suffixes    []int32            `json:"random_suffixes,omitempty"`
 	Sources     []string           `json:"sources,omitempty"`
 	OffHandOnly bool               `json:"off_hand_only,omitempty"`
+	// NotSimulated marks an item whose game data lists effects the simulator does not implement.
+	NotSimulated bool `json:"effect_not_simulated,omitempty"`
 }
 
 type CatalogEnchant struct {
@@ -37,6 +39,9 @@ type CatalogEnchant struct {
 	Effects    bool               `json:"has_effect,omitempty"`
 	Profession string             `json:"profession,omitempty"`
 	TwoHand    bool               `json:"two_hand_only,omitempty"`
+	// NotSimulated marks an enchant whose game data lists an effect (a proc or an on-use) that the simulator
+	// does not implement; only its stats count.
+	NotSimulated bool `json:"effect_not_simulated,omitempty"`
 }
 
 type CatalogConsumable struct {
@@ -139,6 +144,7 @@ func catalogEntry(ui *proto.UIItem, item *core.Item, policy Policy) CatalogItem 
 			entry.Effects = append(entry.Effects, effect.BuffId)
 		}
 	}
+	entry.NotSimulated = len(entry.Effects) > 0 && !core.HasItemEffect(item.ID)
 	if ui.RequiredProfession != proto.Profession_ProfessionUnknown {
 		entry.Profession = ui.RequiredProfession.String()
 	}
@@ -225,7 +231,8 @@ func BuildCatalog(player *proto.Player, policy Policy) Catalog {
 			continue
 		}
 		entry := CatalogEnchant{EffectID: enchant.EffectId, Name: enchant.Name, Stats: statMap(enchant.Stats),
-			Effects: len(enchant.EnchantEffects) > 0, TwoHand: enchant.EnchantType == proto.EnchantType_EnchantTypeTwoHand}
+			Effects: len(enchant.EnchantEffects) > 0, TwoHand: enchant.EnchantType == proto.EnchantType_EnchantTypeTwoHand,
+			NotSimulated: len(enchant.EnchantEffects) > 0 && !core.HasEnchantEffect(enchant.EffectId)}
 		if enchant.RequiredProfession != proto.Profession_ProfessionUnknown {
 			entry.Profession = enchant.RequiredProfession.String()
 		}

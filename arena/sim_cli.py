@@ -33,7 +33,7 @@ def matches(entry,search):
 
 def compact_item(item):
     keep=('id','name','ilvl','quality','kind','stats','dps','speed','effect_spells','set','unique','profession','faction',
-        'random_suffixes','sources','off_hand_only')
+        'random_suffixes','sources','off_hand_only','effect_not_simulated')
     return {key:item[key] for key in keep if item.get(key) not in (None,'',[],{},False)}
 
 
