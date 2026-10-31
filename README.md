@@ -93,7 +93,8 @@ on-use item with no stats is matched against the whole build's stats. Every chan
 
 Identity: a talent tree with at least 11 points keeps at least its points minus 3; every other tree may
 gain at most 3. Some profiles set their own rule instead: Fury and Feral keep at least 21 points in their tree (Fury
-also dual wields), and Arms may take any talents as long as it wields a two-hander. A continued round applies the
+also dual wields), Arms may take any talents as long as it wields a two-hander, and `warrior` (started from the best
+Fury build) may take any talents and weapons. A continued round applies the
 profile's current rule. Ranged Hunter profiles also forbid melee attacks and white swings; the weave and melee
 Hunter builds are separate profiles. Promotion does not move the bounds: they stay anchored to the
 imported build, so a lineage cannot drift into another spec a few points per round.
@@ -138,7 +139,8 @@ raid boss, the raid's size, the distance to the target and the reaction time fro
 ## General APLs
 
 A search with `--bank profiles/banks/general.json` scores every build on a bank of fights of random length
-(60–360 s) against 1–5 copies of the profile's target (half the fights single-target, an eighth at each other
+(1–300 s, so openers and short fights count as they do in the game; lineages begun before 31 October 2026 used
+60–360 s) against 1–5 copies of the profile's target (half the fights single-target, an eighth at each other
 count), so an APL tuned to one fight length or one target count loses. A fight's score is its DPS times its target
 count's scale, the starting build's single-target DPS over its DPS at that count, measured once on a 25,000-fight
 calibration bank when a lineage starts (`reference_dps` and `scales` in `rules.json`), so the starting build scores
