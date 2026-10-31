@@ -27,6 +27,8 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   pull, falls inside a pre-pull Bloodrage's 10 s (`swapDuringBloodrage`).
 - The warrior option `hasBsT2` adds Battlegear of Wrath's 3-piece bonus to the warrior's own Battle Shout whether
   or not the set is worn; the legality check refuses it without three pieces (the set is not in the game files).
+- Two pre-pull actions that reference the same group fail with "Group reference not found" and do nothing; put
+  the group's actions in the pre-pull list directly, each with its own condition.
 - `autocastOtherCooldowns` as a pre-pull action crashes the simulator when the build has external cooldowns
   such as Power Infusion (`APLActionAutocastOtherCooldowns.Execute`, a nil major cooldown). Use it in the
   priority list only.
