@@ -28,6 +28,10 @@ type Policy struct {
 	// legal elsewhere: Enchant Gloves - Superior Agility shares its effect with Enchant Weapon - Agility.
 	DenySlotEnchants map[string][]int32 `json:"deny_slot_enchants"`
 	DenyConsumables  []int32            `json:"deny_consumables"`
+	// ConsumableGroups puts a consumable in another's stacking group (keyed by consumable id, valued by the
+	// id whose group it joins) where upstream's database gives it none: Oil of Olaf casts the aura of Elixir
+	// of Minor Defense, so it stacks with no Defense elixir.
+	ConsumableGroups map[string]int32 `json:"consumable_groups"`
 	// AllianceOnly and HordeOnly restrict items whose faction upstream's database does not record,
 	// such as honor-rank and battleground gear.
 	AllianceOnly []int32 `json:"alliance_only"`
@@ -429,11 +433,15 @@ func consumableProblems(player *proto.Player, spec proto.Spec, policy Policy) []
 			if c.Type == proto.ConsumableType_ConsumableTypeFood && c.GroupKey == "" && c.CategoryId == wellFedCategory {
 				wellFed = append(wellFed, c.Name)
 			}
-			if c.GroupKey != "" && f.name != "resourcePotId" && f.name != "offensivePotId" && f.name != "defensivePotId" && f.name != "potions" {
-				if other, ok := groups[c.GroupKey]; ok && other != c.Name {
-					problems = append(problems, fmt.Sprintf("%s and %s do not stack (%s)", other, c.Name, c.GroupName))
+			groupKey, groupName := c.GroupKey, c.GroupName
+			if same := uiConsumable[policy.ConsumableGroups[fmt.Sprint(id)]]; same != nil {
+				groupKey, groupName = same.GroupKey, same.GroupName
+			}
+			if groupKey != "" && f.name != "resourcePotId" && f.name != "offensivePotId" && f.name != "defensivePotId" && f.name != "potions" {
+				if other, ok := groups[groupKey]; ok && other != c.Name {
+					problems = append(problems, fmt.Sprintf("%s and %s do not stack (%s)", other, c.Name, groupName))
 				}
-				groups[c.GroupKey] = c.Name
+				groups[groupKey] = c.Name
 			}
 		}
 	}
