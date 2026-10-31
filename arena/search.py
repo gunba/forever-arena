@@ -1013,7 +1013,7 @@ def main():
     parser.add_argument('--confirm-fights',type=int,help='fights for the independent checks')
     parser.add_argument('--min-gain-pct',type=float,help='stop when finalist upper bounds are below this DPS percentage')
     parser.add_argument('--model',default='openai-codex/gpt-6.1-terra')
-    parser.add_argument('--reasoning',default='high',choices=('off','minimal','low','medium','high','xhigh','max'))
+    parser.add_argument('--reasoning',default='max',choices=('off','minimal','low','medium','high','xhigh','max'))
     parser.add_argument('--goal',help='additional natural-language search goal')
     parser.add_argument('--focus',help='extra instruction added to every task, e.g. the racial or mechanic to study')
     parser.add_argument('--prompts',type=Path,help='JSON array of optional per-search prompt variations')
