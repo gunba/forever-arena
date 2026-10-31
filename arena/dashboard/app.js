@@ -22,7 +22,7 @@ const CROWN = `<svg viewBox="0 0 58 58"><rect width="58" height="58" fill="#1f1a
 <rect x="12" y="40" width="34" height="6" fill="#e0b400" stroke="#8a6d00"/><circle cx="29" cy="34" r="3" fill="#c0262d"/>
 <circle cx="19" cy="36" r="2" fill="#2d6bd0"/><circle cx="39" cy="36" r="2" fill="#2d6bd0"/></svg>`;
 
-let runs = [], current = null, timer = null, openAgent = null, lastRun = null;
+let runs = [], current = null, timer = null, openAgent = null, lastRun = null, drawerStamp = null;
 
 async function get(path) {
   const response = await fetch(path, {cache: 'no-store'});
@@ -40,7 +40,15 @@ function renderPicker() {
     esc(r.kind === 'suite' ? 'suite' : PHASE[r.phase] || r.state)}</option>`).join('');
 }
 
+// A refresh can take longer than the polling interval on a large run; overlapping ones only pile up.
+let refreshing = false;
 async function refresh() {
+  if (refreshing) return;
+  refreshing = true;
+  try { await refreshOnce(); } finally { refreshing = false; }
+}
+
+async function refreshOnce() {
   try {
     runs = (await get('/api/runs')).runs;
     if (location.hash === '#study') { renderPicker(); if (!$('study-sort')) await loadStudy(); return; }
@@ -50,7 +58,10 @@ async function refresh() {
     if (!meta) { $('view').innerHTML = '<p class="dim">No runs yet.</p>'; return; }
     if (meta.kind === 'suite') renderSuite(await get(`/api/suite?id=${encodeURIComponent(current)}`));
     else renderRun(await get(`/api/run?id=${encodeURIComponent(current)}`));
-    if (openAgent) showAgent(openAgent, true);
+    // The open drawer is fetched again only when its agent has a new parse or changes state.
+    const seen = lastRun?.agents.find(x => x.id === openAgent);
+    const stamp = seen && `${seen.scored}|${seen.state}|${seen.rejections}|${seen.activity?.calls}`;
+    if (openAgent && stamp !== drawerStamp) { drawerStamp = stamp; await showAgent(openAgent, true); }
   } catch (error) {
     $('clock').textContent = `⚠ ${error.message}`;
     return;
@@ -280,7 +291,7 @@ async function showAgent(agent, quiet = false) {
     <h2>Recent commands</h2>${act ? `<pre class="cmd">${act.recent.slice().reverse().map(r => `${r.at ? new Date(r.at).toLocaleTimeString() : ''} ${r.call.replace(/^\$ cd \S+ && /, '$ ')}`).map(esc).join('\n')}</pre>` : '<p class="dim">Its conversation was not found.</p>'}
     ${detail.messages.length ? `<h2>Messages from the raid leader</h2>${detail.messages.map(m => `<p style="color:var(--whisper)">${time(m.at)}${esc(m.message)} <span class="dim">${esc(m.style || '')}</span></p>`).join('')}` : ''}
     ${detail.rejections.length ? `<h2>Rejected builds (${detail.rejections.length})</h2>${detail.rejections.slice().reverse().map(r => `<p>${time(r.at)}${esc(r.text)}</p>`).join('')}` : ''}
-    <h2>Parses</h2><table><thead><tr><th class="num">DPS</th><th class="num">Gain</th><th>Note · changes</th></tr></thead><tbody>
+    <h2>Parses${detail.scores_total > detail.scores.length ? ` <small class="dim">latest ${detail.scores.length} of ${detail.scores_total}</small>` : ''}</h2><table><thead><tr><th class="num">DPS</th><th class="num">Gain</th><th>Note · changes</th></tr></thead><tbody>
     ${detail.scores.map(s => `<tr><td class="num">${num(s.dps)}</td><td class="num ${s.gain > 0 ? 'good' : ''}">${signed(s.gain)}<br><small class="dim">±${num(s.se)}</small></td>
       <td>${esc(s.note)}${s.phase === 'sudden_death' ? ' <span class="chip" style="background:#ff6a1f">sudden death</span>' : ''}<br><small class="dim">${esc(s.brief.join(' · ') || 'no changes')}</small>${s.theme && s.theme.level !== 'within' ? `<br><small class="${s.theme.level === 'edge' ? 'warn' : 'dim'}">theme: ${esc(s.theme.text)}</small>` : ''}${s.review ? `<br><small class="bad">${esc(s.review)}</small>` : ''}</td></tr>`).join('')}</tbody></table>
     ${detail.sudden_death ? `<details><summary>Sudden-death message</summary><pre>${esc(detail.sudden_death)}</pre></details>` : ''}

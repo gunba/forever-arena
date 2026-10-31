@@ -40,6 +40,7 @@ LOG_KINDS = {'candidate_result', 'candidate_failed', 'agent_theory', 'agent_plat
 # is capped at 1 GB, so only PARSED_BYTES of files are kept and each file is parsed by one request at a time.
 _PARSED = OrderedDict()
 PARSED_BYTES = 48 * 1024 * 1024
+AGENT_SCORES = 150
 _PARSING = threading.Lock()
 
 
@@ -330,19 +331,22 @@ def agent_view(folder, agent):
     theories = load(folder / 'theories.json', {}) or {}
     workspace = folder / 'agents' / agent
     task = workspace / 'task.txt'
+    # The drawer lists an agent's latest parses; one agent scored 1,800 builds, and describing every one took seconds.
+    rows = list((board.get('submissions') or {}).get(agent, {}).values())
+    total, rows = len(rows), rows[-AGENT_SCORES:]
     scores = [{'id': row['candidate_id'], 'dps': row.get('mean_dps'), 'gain': row.get('paired_gain'),
                'se': row.get('paired_standard_error'), 'note': row.get('rationale', ''), 'phase': row.get('phase', 'raid'),
                'eligible': row.get('promotion_eligible', True), 'review': row.get('promotion_note', ''),
                'changes': summarize(changes_of(folder, row), limit=6), 'brief': brief(changes_of(folder, row), 8),
             'theme': theme_of(folder, row)}
-              for row in (board.get('submissions') or {}).get(agent, {}).values()]
+              for row in rows]
     sudden = workspace / 'sudden-death.txt'
     follower = ACTIVITY.get(folder, agent, time.monotonic())
     return {'agent': agent, 'task': task.read_text() if task.exists() else '',
             'activity': follower.summary(recent=activity.RECENT_CALLS, text=4000) if follower else None,
             'rejections': EVALUATOR_FLAGS.get(folder).get(agent, [])[-40:],
             'theories': [row for row in theories.get('history', []) if row.get('agent') == agent],
-            'scores': scores[::-1], 'messages': [row for row in arena.get('nudges', []) if row.get('agent') == agent],
+            'scores': scores[::-1], 'scores_total': total, 'messages': [row for row in arena.get('nudges', []) if row.get('agent') == agent],
             'sudden_death': sudden.read_text() if sudden.exists() else ''}
 
 
