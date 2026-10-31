@@ -487,7 +487,7 @@ class Arena:
             return {'finalists':[],'eliminated':[row['agent'] for row in self.eliminations]}
         rivals={agent:[other for other in self.finalists if other!=agent] for agent in self.finalists}
         for agent in self.finalists:self.agent_states[agent]='Working'
-        self.phase='sudden_death';self.finished.clear()
+        self.phase='sudden_death';self.finished.clear();self.phase_started=time.monotonic()
         record={'finalists':self.finalists,'rivals':rivals,'eliminated':[row['agent'] for row in self.eliminations],
             'standings':[{'agent':agent,'place':place,'best_dps':self.best[agent]['mean_dps'],'gain':self.best[agent].get('paired_gain',0)}
                 for place,agent in enumerate(ranked,1)],'started_at':utc_now()}
@@ -580,6 +580,14 @@ class Arena:
         # The goal is the highest score an agent can reach, so finishing takes a note on what was tried and why
         # nothing more helps; a search that found nothing above the baseline finishes as a plateau.
         reason=job.get('reason','')
+        # A finish sent as the raid's time ran out can arrive just after sudden death (or the winner's stage) began,
+        # before the agent has its message; it must not end the new phase. Within a few minutes of a phase's start,
+        # finishing needs a build scored in that phase.
+        if (self.phase in ('sudden_death','winner_stage') and time.monotonic()-getattr(self,'phase_started',0)<300
+                and not any(row.get('phase')==self.phase for row in self.submissions[agent].values())):
+            return {'state':'Working','finished':False,'evaluations':count,'best':best,
+                'reason':f'{self.phase.replace("_"," ").capitalize()} has just begun and you go on in it: wait for its message, '
+                    'then keep searching. This finish is ignored.'}
         if not count:
             return {'state':'Working','finished':False,'evaluations':0,'best':best,
                 'reason':'No build has been scored yet. Score builds before finishing.'}
@@ -603,7 +611,8 @@ class Arena:
         if self.deadline is not None and time.time()>self.deadline:
             ended=datetime.fromtimestamp(self.deadline).astimezone().strftime('%H:%M')
             raise ValueError(f'Time is up: this {self.phase.replace("_"," ")} ended at {ended} and new scores are refused. Your best scored '
-                'build stands; run ./sim finish --note "..." now with what you found.')
+                'build stands and the arena finishes your search itself; report what you found. If you go on to the next phase, '
+                'its message will reach you.')
         if self.agent_states[agent]=='Starting':self.progress({'agent':agent,'state':'Working'})
         candidate,identity=canonical(self.root,job['candidate'])
         if identity in self.submissions[agent]:return {**self.submissions[agent][identity],'duplicate':True}
@@ -749,7 +758,7 @@ class Arena:
             'confirmed':{k:summary['winner'].get(k) for k in ('candidate_id','mean_dps','paired_gain','paired_standard_error')},
             'started_at':utc_now()}
         atomic_json(self.root/'winner-stage.json',self.stage)
-        self.agent_states[agent]='Working';self.phase='winner_stage';self.finished.clear()
+        self.agent_states[agent]='Working';self.phase='winner_stage';self.finished.clear();self.phase_started=time.monotonic()
         self.record.status('Running',f'Winner\'s stage: {agent}');self.record.event('winner_stage',agent=agent)
         self.publish()
         return self.stage
