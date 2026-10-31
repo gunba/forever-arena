@@ -98,7 +98,7 @@
         ],
         "flaskId": 274276,
         "foodId": 20452,
-        "mhImbueId": 18262,
+        "mhImbueId": 12643,
         "ohImbueId": 3824,
         "resourcePotId": 13442
        },
@@ -1683,5 +1683,10 @@
   "run": "/home/jordan/.cache/forever-arena/runs/warrior_fury_general-20261030-r02",
   "profile": "warrior_fury"
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-10-31",
+   "change": "Raid-gated consumables and enchants replaced: mhImbueId 18262->12643"
+  }
+ ]
 }

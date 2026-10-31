@@ -18,7 +18,7 @@
         "foodId": 13931,
         "conjuredId": 12662,
         "explosiveId": 18588,
-        "mhImbueId": 20749,
+        "mhImbueId": 20750,
         "offensivePotId": 250937
        },
        "warlock": {
@@ -499,5 +499,10 @@
    "spell 25307 -> 11661"
   ]
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-10-31",
+   "change": "Raid-gated consumables and enchants replaced: mhImbueId 20749->20750"
+  }
+ ]
 }

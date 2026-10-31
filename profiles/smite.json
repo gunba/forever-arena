@@ -69,7 +69,7 @@
         "flaskId": 13512,
         "foodId": 13931,
         "conjuredId": 12662,
-        "mhImbueId": 20749,
+        "mhImbueId": 20750,
         "elixirIds": [
          9264,
          13454,
@@ -523,5 +523,10 @@
    "finger2: replaced item 19523 (Lorekeeper's Ring (19523) belongs to the other faction) with Elemental Focus Band (20682)"
   ]
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-10-31",
+   "change": "Raid-gated consumables and enchants replaced: mhImbueId 20749->20750"
+  }
+ ]
 }

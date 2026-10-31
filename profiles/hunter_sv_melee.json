@@ -38,7 +38,7 @@
          },
          {
           "id": 16676,
-          "enchant": 2564
+          "enchant": 8206
          },
          {
           "id": 16680
@@ -83,8 +83,8 @@
         "foodId": 250072,
         "conjuredId": 12662,
         "explosiveId": 18588,
-        "mhImbueId": 18262,
-        "ohImbueId": 18262,
+        "mhImbueId": 12404,
+        "ohImbueId": 12404,
         "extraIds": [
          10646,
          10310,
@@ -655,5 +655,10 @@
    "neck: replaced item 19620 (listed as unobtainable) with Amulet of the Darkmoon (19491)"
   ]
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-10-31",
+   "change": "Raid-gated consumables and enchants replaced: hands enchant 2564->8206; mhImbueId 18262->12404; ohImbueId 18262->12643"
+  }
+ ]
 }

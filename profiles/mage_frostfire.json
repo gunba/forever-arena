@@ -70,12 +70,12 @@
        "consumables": {
         "flaskId": 13512,
         "foodId": 13931,
-        "mhImbueId": 20749,
+        "mhImbueId": 20750,
         "elixirIds": [
          13454,
          13447,
          250348,
-         20007
+         250341
         ],
         "mhWeaponImbueId": 277502,
         "resourcePotId": 13444
@@ -614,5 +614,10 @@
    "trinket2: replaced item 272439 (Serenity Field (272439) shares a unique-equipped category with Weakness Analyzer (272438)) with Jewel of the Guard Captain (270225)"
   ]
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-10-31",
+   "change": "Raid-gated consumables and enchants replaced: elixirIds [13454, 13447, 250348, 20007]->[13454, 13447, 250348, 250341]; mhImbueId 20749->20750"
+  }
+ ]
 }

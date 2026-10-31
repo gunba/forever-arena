@@ -82,7 +82,7 @@
         "flaskId": 13512,
         "foodId": 13931,
         "conjuredId": 12662,
-        "mhImbueId": 20749,
+        "mhImbueId": 20750,
         "elixirIds": [
          9264,
          13454,
@@ -754,5 +754,10 @@
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s"
   ]
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-10-31",
+   "change": "Raid-gated consumables and enchants replaced: mhImbueId 20749->20750"
+  }
+ ]
 }

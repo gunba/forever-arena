@@ -98,7 +98,7 @@
         ],
         "flaskId": 274276,
         "foodId": 20452,
-        "mhImbueId": 18262,
+        "mhImbueId": 12643,
         "ohImbueId": 3824,
         "resourcePotId": 13442
        },
@@ -1558,6 +1558,10 @@
     "confirmation_alpha": 0.025,
     "scope": "Approximate familywise 97.5% one-sided lower bound over 5 finalists"
    }
+  },
+  {
+   "at": "2026-10-31",
+   "change": "Raid-gated consumables and enchants replaced: mhImbueId 18262->12643"
   }
  ],
  "start_request": {

@@ -82,7 +82,7 @@
         "flaskId": 13512,
         "foodId": 13935,
         "conjuredId": 12662,
-        "mhImbueId": 20749,
+        "mhImbueId": 20750,
         "extraIds": [
          8423
         ],
@@ -704,5 +704,10 @@
    "finger2: replaced item 19147 (listed as unobtainable) with Elemental Focus Band (20682)"
   ]
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-10-31",
+   "change": "Raid-gated consumables and enchants replaced: mhImbueId 20749->20750"
+  }
+ ]
 }

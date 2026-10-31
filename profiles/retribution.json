@@ -78,7 +78,7 @@
         "flaskId": 13512,
         "foodId": 13933,
         "conjuredId": 12662,
-        "mhImbueId": 20749,
+        "mhImbueId": 20750,
         "extraIds": [
          8410,
          10646,
@@ -96,7 +96,7 @@
          250341,
          12460
         ],
-        "swapMhImbueId": 20749,
+        "swapMhImbueId": 20750,
         "offensivePotId": 250937
        },
        "retributionPaladin": {
@@ -1626,5 +1626,10 @@
    "finger1: replaced item 21182 (listed as unobtainable) with Tracker's Signet of Brilliance (275973)"
   ]
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-10-31",
+   "change": "Raid-gated consumables and enchants replaced: mhImbueId 20749->20750; swapMhImbueId 20749->20750"
+  }
+ ]
 }

@@ -78,7 +78,7 @@
         "elixirIds": [
          6373,
          13454,
-         20007,
+         250341,
          250328,
          250337,
          250348
@@ -93,7 +93,7 @@
         ],
         "flaskId": 13512,
         "foodId": 13935,
-        "mhImbueId": 20749,
+        "mhImbueId": 20750,
         "mhWeaponImbueId": 277500,
         "offensivePotId": 250937,
         "resourcePotId": 13444
@@ -921,6 +921,10 @@
    "promoted_at": "2026-10-30T06:33:18+00:00",
    "confirmed_gain": 2.89,
    "note": "Fire group of round 3 (10/10/10 by starting spec); conjured Mana Ruby dropped; on a shared 5,000-fight bank it scored 1083.1, +1.4 \u00b1 0.87 over the previous profile, ahead of the Frost (1077.3) and Arcane (1074.5) groups' winners, both Fire builds"
+  },
+  {
+   "at": "2026-10-31",
+   "change": "Raid-gated consumables and enchants replaced: elixirIds [6373, 13454, 20007, 250328, 250337, 250348]->[6373, 13454, 250341, 250328, 250337, 250348]; mhImbueId 20749->20750"
   }
  ],
  "start_request": {

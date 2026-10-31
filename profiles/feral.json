@@ -39,7 +39,7 @@
          },
          {
           "id": 19049,
-          "enchant": 2564
+          "enchant": 8206
          },
          {
           "id": 272396
@@ -2288,5 +2288,10 @@
    "shoulder: replaced item 271955 (Theramore Pauldrons (271955) belongs to the other faction) with Darkspear Pauldrons (272105)"
   ]
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-10-31",
+   "change": "Raid-gated consumables and enchants replaced: hands enchant 2564->8206"
+  }
+ ]
 }

@@ -39,7 +39,7 @@
          },
          {
           "id": 19049,
-          "enchant": 2564
+          "enchant": 8206
          },
          {
           "id": 272396
@@ -78,7 +78,7 @@
         "flaskId": 274275,
         "foodId": 250072,
         "conjuredId": 7676,
-        "mhImbueId": 18262,
+        "mhImbueId": 12643,
         "extraIds": [
          12451,
          12460,
@@ -1928,5 +1928,10 @@
    "trinket1: replaced item 19120 (Rune of the Guard Captain (19120) belongs to the other faction) with Thaelemaches' Talisman (276337)"
   ]
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-10-31",
+   "change": "Raid-gated consumables and enchants replaced: hands enchant 2564->8206; mhImbueId 18262->12643"
+  }
+ ]
 }
