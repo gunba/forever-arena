@@ -5,7 +5,7 @@ import shutil
 from pathlib import Path
 import sys
 
-from arena import call, canonical, decode, promotion_note
+from arena import call, canonical, decode, legality, promotion_note
 import raid
 import transcripts
 
@@ -195,6 +195,9 @@ def main():
     if path.stat().st_size>2*1024**2:raise ValueError('Candidate file is too large')
     candidate=decode(path.read_text());candidate,identity=canonical(root,candidate)
     if args.command=='validate':
+        # The engine's legality check (gear policy, professions, swaps) is what scoring runs first.
+        problems=legality(root,candidate)
+        if problems:raise ValueError('Not a legal character: '+'; '.join(problems))
         note=promotion_note(candidate)
         print(json.dumps({'valid':True,'candidate_id':identity,'promotion_eligible':not bool(note),'promotion_note':note}));return
     result=call(root,'submit',{'agent':name,'candidate':candidate,'rationale':args.note})
