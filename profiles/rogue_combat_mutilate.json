@@ -72,7 +72,7 @@
           "enchant": 2564
          },
          {
-          "id": 22347
+          "id": 22656
          }
         ]
        },
@@ -2408,5 +2408,10 @@
    "offhand: replaced item 19166 (its recipe needs Fiery Core (Molten Core), Lava Core (Molten Core)) with Glacial Blade (19099)"
   ]
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-10-31",
+   "change": "Ranged 22347 (a reward of The Perfect Poison, which needs closed raids) replaced by The Purifier (22656), the best legal ranged weapon in a 2,000-fight check"
+  }
+ ]
 }

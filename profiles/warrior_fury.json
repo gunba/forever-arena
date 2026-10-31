@@ -72,7 +72,7 @@
           "enchant": 1900
          },
          {
-          "id": 22347
+          "id": 19107
          }
         ]
        },
@@ -1566,6 +1566,10 @@
   {
    "at": "2026-10-31",
    "change": "Elemental Sharpening Stone restored: world bosses are open content and the Dragons of Nightmare drop its plans"
+  },
+  {
+   "at": "2026-10-31",
+   "change": "Ranged 22347 (a reward of The Perfect Poison, which needs closed raids) replaced by Bloodseeker (19107), the best legal ranged weapon in a 2,000-fight check"
   }
  ],
  "start_request": {
