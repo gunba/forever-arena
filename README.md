@@ -158,7 +158,8 @@ lineage's scales. `--rotation-only` fixes everything but the APL for one round; 
 A round is one raid of agents on one build, led by a raid leader agent that writes their prompts and
 messages them. Each phase has a time limit (`--raid-minutes` 120, `--sudden-death-minutes` 45,
 `--winner-stage-minutes` 30; 0 for none): after it `./sim` refuses new scores and the agents still searching
-count as finished. When every agent has finished, the top agents (15% by default) go to sudden death, read
+count as finished. Every `./sim` result shows the time left, and agents still searching are warned at
+`--time-warnings` minutes left (10, 3 and 1 by default). When every agent has finished, the top agents (15% by default) go to sudden death, read
 each other's raid conversations and search on, and the finalist whose build does better on independent fights
 wins. See `arena/README.md`. In short:
 

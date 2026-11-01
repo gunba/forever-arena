@@ -4,6 +4,7 @@ import json
 import shutil
 from pathlib import Path
 import sys
+import time
 
 from arena import call, canonical, decode, legality, promotion_note
 import raid
@@ -100,6 +101,25 @@ def rivals(root,workspace,name):
             'began. They do not change: what the finalists do in sudden death, yours included, stays hidden. Candidate files are readable.')}
 
 
+def time_left(root):
+    """The time left in the current phase, as a sentence, or None when it has no limit."""
+    try:state=decode((root/'arena.json').read_text())
+    except (OSError,ValueError):return None
+    at=state.get('deadline')
+    if not isinstance(at,(int,float)):return None
+    phase=str(state.get('phase','phase')).replace('_',' ')
+    left=at-time.time()
+    return f'{left/60:.1f} minutes left in this {phase}' if left>0 else f'Time is up for this {phase}'
+
+
+def emit(root,result,indent=2):
+    """Print a result, with the time left in the phase when it has a limit."""
+    if isinstance(result,dict):
+        left=time_left(root)
+        if left:result={**result,'time_left':left}
+    print(json.dumps(result,indent=indent))
+
+
 def main():
     parser=argparse.ArgumentParser(description='Score and inspect builds in the current simulator search.')
     parser.add_argument('workspace',type=Path)
@@ -117,15 +137,15 @@ def main():
     name=workspace.name
     if args.command=='report':
         if not args.value:raise ValueError('Describe the APL idea and the modeling limitation')
-        print(json.dumps(call(root,'report',{'agent':name,'message':args.value}),indent=2));return
+        emit(root,call(root,'report',{'agent':name,'message':args.value}));return
     if args.command=='theory':
         if not args.value:raise ValueError('State your current theory of what limits this build and how you are testing it')
-        print(json.dumps(call(root,'theory',{'agent':name,'theory':args.value}),indent=2));return
+        emit(root,call(root,'theory',{'agent':name,'theory':args.value}));return
     if args.command=='rivals':
         print(json.dumps(rivals(root,workspace,name),indent=1));return
     if args.command=='finish':
         result=call(root,'finish',{'agent':name,'plateau':args.plateau,'reason':args.note})
-        print(json.dumps(result,indent=2))
+        emit(root,result)
         if not result['finished']:sys.exit(1)
         return
     catalog_commands=('gear','enchants','consumes','buffs','races','options')
@@ -185,11 +205,11 @@ def main():
             return {key:row[key] for key in ('candidate_id','mean_dps','paired_gain','paired_standard_error',
                 'candidate_file','result_file','rationale','promotion_eligible','promotion_note','unused_entry_penalty_pct') if key in row}
         theory=decode((root/'theories.json').read_text()).get('agents',{}).get(name) if (root/'theories.json').exists() else None
-        print(json.dumps({'baseline_dps':board['baseline_dps'],'best':compact(board['best'][name]),
+        emit(root,{'baseline_dps':board['baseline_dps'],'best':compact(board['best'][name]),
             'theory':theory['text'] if theory else None,'arena':standing(board,name,bool(manifest.get('prompt_experiment'))),
             'evaluations_used':len(rows),'offset':args.offset,'limit':args.limit,
             'has_more':args.offset+args.limit<len(rows),
-            'evaluations':[compact(row) for row in rows[args.offset:args.offset+args.limit]]},indent=2));return
+            'evaluations':[compact(row) for row in rows[args.offset:args.offset+args.limit]]});return
     path=Path(args.value or 'candidate.json').resolve()
     if not path.is_relative_to(workspace):raise ValueError('Candidate must be in the current workspace')
     if path.stat().st_size>2*1024**2:raise ValueError('Candidate file is too large')
@@ -201,7 +221,7 @@ def main():
         note=promotion_note(candidate)
         print(json.dumps({'valid':True,'candidate_id':identity,'promotion_eligible':not bool(note),'promotion_note':note}));return
     result=call(root,'submit',{'agent':name,'candidate':candidate,'rationale':args.note})
-    print(json.dumps(result,indent=2))
+    emit(root,result)
 
 
 if __name__=='__main__':
