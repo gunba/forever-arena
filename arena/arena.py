@@ -630,7 +630,8 @@ class Arena:
         note=promotion_note(candidate) or raw.get('prepull_damage_note','')
         previous_best=self.best.get(agent,{}).get('mean_dps',self.baseline['mean_dps'])
         parse=self.guard_checks(candidate,identity) if self.bank and banks.guards(self.bank) and not note and raw['mean_dps']>previous_best else None
-        for guard,check in zip(banks.guards(self.bank),(parse or {}).get('guards',[])):
+        # guard_checks returns a single guard's result bare, and several under 'guards'.
+        for guard,check in zip(banks.guards(self.bank),(parse or {}).get('guards') or ([parse] if parse else [])):
             if check['parse_gain']+1.96*check['parse_standard_error']<-guard['tolerance_dps']:
                 note=(f"Reliably worse than the starting build on the {guard['seconds']:g} s single-target "
                     +("fight" if len(banks.guards(self.bank))>1 else "parse")+": "
