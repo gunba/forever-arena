@@ -1098,8 +1098,9 @@ def main():
     parser.add_argument('--fights',type=int,default=1000)
     parser.add_argument('--raid-minutes',type=float,default=120,help='with --external-agents: the raid ends after this many minutes (0: no limit)')
     parser.add_argument('--sudden-death-minutes',type=float,default=45,help='with --external-agents: sudden death ends after this many minutes (0: no limit)')
-    parser.add_argument('--time-warnings',type=lambda text:tuple(float(x) for x in text.split(',') if x.strip()),default=(10,3,1),
-        help='with --external-agents: minutes left at which agents still searching are warned (comma-separated; empty for none)')
+    parser.add_argument('--time-warnings',type=lambda text:tuple(float(x) for x in text.split(',') if x.strip()),default=(),
+        help='with --external-agents: minutes left at which the coordinator warns the agents still searching (comma-separated); '
+            'by default none, since every ./sim result shows the time left')
     parser.add_argument('--winner-stage-minutes',type=float,default=30,help='with --external-agents: the winner\'s stage ends after this many minutes (0: no limit)')
     parser.add_argument('--confirm-fights',type=int,help='fights for the independent checks')
     parser.add_argument('--min-gain-pct',type=float,help='stop when finalist upper bounds are below this DPS percentage')
