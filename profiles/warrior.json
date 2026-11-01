@@ -33,7 +33,7 @@
           "enchant": 1891
          },
          {
-          "id": 19587,
+          "id": 19578,
           "enchant": 1885
          },
          {
@@ -80,11 +80,11 @@
        "consumables": {
         "elixirIds": [
          6373,
+         9264,
          13452,
          13454,
          247755,
-         250350,
-         9264
+         250350
         ],
         "explosiveId": 11566,
         "extraIds": [
@@ -214,7 +214,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-9.88s"
+            "val": "-4s"
            }
           }
          },
@@ -373,7 +373,7 @@
                 "op": "OpLe",
                 "rhs": {
                  "const": {
-                  "val": "30s"
+                  "val": "18s"
                  }
                 }
                }
@@ -721,7 +721,7 @@
                   "op": "OpLe",
                   "rhs": {
                    "const": {
-                    "val": "12s"
+                    "val": "14s"
                    }
                   }
                  }
@@ -785,7 +785,7 @@
                   "op": "OpLe",
                   "rhs": {
                    "const": {
-                    "val": "12s"
+                    "val": "14s"
                    }
                   }
                  }
@@ -841,7 +841,7 @@
              "op": "OpLe",
              "rhs": {
               "const": {
-               "val": "12s"
+               "val": "14s"
               }
              }
             }
@@ -1036,7 +1036,7 @@
                 "op": "OpGe",
                 "rhs": {
                  "const": {
-                  "val": "5.2s"
+                  "val": "5.1s"
                  }
                 }
                }
@@ -1078,13 +1078,6 @@
              "spellId": 1680,
              "tag": 14
             }
-           }
-          }
-         },
-         {
-          "action": {
-           "groupReference": {
-            "groupName": "Overpower Weaving"
            }
           }
          },
@@ -1255,6 +1248,13 @@
               }
              ]
             }
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Overpower Weaving"
            }
           }
          },
@@ -2165,7 +2165,7 @@
                "op": "OpGe",
                "rhs": {
                 "const": {
-                 "val": "7s"
+                 "val": "3s"
                 }
                }
               }
@@ -2339,7 +2339,7 @@
                "op": "OpGe",
                "rhs": {
                 "const": {
-                 "val": "7s"
+                 "val": "3s"
                 }
                }
               }
@@ -2478,7 +2478,7 @@
                "op": "OpGe",
                "rhs": {
                 "const": {
-                 "val": "7s"
+                 "val": "3s"
                 }
                }
               }
@@ -2553,8 +2553,8 @@
   },
   "encounter": {
    "apiVersion": 2,
-   "duration": 300,
-   "durationVariation": 0,
+   "duration": 150.5,
+   "durationVariation": 149.5,
    "executeProportion20": 0.2,
    "executeProportion35": 0.35,
    "targets": [
@@ -2665,6 +2665,140 @@
     "parse_standard_error": 0.54
    },
    "note": "Chosen by a legal and parse re-rank after the round; the arena's own confirmed winner (6c4284b7a66f) uses items refused mid-round."
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/warrior-20261031-r02",
+   "promoted_at": "2026-11-01T03:55:10+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1261.0294906500594,
+    "standard_error": 6.886389514087513,
+    "fights": 5000,
+    "seed_start": 1907461742,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 2.658327008015476,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/warrior-20261031-r02/evaluations/450510ca0122278617ccd38b69b7c492192a7b4827277a8f76fba21826c064ff/holdout-result.json",
+    "candidate_id": "450510ca0122278617ccd38b69b7c492192a7b4827277a8f76fba21826c064ff",
+    "score_before_penalty": 1261.0294906500594,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/warrior-20261031-r02/evaluations/450510ca0122278617ccd38b69b7c492192a7b4827277a8f76fba21826c064ff/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 2500,
+       "dps": 1266.36,
+       "gain": 4.41
+      },
+      {
+       "targets": 2,
+       "fights": 625,
+       "dps": 1593.05,
+       "gain": 2.62
+      },
+      {
+       "targets": 3,
+       "fights": 625,
+       "dps": 1877.66,
+       "gain": 4.15
+      },
+      {
+       "targets": 4,
+       "fights": 625,
+       "dps": 2003.58,
+       "gain": 11.91
+      },
+      {
+       "targets": 5,
+       "fights": 625,
+       "dps": 2079.68,
+       "gain": 6.19
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 141,
+       "gain": 33.8
+      },
+      {
+       "seconds": "10-30",
+       "fights": 334,
+       "gain": 35.41
+      },
+      {
+       "seconds": "30-60",
+       "fights": 563,
+       "gain": 5.0
+      },
+      {
+       "seconds": "60-120",
+       "fights": 1002,
+       "gain": 1.87
+      },
+      {
+       "seconds": "120-180",
+       "fights": 983,
+       "gain": 6.69
+      },
+      {
+       "seconds": "180-240",
+       "fights": 1020,
+       "gain": -0.35
+      },
+      {
+       "seconds": "240-300",
+       "fights": 957,
+       "gain": -0.97
+      }
+     ],
+     "by_starting_rage": [
+      {
+       "rage": 0,
+       "fights": 837,
+       "gain": 5.41
+      },
+      {
+       "rage": 10,
+       "fights": 833,
+       "gain": -2.39
+      },
+      {
+       "rage": 20,
+       "fights": 833,
+       "gain": 1.89
+      },
+      {
+       "rage": 30,
+       "fights": 833,
+       "gain": 6.79
+      },
+      {
+       "rage": 40,
+       "fights": 832,
+       "gain": 12.45
+      },
+      {
+       "rage": 50,
+       "fights": 832,
+       "gain": 7.75
+      }
+     ]
+    },
+    "paired_gain": 4.207877950477007,
+    "paired_standard_error": 0.9066287046678267,
+    "parse_dps": 1083.633021020181,
+    "parse_gain": 0.3183989267840457,
+    "parse_standard_error": 0.5043029146024243,
+    "agent": "agent-05",
+    "familywise_lower_bound": 2.4309183419778657,
+    "familywise_upper_bound": 5.984837558976149,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   }
   }
  ],
  "start_request": {
