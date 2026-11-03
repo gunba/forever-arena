@@ -133,9 +133,9 @@ func SwapProblems(player *proto.Player) []string {
 }
 
 // swapDuringBloodrage reports a pre-pull item swap made while a pre-pull Bloodrage keeps the warrior in combat
-// (its 10 s; see bloodrageKeepsInCombat). The swaps are the pre-pull itemSwap actions and, when none of them
-// returns to the main set, the simulator's own return just before the pull. Times that are not constants are
-// skipped.
+// (its 10 s; see bloodrageKeepsInCombat). The swaps are the pre-pull itemSwap actions: a set swapped in before the
+// pull stays on into the fight until an Item Swap: Main runs, and armor never changes in combat, so nothing else
+// swaps armor around the pull. Times that are not constants are skipped.
 func swapDuringBloodrage(rotation *proto.APLRotation) (time.Duration, bool) {
 	const window = 10 * time.Second
 	var contains func(action *proto.APLAction, match func(*proto.APLAction) bool) bool
@@ -155,11 +155,7 @@ func swapDuringBloodrage(rotation *proto.APLRotation) (time.Duration, bool) {
 	}
 	isBloodrage := func(a *proto.APLAction) bool { return a.GetCastSpell().GetSpellId().GetSpellId() == bloodrageID }
 	isSwap := func(a *proto.APLAction) bool { return a.GetItemSwap() != nil }
-	isMain := func(a *proto.APLAction) bool {
-		return a.GetItemSwap().GetSwapSet() == proto.APLActionItemSwap_Main
-	}
 	var bloodrages, swapTimes []time.Duration
-	returns := false
 	for _, item := range rotation.GetPrepullActions() {
 		if item.GetHide() {
 			continue
@@ -173,11 +169,7 @@ func swapDuringBloodrage(rotation *proto.APLRotation) (time.Duration, bool) {
 		}
 		if contains(item.GetAction(), isSwap) {
 			swapTimes = append(swapTimes, at)
-			returns = returns || contains(item.GetAction(), isMain)
 		}
-	}
-	if len(swapTimes) > 0 && !returns {
-		swapTimes = append(swapTimes, -time.Nanosecond)
 	}
 	for _, at := range swapTimes {
 		for _, start := range bloodrages {

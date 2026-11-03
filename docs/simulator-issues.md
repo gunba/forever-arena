@@ -23,8 +23,9 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
 - Upstream counts every moment before the pull as out of combat, but Bloodrage keeps a warrior in combat for its
   10 s ("The warrior is considered in combat for the duration"). The engine refuses Charge and the other
   out-of-combat spells while Bloodrage runs (`engine/bloodrage.go`), and the legality check refuses a swap set
-  with armor or trinkets when a pre-pull swap, or the simulator's own return to the main set just before the
-  pull, falls inside a pre-pull Bloodrage's 10 s (`swapDuringBloodrage`).
+  with armor or trinkets when a pre-pull swap falls inside a pre-pull Bloodrage's 10 s (`swapDuringBloodrage`).
+  Since upstream 7887c00070 a set swapped in before the pull stays on into the fight until an Item Swap: Main
+  runs, and armor never changes in combat, so the simulator makes no swap of its own at the pull.
 - A pre-pull weapon swap changed the equipment and stats but left the auto attacks on the old weapons' damage
   and speed (upstream `ItemSwap.swapItem` returns early before the pull). For warriors and rogues the engine
   hands the auto attacks the worn weapons at the encounter's start (`engine/prepullswap.go`); the first off-hand
