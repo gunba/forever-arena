@@ -12,11 +12,11 @@ DEFAULT_SIZE = 20
 # field: (provider, exclusive group or None, role within the group or None)
 # A group's members each provide one role; roles default to the field, so two fields of a group need two members.
 RAID_BUFFS = {
-    'arcaneBrilliance': ('Mage', None, None),
+    'arcaneIntellect': ('Mage', None, None),
     'prayerOfSpirit': ('Priest', 'priest_spec', 'discipline'),
-    'giftOfTheWild': ('Druid', None, None),
-    'prayerOfFortitude': ('Priest', None, None),
-    'prayerOfShadowProtection': ('Priest', None, None),
+    'markOfTheWild': ('Druid', None, None),
+    'powerWordFortitude': ('Priest', None, None),
+    'shadowProtection': ('Priest', None, None),
     'fireResistanceAura': ('Paladin', 'paladin_aura', None),
     'frostResistanceAura': ('Paladin', 'paladin_aura', None),
     'shadowResistanceAura': ('Paladin', 'paladin_aura', None),
@@ -86,9 +86,14 @@ DEBUFFS = {
 }
 # Highest values of numbered buffs a raid can provide yet, with the reason. The raid's Battle Shout is 1 for the
 # trainer's rank 6, 2 for rank 7 and 3 for rank 7 with Battlegear of Wrath; rank 7 is taught by Manual of Battle
-# Shout VII from the Ruins of Ahn'Qiraj, which has no announced date.
-CAPS = {('raidBuffs', 'battleShout'): (1, "Battle Shout above 1 needs rank 7, taught by Manual of Battle Shout VII "
-                                          "from the Ruins of Ahn'Qiraj, which has no announced date")}
+# Shout VII from the Ruins of Ahn'Qiraj, which has no announced date. The totems and Greater Blessings count ranks
+# the same way: 1 is the trainer's top rank and 2 the rank a Ruins of Ahn'Qiraj book teaches.
+_AQ20 = "from the Ruins of Ahn'Qiraj, which has no announced date"
+CAPS = {('raidBuffs', 'battleShout'): (1, f"Battle Shout above 1 needs rank 7, taught by Manual of Battle Shout VII {_AQ20}"),
+        ('raidBuffs', 'strengthOfEarthTotem'): (1, f"Strength of Earth Totem 2 is rank 5, taught by Tablet of Strength of Earth Totem V {_AQ20}"),
+        ('raidBuffs', 'graceOfAirTotem'): (1, f"Grace of Air Totem 2 is rank 3, taught by Tablet of Grace of Air Totem III {_AQ20}"),
+        ('individualBuffs', 'greaterBlessingOfMight'): (1, f"Greater Blessing of Might 2 is rank 2, which comes with Libram: Blessing of Might VII {_AQ20}"),
+        ('individualBuffs', 'greaterBlessingOfWisdom'): (1, f"Greater Blessing of Wisdom 2 is rank 2, which comes with Libram: Blessing of Wisdom VI {_AQ20}")}
 # Power Infusion raises magic damage by 20% for 15 seconds, and a raid's priests give it to its spellcasters: at most one
 # for a damage-dealing caster spec, none for anyone else.
 CASTER_SPECS = {'mage', 'warlock', 'dpsPriest', 'balanceDruid', 'elementalShaman'}

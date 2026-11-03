@@ -102,7 +102,6 @@
           "petType": "Raptor",
           "petUptime": 1,
           "cobraReflexes": true,
-          "petAggression": 5,
           "petAttackSpeed": "FasterAttackII"
          }
         }
@@ -582,8 +581,8 @@
        "distanceFromTarget": 12,
        "buffs": {
         "greaterBlessingOfKings": true,
-        "greaterBlessingOfMight": true,
-        "greaterBlessingOfWisdom": true
+        "greaterBlessingOfMight": 1,
+        "greaterBlessingOfWisdom": 1
        }
       }
      ],
@@ -591,14 +590,14 @@
     }
    ],
    "buffs": {
-    "arcaneBrilliance": true,
     "prayerOfSpirit": true,
-    "giftOfTheWild": true,
-    "strengthOfEarthTotem": true,
-    "graceOfAirTotem": true,
+    "strengthOfEarthTotem": 1,
+    "graceOfAirTotem": 1,
     "windfuryTotem": true,
     "battleShout": 1,
-    "leaderOfThePack": true
+    "leaderOfThePack": true,
+    "arcaneIntellect": true,
+    "markOfTheWild": true
    },
    "debuffs": {
     "judgementOfLight": true,

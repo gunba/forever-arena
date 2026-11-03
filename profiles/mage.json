@@ -752,7 +752,7 @@
        "buffs": {
         "greaterBlessingOfKings": true,
         "greaterBlessingOfSalvation": true,
-        "greaterBlessingOfWisdom": true,
+        "greaterBlessingOfWisdom": 1,
         "innervates": 1,
         "powerInfusions": 1
        }
@@ -767,11 +767,11 @@
     }
    ],
    "buffs": {
-    "arcaneBrilliance": true,
-    "giftOfTheWild": true,
     "moonkinAura": true,
-    "prayerOfFortitude": true,
-    "prayerOfSpirit": true
+    "prayerOfSpirit": true,
+    "arcaneIntellect": true,
+    "markOfTheWild": true,
+    "powerWordFortitude": true
    },
    "debuffs": {
     "curseOfElements": true,
@@ -1484,7 +1484,7 @@
        "distanceFromTarget": 20,
        "buffs": {
         "greaterBlessingOfKings": true,
-        "greaterBlessingOfWisdom": true,
+        "greaterBlessingOfWisdom": 1,
         "greaterBlessingOfSalvation": true,
         "innervates": 1
        }
@@ -1498,11 +1498,11 @@
     }
    ],
    "buffs": {
-    "arcaneBrilliance": true,
     "prayerOfSpirit": true,
-    "giftOfTheWild": true,
-    "prayerOfFortitude": true,
-    "moonkinAura": true
+    "moonkinAura": true,
+    "arcaneIntellect": true,
+    "markOfTheWild": true,
+    "powerWordFortitude": true
    },
    "debuffs": {
     "judgementOfWisdom": true,

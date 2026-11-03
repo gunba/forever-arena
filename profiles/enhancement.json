@@ -734,8 +734,8 @@
        "distanceFromTarget": 5,
        "buffs": {
         "greaterBlessingOfKings": true,
-        "greaterBlessingOfMight": true,
-        "greaterBlessingOfWisdom": true,
+        "greaterBlessingOfMight": 1,
+        "greaterBlessingOfWisdom": 1,
         "greaterBlessingOfSalvation": true
        }
       }
@@ -744,14 +744,14 @@
     }
    ],
    "buffs": {
-    "arcaneBrilliance": true,
     "prayerOfSpirit": true,
-    "giftOfTheWild": true,
-    "prayerOfFortitude": true,
-    "graceOfAirTotem": true,
+    "graceOfAirTotem": 1,
     "battleShout": 1,
     "leaderOfThePack": true,
-    "moonkinAura": true
+    "moonkinAura": true,
+    "arcaneIntellect": true,
+    "markOfTheWild": true,
+    "powerWordFortitude": true
    },
    "debuffs": {
     "huntersMark": true,

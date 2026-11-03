@@ -1805,7 +1805,7 @@
        "reactionTimeMs": 250,
        "buffs": {
         "greaterBlessingOfKings": true,
-        "greaterBlessingOfMight": true
+        "greaterBlessingOfMight": 1
        }
       }
      ],
@@ -1815,13 +1815,13 @@
     }
    ],
    "buffs": {
-    "arcaneBrilliance": true,
     "prayerOfSpirit": true,
-    "giftOfTheWild": true,
-    "prayerOfFortitude": true,
-    "strengthOfEarthTotem": true,
+    "strengthOfEarthTotem": 1,
     "windfuryTotem": true,
-    "battleShout": 1
+    "battleShout": 1,
+    "arcaneIntellect": true,
+    "markOfTheWild": true,
+    "powerWordFortitude": true
    },
    "debuffs": {
     "judgementOfWisdom": true,

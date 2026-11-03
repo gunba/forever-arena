@@ -2023,7 +2023,7 @@
        "distanceFromTarget": 25,
        "buffs": {
         "greaterBlessingOfKings": true,
-        "greaterBlessingOfMight": true
+        "greaterBlessingOfMight": 1
        }
       }
      ],
@@ -2031,12 +2031,12 @@
     }
    ],
    "buffs": {
-    "giftOfTheWild": true,
-    "prayerOfFortitude": true,
-    "strengthOfEarthTotem": true,
-    "graceOfAirTotem": true,
+    "strengthOfEarthTotem": 1,
+    "graceOfAirTotem": 1,
     "windfuryTotem": true,
-    "leaderOfThePack": true
+    "leaderOfThePack": true,
+    "markOfTheWild": true,
+    "powerWordFortitude": true
    },
    "debuffs": {
     "curseOfRecklessness": true,

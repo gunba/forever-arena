@@ -2266,7 +2266,7 @@
        "distanceFromTarget": 5,
        "buffs": {
         "greaterBlessingOfKings": true,
-        "greaterBlessingOfMight": true,
+        "greaterBlessingOfMight": 1,
         "greaterBlessingOfSalvation": true
        }
       }
@@ -2275,14 +2275,14 @@
     }
    ],
    "buffs": {
-    "giftOfTheWild": true,
-    "prayerOfFortitude": true,
-    "strengthOfEarthTotem": true,
-    "graceOfAirTotem": true,
+    "strengthOfEarthTotem": 1,
+    "graceOfAirTotem": 1,
     "windfuryTotem": true,
     "battleShout": 1,
     "leaderOfThePack": true,
-    "moonkinAura": true
+    "moonkinAura": true,
+    "markOfTheWild": true,
+    "powerWordFortitude": true
    },
    "debuffs": {
     "curseOfElements": true,

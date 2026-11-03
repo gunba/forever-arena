@@ -659,7 +659,7 @@
        "distanceFromTarget": 20,
        "buffs": {
         "greaterBlessingOfKings": true,
-        "greaterBlessingOfWisdom": true,
+        "greaterBlessingOfWisdom": 1,
         "greaterBlessingOfSalvation": true,
         "innervates": 1
        }
@@ -673,11 +673,11 @@
     }
    ],
    "buffs": {
-    "arcaneBrilliance": true,
     "prayerOfSpirit": true,
-    "giftOfTheWild": true,
-    "prayerOfFortitude": true,
-    "moonkinAura": true
+    "moonkinAura": true,
+    "arcaneIntellect": true,
+    "markOfTheWild": true,
+    "powerWordFortitude": true
    },
    "debuffs": {
     "judgementOfWisdom": true,
