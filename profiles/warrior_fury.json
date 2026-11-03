@@ -110,7 +110,7 @@
          }
         }
        },
-       "talentsString": "30305213002-15053105102110501-1",
+       "talentsString": "30303213002-150531025021100231-2",
        "profession1": "Engineering",
        "profession2": "Blacksmithing",
        "rotation": {
@@ -1470,7 +1470,7 @@
   ]
  },
  "identity": {
-  "anchor_talents": "30305213002-15053105102210501",
+  "anchor_talents": "30303213002-150531025021100231-2",
   "tree_slack": 3,
   "tree_floors": [
    {
@@ -1571,6 +1571,10 @@
   {
    "at": "2026-10-31",
    "change": "Ranged 22347 (a reward of The Perfect Poison, which needs closed raids) replaced by Bloodseeker (19107), the best legal ranged weapon in a 2,000-fight check"
+  },
+  {
+   "changed_at": "2026-11-03T23:10:31.030418+00:00",
+   "note": "3 Nov talent tree (upstream c5a01a377d): 30305213002-15053105102110501-1 re-encoded and capped, freed points spent greedily on the 1-8 target bank: 30303213002-150531025021100231-2"
   }
  ],
  "start_request": {
@@ -1675,7 +1679,7 @@
          }
         }
        },
-       "talentsString": "30305213002-15053105102210501",
+       "talentsString": "30303213002-150531005022100031",
        "profession1": "Engineering",
        "profession2": "Blacksmithing",
        "rotation": {

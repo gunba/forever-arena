@@ -102,7 +102,7 @@
          }
         }
        },
-       "talentsString": "30325213132515201-0505-2",
+       "talentsString": "30323213132215201-05050005-2",
        "profession1": "Engineering",
        "profession2": "Blacksmithing",
        "rotation": {
@@ -2117,7 +2117,7 @@
   ]
  },
  "identity": {
-  "anchor_talents": "30325213132515201-0505-2",
+  "anchor_talents": "30323213132215201-05050005-2",
   "tree_slack": 3,
   "tree_floors": [],
   "tree_caps": [],
@@ -2142,5 +2142,10 @@
    "2026-10-31 rules update: pre-pull Bloodrage moved from -3 s to -0.8 s, after Charge: Bloodrage counts as combat, which refuses Charge"
   ]
  },
- "history": []
+ "history": [
+  {
+   "changed_at": "2026-11-03T23:11:31.160769+00:00",
+   "note": "3 Nov talent tree (upstream c5a01a377d): 30325213132515201-0505-2 re-encoded and capped, freed points spent greedily on the 1-8 target bank: 30323213132215201-05050005-2"
+  }
+ ]
 }

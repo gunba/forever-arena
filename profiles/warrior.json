@@ -112,7 +112,7 @@
          }
         }
        },
-       "talentsString": "20305213002-15053105102110501-2",
+       "talentsString": "30303213002-150531025021100231-2",
        "profession1": "Engineering",
        "profession2": "Blacksmithing",
        "rotation": {
@@ -2623,7 +2623,7 @@
   ]
  },
  "identity": {
-  "anchor_talents": "30305213002-15053105102110501-1",
+  "anchor_talents": "30303213002-150531025021100231-2",
   "tree_slack": 3,
   "tree_floors": [],
   "tree_caps": [],
@@ -2799,6 +2799,10 @@
     "confirmation_alpha": 0.05,
     "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
    }
+  },
+  {
+   "changed_at": "2026-11-03T23:09:30.253892+00:00",
+   "note": "3 Nov talent tree (upstream c5a01a377d): 20305213002-15053105102110501-2 re-encoded and capped, freed points spent greedily on the 1-8 target bank: 30303213002-150531025021100231-2"
   }
  ],
  "start_request": {
@@ -2912,7 +2916,7 @@
          }
         }
        },
-       "talentsString": "30305213002-15053105102110501-1",
+       "talentsString": "30303213002-150531005021100031-1",
        "profession1": "Engineering",
        "profession2": "Blacksmithing",
        "rotation": {
