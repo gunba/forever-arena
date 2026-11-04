@@ -15,6 +15,7 @@ import (
 
 	"github.com/wowsims/forever/sim/core"
 	"github.com/wowsims/forever/sim/core/proto"
+	"github.com/wowsims/forever/sim/core/stats"
 	"google.golang.org/protobuf/encoding/protojson"
 	goproto "google.golang.org/protobuf/proto"
 )
@@ -41,9 +42,19 @@ type BankSpec struct {
 	Ablate       bool           `json:"ablate"`
 	ScreenFights int32          `json:"screen_fights"`
 	// Metric is what a fight scores: "dps" (the default), "tps" (the first player's threat per second over all
-	// targets), "tps_min" (its threat per second on the least-threatened target, for a tank holding a pack) or
-	// "dtps" (damage it takes per second).
+	// targets), "tps_min" (its threat per second on the least-threatened target, for a tank holding a pack),
+	// "dtps" (damage it takes per second) or "levelling" (see Levelling).
 	Metric string `json:"metric"`
+	// Levelling sets the "levelling" metric's pace of play. A levelling fight runs until the targets' pooled health
+	// is gone (the request's encounter uses health), so it lasts T = H / DPS for H that health. Each pull also takes
+	// TravelSeconds to reach and, after it, the damage taken eaten back at RestHPS health per second; the fight
+	// scores the health removed per second of all that, H / (T + TravelSeconds + DTPS·T / RestHPS).
+	Levelling *Levelling `json:"levelling,omitempty"`
+}
+
+type Levelling struct {
+	TravelSeconds float64 `json:"travel_seconds"`
+	RestHPS       float64 `json:"rest_hps"`
 }
 
 // entryRef locates one APL entry: a pre-pull action, a priority list item, a group's item, or an action
@@ -106,6 +117,16 @@ func runBank(args []string) {
 		if request.GetRaid().GetParties()[0].GetPlayers()[0].GetProtectionWarrior() == nil {
 			fail("the tps_min metric needs a protection warrior, the spec that records threat by target")
 		}
+	case "levelling":
+		if request.GetRaid().GetParties()[0].GetPlayers()[0].GetProtectionWarrior() == nil {
+			fail("the levelling metric needs a protection warrior, the spec that records each fight's length")
+		}
+		if spec.Levelling == nil || spec.Levelling.TravelSeconds < 0 || spec.Levelling.RestHPS <= 0 {
+			fail("the levelling metric needs levelling.travel_seconds >= 0 and levelling.rest_hps > 0")
+		}
+		if !request.GetEncounter().GetUseHealth() || targetHealth(request) <= 0 {
+			fail("the levelling metric needs an encounter that uses its targets' health")
+		}
 	default:
 		fail(fmt.Sprintf("unknown metric %q", spec.Metric))
 	}
@@ -121,6 +142,9 @@ func runBank(args []string) {
 	for _, s := range spec.Scenarios {
 		mostTargets = max(mostTargets, s.Targets)
 	}
+	if request.GetEncounter().GetUseHealth() {
+		guardHealthFights(request, mostTargets, *threads, *outputPath)
+	}
 	started := time.Now()
 	scenarioOut := []map[string]any{}
 	values := []float64{}
@@ -131,7 +155,7 @@ func runBank(args []string) {
 	for i, s := range spec.Scenarios {
 		input := scenarioRequest(request, s, s.Seed, s.Fights)
 		result, seeds := runSplit(input, *threads)
-		targetThreat := takeTargetThreat(seeds)
+		records := takeFights(seeds)
 		if result.Error != nil {
 			writeJSON(*outputPath, map[string]any{"error": map[string]any{"message": result.Error.Message}})
 			fail(result.Error.Message)
@@ -140,7 +164,17 @@ func runBank(args []string) {
 			writeJSON(*outputPath, map[string]any{"error": map[string]any{"message": problems[0]}, "legality": problems})
 			fail(problems[0])
 		}
-		fights := scoreValues(result, spec.Metric, targetThreat)
+		if (spec.Metric == "tps_min" || spec.Metric == "levelling") && int32(len(records)) != s.Fights {
+			fail("a scenario recorded the wrong number of fights")
+		}
+		fights := scoreValues(result, spec, float64(s.Targets)*targetHealth(request), records)
+		durations := fightDurations(s)
+		if spec.Metric == "levelling" {
+			// A fight on the targets' health ends when it is gone, not at the drawn length.
+			for i, record := range records {
+				durations[i] = record.Seconds
+			}
+		}
 		if int32(len(fights)) != s.Fights {
 			fail("a scenario returned the wrong number of fights")
 		}
@@ -152,7 +186,7 @@ func runBank(args []string) {
 		}
 		row := map[string]any{"metric": metricName(spec.Metric), "targets": s.Targets, "duration": s.Duration, "variation": s.Variation, "fights": s.Fights,
 			"seed": s.Seed, "scale": s.Scale, "mean_dps": sum / float64(len(fights)), "dps_values": fights,
-			"durations": fightDurations(s)}
+			"durations": durations}
 		if s.StartingRage != nil {
 			row["starting_rage"] = *s.StartingRage
 		}
@@ -281,19 +315,67 @@ func metricName(metric string) string {
 	return metric
 }
 
-// scoreValues is each fight's score under the metric. targetThreat holds the fights' threat per second on each
-// target, in the result's fight order; only tps_min reads it.
-func scoreValues(result *proto.RaidSimResult, metric string, targetThreat [][]float64) []float64 {
+// healthFightTimeout bounds a simulation whose fights end on their targets' health.
+const healthFightTimeout = 30 * time.Minute
+
+// guardHealthFights keeps a simulation of fights that end on their targets' health from running forever. Such a
+// fight ends only when its targets' pooled health is gone, so a build that never reaches them, such as one at
+// range that neither charges nor moves in, would never finish. It fails unless the build damages the request's
+// first target, copied targets times, in every one of a few 60-second fights, and ends the process with an
+// error if the simulation still runs after healthFightTimeout.
+func guardHealthFights(request *proto.RaidSimRequest, targets int, threads int, outputPath string) {
+	time.AfterFunc(healthFightTimeout, func() {
+		message := fmt.Sprintf("the simulation ran past %v; some fight never killed its targets", healthFightTimeout)
+		writeJSON(outputPath, map[string]any{"error": map[string]any{"message": message}})
+		fail(message)
+	})
+	input := scenarioRequest(request, BankScenario{Targets: targets, Duration: 60}, 1, int32(threads))
+	input.Encounter.UseHealth = false
+	result, seeds := runSplit(input, threads)
+	takeFights(seeds)
+	message := ""
+	if result.Error != nil {
+		message = result.Error.Message
+	} else if slices.Min(result.GetRaidMetrics().GetDps().GetAllValues()) <= 0 {
+		message = "the build dealt no damage in a 60-second pull; it must reach its targets, by Charge or by moving in"
+	}
+	if message != "" {
+		writeJSON(outputPath, map[string]any{"error": map[string]any{"message": message}})
+		fail(message)
+	}
+}
+
+// targetHealth is the health of the request's first target, which every target of a scenario copies.
+func targetHealth(request *proto.RaidSimRequest) float64 {
+	values := request.GetEncounter().GetTargets()[0].GetStats()
+	if len(values) <= int(stats.Health) {
+		return 0
+	}
+	return values[stats.Health]
+}
+
+// scoreValues is each fight's score under the bank's metric. health is the scenario's pooled target health and
+// records the fights' records in the result's fight order; tps_min and levelling read them.
+func scoreValues(result *proto.RaidSimResult, spec BankSpec, health float64, records []fightRecord) []float64 {
 	player := result.GetRaidMetrics().GetParties()[0].GetPlayers()[0]
-	switch metric {
+	switch spec.Metric {
+	case "levelling":
+		// The fight's own length, not health over DPS: the killing blow's overkill is damage that kills nothing.
+		dtps := player.GetDtps().GetAllValues()
+		values := make([]float64, len(records))
+		for i, record := range records {
+			fight := record.Seconds
+			values[i] = health / (fight + spec.Levelling.TravelSeconds + dtps[i]*fight/spec.Levelling.RestHPS)
+		}
+		return values
 	case "tps":
 		return player.GetThreat().GetAllValues()
 	case "dtps":
 		return player.GetDtps().GetAllValues()
 	case "tps_min":
-		values := make([]float64, len(targetThreat))
-		for i, targets := range targetThreat {
-			values[i] = slices.Min(targets)
+		values := make([]float64, len(records))
+		for i, record := range records {
+			values[i] = slices.Min(record.Threat)
 		}
 		return values
 	}
@@ -458,7 +540,7 @@ func sameFights(request *proto.RaidSimRequest, spec BankSpec, base [][]float64, 
 	for i, s := range spec.Scenarios {
 		count := min(fights, s.Fights)
 		result := core.RunRaidSim(scenarioRequest(request, s, s.Seed, count))
-		takeTargetThreat([]int64{s.Seed})
+		takeFights([]int64{s.Seed})
 		if result.Error != nil || !equalFights(fingerprint(result), prefixFingerprint(base[i], s.Fights, count)) {
 			return false
 		}
@@ -469,7 +551,7 @@ func sameFights(request *proto.RaidSimRequest, spec BankSpec, base [][]float64, 
 func sameFightsSplit(request *proto.RaidSimRequest, spec BankSpec, base [][]float64, threads int) bool {
 	for i, s := range spec.Scenarios {
 		result, seeds := runSplit(scenarioRequest(request, s, s.Seed, s.Fights), threads)
-		takeTargetThreat(seeds)
+		takeFights(seeds)
 		if result.Error != nil || !equalFights(fingerprint(result), base[i]) {
 			return false
 		}

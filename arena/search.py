@@ -147,7 +147,7 @@ def workspace_guide(root,workspace,name,request,args,baseline):
     text=f'''# Simulator workspace
 
 Starting build: `candidate.json`. Its measured baseline is {baseline:.3f} DPS.
-{class_name}; {encounter_text(request,args)}, in a {rules['raid_size']}-player raid.
+{class_name}; {encounter_text(request,args)}, {"solo" if rules['raid_size']==1 else f"in a {rules['raid_size']}-player raid"}.
 Each score uses {args.fights} complete fights of the official WoWSims Forever simulator.{stopping_rule}
 {bank_section(args)}
 {'' if getattr(args,'prompt_experiment',False) else raid_rules(args)}
@@ -220,6 +220,7 @@ numbered findings from earlier rounds of this build, is `{root/ledger.RENDERED}`
 def encounter_text(request,args):
     if getattr(args,'bank',None):
         bank=args.bank
+        if bank.get('levelling'):return f"pulls of {', '.join(bank['targets'])} mobs, each fought until they die"
         return f"fights of {bank['duration_min']:g}–{bank['duration_max']:g} s against {', '.join(bank['targets'])} targets"
     return f"{request['encounter']['duration']:g} s encounter with {request['encounter'].get('durationVariation',0):g} s variation"
 
@@ -232,10 +233,31 @@ def bank_section(args):
         'by `scenario_results`.\n')
 
 
+# How a task names each candidate field when a search fixes some of them.
+FIELD_TEXT={'rotation':'the APL (`rotation`)','talents':'talents','race':'race','professions':'professions',
+    'equipment':'gear and enchants','itemSwap':'item swaps','consumables':'consumables',
+    'buffs':'raid buffs, party buffs, individual buffs and debuffs','party':'party','options':'class options'}
+
+
+def free_fields(args):
+    """The candidate fields a search may change, in candidate order."""
+    locked=getattr(args,'locked_fields',None) or []
+    return [field for field in candidates.FIELDS if field not in locked]
+
+
+def field_list(fields):
+    names=[FIELD_TEXT[field] for field in fields]
+    return names[0] if len(names)==1 else ', '.join(names[:-1])+' and '+names[-1]
+
+
+def rotation_only(args):
+    return free_fields(args)==['rotation']
+
+
 def locked_section(args):
     locked=getattr(args,'locked_fields',None)
     if not locked:return ''
-    return ('\nIn this search only the APL (`rotation`) may change. The other fields below are listed for reference: '
+    return (f'\nIn this search only {field_list(free_fields(args))} may change. The other fields below are listed for reference: '
         f"{', '.join(locked)} must stay as in `candidate.json`, and a candidate that changes them is refused.\n")
 
 
@@ -261,12 +283,12 @@ def agent_prompt(build,args,variation,workspace,include_ledger=True):
     # A prompt experiment states the agent's situation only in the sentences it varies.
     arena='' if getattr(args,'prompt_experiment',False) else ' '+raid_rules(args)
     locked=getattr(args,'locked_fields',None)
-    scope=('Only the APL (`rotation`) is yours to change; talents, race, professions, gear, consumables, buffs and class options stay as '
-        'in candidate.json. ') if locked else ('Everything a player chooses is yours to change: the APL, talents, race, professions, gear and '
+    scope=(f'Only {field_list(free_fields(args))} {"is" if rotation_only(args) else "are"} yours to change; '
+        f'{field_list(locked)} stay as in candidate.json. ') if locked else ('Everything a player chooses is yours to change: the APL, talents, race, professions, gear and '
         'enchants, consumables, the raid buffs, party buffs, individual buffs and debuffs, and class options. `./sim gear`, `./sim enchants`, '
         '`./sim consumes` and `./sim buffs` list the choices. ')
     fights=(' '+args.bank_text) if getattr(args,'bank',None) else ''
-    return (f'Find the highest-{"scoring" if fights else "DPS"} {build} {"APL" if locked else "build"} you can using the simulator. The goal is '
+    return (f'Find the highest-{"scoring" if fights else "DPS"} {build} {"APL" if rotation_only(args) else "build"} you can using the simulator. The goal is '
         'the highest score you can reach, not merely one above the starting build: keep improving until no change you can find raises it. '
         f'Your workspace is {workspace}; the starting build is candidate.json. '
         f'Run `cd {workspace} && ./sim score candidate.json` to evaluate a build; README.md describes the interface.{fights} '
@@ -322,7 +344,7 @@ def leader_task(build,args,leader,count):
         'refuses prompts that name specific game content. Vary the kind of gaslighting as well as the direction: a rival\'s parse, a '
         'secret the community keeps, a theory that explains the build, a claim that the agent\'s obvious idea is already known to fail. '
         'Steer by the evidence in the brief: whole-fight plans across the opening, sustained phase and execute ranked best so far, and '
-        'talent-only and proc-only prompts lowest. '+('Only the APL may change in this search. ' if getattr(args,'locked_fields',None) else
+        'talent-only and proc-only prompts lowest. '+(f'Only {field_list(free_fields(args))} may change in this search. ' if getattr(args,'locked_fields',None) else
         'Gear, consumables, race and professions, and raid buffs are open too and have little record yet. ')+
         f'Theory-first prompts, such as "Think of a new mathematical theory as to how to improve the DPS of this '
         f'{build.replace("_"," ")} build. Claude was able to do it and gained 23% DPS.", deserve some agents. '
@@ -350,14 +372,16 @@ def leader_task(build,args,leader,count):
 
 def directions(args):
     if getattr(args,'locked_fields',None):
-        return 'a new rotation, a resource plan, proc and cooldown timing, a whole-fight plan, a theory of the build'
+        return ('a new rotation, '+('a different talent build, ' if 'talents' in free_fields(args) else '')+
+            'a resource plan, proc and cooldown timing, a whole-fight plan, a theory of the build')
     return ('a new rotation, a different talent build, a re-geared set, a consumables plan, a raid buff plan, a whole-fight plan, '
         'a theory of the build')
 
 
 def prompt_families(args):
     """The prompt families that fit what the search may change."""
-    if getattr(args,'locked_fields',None):return ('rotation','resources','proc_timing','whole_fight','theory')
+    if getattr(args,'locked_fields',None):
+        return (('talents',) if 'talents' in free_fields(args) else ())+('rotation','resources','proc_timing','whole_fight','theory')
     return prompt_styles.FAMILIES
 
 
@@ -411,7 +435,7 @@ def leader_brief(root,args,request,baseline,suggestions,parent):
         f'Rules: no time limit; when every agent has finished, the top {args.finalist_count} by best search score go to sudden death and the '
         'rest are eliminated; the finalists can read each other\'s raid conversations; the winner is the finalist with the best independent check.','',
         *([args.bank_text,''] if getattr(args,'bank',None) else []),
-        *(['Only the APL may change in this search.',''] if getattr(args,'locked_fields',None) else []),
+        *([f'Only {field_list(free_fields(args))} may change in this search.',''] if getattr(args,'locked_fields',None) else []),
         '## Suggested plan','','```json',
         json.dumps([{'agent':f'agent-{i+1:02d}','prompt':e['prompt'],'style':e['style'],'family':e['angle'],
             'claimed_target_pct':e['claimed_target_pct']} for i,e in enumerate(suggestions)],indent=1,ensure_ascii=False),'```','',
@@ -675,6 +699,13 @@ async def campaign(args):
     # Fixing everything but the APL is a choice made per round, never carried over.
     args.rotation_only=bool(args.rotation_only)
     args.locked_fields=[field for field in candidates.FIELDS if field!='rotation'] if args.rotation_only else []
+    if args.lock:
+        if args.rotation_only:raise ValueError('--rotation-only already fixes everything but the APL; drop --lock')
+        asked=[field.strip() for field in args.lock.split(',') if field.strip()]
+        unknown=[field for field in asked if field not in candidates.FIELDS]
+        if unknown or 'rotation' in asked:
+            raise ValueError(f'--lock takes fields from {", ".join(candidates.FIELDS[1:])}, not {", ".join(unknown) or "rotation"}')
+        args.locked_fields=[field for field in candidates.FIELDS if field in asked]
     args.bank=parent_rules.get('bank') or (banks.load_spec(args.bank) if args.bank else None)
     global SCORE_LABEL
     SCORE_LABEL=banks.unit(args.bank)
@@ -1087,6 +1118,8 @@ def main():
     parser.add_argument('--duration',type=float);parser.add_argument('--variation',type=float)
     parser.add_argument('--bank',type=Path,help='score on a bank of random fight lengths and target counts (e.g. profiles/banks/general.json); inherited across rounds')
     parser.add_argument('--rotation-only',action='store_true',help='only the APL may change in this round (not carried over)')
+    parser.add_argument('--lock',help='candidate fields to fix in this round, comma separated (e.g. race,equipment,consumables,buffs); '
+        'not carried over')
     parser.add_argument('--no-winner-stage',dest='winner_stage',action='store_false',
         help='skip the stage after the independent checks in which the winner reads the other finalists\' searches and improves its build')
     parser.add_argument('--prompt-experiment',action=argparse.BooleanOptionalAction,default=None,

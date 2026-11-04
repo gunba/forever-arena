@@ -151,7 +151,15 @@ its single-target DPS and each count weighs by its share of fights. Every APL en
 the bank costs 0.5% of the score (`unused_entry_penalty_pct`); scores list those entries, and break the paired gain
 down by target count and by fight length. The starting build is cleaned of unused entries on the calibration bank
 and on the round's search bank before the round. The bank is inherited by `--continue-from` rounds, with the
-lineage's scales. `--rotation-only` fixes everything but the APL for one round; it is not carried over.
+lineage's scales. `--rotation-only` fixes everything but the APL for one round, and `--lock race,equipment,...` fixes
+the listed candidate fields; neither is carried over.
+
+A bank's `metric` is what a fight scores: `dps` (the default), `tps`, `tps_min` (a tank's threat on its
+least-threatened target) or `levelling`. `profiles/banks/warrior_levelling.json` scores levelling: the profile's
+encounter uses its targets' health, so each fight is one pull that lasts until the mobs' pooled health is gone, and the
+fight scores that health over the pull's whole time, T + `travel_seconds` + damage taken / `rest_hps` (the walk to
+the next pull and eating back the damage). `profiles/warrior_levelling_prot.json` is its Protection profile: solo, no
+buffs or consumables, level 60 mobs that hit about as hard, relative to the warrior's health, as mobs do while levelling.
 
 ## Running the arena
 

@@ -6,15 +6,23 @@ import (
 	"github.com/wowsims/forever/sim/core"
 )
 
-// fightTargetThreat holds, for every fight the bank runs, the threat per second the first player put on each
-// enemy target. Fights are keyed by the starting seed of the split request that ran them and kept in their
-// order, so the bank can line them up with the simulator's own per-fight values.
-var fightTargetThreat = struct {
-	sync.Mutex
-	bySeed map[int64][][]float64
-}{bySeed: map[int64][][]float64{}}
+// fightRecord is what the bank keeps of one fight beyond upstream's per-fight values: the first player's threat
+// per second on each enemy target, and the fight's length, which upstream averages away.
+type fightRecord struct {
+	Threat  []float64
+	Seconds float64
+}
 
-// recordTargetThreat makes the character report its threat on each enemy target at the end of every fight.
+// fightRecords holds a record of every fight the bank runs. Fights are keyed by the starting seed of the split
+// request that ran them and kept in their order, so the bank can line them up with the simulator's own
+// per-fight values.
+var fightRecords = struct {
+	sync.Mutex
+	bySeed map[int64][]fightRecord
+}{bySeed: map[int64][]fightRecord{}}
+
+// recordTargetThreat makes the character report its threat on each enemy target, and the fight's length, at
+// the end of every fight.
 // Upstream keeps only the total over all targets per fight; a tank holding a pack needs the least-threatened
 // one. A permanent aura's OnExpire runs while the iteration's spell metrics still hold that fight's values (the
 // unit's auras end before its metrics are folded into the totals and cleared), and summing the same per-target
@@ -42,21 +50,22 @@ func recordTargetThreat(character *core.Character) {
 			for i, target := range sim.Encounter.AllTargetUnits {
 				values[i] = threat[target] / seconds
 			}
-			fightTargetThreat.Lock()
-			fightTargetThreat.bySeed[sim.Options.RandomSeed] = append(fightTargetThreat.bySeed[sim.Options.RandomSeed], values)
-			fightTargetThreat.Unlock()
+			fightRecords.Lock()
+			fightRecords.bySeed[sim.Options.RandomSeed] = append(fightRecords.bySeed[sim.Options.RandomSeed],
+				fightRecord{Threat: values, Seconds: seconds})
+			fightRecords.Unlock()
 		},
 	}))
 }
 
-// takeTargetThreat removes and returns the fights recorded for the given split seeds, in seed order.
-func takeTargetThreat(seeds []int64) [][]float64 {
-	fightTargetThreat.Lock()
-	defer fightTargetThreat.Unlock()
-	fights := [][]float64{}
+// takeFights removes and returns the fights recorded for the given split seeds, in seed order.
+func takeFights(seeds []int64) []fightRecord {
+	fightRecords.Lock()
+	defer fightRecords.Unlock()
+	fights := []fightRecord{}
 	for _, seed := range seeds {
-		fights = append(fights, fightTargetThreat.bySeed[seed]...)
-		delete(fightTargetThreat.bySeed, seed)
+		fights = append(fights, fightRecords.bySeed[seed]...)
+		delete(fightRecords.bySeed, seed)
 	}
 	return fights
 }

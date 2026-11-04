@@ -1,0 +1,18 @@
+{
+ "metric": "levelling",
+ "levelling": {
+  "travel_seconds": 15,
+  "rest_hps": 72
+ },
+ "targets": {
+  "1": 0.6,
+  "2": 0.3,
+  "3": 0.1
+ },
+ "duration": {
+  "min": 29,
+  "max": 31
+ },
+ "unused_entry_penalty_pct": 0.5,
+ "screen_fights": 20
+}

@@ -27,6 +27,8 @@ METRICS = {
     'tps': ('TPS', 'threat per second over all targets'),
     'tps_min': ('TPS', 'threat per second on the least-threatened target, which with one target is all its threat per second'),
     'dtps': ('DTPS', 'damage taken per second'),
+    'levelling': ('levelling DPS', 'mob health removed per second of play: the pull, the walk to it and eating back the '
+                  'health it cost'),
 }
 
 
@@ -58,7 +60,13 @@ def load_spec(path):
         raise ValueError('Bank starting rages are distinct values from 0 to 100')
     metric = spec.get('metric', 'dps')
     if metric not in METRICS or metric == 'dtps':
-        raise ValueError(f'A bank scores dps, tps or tps_min, not {metric}')
+        raise ValueError(f'A bank scores dps, tps, tps_min or levelling, not {metric}')
+    levelling = None
+    if metric == 'levelling':
+        given = spec.get('levelling') or {}
+        levelling = {'travel_seconds': float(given.get('travel_seconds', -1)), 'rest_hps': float(given.get('rest_hps', 0))}
+        if not 0 <= levelling['travel_seconds'] <= 600 or not 0 < levelling['rest_hps'] <= 10000:
+            raise ValueError('A levelling bank needs levelling.travel_seconds (0-600) and levelling.rest_hps (above 0)')
     reference = spec.get('scale_reference', 'own')
     if reference not in ('own', 'even_share') or (reference == 'even_share' and metric != 'tps_min'):
         raise ValueError('scale_reference is own, or even_share for the tps_min metric')
@@ -77,6 +85,7 @@ def load_spec(path):
     return {'metric': metric, 'targets': {str(k): shares[k] for k in sorted(shares)}, 'duration_min': low, 'duration_max': high,
             'unused_entry_penalty_pct': penalty, 'screen_fights': int(spec.get('screen_fights', 20)),
             **({'scale_reference': reference} if reference != 'own' else {}),
+            **({'levelling': levelling} if levelling else {}),
             **({'starting_rage': rage} if rage else {}),
             **({'parse': guard_list[0] if len(guard_list) == 1 else guard_list} if guard_list else {})}
 
@@ -120,7 +129,8 @@ def scenarios(bank, seed, count, ablate=True):
                 out.append({'targets': k, 'duration': middle, 'variation': spread, 'fights': n, 'seed': next_seed,
                             'scale': scales.get(k, 1.0), **({'starting_rage': rage} if rage is not None else {})})
                 next_seed += n
-    return {'scenarios': out, 'ablate': ablate, 'screen_fights': bank.get('screen_fights', 20), 'metric': bank.get('metric', 'dps')}
+    return {'scenarios': out, 'ablate': ablate, 'screen_fights': bank.get('screen_fights', 20), 'metric': bank.get('metric', 'dps'),
+            **({'levelling': bank['levelling']} if bank.get('levelling') else {})}
 
 
 def run(binary, request, spec, threads, policy=None, results=None, folder=None):
@@ -275,10 +285,19 @@ def describe(bank, fights):
         else:
             parts += [f'{k} targets {share_text(shares[k])}' for k in multi]
     label, meaning = METRICS[bank.get('metric', 'dps')]
-    text = (f'Every score covers {fights:,} fights. Each fight lasts a random {bank["duration_min"]:g}–{bank["duration_max"]:g} '
-            f'seconds (uniform) against a random number of identical targets: {"; ".join(parts)}. A fight scores its {label} '
-            f'({meaning}) relative to the starting build\'s average {label} at its target count, scaled to single-target {label}, '
-            'so each target count weighs by its share of fights.')
+    if bank.get('levelling'):
+        pace = bank['levelling']
+        text = (f'Every score covers {fights:,} fights. Each fight is one pull of identical mobs: {"; ".join(parts)}. It '
+                'lasts until the mobs\' pooled health is gone, so its length is their health divided by your damage per '
+                f'second. A fight scores its {label}: the mobs\' health divided by the pull\'s whole time, which is the fight, '
+                f'a fixed {pace["travel_seconds"]:g} s walk to the next pull and eating back the damage you took at '
+                f'{pace["rest_hps"]:g} health per second. It counts relative to the starting build\'s average at its mob '
+                f'count, scaled to single-target {label}, so each mob count weighs by its share of fights.')
+    else:
+        text = (f'Every score covers {fights:,} fights. Each fight lasts a random {bank["duration_min"]:g}–{bank["duration_max"]:g} '
+                f'seconds (uniform) against a random number of identical targets: {"; ".join(parts)}. A fight scores its {label} '
+                f'({meaning}) relative to the starting build\'s average {label} at its target count, scaled to single-target {label}, '
+                'so each target count weighs by its share of fights.')
     if label != 'DPS':
         text += f' Every score, gain and field named dps in this round is {label}.'
     if bank.get('scale_reference') == 'even_share':

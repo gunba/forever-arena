@@ -110,6 +110,9 @@ func runSim(args []string) {
 			fail(problems[0])
 		}
 	}
+	if request.GetEncounter().GetUseHealth() {
+		guardHealthFights(request, len(request.GetEncounter().GetTargets()), *threads, *outputPath)
+	}
 	parts := core.SplitSimRequestForConcurrency(request, int32(*threads))
 	if parts.ErrorResult != "" {
 		fail(parts.ErrorResult)
