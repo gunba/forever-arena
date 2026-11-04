@@ -112,7 +112,7 @@
          }
         }
        },
-       "talentsString": "30303213002-150531025021100231-2",
+       "talentsString": "30303213002-050530035121100231-2",
        "profession1": "Engineering",
        "profession2": "Blacksmithing",
        "rotation": {
@@ -805,27 +805,6 @@
          {
           "action": {
            "condition": {
-            "not": {
-             "val": {
-              "activeItemSwapSet": {
-               "swapSet": "Swap1"
-              }
-             }
-            }
-           },
-           "itemSwap": {
-            "swapSet": "Main"
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-9.885s"
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
             "cmp": {
              "lhs": {
               "math": {
@@ -919,6 +898,20 @@
           "doAtValue": {
            "const": {
             "val": "-0.2s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1329555
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-6s"
            }
           }
          }
@@ -1171,7 +1164,7 @@
                    },
                    "rhs": {
                     "const": {
-                     "val": "20"
+                     "val": "26"
                     }
                    }
                   }
@@ -1187,6 +1180,13 @@
              "spellId": 20569,
              "tag": 1
             }
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Overpower Weaving"
            }
           }
          },
@@ -1253,13 +1253,6 @@
          },
          {
           "action": {
-           "groupReference": {
-            "groupName": "Overpower Weaving"
-           }
-          }
-         },
-         {
-          "action": {
            "condition": {
             "isExecutePhase": {
              "threshold": "E20"
@@ -1317,7 +1310,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "40"
+                  "val": "34"
                  }
                 }
                }
@@ -1351,7 +1344,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "35"
+                  "val": "34"
                  }
                 }
                }
@@ -1704,6 +1697,28 @@
            "castSpell": {
             "spellId": {
              "spellId": 2687
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1329555
+            }
+           },
+           "condition": {
+            "cmp": {
+             "lhs": {
+              "currentRage": {}
+             },
+             "op": "OpLe",
+             "rhs": {
+              "const": {
+               "val": "55"
+              }
+             }
             }
            }
           }
@@ -2533,12 +2548,12 @@
     "furiousHowl": true,
     "graceOfAirTotem": 1,
     "leaderOfThePack": true,
+    "markOfTheWild": true,
     "moonkinAura": true,
+    "powerWordFortitude": true,
     "strengthOfEarthTotem": 1,
     "trueshotAura": true,
-    "windfuryTotem": true,
-    "markOfTheWild": true,
-    "powerWordFortitude": true
+    "windfuryTotem": true
    },
    "debuffs": {
     "armorShatter": true,
@@ -2803,6 +2818,160 @@
   {
    "changed_at": "2026-11-03T23:09:30.253892+00:00",
    "note": "3 Nov talent tree (upstream c5a01a377d): 20305213002-15053105102110501-2 re-encoded and capped, freed points spent greedily on the 1-8 target bank: 30303213002-150531025021100231-2"
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/warrior-20261104-r01",
+   "promoted_at": "2026-11-04T00:06:08+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1332.0520064826374,
+    "standard_error": 8.308040113022546,
+    "fights": 5000,
+    "seed_start": 1020290320,
+    "warnings": [
+     "Nothing swaps back to the main set, so the swapped set stays on for the whole fight. Add an Item Swap: Main to the rotation."
+    ],
+    "prepull_damage_note": "",
+    "seconds": 2.711139144957997,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/warrior-20261104-r01/evaluations/1ed64f36d0d7c425fd0c6c9e42b18ffe00eb9c753d0352bbe4a01f09f22fc22c/holdout-result.json",
+    "candidate_id": "1ed64f36d0d7c425fd0c6c9e42b18ffe00eb9c753d0352bbe4a01f09f22fc22c",
+    "score_before_penalty": 1332.0520064826374,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/warrior-20261104-r01/evaluations/1ed64f36d0d7c425fd0c6c9e42b18ffe00eb9c753d0352bbe4a01f09f22fc22c/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 2500,
+       "dps": 1324.47,
+       "gain": 20.2
+      },
+      {
+       "targets": 2,
+       "fights": 358,
+       "dps": 1719.91,
+       "gain": 49.59
+      },
+      {
+       "targets": 3,
+       "fights": 357,
+       "dps": 1847.71,
+       "gain": 63.4
+      },
+      {
+       "targets": 4,
+       "fights": 357,
+       "dps": 2083.45,
+       "gain": 64.77
+      },
+      {
+       "targets": 5,
+       "fights": 357,
+       "dps": 2079.39,
+       "gain": 67.48
+      },
+      {
+       "targets": 6,
+       "fights": 357,
+       "dps": 2267.54,
+       "gain": 68.45
+      },
+      {
+       "targets": 7,
+       "fights": 357,
+       "dps": 2283.71,
+       "gain": 63.61
+      },
+      {
+       "targets": 8,
+       "fights": 357,
+       "dps": 2200.79,
+       "gain": 60.61
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 154,
+       "gain": 62.16
+      },
+      {
+       "seconds": "10-30",
+       "fights": 336,
+       "gain": 53.28
+      },
+      {
+       "seconds": "30-60",
+       "fights": 499,
+       "gain": 44.99
+      },
+      {
+       "seconds": "60-120",
+       "fights": 978,
+       "gain": 45.51
+      },
+      {
+       "seconds": "120-180",
+       "fights": 983,
+       "gain": 37.72
+      },
+      {
+       "seconds": "180-240",
+       "fights": 1022,
+       "gain": 37.67
+      },
+      {
+       "seconds": "240-300",
+       "fights": 1028,
+       "gain": 35.87
+      }
+     ],
+     "by_starting_rage": [
+      {
+       "rage": 0,
+       "fights": 837,
+       "gain": 49.83
+      },
+      {
+       "rage": 10,
+       "fights": 837,
+       "gain": 42.65
+      },
+      {
+       "rage": 20,
+       "fights": 837,
+       "gain": 41.25
+      },
+      {
+       "rage": 30,
+       "fights": 831,
+       "gain": 39.1
+      },
+      {
+       "rage": 40,
+       "fights": 829,
+       "gain": 32.88
+      },
+      {
+       "rage": 50,
+       "fights": 829,
+       "gain": 42.47
+      }
+     ]
+    },
+    "paired_gain": 30.385394467499076,
+    "paired_standard_error": 1.0212560998422546,
+    "parse_dps": 1120.6440211689242,
+    "parse_gain": 14.798393491869353,
+    "parse_standard_error": 0.5208399993493626,
+    "agent": "agent-10",
+    "familywise_lower_bound": 28.383769292816417,
+    "familywise_upper_bound": 32.387019642181734,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   }
   }
  ],
  "start_request": {
