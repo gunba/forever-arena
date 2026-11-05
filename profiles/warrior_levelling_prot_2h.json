@@ -1,6 +1,6 @@
 {
- "key": "warrior_levelling_prot_defensive",
- "label": "Protection levelling, Defensive Stance (sword and board, solo)",
+ "key": "warrior_levelling_prot_2h",
+ "label": "Protection levelling (two-hander, solo)",
  "class": "ClassWarrior",
  "spec": "SpecProtectionWarrior",
  "request": {
@@ -58,11 +58,1106 @@
           "id": 10779
          },
          {
-          "id": 12774
+          "id": 12784
+         },
+         {},
+         {
+          "id": 16996
+         }
+        ]
+       },
+       "consumables": {},
+       "protectionWarrior": {
+        "options": {
+         "classOptions": {
+          "stanceSnapshot": true,
+          "queueDelay": 250,
+          "startingRage": 0,
+          "defaultStance": "WarriorStanceBattle",
+          "useBattleShout": true
+         }
+        }
+       },
+       "talentsString": "05001-05050004-250533120000001351",
+       "rotation": {
+        "type": "TypeAPL",
+        "prepullActions": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 11578,
+             "rank": 3
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.5s"
+           }
+          }
          },
          {
-          "id": 16998
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 11551
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.5s"
+           }
+          }
+         }
+        ],
+        "priorityList": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 11601
+            }
+           }
+          }
          },
+         {
+          "action": {
+           "condition": {
+            "auraIsActive": {
+             "auraId": {
+              "spellId": 2457
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 71
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "spellIsReady": {
+                "spellId": {
+                 "spellId": 1680,
+                 "tag": 14
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "20"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "auraIsActive": {
+                  "auraId": {
+                   "spellId": 5302
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2458
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "spellIsReady": {
+                "spellId": {
+                 "spellId": 1680,
+                 "tag": 14
+                }
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 2458
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1680,
+             "tag": 14
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "spellIsReady": {
+                  "spellId": {
+                   "spellId": 1680,
+                   "tag": 14
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 2458
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 71
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "isExecutePhase": {
+             "threshold": "E20"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2458
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20662
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLt",
+             "lhs": {
+              "currentRage": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "90"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2687
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "auraIsActiveOnAllTargets": {
+                  "auraId": {
+                   "spellId": 11581
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11581,
+             "rank": 6
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 5302
+                }
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 2458
+                }
+               }
+              },
+              {
+               "spellIsReady": {
+                "spellId": {
+                 "spellId": 11601
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "3"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 71
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 1282733
+                }
+               }
+              },
+              {
+               "spellIsReady": {
+                "spellId": {
+                 "spellId": 11585
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "30"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "strictSequence": {
+            "actions": [
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 2457
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 11585
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 11574
+            }
+           },
+           "condition": {
+            "not": {
+             "val": {
+              "dotIsActive": {
+               "spellId": {
+                "spellId": 11574
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 11597
+            }
+           },
+           "condition": {
+            "cmp": {
+             "op": "OpLt",
+             "lhs": {
+              "auraNumStacks": {
+               "auraId": {
+                "spellId": 11597
+               },
+               "sourceUnit": {
+                "type": "Target"
+               }
+              }
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 11556
+            }
+           },
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "auraIsActiveOnAllTargets": {
+                  "auraId": {
+                   "spellId": 11556
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "2"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "auraIsActiveOnAllTargets": {
+                  "auraId": {
+                   "spellId": 11581
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11581,
+             "rank": 6
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "45"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "auraNumStacks": {
+                        "sourceUnit": {
+                         "type": "Target"
+                        },
+                        "auraId": {
+                         "spellId": 11597
+                        }
+                       }
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "5"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "currentRage": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "30"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11567,
+             "tag": 1
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "30"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "auraNumStacks": {
+                        "sourceUnit": {
+                         "type": "Target"
+                        },
+                        "auraId": {
+                         "spellId": 11597
+                        }
+                       }
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "5"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "currentRage": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "25"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20569,
+             "tag": 1
+            }
+           }
+          }
+         }
+        ],
+        "valueVariables": [
+         {
+          "name": "Battle Shout: No Raid Buff",
+          "value": {
+           "not": {
+            "val": {
+             "or": {
+              "vals": [
+               {
+                "auraIsKnown": {
+                 "auraId": {
+                  "spellId": 11551,
+                  "tag": -1
+                 }
+                }
+               },
+               {
+                "auraIsKnown": {
+                 "auraId": {
+                  "spellId": 11551,
+                  "tag": -1
+                 }
+                }
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Delay Check",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "spellTimeToReady": {
+                 "spellId": {
+                  "spellId": 23925
+                 }
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "1.5s"
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Shield Equipped",
+          "value": {
+           "cmp": {
+            "op": "OpEq",
+            "lhs": {
+             "autoSwingTime": {
+              "autoType": "OffHand"
+             }
+            },
+            "rhs": {
+             "const": {
+              "val": "0s"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       "reactionTimeMs": 100,
+       "inFrontOfTarget": true,
+       "distanceFromTarget": 25,
+       "buffs": {},
+       "profession1": "ProfessionUnknown",
+       "profession2": "ProfessionUnknown"
+      }
+     ],
+     "buffs": {}
+    }
+   ],
+   "buffs": {},
+   "debuffs": {},
+   "tanks": [
+    {
+     "type": "Player",
+     "index": 0
+    }
+   ]
+  },
+  "encounter": {
+   "apiVersion": 2,
+   "duration": 30.0,
+   "durationVariation": 1.0,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "useHealth": true,
+   "targets": [
+    {
+     "id": 0,
+     "name": "Level 60 mob",
+     "level": 60,
+     "mobType": "MobTypeHumanoid",
+     "stats": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      280,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      3300,
+      0.0,
+      4000,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minBaseDamage": 210,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": false
+    }
+   ]
+  }
+ },
+ "raid": {
+  "size": 1,
+  "party": []
+ },
+ "identity": {
+  "anchor_talents": "35301003002-03-250230120330001351",
+  "tree_slack": 3,
+  "tree_floors": [
+   {
+    "tree": 2,
+    "points": 26,
+    "anchor": 31,
+    "fixed": true
+   }
+  ],
+  "tree_caps": [],
+  "forbidden_actions": [
+   {
+    "name": "cooldowns longer than a minute (Shield Wall, Recklessness, Retaliation, Last Stand, Death Wish, Intimidating Shout, Challenging Shout, Mocking Blow and the like): a levelling pull comes about every 40 seconds, and every pull here starts with them ready",
+    "spell_ids": [
+     871,
+     1719,
+     20230,
+     12975,
+     12328,
+     5246,
+     1161,
+     694,
+     7400,
+     7402,
+     20559,
+     20560,
+     402913,
+     426490,
+     426940,
+     1259813
+    ]
+   }
+  ]
+ },
+ "origin": {
+  "source": "warrior_levelling_prot (5 Nov round 2 winner)",
+  "changes": [
+   "weapon: Arcanite Reaper (12784, the Arms profile's pre-raid two-hander, no enchant) for Dawn's Edge and Sacred Protector; the round ran as warrior_levelling_prot with this candidate"
+  ]
+ },
+ "history": [
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/warrior_levelling_prot_2h-20261105-r01",
+   "promoted_at": "2026-11-05T04:49:20+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 73.7913567766477,
+    "standard_error": 0.1500497186606637,
+    "fights": 5000,
+    "seed_start": 1469287745,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 0.28934092493727803,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/warrior_levelling_prot_2h-20261105-r01/evaluations/7600d0d3ec410a71c2f1ac89b75c915bf06d2a074d89835588f7a7ce3ee5f608/holdout-result.json",
+    "candidate_id": "7600d0d3ec410a71c2f1ac89b75c915bf06d2a074d89835588f7a7ce3ee5f608",
+    "score_before_penalty": 73.7913567766477,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/warrior_levelling_prot_2h-20261105-r01/evaluations/7600d0d3ec410a71c2f1ac89b75c915bf06d2a074d89835588f7a7ce3ee5f608/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 3000,
+       "dps": 74.38,
+       "gain": 12.92
+      },
+      {
+       "targets": 2,
+       "fights": 1500,
+       "dps": 86.69,
+       "gain": 12.55
+      },
+      {
+       "targets": 3,
+       "fights": 500,
+       "dps": 86.22,
+       "gain": 17.2
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "10-30",
+       "fights": 3137,
+       "gain": 13.68
+      },
+      {
+       "seconds": "30-60",
+       "fights": 1862,
+       "gain": 12.51
+      },
+      {
+       "seconds": "60-120",
+       "fights": 1,
+       "gain": 2.77
+      }
+     ]
+    },
+    "paired_gain": 12.393570782073633,
+    "paired_standard_error": 0.11606428351532463,
+    "agent": "agent-01",
+    "familywise_lower_bound": 12.16608896649215,
+    "familywise_upper_bound": 12.621052597655115,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   }
+  }
+ ],
+ "start_request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "Player",
+       "race": "RaceWindshaperSkyborne",
+       "class": "ClassWarrior",
+       "equipment": {
+        "items": [
+         {
+          "id": 12620
+         },
+         {
+          "id": 22150
+         },
+         {
+          "id": 12625
+         },
+         {
+          "id": 10148,
+          "randomSuffix": 12727
+         },
+         {
+          "id": 252483
+         },
+         {
+          "id": 16735
+         },
+         {
+          "id": 16737
+         },
+         {
+          "id": 21994
+         },
+         {
+          "id": 12619
+         },
+         {
+          "id": 21995
+         },
+         {
+          "id": 272409
+         },
+         {
+          "id": 15855
+         },
+         {
+          "id": 10659
+         },
+         {
+          "id": 10779
+         },
+         {
+          "id": 12784
+         },
+         {},
          {
           "id": 16996
          }
@@ -127,6 +1222,174 @@
            "castSpell": {
             "spellId": {
              "spellId": 71
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "spellIsReady": {
+                "spellId": {
+                 "spellId": 1680,
+                 "tag": 14
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "15"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "20"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "3"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2458
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "spellIsReady": {
+                "spellId": {
+                 "spellId": 1680,
+                 "tag": 14
+                }
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 2458
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1680,
+             "tag": 14
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "spellIsReady": {
+                  "spellId": {
+                   "spellId": 1680,
+                   "tag": 14
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 2458
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 71
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "isExecutePhase": {
+             "threshold": "E20"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2458
             }
            }
           }
@@ -610,921 +1873,6 @@
    "apiVersion": 2,
    "duration": 30.0,
    "durationVariation": 1.0,
-   "executeProportion20": 0.2,
-   "executeProportion35": 0.35,
-   "useHealth": true,
-   "targets": [
-    {
-     "id": 0,
-     "name": "Level 60 mob",
-     "level": 60,
-     "mobType": "MobTypeHumanoid",
-     "stats": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      280,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      3300,
-      0.0,
-      4000,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "minBaseDamage": 210,
-     "damageSpread": 0.5,
-     "swingSpeed": 2,
-     "parryHaste": true,
-     "canCrush": false
-    }
-   ]
-  }
- },
- "raid": {
-  "size": 1,
-  "party": []
- },
- "identity": {
-  "anchor_talents": "35301003002-03-250230120330001351",
-  "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 2,
-    "points": 26,
-    "anchor": 31,
-    "fixed": true
-   }
-  ],
-  "tree_caps": [],
-  "forbidden_actions": [
-   {
-    "name": "cooldowns longer than a minute (Shield Wall, Recklessness, Retaliation, Last Stand, Death Wish, Intimidating Shout, Challenging Shout, Mocking Blow and the like): a levelling pull comes about every 40 seconds, and every pull here starts with them ready",
-    "spell_ids": [
-     871,
-     1719,
-     20230,
-     12975,
-     12328,
-     5246,
-     1161,
-     694,
-     7400,
-     7402,
-     20559,
-     20560,
-     402913,
-     426490,
-     426940,
-     1259813
-    ]
-   },
-   {
-    "name": "Battle Stance and Berserker Stance after the pull: holding mobs in Defensive Stance, the player stays there (the pull's Charge from Battle Stance is the only time out of it)",
-    "spell_ids": [
-     2457,
-     2458
-    ]
-   }
-  ]
- },
- "origin": {
-  "source": "warrior_levelling_prot (warrior_levelling_prot-20261105-r02 winner)",
-  "changes": [
-   "stances: Defensive Stance after the pull's Charge; the winner's Berserker Stance lines for Whirlwind and Execute removed"
-  ]
- },
- "history": [],
- "start_request": {
-  "raid": {
-   "parties": [
-    {
-     "players": [
-      {
-       "name": "Player",
-       "race": "RaceWindshaperSkyborne",
-       "class": "ClassWarrior",
-       "equipment": {
-        "items": [
-         {
-          "id": 12620
-         },
-         {
-          "id": 22150
-         },
-         {
-          "id": 12625
-         },
-         {
-          "id": 10148,
-          "randomSuffix": 12727
-         },
-         {
-          "id": 252483
-         },
-         {
-          "id": 16735
-         },
-         {
-          "id": 16737
-         },
-         {
-          "id": 21994
-         },
-         {
-          "id": 12619
-         },
-         {
-          "id": 21995
-         },
-         {
-          "id": 272409
-         },
-         {
-          "id": 15855
-         },
-         {
-          "id": 10659
-         },
-         {
-          "id": 10779
-         },
-         {
-          "id": 12774
-         },
-         {
-          "id": 16998
-         },
-         {
-          "id": 16996
-         }
-        ]
-       },
-       "consumables": {},
-       "protectionWarrior": {
-        "options": {
-         "classOptions": {
-          "defaultStance": "WarriorStanceDefensive",
-          "stanceSnapshot": true,
-          "useBattleShout": true,
-          "queueDelay": 250,
-          "startingRage": 0
-         }
-        }
-       },
-       "talentsString": "35301003002-03-250230120330001351",
-       "rotation": {
-        "type": "TypeAPL",
-        "prepullActions": [
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 2457
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-1.5s"
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 11578,
-             "rank": 3
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-0.9s"
-           }
-          }
-         }
-        ],
-        "priorityList": [
-         {
-          "action": {
-           "condition": {
-            "auraIsActive": {
-             "auraId": {
-              "spellId": 2457
-             }
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 71
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "not": {
-                "val": {
-                 "isExecutePhase": {
-                  "threshold": "E20"
-                 }
-                }
-               }
-              },
-              {
-               "spellIsReady": {
-                "spellId": {
-                 "spellId": 1680,
-                 "tag": 14
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "currentRage": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "15"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpLe",
-                "lhs": {
-                 "currentRage": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "70"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "3"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 2458
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "not": {
-                "val": {
-                 "isExecutePhase": {
-                  "threshold": "E20"
-                 }
-                }
-               }
-              },
-              {
-               "spellIsReady": {
-                "spellId": {
-                 "spellId": 1680,
-                 "tag": 14
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "currentRage": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "15"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpLe",
-                "lhs": {
-                 "currentRage": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "30"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpEq",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "2"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 2458
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "not": {
-                "val": {
-                 "isExecutePhase": {
-                  "threshold": "E20"
-                 }
-                }
-               }
-              },
-              {
-               "spellIsReady": {
-                "spellId": {
-                 "spellId": 1680,
-                 "tag": 14
-                }
-               }
-              },
-              {
-               "auraIsActive": {
-                "auraId": {
-                 "spellId": 2458
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 1680,
-             "tag": 14
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "not": {
-                "val": {
-                 "isExecutePhase": {
-                  "threshold": "E20"
-                 }
-                }
-               }
-              },
-              {
-               "not": {
-                "val": {
-                 "spellIsReady": {
-                  "spellId": {
-                   "spellId": 1680,
-                   "tag": 14
-                  }
-                 }
-                }
-               }
-              },
-              {
-               "auraIsActive": {
-                "auraId": {
-                 "spellId": 2458
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 71
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "isExecutePhase": {
-             "threshold": "E20"
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 2458
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 1680,
-             "tag": 14
-            }
-           },
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "isExecutePhase": {
-                "threshold": "E20"
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGt",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "1"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 20662
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 18499
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "cmp": {
-             "op": "OpLt",
-             "lhs": {
-              "currentRage": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "90"
-              }
-             }
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 2687
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 2565
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "cmp": {
-                "op": "OpGt",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "2"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 11581,
-             "rank": 6
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "cmp": {
-             "op": "OpGt",
-             "lhs": {
-              "numberTargets": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "1"
-              }
-             }
-            }
-           },
-           "sequence": {
-            "name": "cycle11601",
-            "actions": [
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 11601
-               }
-              }
-             },
-             {
-              "changeTarget": {
-               "newTarget": {
-                "type": "NextTarget"
-               }
-              }
-             }
-            ]
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "cmp": {
-             "op": "OpGt",
-             "lhs": {
-              "numberTargets": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "1"
-              }
-             }
-            }
-           },
-           "resetSequence": {
-            "sequenceName": "cycle11601"
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 11601
-            }
-           },
-           "condition": {
-            "cmp": {
-             "op": "OpEq",
-             "lhs": {
-              "numberTargets": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "1"
-              }
-             }
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 23925
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "cmp": {
-                "op": "OpGt",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "1"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 11581,
-             "rank": 6
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "multidot": {
-            "spellId": {
-             "spellId": 11574,
-             "rank": 7
-            },
-            "maxDots": 5,
-            "maxOverlap": {
-             "const": {
-              "val": "1s"
-             }
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "cmp": {
-                "op": "OpGt",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "1"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "currentRage": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "10"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 20569,
-             "tag": 1
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "cmp": {
-                "op": "OpEq",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "1"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "currentRage": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "10"
-                 }
-                }
-               }
-              },
-              {
-               "not": {
-                "val": {
-                 "isExecutePhase": {
-                  "threshold": "E20"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 11567,
-             "tag": 1
-            }
-           }
-          }
-         }
-        ],
-        "valueVariables": [
-         {
-          "name": "Battle Shout: No Raid Buff",
-          "value": {
-           "not": {
-            "val": {
-             "or": {
-              "vals": [
-               {
-                "auraIsKnown": {
-                 "auraId": {
-                  "spellId": 11551,
-                  "tag": -1
-                 }
-                }
-               },
-               {
-                "auraIsKnown": {
-                 "auraId": {
-                  "spellId": 11551,
-                  "tag": -1
-                 }
-                }
-               }
-              ]
-             }
-            }
-           }
-          }
-         },
-         {
-          "name": "Delay Check",
-          "value": {
-           "and": {
-            "vals": [
-             {
-              "cmp": {
-               "op": "OpGe",
-               "lhs": {
-                "spellTimeToReady": {
-                 "spellId": {
-                  "spellId": 23925
-                 }
-                }
-               },
-               "rhs": {
-                "const": {
-                 "val": "1.5s"
-                }
-               }
-              }
-             }
-            ]
-           }
-          }
-         },
-         {
-          "name": "Shield Equipped",
-          "value": {
-           "cmp": {
-            "op": "OpEq",
-            "lhs": {
-             "autoSwingTime": {
-              "autoType": "OffHand"
-             }
-            },
-            "rhs": {
-             "const": {
-              "val": "0s"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       "reactionTimeMs": 100,
-       "inFrontOfTarget": true,
-       "distanceFromTarget": 25,
-       "buffs": {}
-      }
-     ]
-    }
-   ],
-   "buffs": {},
-   "debuffs": {},
-   "tanks": [
-    {
-     "type": "Player",
-     "index": 0
-    }
-   ]
-  },
-  "encounter": {
-   "apiVersion": 2,
-   "duration": 30,
-   "durationVariation": 0,
    "executeProportion20": 0.2,
    "executeProportion35": 0.35,
    "useHealth": true,

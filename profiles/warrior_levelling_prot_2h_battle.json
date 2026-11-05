@@ -93,7 +93,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-1.51s"
+            "val": "-1.5s"
            }
           }
          },
@@ -107,7 +107,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-1.5090000000000001s"
+            "val": "-1.5s"
            }
           }
          }
@@ -143,7 +143,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "15"
+                  "val": "0"
                  }
                 }
                }
@@ -169,7 +169,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "3"
+                  "val": "1"
                  }
                 }
                }
@@ -355,75 +355,81 @@
          {
           "action": {
            "condition": {
-            "cmp": {
-             "op": "OpGt",
-             "lhs": {
-              "numberTargets": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "1"
+            "and": {
+             "vals": [
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 1282733
+                }
+               }
+              },
+              {
+               "spellIsReady": {
+                "spellId": {
+                 "spellId": 11585
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "30"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
               }
-             }
+             ]
             }
            },
-           "sequence": {
-            "name": "cycle11601",
-            "actions": [
-             {
-              "castSpell": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 11585
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 11574
+            }
+           },
+           "condition": {
+            "not": {
+             "val": {
+              "dotIsActive": {
                "spellId": {
-                "spellId": 11601
+                "spellId": 11574
                }
-              }
-             },
-             {
-              "changeTarget": {
-               "newTarget": {
-                "type": "NextTarget"
-               }
-              }
-             }
-            ]
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "cmp": {
-             "op": "OpGt",
-             "lhs": {
-              "numberTargets": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "1"
-              }
-             }
-            }
-           },
-           "resetSequence": {
-            "sequenceName": "cycle11601"
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 11601
-            }
-           },
-           "condition": {
-            "cmp": {
-             "op": "OpEq",
-             "lhs": {
-              "numberTargets": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "1"
               }
              }
             }
@@ -434,7 +440,27 @@
           "action": {
            "castSpell": {
             "spellId": {
-             "spellId": 23925
+             "spellId": 11597
+            }
+           },
+           "condition": {
+            "cmp": {
+             "op": "OpLt",
+             "lhs": {
+              "auraNumStacks": {
+               "auraId": {
+                "spellId": 11597
+               },
+               "sourceUnit": {
+                "type": "Target"
+               }
+              }
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
             }
            }
           }
@@ -474,54 +500,6 @@
                }
               }
              ]
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "multidot": {
-            "spellId": {
-             "spellId": 11574,
-             "rank": 7
-            },
-            "maxDots": 5,
-            "maxOverlap": {
-             "const": {
-              "val": "0s"
-             }
-            }
-           },
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "spellTimeToReady": {
-                  "spellId": {
-                   "spellId": 23925
-                  }
-                 }
-                },
-                "rhs": {
-                 "const": {
-                  "val": "0.5s"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 2565
             }
            }
           }
@@ -585,16 +563,61 @@
                }
               },
               {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "currentRage": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "33"
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "45"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "auraNumStacks": {
+                        "sourceUnit": {
+                         "type": "Target"
+                        },
+                        "auraId": {
+                         "spellId": 11597
+                        }
+                       }
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "5"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "currentRage": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "30"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
                  }
-                }
+                ]
                }
               },
               {
@@ -636,16 +659,61 @@
                }
               },
               {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "currentRage": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "39"
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "30"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "auraNumStacks": {
+                        "sourceUnit": {
+                         "type": "Target"
+                        },
+                        "auraId": {
+                         "spellId": 11597
+                        }
+                       }
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "5"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "currentRage": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "25"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
                  }
-                }
+                ]
                }
               }
              ]
@@ -866,10 +934,10 @@
   ]
  },
  "origin": {
-  "source": "warrior_levelling_prot (warrior_levelling_prot-20261105-r02 winner)",
+  "source": "warrior_levelling_prot_2h (5 Nov round 1 winner)",
   "changes": [
-   "stances: Battle and Berserker Stance only; the winner's return to Defensive Stance after Whirlwind returns to Battle Stance",
-   "weapon: Arcanite Reaper (12784, the Arms profile's pre-raid two-hander, no enchant) for Dawn's Edge and Sacred Protector"
+   "stances: Battle Stance where the winner used Defensive Stance; no Revenge, back to Battle Stance after Whirlwind, Overpower in Battle Stance (no stance change for it), and the Whirlwind dance doesn't wait on Revenge's proc",
+   "measured 73.6 levelling DPS on the levelling bank, against 61.0 for the damage-stance winner and 58.1 for the sword-and-board lines, both with this weapon"
   ]
  },
  "history": [],

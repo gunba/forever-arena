@@ -62,6 +62,12 @@ fires; `upstream/tools/APL.md` lists the actions and values.
 - Disarm only tracks its debuff: the core has no disarm effect (`sim/warrior/disarm.go` says so), so a disarmed
   mob hits as hard as before and Disarm's mitigation cannot be measured. Reported by agents 01 and 02 of
   warrior_levelling_prot_2h-20261105-r01.
+- No target ever dies, so Victorious never comes and Victory Rush is never cast (`sim/warrior/victory_rush.go`:
+  "the Sim never kills a target"). In levelling, where every pull ends in kills, its value cannot be measured.
+  Reported by agent-08 of warrior_levelling_prot_battle-20261105-r01.
+- Berserker Rage doubles the rage from damage taken while it lasts (`berserkerRageDamageTakenRageMultiplier = 2.0`
+  in `sim/warrior/berserker_rage.go`), a value upstream marks as untested in game: the game files give no amount.
+  Reported by agent-02 of warrior_levelling_prot_2h-20261105-r01.
 
 ## Gear and buffs
 
