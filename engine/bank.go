@@ -138,12 +138,9 @@ func runBank(args []string) {
 			fail(problems[0])
 		}
 	}
-	mostTargets := 0
-	for _, s := range spec.Scenarios {
-		mostTargets = max(mostTargets, s.Targets)
-	}
+	most := mostTargets(spec)
 	if request.GetEncounter().GetUseHealth() {
-		guardHealthFights(request, mostTargets, *threads, *outputPath)
+		guardHealthFights(request, most, *threads, *outputPath)
 	}
 	started := time.Now()
 	scenarioOut := []map[string]any{}
@@ -208,7 +205,7 @@ func runBank(args []string) {
 		// The rotation's warnings come from the scenarios with the most targets. With fewer targets a rotation
 		// written for any number of them meets notes that are not faults: a multidot capped at the targets
 		// present, a reference to a third target that is not there.
-		if s.Targets == mostTargets {
+		if s.Targets == most {
 			encounterData, _ := protojson.Marshal(input)
 			for _, w := range rotationWarnings(encounterData) {
 				warnings[w] = true
@@ -329,20 +326,35 @@ func guardHealthFights(request *proto.RaidSimRequest, targets int, threads int, 
 		writeJSON(outputPath, map[string]any{"error": map[string]any{"message": message}})
 		fail(message)
 	})
+	if message := reachProblem(request, targets, threads); message != "" {
+		writeJSON(outputPath, map[string]any{"error": map[string]any{"message": message}})
+		fail(message)
+	}
+}
+
+// reachProblem is why the build fails to damage the request's first target, copied targets times, in one of
+// threads 60-second fights, or "" when it damages them in all.
+func reachProblem(request *proto.RaidSimRequest, targets int, threads int) string {
 	input := scenarioRequest(request, BankScenario{Targets: targets, Duration: 60}, 1, int32(threads))
 	input.Encounter.UseHealth = false
 	result, seeds := runSplit(input, threads)
 	takeFights(seeds)
-	message := ""
 	if result.Error != nil {
-		message = result.Error.Message
-	} else if slices.Min(result.GetRaidMetrics().GetDps().GetAllValues()) <= 0 {
-		message = "the build dealt no damage in a 60-second pull; it must reach its targets, by Charge or by moving in"
+		return result.Error.Message
 	}
-	if message != "" {
-		writeJSON(outputPath, map[string]any{"error": map[string]any{"message": message}})
-		fail(message)
+	if slices.Min(result.GetRaidMetrics().GetDps().GetAllValues()) <= 0 {
+		return "the build dealt no damage in a 60-second pull; it must reach its targets, by Charge or by moving in"
 	}
+	return ""
+}
+
+// mostTargets is the largest target count of the bank's scenarios.
+func mostTargets(spec BankSpec) int {
+	most := 0
+	for _, s := range spec.Scenarios {
+		most = max(most, s.Targets)
+	}
+	return most
 }
 
 // targetHealth is the health of the request's first target, which every target of a scenario copies.
@@ -537,6 +549,10 @@ func within(removed []entryRef, ref entryRef) bool {
 // sameFights runs the first fights of every scenario on one thread and reports whether every fight's DPS
 // equals the base bank's.
 func sameFights(request *proto.RaidSimRequest, spec BankSpec, base [][]float64, fights int32) bool {
+	// Without an entry the build may never reach its targets, and a fight on their health would never end.
+	if request.GetEncounter().GetUseHealth() && reachProblem(request, mostTargets(spec), 1) != "" {
+		return false
+	}
 	for i, s := range spec.Scenarios {
 		count := min(fights, s.Fights)
 		result := core.RunRaidSim(scenarioRequest(request, s, s.Seed, count))
@@ -549,6 +565,9 @@ func sameFights(request *proto.RaidSimRequest, spec BankSpec, base [][]float64, 
 }
 
 func sameFightsSplit(request *proto.RaidSimRequest, spec BankSpec, base [][]float64, threads int) bool {
+	if request.GetEncounter().GetUseHealth() && reachProblem(request, mostTargets(spec), threads) != "" {
+		return false
+	}
 	for i, s := range spec.Scenarios {
 		result, seeds := runSplit(scenarioRequest(request, s, s.Seed, s.Fights), threads)
 		takeFights(seeds)
