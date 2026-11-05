@@ -55,6 +55,13 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
 
 `upstream/.github/skills/wowsims-apl/SKILL.md` explains preset lines, timing, values and why a cast never
 fires; `upstream/tools/APL.md` lists the actions and values.
+- Concussion Blow only rolls its hit: it applies no stun (upstream `registerConcussionBlow` in
+  `sim/warrior/talents_protection.go` calls `CalcAndDealOutcome` and nothing else), so the swings a stunned mob
+  would lose never reach the fight, and its mitigation cannot be measured. Reported by agent-01 of
+  warrior_levelling_prot_2h-20261105-r01.
+- Disarm only tracks its debuff: the core has no disarm effect (`sim/warrior/disarm.go` says so), so a disarmed
+  mob hits as hard as before and Disarm's mitigation cannot be measured. Reported by agents 01 and 02 of
+  warrior_levelling_prot_2h-20261105-r01.
 
 ## Gear and buffs
 
