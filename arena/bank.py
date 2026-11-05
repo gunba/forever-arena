@@ -288,8 +288,8 @@ def describe(bank, fights):
     if bank.get('levelling'):
         pace = bank['levelling']
         text = (f'Every score covers {fights:,} fights. Each fight is one pull of identical mobs: {"; ".join(parts)}. It '
-                'lasts until the mobs\' pooled health is gone, so its length is their health divided by your damage per '
-                f'second. A fight scores its {label}: the mobs\' health divided by the pull\'s whole time, which is the fight, '
+                'lasts from your first pre-pull action until the mobs\' pooled health is gone: time spent before the pull '
+                f'counts. A fight scores its {label}: the mobs\' health divided by the pull\'s whole time, which is the fight, '
                 f'a fixed {pace["travel_seconds"]:g} s walk to the next pull and eating back the damage you took at '
                 f'{pace["rest_hps"]:g} health per second. It counts relative to the starting build\'s average at its mob '
                 f'count, scaled to single-target {label}, so each mob count weighs by its share of fights.')

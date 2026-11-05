@@ -46,9 +46,10 @@ type BankSpec struct {
 	// "dtps" (damage it takes per second) or "levelling" (see Levelling).
 	Metric string `json:"metric"`
 	// Levelling sets the "levelling" metric's pace of play. A levelling fight runs until the targets' pooled health
-	// is gone (the request's encounter uses health), so it lasts T = H / DPS for H that health. Each pull also takes
-	// TravelSeconds to reach and, after it, the damage taken eaten back at RestHPS health per second; the fight
-	// scores the health removed per second of all that, H / (T + TravelSeconds + DTPS·T / RestHPS).
+	// H is gone (the request's encounter uses health). Its length T runs from the first pre-pull action, as a pull
+	// starts with the first thing done for it, to the kill. Each pull also takes TravelSeconds to reach and, after
+	// it, the damage taken eaten back at RestHPS health per second; the fight scores the health removed per second
+	// of all that, H / (T + TravelSeconds + DTPS·T / RestHPS), with DTPS over the fight from 0.
 	Levelling *Levelling `json:"levelling,omitempty"`
 }
 
@@ -142,6 +143,14 @@ func runBank(args []string) {
 	if request.GetEncounter().GetUseHealth() {
 		guardHealthFights(request, most, *threads, *outputPath)
 	}
+	lead := 0.0
+	if spec.Metric == "levelling" {
+		var err error
+		if lead, err = prepullLead(request); err != nil {
+			writeJSON(*outputPath, map[string]any{"error": map[string]any{"message": err.Error()}})
+			fail(err.Error())
+		}
+	}
 	started := time.Now()
 	scenarioOut := []map[string]any{}
 	values := []float64{}
@@ -164,12 +173,12 @@ func runBank(args []string) {
 		if (spec.Metric == "tps_min" || spec.Metric == "levelling") && int32(len(records)) != s.Fights {
 			fail("a scenario recorded the wrong number of fights")
 		}
-		fights := scoreValues(result, spec, float64(s.Targets)*targetHealth(request), records)
+		fights := scoreValues(result, spec, float64(s.Targets)*targetHealth(request), lead, records)
 		durations := fightDurations(s)
 		if spec.Metric == "levelling" {
 			// A fight on the targets' health ends when it is gone, not at the drawn length.
 			for i, record := range records {
-				durations[i] = record.Seconds
+				durations[i] = lead + record.Seconds
 			}
 		}
 		if int32(len(fights)) != s.Fights {
@@ -366,9 +375,25 @@ func targetHealth(request *proto.RaidSimRequest) float64 {
 	return values[stats.Health]
 }
 
-// scoreValues is each fight's score under the bank's metric. health is the scenario's pooled target health and
-// records the fights' records in the result's fight order; tps_min and levelling read them.
-func scoreValues(result *proto.RaidSimResult, spec BankSpec, health float64, records []fightRecord) []float64 {
+// prepullLead is how many seconds before the fight's start the first player's first pre-pull action happens, or 0
+// without one. It needs constant pre-pull times, such as "-1.5s".
+func prepullLead(request *proto.RaidSimRequest) (float64, error) {
+	lead := 0.0
+	for _, action := range request.GetRaid().GetParties()[0].GetPlayers()[0].GetRotation().GetPrepullActions() {
+		value := action.GetDoAtValue().GetConst().GetVal()
+		at, err := time.ParseDuration(value)
+		if err != nil {
+			return 0, fmt.Errorf("a levelling pull needs constant pre-pull times such as \"-1.5s\", not %q", value)
+		}
+		lead = max(lead, -at.Seconds())
+	}
+	return lead, nil
+}
+
+// scoreValues is each fight's score under the bank's metric. health is the scenario's pooled target health, lead
+// the seconds of the pull before the fight's start, and records the fights' records in the result's fight order;
+// tps_min and levelling read them.
+func scoreValues(result *proto.RaidSimResult, spec BankSpec, health float64, lead float64, records []fightRecord) []float64 {
 	player := result.GetRaidMetrics().GetParties()[0].GetPlayers()[0]
 	switch spec.Metric {
 	case "levelling":
@@ -376,8 +401,8 @@ func scoreValues(result *proto.RaidSimResult, spec BankSpec, health float64, rec
 		dtps := player.GetDtps().GetAllValues()
 		values := make([]float64, len(records))
 		for i, record := range records {
-			fight := record.Seconds
-			values[i] = health / (fight + spec.Levelling.TravelSeconds + dtps[i]*fight/spec.Levelling.RestHPS)
+			taken := dtps[i] * record.Seconds
+			values[i] = health / (lead + record.Seconds + spec.Levelling.TravelSeconds + taken/spec.Levelling.RestHPS)
 		}
 		return values
 	case "tps":

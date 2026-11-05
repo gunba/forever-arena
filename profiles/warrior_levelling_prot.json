@@ -425,43 +425,6 @@
          {
           "action": {
            "condition": {
-            "and": {
-             "vals": [
-              {
-               "not": {
-                "val": {
-                 "variableRef": {
-                  "name": "Defensive Cooldown Active"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpLe",
-                "lhs": {
-                 "currentHealthPercent": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "40%"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 12975
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
             "cmp": {
              "op": "OpLt",
              "lhs": {
@@ -818,30 +781,6 @@
             }
            }
           }
-         },
-         {
-          "name": "Defensive Cooldown Active",
-          "value": {
-           "or": {
-            "vals": [
-             {
-              "auraIsActive": {
-               "auraId": {
-                "spellId": 12975
-               }
-              }
-             },
-             {
-              "auraIsActive": {
-               "auraId": {
-                "spellId": 871
-               }
-              }
-             },
-             {}
-            ]
-           }
-          }
          }
         ]
        },
@@ -941,7 +880,29 @@
    }
   ],
   "tree_caps": [],
-  "forbidden_actions": []
+  "forbidden_actions": [
+   {
+    "name": "cooldowns longer than a minute (Shield Wall, Recklessness, Retaliation, Last Stand, Death Wish, Intimidating Shout, Challenging Shout, Mocking Blow and the like): a levelling pull comes about every 40 seconds, and every pull here starts with them ready",
+    "spell_ids": [
+     871,
+     1719,
+     20230,
+     12975,
+     12328,
+     5246,
+     1161,
+     694,
+     7400,
+     7402,
+     20559,
+     20560,
+     402913,
+     426490,
+     426940,
+     1259813
+    ]
+   }
+  ]
  },
  "origin": {
   "source": "warrior_tank-20261031 Prot damage round winner (agent-15 c85af8504de9)",
