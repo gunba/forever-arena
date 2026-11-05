@@ -85,7 +85,10 @@ SCORE_LABEL='DPS'
 
 def in_unit(text):
     """The text with its DPS wording in the round's score unit."""
-    return text if SCORE_LABEL=='DPS' else re.sub(r'\bDPS\b',SCORE_LABEL,text)
+    if SCORE_LABEL=='DPS':return text
+    # A unit such as "levelling DPS" already names itself where the bank's own text uses it.
+    prefix=SCORE_LABEL[:-3] if SCORE_LABEL.endswith(' DPS') else ''
+    return re.sub((f'(?<!{re.escape(prefix)})' if prefix else '')+r'\bDPS\b',SCORE_LABEL,text)
 
 
 def configure_affinity(text):
