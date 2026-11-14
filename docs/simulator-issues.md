@@ -104,3 +104,6 @@ fires; `upstream/tools/APL.md` lists the actions and values.
 - Draconic Infused Emblem (22268) procs on every harmful spell cast in upstream (trigger 1318931 has no chance
   in the spell data), though its tooltip says "chance on harmful spellcast". Its +35 spell damage (doubled
   against Dragonkin) for 10 s is therefore up whenever a caster keeps casting: an upper bound on the trinket.
+- Flamebreak Talisman (280071) gives +33 Agility on use, and another +33 only near an elemental, but upstream
+  (`NewSimpleStatActive` in `sim/common/forever/stat_bonus_cds_auto_gen.go`) applies both effects whatever the
+  target, +66 against the arena's mechanical boss. Do not rely on it.
