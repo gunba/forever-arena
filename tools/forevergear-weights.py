@@ -14,6 +14,10 @@ Each profile is an arena run's confirmed winner (or a request standing in for it
   is fitted to h_weapon_dps * D + h_ap14 * AP / 14 + h_const, as wow-forever-sim's export did. The copies keep the
   weapon's stats and skill but not its procs.
 
+A feral druid fights with its form's paw, which takes the weapon's DPS at a fixed speed and the feral combat skill
+rather than the weapon's: its weapon DPS is the flat two_hand_weapon_dps weight, and it has no weapon_model and no
+weapon skill.
+
 A tank profile scores threat on its run's bank (<key>_threat); <key>_lambda_X adds X times the relative change in time
 to die: health over damage taken per second in the bank's 300 s single-target guard fight.
 
@@ -37,7 +41,8 @@ ENGINE = ROOT / 'build/arena-sim'
 DB = ROOT / 'upstream/assets/database/db.json'
 SEED = 9301000001
 LEVEL_SKILL = 300            # level 60 x 5
-CRIT_PER_AGI = 0.05          # warrior, level 60 (CritPerAgiMaxLevel)
+CRIT_PER_AGI = {'ClassWarrior': 0.05, 'ClassDruid': 0.05}   # level 60, upstream's CritPerAgiMaxLevel
+TREES = {'ClassWarrior': ['arms', 'fury', 'protection'], 'ClassDruid': ['balance', 'feral', 'restoration']}
 
 # proto Stat and PseudoStat indices
 STR, AGI, AP, HIT_RATING, CRIT_RATING, EXPERTISE_RATING, DEFENSE, BLOCK_RATING, HEALTH = 0, 1, 14, 17, 18, 21, 22, 23, 29
@@ -62,9 +67,13 @@ PROBES = {
     'mh_weapon_dps': (None, 0, 5, False, 1), 'oh_weapon_dps': (None, 1, 5, False, 1),
     'armor': (27, None, 100, False, 1), 'defense': (DEFENSE, None, 5, False, 1), 'dodge_pct': (None, 4, 1, False, 1),
     'parry_pct': (None, 5, 1, False, 1), 'block_pct': (None, PS_BLOCK, 1, False, 1), 'block_value': (24, None, 10, False, 1),
+    'feral_ap': (16, None, 20, False, 1), 'int': (3, None, 10, False, 1), 'spi': (13, None, 10, False, 1),
+    'mp5': (31, None, 5, False, 1),
 }
 DPS_STATS = ['str', 'agi', 'ap', 'hit_pct', 'crit_pct', 'haste_pct', 'expertise_pct', 'weapon_damage', 'mh_weapon_dps']
 TANK_STATS = DPS_STATS + ['sta', 'armor', 'defense', 'dodge_pct', 'parry_pct', 'block_pct', 'block_value']
+# Powershifting spends mana, so the cat's mana stats count.
+FERAL_STATS = DPS_STATS + ['feral_ap', 'int', 'spi', 'mp5']
 
 # Capped stats: (probe totals, Stat index, PseudoStat index, item rating Stat index, rating per point). Hit goes in 1%
 # steps to 12% (past the 8% cap on specials and single-wield swings), for dual wielders then 2% steps to 30% (past the
@@ -193,10 +202,11 @@ def item_skill(request, skill):
     return total
 
 
-def base_parts(ref, stat, pseudo, own, agility):
+def base_parts(ref, stat, pseudo, own, crit_per_agi):
     """The non-item part of a stat's total by WoWSims' stat stages (base, gear, talents, buffs, consumables, final),
-    each net of the crit its Agility brings when agility is set."""
-    k = CRIT_PER_AGI if agility else 0.0
+    each net of the crit its Agility brings (crit_per_agi percent per point; 0 for stats other than crit)."""
+    k = crit_per_agi
+    agility = bool(k)
     v = {s: stage_value(ref[s], stat, pseudo) for s in ('baseStats', 'gearStats', 'talentsStats', 'consumesStats', 'finalStats')}
     a = {s: stage_value(ref[s], AGI, None) for s in v}
     step = lambda lo, hi: (v[hi] - v[lo]) - (a[hi] - a[lo]) * k
@@ -227,9 +237,9 @@ def curve(points, values):
             'probe_points': [round(p, 2) for p in points]}
 
 
-def spec_of(talents):
+def spec_of(cls, talents):
     points = [sum(int(c) for c in tree) for tree in (talents.split('-') + ['', '', ''])[:3]]
-    return ['arms', 'fury', 'protection'][points.index(max(points))]
+    return TREES[cls][points.index(max(points))]
 
 
 def measure(key, run, tank, fights, threads, request_path=None):
@@ -241,12 +251,17 @@ def measure(key, run, tank, fights, threads, request_path=None):
     if tank:
         guard = next(g for g in banks.guards(bank) if g['metric'] == 'dtps')
         survival = banks.parse_scenarios(guard, SEED + 50_000_000, max(fights // 4, 2000))
+    cls = player_of(request)['class']
+    feral = cls == 'ClassDruid'
+    if feral and tank:
+        raise SystemExit(f'{key}: bear tanks are not measured')
+    crit_per_agi = CRIT_PER_AGI[cls]
     mh, oh = worn(request, MH), worn(request, OH)
     mh_item, oh_item = items()[mh['id']], items().get((oh or {}).get('id'))
-    weapons = ('2h' if mh_item.get('handType') == TWO_HAND else
+    weapons = ('feral' if feral else '2h' if mh_item.get('handType') == TWO_HAND else
                'shield' if oh_item and oh_item.get('weaponType') == SHIELD else 'dw' if oh_item else '1h')
-    slots = {'2h': ['2h'], 'shield': ['mh'], 'dw': ['mh', 'oh'], '1h': ['mh']}[weapons]
-    stats = (TANK_STATS if tank else DPS_STATS) + (['oh_weapon_dps'] if weapons == 'dw' else [])
+    slots = {'2h': ['2h'], 'shield': ['mh'], 'dw': ['mh', 'oh'], '1h': ['mh'], 'feral': []}[weapons]
+    stats = (FERAL_STATS if feral else TANK_STATS if tank else DPS_STATS) + (['oh_weapon_dps'] if weapons == 'dw' else [])
     caps = TANK_CAPS if tank else DPS_CAPS
 
     def values(req):
@@ -277,16 +292,19 @@ def measure(key, run, tank, fights, threads, request_path=None):
             start = max(total - own, 0)
             points = [start] + [t for t in (HIT_DUAL if weapons == 'dw' else HIT_SINGLE) if t > start]
         results = [values(bonus(request, stat, pseudo, p - total)) for p in points]
-        capped[name] = (points, results, total, own, base_parts(ref, stat, pseudo, own, name == 'crit_pct'))
+        capped[name] = (points, results, total, own,
+                        base_parts(ref, stat, pseudo, own, crit_per_agi if name == 'crit_pct' else 0.0))
         log(name, [round(r[0], 1) for r in results])
 
-    mh_skill = (TWO_HAND_SKILL if weapons == '2h' else ONE_HAND_SKILL).get(mh_item.get('weaponType'))
-    skill_values = {s['skill']: s['value'] for s in ref.get('weaponSkills', [])}
-    skill_total = skill_values.get(mh_skill, LEVEL_SKILL) - LEVEL_SKILL
-    skill_own = item_skill(request, mh_skill)
-    skill_points = sorted(set(SKILL_POINTS + [skill_total, skill_total + 5, skill_total + 10]))
-    skill_results = [values(with_skill(request, p - skill_total)) for p in skill_points]
-    log('weapon_skill', [round(r[0], 1) for r in skill_results])
+    skill_results = None
+    if not feral:
+        mh_skill = (TWO_HAND_SKILL if weapons == '2h' else ONE_HAND_SKILL).get(mh_item.get('weaponType'))
+        skill_values = {s['skill']: s['value'] for s in ref.get('weaponSkills', [])}
+        skill_total = skill_values.get(mh_skill, LEVEL_SKILL) - LEVEL_SKILL
+        skill_own = item_skill(request, mh_skill)
+        skill_points = sorted(set(SKILL_POINTS + [skill_total, skill_total + 5, skill_total + 10]))
+        skill_results = [values(with_skill(request, p - skill_total)) for p in skill_points]
+        log('weapon_skill', [round(r[0], 1) for r in skill_results])
 
     grids = {}
     for slot in slots:
@@ -303,7 +321,7 @@ def measure(key, run, tank, fights, threads, request_path=None):
 
     variants = [(f'{key}_threat', 0)] + [(f'{key}_lambda_{str(l).replace(".", "_")}', l) for l in LAMBDAS] if tank else [(key, 0)]
     profiles, models = {}, {}
-    spec_name = spec_of(player_of(request)['talentsString'])
+    spec_name = spec_of(cls, player_of(request)['talentsString'])
     for name, lam in variants:
         def value(res):
             v = res[0] / base[0] - 1
@@ -311,25 +329,27 @@ def measure(key, run, tank, fights, threads, request_path=None):
         unit = (value(flat['str'][0]) - value(flat['str'][1])) / flat['str'][2]
         worth = lambda res: value(res) / unit
         weights = {s: round((worth(up) - worth(down)) / span * PROBES[s][4], 3) for s, (up, down, span) in flat.items()}
-        if weapons == '2h':
+        if weapons in ('2h', 'feral'):
             weights['two_hand_weapon_dps'] = weights.pop('mh_weapon_dps')
-        sv = [worth(r) for r in skill_results]
-        at = {p: v for p, v in zip(skill_points, sv)}
-        weights['weapon_skill'] = round((at[skill_total + 5] - at[skill_total]) / 5, 3)
-        weights['weapon_skill_after5'] = round((at[skill_total + 10] - at[skill_total + 5]) / 5, 3)
+        if skill_results:
+            sv = [worth(r) for r in skill_results]
+            at = {p: v for p, v in zip(skill_points, sv)}
+            weights['weapon_skill'] = round((at[skill_total + 5] - at[skill_total]) / 5, 3)
+            weights['weapon_skill_after5'] = round((at[skill_total + 10] - at[skill_total + 5]) / 5, 3)
         cap_models = {}
         for stat, (points, results, total, own, parts) in capped.items():
             model = curve(points, [worth(r) for r in results])
             model.update(base=round(total - own, 2), reference_total=round(total, 2), base_parts=parts)
             if stat == 'crit_pct':
-                model.update(agility_per_crit_pct=round(1 / CRIT_PER_AGI, 2),
+                model.update(agility_per_crit_pct=round(1 / crit_per_agi, 2),
                              agility_at_reference=round(stage_value(ref['finalStats'], AGI, None)),
                              reference_crit_cap=round(ref.get('meleeCritCap', {}).get('critCap', 0), 2),
                              level_rule='level 60 only')
             cap_models[stat] = model
-        skill_model = curve(skill_points, sv)
-        skill_model.update(base=round(skill_total - skill_own, 2), reference_total=round(skill_total, 2))
-        cap_models['weapon_skill'] = skill_model
+        if skill_results:
+            skill_model = curve(skill_points, sv)
+            skill_model.update(base=round(skill_total - skill_own, 2), reference_total=round(skill_total, 2))
+            cap_models['weapon_skill'] = skill_model
         weights['cap_models'] = cap_models
 
         model = {}
@@ -354,14 +374,16 @@ def measure(key, run, tank, fights, threads, request_path=None):
                            'ap_kind': 'melee', 'dps_weight_at_reference': round(a, 4),
                            'dps_weight_by_ap': [round(x, 4) for x in slopes], 'speed_terms': rows,
                            'fit_max_residual': round(worst, 2)}
-        models[name] = model
+        if model:
+            models[name] = model
 
         player = player_of(request)
         label = spec_name.title() if not tank else 'Protection Warrior, ' + (
             {0: 'threat only', 0.5: 'threat + half survival', 1: 'threat + survival'}[lam])
         weights['meta'] = {
-            'class': 'WARRIOR', 'spec': spec_name, 'role': 'tank' if tank else 'dps', 'label': label,
-            'weapons': weapons, 'weapon_model_key': name, 'main_stat': 'str', 'race': player['race'].removeprefix('Race'),
+            'class': cls.removeprefix('Class').upper(), 'spec': spec_name, 'role': 'tank' if tank else 'dps',
+            'label': label, 'weapons': weapons, 'weapon_model_key': name if model else None, 'main_stat': 'str',
+            'race': player['race'].removeprefix('Race'),
             'run': run.name, 'request': str(request_path) if request_path else 'winner-request.json',
             'talents': player['talentsString'],
             'reference': {'ap': round(stage_value(ref['finalStats'], AP, None)),
@@ -391,16 +413,20 @@ def main():
         profiles.update(p)
         models.update(m)
         sources.append(f'{key}: {run.name}' + (f' ({overrides[key].name})' if key in overrides else ''))
+    classes = {p['meta']['class'] for p in profiles.values()}
+    if len(classes) != 1:
+        raise SystemExit(f'one class per export, not {sorted(classes)}')
     commit = subprocess.run(['git', '-C', ROOT / 'upstream', 'rev-parse', '--short=10', 'HEAD'], capture_output=True,
                             text=True).stdout.strip()
     export = {
-        'schema': 2, 'class': 'WARRIOR',
+        'schema': 2, 'class': classes.pop(),
         'source': f'WoWSims Forever {commit} (official engine; forever-arena tools/forevergear-weights.py), '
                   f'{datetime.date.today().isoformat()}: arena winners on their own fight banks, {args.fights} fights '
                   'per probe, the same fights for every probe. ' + '; '.join(sources),
         'units': 'Weights are per point as items show it, normalised so Strength = 1. *_pct = per 1%; armor per armor '
                  'point; defense per Defense point; block_value per point; weapon_damage per "+N Weapon Damage"; '
-                 '*_weapon_dps per point of weapon DPS; ap = "+N Attack Power"; haste_pct per 1% attack speed; '
+                 '*_weapon_dps per point of weapon DPS (feral: the paw takes the weapon\'s DPS whatever its speed); '
+                 'ap = "+N Attack Power"; feral_ap = "+N Attack Power in Cat, Bear and Dire Bear forms"; haste_pct per 1% attack speed; '
                  'weapon_skill per point on all wielded melee weapons for the first 5 points, weapon_skill_after5 '
                  'for the next 5.',
         'tank_merge': '<tank>_lambda_X = % threat on the arena tank bank + X * % longer time to die (health / damage '
