@@ -1,0 +1,385 @@
+{
+ "schema": 2,
+ "class": "WARRIOR",
+ "source": "WoWSims Forever 88967b1fcb (official engine; forever-arena tools/forevergear-weights.py), 2026-11-14: arena winners on their own fight banks, 20000 paired fights per probe. fury_dps: warrior-20261114-r02; shield_tank: warrior_tank-20261114-r01",
+ "units": "Weights are per point as items show it, normalised so Strength = 1. *_pct = per 1%; armor per armor point; defense per Defense point; block_value per point; weapon_damage per \"+N Weapon Damage\"; *_weapon_dps per point of weapon DPS; ap = \"+N Attack Power\"; haste_pct per 1% attack speed.",
+ "tank_merge": "<tank>_lambda_X = % threat on the arena tank bank + X * % longer time to die (health / damage taken per second in its 300 s single-target fight); <tank>_threat is threat alone.",
+ "profiles": {
+  "fury_dps": {
+   "str": 1.0,
+   "agi": 0.605,
+   "ap": 0.455,
+   "hit_pct": 7.797,
+   "crit_pct": 10.78,
+   "haste_pct": 7.171,
+   "expertise_pct": 12.862,
+   "weapon_damage": 3.346,
+   "mh_weapon_dps": 5.531,
+   "oh_weapon_dps": 1.129,
+   "cap_models": {
+    "hit_pct": {
+     "segments": [
+      [
+       1,
+       19.158
+      ],
+      [
+       2,
+       18.889
+      ],
+      [
+       3,
+       18.76
+      ],
+      [
+       4,
+       19.113
+      ],
+      [
+       5,
+       19.834
+      ],
+      [
+       6,
+       19.593
+      ],
+      [
+       7,
+       18.716
+      ],
+      [
+       8,
+       17.544
+      ],
+      [
+       9,
+       7.797
+      ],
+      [
+       10,
+       6.841
+      ],
+      [
+       11,
+       6.657
+      ],
+      [
+       12,
+       6.513
+      ],
+      [
+       14,
+       6.71
+      ],
+      [
+       16,
+       6.622
+      ],
+      [
+       18,
+       4.468
+      ],
+      [
+       20,
+       2.911
+      ],
+      [
+       22,
+       2.792
+      ],
+      [
+       24,
+       2.892
+      ],
+      [
+       26,
+       2.556
+      ],
+      [
+       28,
+       1.291
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "base": 0.0,
+     "reference_total": 8,
+     "note": "value per 1% up to each listed hit total, measured from 0.0% (the build without its items' hit; its own total is 8.0%) to 30%; totals past that are worth the last value"
+    }
+   },
+   "meta": {
+    "class": "WARRIOR",
+    "main_stat": "str",
+    "race": "WindshaperSkyborne",
+    "run": "warrior-20261114-r02",
+    "talents": "30303213002-050530035121100231-2",
+    "reference": {
+     "health": 4739,
+     "melee_hit_pct": 8
+    }
+   }
+  },
+  "shield_tank_threat": {
+   "str": 1.0,
+   "agi": 0.336,
+   "ap": 0.442,
+   "hit_pct": 19.075,
+   "crit_pct": 8.711,
+   "haste_pct": 5.144,
+   "expertise_pct": 35.39,
+   "weapon_damage": 2.456,
+   "mh_weapon_dps": 3.299,
+   "sta": -0.016,
+   "armor": -0.002,
+   "defense": -0.247,
+   "dodge_pct": -2.571,
+   "parry_pct": -0.277,
+   "block_pct": 0.291,
+   "block_value": 0.395,
+   "cap_models": {
+    "hit_pct": {
+     "segments": [
+      [
+       1,
+       18.039
+      ],
+      [
+       2,
+       18.291
+      ],
+      [
+       3,
+       18.658
+      ],
+      [
+       4,
+       18.504
+      ],
+      [
+       5,
+       18.706
+      ],
+      [
+       6,
+       18.849
+      ],
+      [
+       7,
+       19.202
+      ],
+      [
+       8,
+       19.075
+      ],
+      [
+       9,
+       0.0
+      ],
+      [
+       10,
+       0.0
+      ],
+      [
+       11,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "base": 0.0,
+     "reference_total": 7,
+     "note": "value per 1% up to each listed hit total, measured from 0.0% (the build without its items' hit; its own total is 7.0%) to 12%; totals past that are worth the last value"
+    }
+   },
+   "meta": {
+    "class": "WARRIOR",
+    "main_stat": "str",
+    "race": "WindshaperSkyborne",
+    "run": "warrior_tank-20261114-r01",
+    "talents": "35301003002-03-250230120330001351",
+    "reference": {
+     "health": 6679,
+     "melee_hit_pct": 7
+    }
+   }
+  },
+  "shield_tank_lambda_0_5": {
+   "str": 1.0,
+   "agi": 1.087,
+   "ap": 0.419,
+   "hit_pct": 17.625,
+   "crit_pct": 8.228,
+   "haste_pct": 4.572,
+   "expertise_pct": 40.015,
+   "weapon_damage": 2.324,
+   "mh_weapon_dps": 3.122,
+   "sta": 1.271,
+   "armor": 0.059,
+   "defense": 1.164,
+   "dodge_pct": 9.379,
+   "parry_pct": 11.546,
+   "block_pct": 0.326,
+   "block_value": 1.1,
+   "cap_models": {
+    "hit_pct": {
+     "segments": [
+      [
+       1,
+       17.071
+      ],
+      [
+       2,
+       17.309
+      ],
+      [
+       3,
+       17.657
+      ],
+      [
+       4,
+       17.511
+      ],
+      [
+       5,
+       17.702
+      ],
+      [
+       6,
+       17.838
+      ],
+      [
+       7,
+       18.172
+      ],
+      [
+       8,
+       18.051
+      ],
+      [
+       9,
+       0.0
+      ],
+      [
+       10,
+       0.0
+      ],
+      [
+       11,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "base": 0.0,
+     "reference_total": 7,
+     "note": "value per 1% up to each listed hit total, measured from 0.0% (the build without its items' hit; its own total is 7.0%) to 12%; totals past that are worth the last value"
+    }
+   },
+   "meta": {
+    "class": "WARRIOR",
+    "main_stat": "str",
+    "race": "WindshaperSkyborne",
+    "run": "warrior_tank-20261114-r01",
+    "talents": "35301003002-03-250230120330001351",
+    "reference": {
+     "health": 6679,
+     "melee_hit_pct": 7
+    },
+    "lambda": 0.5
+   }
+  },
+  "shield_tank_lambda_1": {
+   "str": 1.0,
+   "agi": 1.763,
+   "ap": 0.397,
+   "hit_pct": 16.322,
+   "crit_pct": 7.795,
+   "haste_pct": 4.059,
+   "expertise_pct": 44.168,
+   "weapon_damage": 2.206,
+   "mh_weapon_dps": 2.963,
+   "sta": 2.426,
+   "armor": 0.114,
+   "defense": 2.431,
+   "dodge_pct": 20.112,
+   "parry_pct": 22.164,
+   "block_pct": 0.357,
+   "block_value": 1.733,
+   "cap_models": {
+    "hit_pct": {
+     "segments": [
+      [
+       1,
+       16.201
+      ],
+      [
+       2,
+       16.427
+      ],
+      [
+       3,
+       16.757
+      ],
+      [
+       4,
+       16.619
+      ],
+      [
+       5,
+       16.8
+      ],
+      [
+       6,
+       16.929
+      ],
+      [
+       7,
+       17.246
+      ],
+      [
+       8,
+       17.132
+      ],
+      [
+       9,
+       0.0
+      ],
+      [
+       10,
+       0.0
+      ],
+      [
+       11,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "base": 0.0,
+     "reference_total": 7,
+     "note": "value per 1% up to each listed hit total, measured from 0.0% (the build without its items' hit; its own total is 7.0%) to 12%; totals past that are worth the last value"
+    }
+   },
+   "meta": {
+    "class": "WARRIOR",
+    "main_stat": "str",
+    "race": "WindshaperSkyborne",
+    "run": "warrior_tank-20261114-r01",
+    "talents": "35301003002-03-250230120330001351",
+    "reference": {
+     "health": 6679,
+     "melee_hit_pct": 7
+    },
+    "lambda": 1
+   }
+  }
+ }
+}

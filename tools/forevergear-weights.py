@@ -18,7 +18,7 @@ values; ForeverGear uses its flat weapon DPS weight and its own estimates for th
 usage: tools/forevergear-weights.py --out FILE KEY=RUN[:tank] ...
   RUN is a run directory or its name under ~/.cache/forever-arena/runs; :tank marks a tank profile.
   --fights N   fights per probe (default 20000)"""
-import argparse, copy, datetime, json, subprocess, sys
+import argparse, collections, copy, datetime, json, math, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,7 +30,7 @@ ENGINE = ROOT / 'build/arena-sim'
 SEED = 9301000001
 HEALTH, MELEE_HIT = 29, 12   # proto Stat and PseudoStat indices of the sheet's health and melee hit %
 
-# name: (proto Stat index or None, PseudoStat index or None, step, upward only, points per item point). Percents
+# name: (proto Stat index or None, PseudoStat index or None, step, upward only, probe points per item point). Percents
 # go in as the percent PseudoStats items state; haste as HasteRating, 10 per percent.
 PROBES = {
     'str': (0, None, 10, False, 1), 'agi': (1, None, 10, False, 1), 'sta': (2, None, 10, False, 1),
@@ -43,7 +43,10 @@ PROBES = {
 }
 DPS_STATS = ['str', 'agi', 'ap', 'hit_pct', 'crit_pct', 'haste_pct', 'expertise_pct', 'weapon_damage', 'mh_weapon_dps']
 TANK_STATS = DPS_STATS + ['sta', 'armor', 'defense', 'dodge_pct', 'parry_pct', 'block_pct', 'block_value']
-HIT_STEPS = [2, 4, 6, 8, 10, 12, 15]   # hit % added to the build's own for the hit curve
+HIT_RATING_PER_PCT = 10
+# Hit totals the curve reaches: 1% steps to 12% (past the 8% cap on specials and single-wield swings), then for dual
+# wielders 2% steps to 30% (past the 27% white cap). Beyond the last point ForeverGear repeats the last value.
+HIT_SINGLE, HIT_DUAL = list(range(1, 13)), list(range(1, 13)) + list(range(14, 31, 2))
 LAMBDAS = (0.5, 1)
 
 
@@ -70,6 +73,20 @@ def with_bonus(request, name, amount):
 def score(request, spec, threads):
     out = banks.run(ENGINE, request, spec, threads)
     return sum(s['mean_dps'] * s['scale'] * s['fights'] for s in out['scenarios']) / sum(s['fights'] for s in out['scenarios'])
+
+
+def gear_hit(request):
+    """Melee hit % from the equipped items' own stats. ForeverGear adds the hit on the gear it scans to the curve's
+    base, so the base is the rest: talents, buffs, race, enchants and set bonuses."""
+    db = json.loads((ROOT / 'upstream/assets/database/db.json').read_text())
+    worn = collections.Counter(i['id'] for i in player_of(request).get('equipment', {}).get('items', []) if i.get('id'))
+    total = 0.0
+    for item in db['items']:
+        if item['id'] in worn:
+            stats = ((item.get('scalingOptions') or {}).get('0') or {}).get('stats') or {}
+            pseudo = item.get('pseudoStats') or []
+            total += worn[item['id']] * (stats.get('17', 0) / HIT_RATING_PER_PCT + (pseudo[MELEE_HIT] if len(pseudo) > MELEE_HIT else 0))
+    return total
 
 
 def sheet(request):
@@ -107,11 +124,10 @@ def measure(key, run, tank, fights, threads):
         slopes[name] = [None if u is None else (u - d) / span for u, d in zip(up, down)]
         print(f'{key} {name}: {slopes[name]}', file=sys.stderr, flush=True)
     own_hit = sheet(request)['pseudoStats'][MELEE_HIT]
-    curve, previous, low = [], base[0], 0
-    for high in HIT_STEPS:
-        current = values(with_bonus(request, 'hit_pct', high))[0]
-        curve.append((high, (current - previous) / (high - low)))
-        previous, low = current, high
+    base_hit = max(own_hit - gear_hit(request), 0)
+    totals = [base_hit] + [t for t in (HIT_DUAL if dual else HIT_SINGLE) if t > base_hit]
+    at = [values(with_bonus(request, 'hit_pct', t - own_hit))[0] for t in totals]
+    curve = [(high, (b - a) / (high - low)) for low, high, a, b in zip(totals, totals[1:], at, at[1:])]
 
     variants = [(f'{key}_threat', 0)] + [(f'{key}_lambda_{str(l).replace(".", "_")}', l) for l in LAMBDAS] if tank else [(key, 0)]
     profiles = {}
@@ -120,16 +136,17 @@ def measure(key, run, tank, fights, threads):
             v = slope[0] / base[0]
             return v + lam * slope[1] / base[1] if lam else v
         unit = value(slopes['str'])
-        weights = {s: round(value(slopes[s]) / unit / PROBES[s][4], 3) for s in stats}
+        weights = {s: round(value(slopes[s]) / unit * PROBES[s][4], 3) for s in stats}
         if 'two' in style:
             weights['two_hand_weapon_dps'] = weights.pop('mh_weapon_dps')
         # The curve is threat or damage alone: survival does not depend on hit.
-        segments = [[round(own_hit + high, 2), round(slope / base[0] / unit, 3)] for high, slope in curve]
+        segments = [[round(high, 2), round(slope / base[0] / unit, 3)] for high, slope in curve]
         segments[-1][0] = None
         weights['cap_models'] = {'hit_pct': {
-            'segments': segments, 'base': round(own_hit, 2), 'reference_total': round(own_hit, 2),
-            'note': f'value per 1% between the listed hit totals, measured by adding up to {HIT_STEPS[-1]}% hit to the '
-                    f'build (its own total {own_hit:.1f}%); totals past the last are worth the last value'}}
+            'segments': segments, 'base': round(base_hit, 2), 'reference_total': round(own_hit, 2),
+            'note': f'value per 1% up to each listed hit total, measured from {base_hit:.1f}% (the build without its '
+                    f'items\' hit; its own total is {own_hit:.1f}%) to {totals[-1]}%; totals past that are worth the last '
+                    'value'}}
         player = player_of(request)
         weights['meta'] = {'class': 'WARRIOR', 'main_stat': 'str', 'race': player['race'].removeprefix('Race'),
                            'run': run.name, 'talents': player['talentsString'],
