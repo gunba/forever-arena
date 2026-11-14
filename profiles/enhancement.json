@@ -30,11 +30,11 @@
           "enchant": 849
          },
          {
-          "id": 22102,
+          "id": 13314,
           "enchant": 1893
          },
          {
-          "id": 22095,
+          "id": 19595,
           "enchant": 1901
          },
          {
@@ -49,7 +49,7 @@
           "enchant": 1509
          },
          {
-          "id": 22096,
+          "id": 275621,
           "enchant": 8492
          },
          {
@@ -873,7 +873,12 @@
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "trinket2: replaced item 249469 (Frozen Heart of the Mountain (249469) binds to its crafter and needs Enchanting) with Rune of the Guard Captain (19120)",
-   "2026-10-31 rules update: back: replaced item 279270 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Battle Healer's Cloak (19526)"
+   "2026-10-31 rules update: back: replaced item 279270 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Battle Healer's Cloak (19526)",
+   "upstream 88967b1fcb drops the item; chest: 22102 -> 21183",
+   "upstream 88967b1fcb drops the item; wrist: 22095 -> 21186",
+   "upstream 88967b1fcb drops the item; feet: 22096 -> 275621",
+   "upstream 88967b1fcb drops the item; chest: replaced item 21183 (listed as unobtainable) with Alanna's Embrace (13314)",
+   "upstream 88967b1fcb drops the item; wrist: replaced item 21186 (listed as unobtainable) with Dryad's Wrist Bindings (19595)"
   ]
  },
  "history": [

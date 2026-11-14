@@ -15,7 +15,7 @@
        "equipment": {
         "items": [
          {
-          "id": 22005,
+          "id": 22689,
           "enchant": 1508
          },
          {
@@ -29,11 +29,11 @@
           "enchant": 7667
          },
          {
-          "id": 22009,
+          "id": 14456,
           "enchant": 7645
          },
          {
-          "id": 22004,
+          "id": 19587,
           "enchant": 7656
          },
          {
@@ -44,7 +44,7 @@
           "id": 272395
          },
          {
-          "id": 22007,
+          "id": 226827,
           "enchant": 1508
          },
          {
@@ -2406,7 +2406,11 @@
    "finger2: replaced item 21189 (listed as unobtainable) with Warden's Signet of Ferocity (275981)",
    "trinket2: replaced item 19120 (Rune of the Guard Captain (19120) belongs to the other faction) with Cleansed Vilebranch Medallion (270275)",
    "offhand: replaced item 19166 (its recipe needs Fiery Core (Molten Core), Lava Core (Molten Core)) with Glacial Blade (19099)",
-   "2026-10-31 rules update: mhImbueId: Dense Weightstone (12643) cannot go on The Lobotomizer; replaced with Dense Sharpening Stone (12404)"
+   "2026-10-31 rules update: mhImbueId: Dense Weightstone (12643) cannot go on The Lobotomizer; replaced with Dense Sharpening Stone (12404)",
+   "upstream 88967b1fcb drops the item; head: 22005 -> 22689",
+   "upstream 88967b1fcb drops the item; chest: 22009 -> 14456",
+   "upstream 88967b1fcb drops the item; wrist: 22004 -> 19587",
+   "upstream 88967b1fcb drops the item; legs: 22007 -> 226827"
   ]
  },
  "history": [

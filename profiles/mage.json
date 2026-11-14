@@ -15,7 +15,7 @@
        "equipment": {
         "items": [
          {
-          "id": 22074,
+          "id": 16686,
           "enchant": 2544
          },
          {
@@ -37,7 +37,7 @@
           "enchant": 7665
          },
          {
-          "id": 22066,
+          "id": 16684,
           "enchant": 8492
          },
          {
@@ -878,7 +878,9 @@
    "2026-10-31 rules update: hands: Enchant Gloves - Fire Power (enchant 2616) is not obtainable; replaced with Mystic Rugged Armor Kit (8492)",
    "2026-10-31 rules update: dropped consumable: Very Berry Cream (22238) is not obtainable",
    "2026-10-31 rules update: dropped consumable: Midsummer Sausage (23326) is not obtainable",
-   "2026-10-31 rules update: dropped consumable: Fire-toasted Bun (23327) is not obtainable"
+   "2026-10-31 rules update: dropped consumable: Fire-toasted Bun (23327) is not obtainable",
+   "upstream 88967b1fcb drops the item; head: 22074 -> 16686",
+   "upstream 88967b1fcb drops the item; hands: 22066 -> 16684"
   ]
  },
  "history": [

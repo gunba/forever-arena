@@ -21,7 +21,7 @@
           "id": 22659
          },
          {
-          "id": 22068
+          "id": 22412
          },
          {
           "id": 18510
@@ -798,7 +798,8 @@
    "mainhand: replaced item 23451 (listed as unobtainable) with Sageclaw (20070)",
    "offhand: replaced item 19366 (item level 83 is above the current content's 66) with Therazane's Touch (19315)",
    "trinket2: replaced item 272439 (Serenity Field (272439) shares a unique-equipped category with Weakness Analyzer (272438)) with Jewel of the Guard Captain (270225)",
-   "2026-10-31 rules update: ranged: replaced item 279246 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Wand of Biting Cold (19108)"
+   "2026-10-31 rules update: ranged: replaced item 279246 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Wand of Biting Cold (19108)",
+   "upstream 88967b1fcb drops the item; shoulder: 22068 -> 22412"
   ]
  },
  "history": [

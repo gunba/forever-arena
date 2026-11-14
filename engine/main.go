@@ -21,7 +21,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fail("usage: arena-sim sim|bank|check|catalog|export [flags]")
+		fail("usage: arena-sim sim|bank|check|stats|catalog|export [flags]")
 	}
 	registerAll()
 	switch os.Args[1] {
@@ -31,6 +31,8 @@ func main() {
 		runBank(os.Args[2:])
 	case "check":
 		runCheck(os.Args[2:])
+	case "stats":
+		runStats(os.Args[2:])
 	case "catalog":
 		runCatalog(os.Args[2:])
 	case "export":
@@ -195,6 +197,24 @@ func runCheck(args []string) {
 	if len(problems) > 0 {
 		os.Exit(1)
 	}
+}
+
+// runStats writes the first player's character sheet before combat (upstream's ComputeStats): its final stats
+// and the parts they come from, as protojson PlayerStats.
+func runStats(args []string) {
+	flags := flag.NewFlagSet("stats", flag.ExitOnError)
+	requestPath := flags.String("request", "", "RaidSimRequest JSON file")
+	flags.Parse(args)
+	request, _ := readRequest(*requestPath)
+	result := core.ComputeStats(&proto.ComputeStatsRequest{Raid: request.Raid, Encounter: request.Encounter})
+	if result.ErrorResult != "" {
+		fail(result.ErrorResult)
+	}
+	encoded, err := protojson.Marshal(result.RaidStats.Parties[0].Players[0])
+	if err != nil {
+		fail(err.Error())
+	}
+	fmt.Println(string(encoded))
 }
 
 func runCatalog(args []string) {

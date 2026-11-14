@@ -23,33 +23,33 @@
           "enchant": 904
          },
          {
-          "id": 22093
+          "id": 20055
          },
          {
           "id": 18509,
           "enchant": 849
          },
          {
-          "id": 22089,
+          "id": 14456,
           "enchant": 1891
          },
          {
-          "id": 22088,
+          "id": 19578,
           "enchant": 2566
          },
          {
-          "id": 22090,
+          "id": 234819,
           "enchant": 8206
          },
          {
-          "id": 22086
+          "id": 226971
          },
          {
           "id": 22385,
           "enchant": 2543
          },
          {
-          "id": 22087,
+          "id": 23275,
           "enchant": 1887
          },
          {
@@ -1624,7 +1624,13 @@
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "finger1: replaced item 21182 (listed as unobtainable) with Tracker's Signet of Brilliance (275973)",
-   "2026-10-31 rules update: back: replaced item 279269 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Chromatic Cloak (18509)"
+   "2026-10-31 rules update: back: replaced item 279269 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Chromatic Cloak (18509)",
+   "upstream 88967b1fcb drops the item; shoulder: 22093 -> 20055",
+   "upstream 88967b1fcb drops the item; chest: 22089 -> 14456",
+   "upstream 88967b1fcb drops the item; wrist: 22088 -> 19578",
+   "upstream 88967b1fcb drops the item; hands: 22090 -> 234819",
+   "upstream 88967b1fcb drops the item; waist: 22086 -> 226971",
+   "upstream 88967b1fcb drops the item; feet: 22087 -> 23275"
   ]
  },
  "history": [
