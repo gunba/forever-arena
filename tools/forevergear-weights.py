@@ -16,7 +16,9 @@ Each profile is an arena run's confirmed winner (or a request standing in for it
 
 A feral druid fights with its form's paw, which takes the weapon's DPS at a fixed speed and the feral combat skill
 rather than the weapon's: its weapon DPS is the flat two_hand_weapon_dps weight, and it has no weapon_model and no
-weapon skill.
+weapon skill. "+N Weapon Damage" adds N to each paw swing as one point of weapon DPS does, so weapon_damage takes that
+weight; the physical damage stat the other profiles probe for it adds to every physical hit instead, bleeds and
+finishers included.
 
 A tank profile scores threat on its run's bank (<key>_threat); <key>_lambda_X adds X times the relative change in time
 to die: health over damage taken per second in the bank's 300 s single-target guard fight.
@@ -73,7 +75,7 @@ PROBES = {
 DPS_STATS = ['str', 'agi', 'ap', 'hit_pct', 'crit_pct', 'haste_pct', 'expertise_pct', 'weapon_damage', 'mh_weapon_dps']
 TANK_STATS = DPS_STATS + ['sta', 'armor', 'defense', 'dodge_pct', 'parry_pct', 'block_pct', 'block_value']
 # Powershifting spends mana, so the cat's mana stats count.
-FERAL_STATS = DPS_STATS + ['feral_ap', 'int', 'spi', 'mp5']
+FERAL_STATS = [s for s in DPS_STATS if s != 'weapon_damage'] + ['feral_ap', 'int', 'spi', 'mp5']
 
 # Capped stats: (probe totals, Stat index, PseudoStat index, item rating Stat index, rating per point). Hit goes in 1%
 # steps to 12% (past the 8% cap on specials and single-wield swings), for dual wielders then 2% steps to 30% (past the
@@ -331,6 +333,8 @@ def measure(key, run, tank, fights, threads, request_path=None):
         weights = {s: round((worth(up) - worth(down)) / span * PROBES[s][4], 3) for s, (up, down, span) in flat.items()}
         if weapons in ('2h', 'feral'):
             weights['two_hand_weapon_dps'] = weights.pop('mh_weapon_dps')
+        if feral:
+            weights['weapon_damage'] = weights['two_hand_weapon_dps']
         if skill_results:
             sv = [worth(r) for r in skill_results]
             at = {p: v for p, v in zip(skill_points, sv)}

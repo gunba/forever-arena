@@ -1,0 +1,374 @@
+{
+ "schema": 2,
+ "class": "DRUID",
+ "source": "WoWSims Forever 88967b1fcb (official engine; forever-arena tools/forevergear-weights.py), 2026-11-14: arena winners on their own fight banks, 20000 fights per probe, the same fights for every probe. feral_dps: feral-20261114-r01",
+ "units": "Weights are per point as items show it, normalised so Strength = 1. *_pct = per 1%; armor per armor point; defense per Defense point; block_value per point; weapon_damage per \"+N Weapon Damage\"; *_weapon_dps per point of weapon DPS (feral: the paw takes the weapon's DPS whatever its speed); ap = \"+N Attack Power\"; feral_ap = \"+N Attack Power in Cat, Bear and Dire Bear forms\"; haste_pct per 1% attack speed; weapon_skill per point on all wielded melee weapons for the first 5 points, weapon_skill_after5 for the next 5.",
+ "tank_merge": "<tank>_lambda_X = % threat on the arena tank bank + X * % longer time to die (health / damage taken per second in its 300 s single-target fight); <tank>_threat is threat alone.",
+ "cap_note": "profiles.<p>.cap_models.<stat>: value per point of the character's total (base + gear), in the units items show. segments = [[up_to_total, value_per_point], ..., [null, value_per_point]], made non-increasing by pooling neighbouring intervals and floored at 0; measured_segments are the raw values between probe_points. base = the reference total less the reference items' own amount of the stat (enchants and set bonuses stay in base); base_parts splits it into talents, buffs (raid buffs and consumables), set_bonuses_and_enchants, class_and_race (race, class, stance) and, for crit, agility_crit_at_reference, each net of the Agility it brings. Crit: the white-hit crit cap (reference_crit_cap) rises one-for-one with hit and expertise, so the curve holds at the reference hit. weapon_skill: points above level x 5 on every melee weapon skill.",
+ "profiles": {
+  "feral_dps": {
+   "str": 1.0,
+   "agi": 1.087,
+   "ap": 0.417,
+   "hit_pct": 8.915,
+   "crit_pct": 11.535,
+   "haste_pct": 4.816,
+   "expertise_pct": 8.915,
+   "weapon_damage": 2.64,
+   "feral_ap": 0.417,
+   "int": 0.009,
+   "spi": 0.001,
+   "mp5": 0.004,
+   "two_hand_weapon_dps": 3.17,
+   "cap_models": {
+    "hit_pct": {
+     "segments": [
+      [
+       5,
+       8.523
+      ],
+      [
+       6,
+       8.431
+      ],
+      [
+       7,
+       8.431
+      ],
+      [
+       8,
+       8.211
+      ],
+      [
+       9,
+       0.0
+      ],
+      [
+       10,
+       0.0
+      ],
+      [
+       11,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "measured_segments": [
+      [
+       5,
+       8.523
+      ],
+      [
+       6,
+       8.234
+      ],
+      [
+       7,
+       8.629
+      ],
+      [
+       8,
+       8.211
+      ],
+      [
+       9,
+       0.0
+      ],
+      [
+       10,
+       0.0
+      ],
+      [
+       11,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "concave_as_measured": false,
+     "probe_points": [
+      4.0,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "base": 4.0,
+     "reference_total": 5.7,
+     "base_parts": {
+      "talents": 4.0,
+      "buffs": 0.0,
+      "set_bonuses_and_enchants": 0.0,
+      "class_and_race": 0.0
+     }
+    },
+    "crit_pct": {
+     "segments": [
+      [
+       15,
+       11.203
+      ],
+      [
+       20,
+       11.203
+      ],
+      [
+       25,
+       10.724
+      ],
+      [
+       30,
+       10.724
+      ],
+      [
+       35,
+       10.724
+      ],
+      [
+       40,
+       10.724
+      ],
+      [
+       45,
+       10.724
+      ],
+      [
+       50,
+       10.724
+      ],
+      [
+       null,
+       10.585
+      ]
+     ],
+     "measured_segments": [
+      [
+       15,
+       11.194
+      ],
+      [
+       20,
+       11.212
+      ],
+      [
+       25,
+       10.269
+      ],
+      [
+       30,
+       8.56
+      ],
+      [
+       35,
+       11.104
+      ],
+      [
+       40,
+       11.484
+      ],
+      [
+       45,
+       11.498
+      ],
+      [
+       50,
+       11.431
+      ],
+      [
+       null,
+       10.585
+      ]
+     ],
+     "concave_as_measured": false,
+     "probe_points": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      60
+     ],
+     "base": 44.05,
+     "reference_total": 50.05,
+     "base_parts": {
+      "talents": 10.0,
+      "buffs": 7.0,
+      "set_bonuses_and_enchants": -0.0,
+      "agility_crit_at_reference": 26.15,
+      "class_and_race": 0.9
+     },
+     "agility_per_crit_pct": 20.0,
+     "agility_at_reference": 523,
+     "reference_crit_cap": 57.2,
+     "level_rule": "level 60 only"
+    },
+    "expertise_pct": {
+     "segments": [
+      [
+       1,
+       8.49
+      ],
+      [
+       2,
+       8.49
+      ],
+      [
+       3,
+       8.49
+      ],
+      [
+       4,
+       8.137
+      ],
+      [
+       5,
+       8.137
+      ],
+      [
+       6,
+       8.137
+      ],
+      [
+       7,
+       4.364
+      ],
+      [
+       8,
+       0.0
+      ],
+      [
+       10,
+       0.0
+      ],
+      [
+       12,
+       0.0
+      ],
+      [
+       15,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "measured_segments": [
+      [
+       1,
+       8.257
+      ],
+      [
+       2,
+       8.431
+      ],
+      [
+       3,
+       8.783
+      ],
+      [
+       4,
+       7.712
+      ],
+      [
+       5,
+       8.403
+      ],
+      [
+       6,
+       8.296
+      ],
+      [
+       7,
+       4.364
+      ],
+      [
+       8,
+       0.0
+      ],
+      [
+       10,
+       0.0
+      ],
+      [
+       12,
+       0.0
+      ],
+      [
+       15,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "concave_as_measured": false,
+     "probe_points": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      15,
+      20
+     ],
+     "base": 0.0,
+     "reference_total": 1.2,
+     "base_parts": {
+      "talents": 0.0,
+      "buffs": 0.0,
+      "set_bonuses_and_enchants": 0.0,
+      "class_and_race": 0.0
+     }
+    }
+   },
+   "meta": {
+    "class": "DRUID",
+    "spec": "feral",
+    "role": "dps",
+    "label": "Feral",
+    "weapons": "feral",
+    "weapon_model_key": null,
+    "main_stat": "str",
+    "race": "WindshaperSkyborne",
+    "run": "feral-20261114-r01",
+    "request": "winner-request.json",
+    "talents": "050022-53200032023012125001-055",
+    "reference": {
+     "ap": 1800,
+     "health": 5163,
+     "melee_hit_pct": 5.7,
+     "melee_crit_pct": 50.05
+    }
+   }
+  }
+ },
+ "weapon_model": {
+  "formula": "weapon_value = a * D + h_weapon_dps(s) * D + h_ap14(s) * AP / 14 + h_const(s) * AP / reference_ap. D = weapon DPS, s = speed, AP = current melee attack power, a = dps_weight_at_reference. Interpolate between listed speeds, clamp outside.",
+  "notes": [
+   "Look up a profile's model with meta.weapon_model_key.",
+   "Measured on probe copies of the reference weapon: its stats and skill, not its procs."
+  ],
+  "profiles": {}
+ }
+}
