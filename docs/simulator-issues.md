@@ -97,6 +97,10 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   elemental shaman, and 0 for any other spec; Mana Tide Totem, at most 1 as one reaches a party; and
   Innervate, at most 1. The simulator decides what stacks.
 - Spell ranks taught by books from the Ruins of Ahn'Qiraj (Heroic Strike 9, Battle Shout 7, Revenge 6, Shadow
-  Bolt 10, Immolate 8, Corruption 7) are refused when a fight casts them (`deny_spells` in the gear policy).
+  Bolt 10, Immolate 8, Corruption 7, Frostbolt 11, Fireball 12, Arcane Missiles 8, Starfire 7, Healing Touch 11,
+  Rejuvenation 11) are refused when a fight casts them (`deny_spells` in the gear policy).
   Upstream registers a trainer rank beside only these; other spells and raid buffs still use their highest
   rank, which may be a book rank nobody can learn yet.
+- Draconic Infused Emblem (22268) procs on every harmful spell cast in upstream (trigger 1318931 has no chance
+  in the spell data), though its tooltip says "chance on harmful spellcast". Its +35 spell damage (doubled
+  against Dragonkin) for 10 s is therefore up whenever a caster keeps casting: an upper bound on the trinket.
