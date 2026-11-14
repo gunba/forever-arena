@@ -43,7 +43,7 @@
           "enchant": 8206
          },
          {
-          "id": 21994
+          "id": 250572
          },
          {
           "id": 10389,
@@ -1522,7 +1522,8 @@
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "spell 25289 -> 11551",
    "spell 25288 -> 11601",
-   "spell 25286 -> 11567"
+   "spell 25286 -> 11567",
+   "upstream 88967b1fcb drops the item; slot 7: 21994 -> Sentinel's Waistguard (250572)"
   ]
  },
  "history": []

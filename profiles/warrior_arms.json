@@ -40,7 +40,7 @@
           "enchant": 7656
          },
          {
-          "id": 21998,
+          "id": 226861,
           "enchant": 8206
          },
          {
@@ -51,7 +51,7 @@
           "enchant": 2543
          },
          {
-          "id": 21995,
+          "id": 226857,
           "enchant": 1887
          },
          {
@@ -2139,7 +2139,9 @@
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "spell 25289 -> 11551",
    "trinket1: replaced item 249469 (Frozen Heart of the Mountain (249469) binds to its crafter and needs Enchanting) with Rune of the Guard Captain (19120)",
-   "2026-10-31 rules update: pre-pull Bloodrage moved from -3 s to -0.8 s, after Charge: Bloodrage counts as combat, which refuses Charge"
+   "2026-10-31 rules update: pre-pull Bloodrage moved from -3 s to -0.8 s, after Charge: Bloodrage counts as combat, which refuses Charge",
+   "upstream 88967b1fcb drops the item; slot 6: 21998 -> Gauntlets of Heroism (226861)",
+   "upstream 88967b1fcb drops the item; slot 9: 21995 -> Battleboots of Heroism (226857)"
   ]
  },
  "history": [

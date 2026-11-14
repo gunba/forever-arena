@@ -487,7 +487,9 @@ def drift(directory, accept):
     index = {row['file']: row for row in json.loads((directory / 'index.json').read_text())}
     by_file = {}
     for key in keys():
-        by_file.setdefault(load(key)['origin']['preset'], []).append(key)
+        # A profile made from an arena winner rather than an upstream preset has no preset to follow.
+        if preset := load(key)['origin'].get('preset'):
+            by_file.setdefault(preset, []).append(key)
     changed = 0
     for file, profile_keys in sorted(by_file.items()):
         if file not in index:

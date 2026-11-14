@@ -25,9 +25,8 @@ import (
 	protWarrior "github.com/wowsims/forever/sim/warrior/protection"
 )
 
-// registerAll is upstream's sim.RegisterAll (sim/register_all.go), except that cat druids and rogues are
-// built by factories that also hold their combo points on a target (targetBoundComboPoints), and DPS
-// warriors by one that keeps them in combat while Bloodrage runs (bloodrageKeepsInCombat); rogues and DPS
+// registerAll is upstream's sim.RegisterAll (sim/register_all.go), except that DPS warriors are built by a
+// factory that keeps them in combat while Bloodrage runs (bloodrageKeepsInCombat); rogues and DPS
 // warriors also give their auto attacks the weapons a pre-pull swap equips (prepullSwapsRefreshAutoAttacks).
 // Upstream
 // panics on a second factory for a spec, so the list is repeated here rather than amended;
@@ -38,10 +37,7 @@ func registerAll() {
 		proto.Player_FeralCatDruid{},
 		proto.Spec_SpecFeralCatDruid,
 		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
-			agent := feralcat.NewFeralCatDruid(character, options)
-			// The agent holds its own copy of the character.
-			targetBoundComboPoints(agent.GetCharacter())
-			return agent
+			return feralcat.NewFeralCatDruid(character, options)
 		},
 		func(player *proto.Player, spec interface{}) {
 			playerSpec, ok := spec.(*proto.Player_FeralCatDruid)
@@ -70,7 +66,7 @@ func registerAll() {
 		proto.Spec_SpecRogue,
 		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
 			agent := rogue.NewRogue(character, options, options.TalentsString)
-			targetBoundComboPoints(agent.GetCharacter())
+			// The agent holds its own copy of the character.
 			prepullSwapsRefreshAutoAttacks(agent.GetCharacter())
 			return agent
 		},

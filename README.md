@@ -33,8 +33,7 @@ caches go to `~/.cache/go-mod` and `~/.cache/gopath`; Go itself comes from `PATH
 `build/arena-sim` takes protojson `RaidSimRequest` files:
 
 - `sim --request R --output O [--threads N] [--policy P]` runs the simulation (split across threads with
-  upstream's own concurrency helpers) and adds the rotation warnings the UI would show. Cat druids' and rogues'
-  combo points stay on the enemy they were built on, as in the game (`engine/combopoints.go`; upstream pools them). With a policy it first
+  upstream's own concurrency helpers) and adds the rotation warnings the UI would show. With a policy it first
   checks the character and writes `{"error", "legality"}` instead of simulating an illegal one.
 - `bank --request R --bank B --output O [--results DIR] [--threads N] [--policy P]` scores the request on a fight bank:
   scenarios of N identical copies of the request's first target, each with fights of random length on consecutive
@@ -154,12 +153,11 @@ and on the round's search bank before the round. The bank is inherited by `--con
 lineage's scales. `--rotation-only` fixes everything but the APL for one round, and `--lock race,equipment,...` fixes
 the listed candidate fields; neither is carried over.
 
-A bank's `metric` is what a fight scores: `dps` (the default), `tps`, `tps_min` (a tank's threat on its
-least-threatened target) or `levelling`. `profiles/banks/warrior_levelling.json` scores levelling: the profile's
-encounter uses its targets' health, so each fight is one pull that lasts until the mobs' pooled health is gone, and the
-fight scores that health over the pull's whole time, T + `travel_seconds` + damage taken / `rest_hps` (the walk to
-the next pull and eating back the damage). `profiles/warrior_levelling_prot.json` is its Protection profile: solo, no
-buffs or consumables, level 60 mobs that hit about as hard, relative to the warrior's health, as mobs do while levelling.
+A bank's `metric` is what a fight scores: `dps` (the default), `tps` or `tps_min` (a tank's threat on its
+least-threatened target). The levelling banks and profiles (`profiles/banks/warrior_levelling.json`,
+`profiles/warrior_levelling_*.json`) scored pulls fought until the mobs' pooled health was gone, over the pull's
+whole time including the walk to it and eating back the damage. WoWSims dropped fights that end on health
+(7b667d65ca), so they hold the November 2026 levelling winners but can no longer be run.
 
 ## Running the arena
 

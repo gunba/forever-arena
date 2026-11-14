@@ -48,7 +48,7 @@
           "enchant": 2543
          },
          {
-          "id": 21995,
+          "id": 226857,
           "enchant": 1887
          },
          {
@@ -88,7 +88,6 @@
         ],
         "explosiveId": 11566,
         "extraIds": [
-         5206,
          8410,
          10646,
          12217,
@@ -2651,7 +2650,9 @@
   "changes": [
    "2026-10-31 rules update: dropped consumable: Dark Desire (22237) is not obtainable",
    "2026-10-31 rules update: dropped consumable: Very Berry Cream (22238) is not obtainable",
-   "2026-10-31 rules update: dropped consumable: Midsummer Sausage (23326) is not obtainable"
+   "2026-10-31 rules update: dropped consumable: Midsummer Sausage (23326) is not obtainable",
+   "upstream 88967b1fcb drops the item; slot 9: 21995 -> Battleboots of Heroism (226857)",
+   "upstream 88967b1fcb drops the item; consumables: Bogling Root dropped (does not stack with Elixir of Minor Force)"
   ]
  },
  "history": [

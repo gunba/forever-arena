@@ -27,6 +27,8 @@ METRICS = {
     'tps': ('TPS', 'threat per second over all targets'),
     'tps_min': ('TPS', 'threat per second on the least-threatened target, which with one target is all its threat per second'),
     'dtps': ('DTPS', 'damage taken per second'),
+    # Read by runs from before WoWSims dropped fights that end on their targets' health (7b667d65ca); no new bank
+    # can use it.
     'levelling': ('levelling DPS', 'mob health removed per second of play: the pull, the walk to it and eating back the '
                   'health it cost'),
 }
@@ -59,14 +61,10 @@ def load_spec(path):
     if any(not 0 <= v <= 100 for v in rage) or len(set(rage)) != len(rage):
         raise ValueError('Bank starting rages are distinct values from 0 to 100')
     metric = spec.get('metric', 'dps')
-    if metric not in METRICS or metric == 'dtps':
-        raise ValueError(f'A bank scores dps, tps, tps_min or levelling, not {metric}')
-    levelling = None
     if metric == 'levelling':
-        given = spec.get('levelling') or {}
-        levelling = {'travel_seconds': float(given.get('travel_seconds', -1)), 'rest_hps': float(given.get('rest_hps', 0))}
-        if not 0 <= levelling['travel_seconds'] <= 600 or not 0 < levelling['rest_hps'] <= 10000:
-            raise ValueError('A levelling bank needs levelling.travel_seconds (0-600) and levelling.rest_hps (above 0)')
+        raise ValueError('A levelling bank needs fights that end on their targets\' health, which WoWSims dropped (7b667d65ca)')
+    if metric not in METRICS or metric == 'dtps':
+        raise ValueError(f'A bank scores dps, tps or tps_min, not {metric}')
     reference = spec.get('scale_reference', 'own')
     if reference not in ('own', 'even_share') or (reference == 'even_share' and metric != 'tps_min'):
         raise ValueError('scale_reference is own, or even_share for the tps_min metric')
@@ -85,7 +83,6 @@ def load_spec(path):
     return {'metric': metric, 'targets': {str(k): shares[k] for k in sorted(shares)}, 'duration_min': low, 'duration_max': high,
             'unused_entry_penalty_pct': penalty, 'screen_fights': int(spec.get('screen_fights', 20)),
             **({'scale_reference': reference} if reference != 'own' else {}),
-            **({'levelling': levelling} if levelling else {}),
             **({'starting_rage': rage} if rage else {}),
             **({'parse': guard_list[0] if len(guard_list) == 1 else guard_list} if guard_list else {})}
 

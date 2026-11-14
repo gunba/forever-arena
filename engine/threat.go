@@ -7,10 +7,9 @@ import (
 )
 
 // fightRecord is what the bank keeps of one fight beyond upstream's per-fight values: the first player's threat
-// per second on each enemy target, and the fight's length, which upstream averages away.
+// per second on each enemy target.
 type fightRecord struct {
-	Threat  []float64
-	Seconds float64
+	Threat []float64
 }
 
 // fightRecords holds a record of every fight the bank runs. Fights are keyed by the starting seed of the split
@@ -21,8 +20,7 @@ var fightRecords = struct {
 	bySeed map[int64][]fightRecord
 }{bySeed: map[int64][]fightRecord{}}
 
-// recordTargetThreat makes the character report its threat on each enemy target, and the fight's length, at
-// the end of every fight.
+// recordTargetThreat makes the character report its threat on each enemy target at the end of every fight.
 // Upstream keeps only the total over all targets per fight; a tank holding a pack needs the least-threatened
 // one. A permanent aura's OnExpire runs while the iteration's spell metrics still hold that fight's values (the
 // unit's auras end before its metrics are folded into the totals and cleared), and summing the same per-target
@@ -52,7 +50,7 @@ func recordTargetThreat(character *core.Character) {
 			}
 			fightRecords.Lock()
 			fightRecords.bySeed[sim.Options.RandomSeed] = append(fightRecords.bySeed[sim.Options.RandomSeed],
-				fightRecord{Threat: values, Seconds: seconds})
+				fightRecord{Threat: values})
 			fightRecords.Unlock()
 		},
 	}))
