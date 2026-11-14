@@ -10,6 +10,1291 @@
      "players": [
       {
        "name": "Default",
+       "race": "RaceWindshaperSkyborne",
+       "class": "ClassWarrior",
+       "equipment": {
+        "items": [
+         {
+          "id": 12640,
+          "enchant": 1506
+         },
+         {
+          "id": 22150
+         },
+         {
+          "id": 20212
+         },
+         {
+          "id": 272414,
+          "enchant": 7667
+         },
+         {
+          "id": 252484,
+          "enchant": 1891
+         },
+         {
+          "id": 19578,
+          "enchant": 1885
+         },
+         {
+          "id": 272095,
+          "enchant": 2563
+         },
+         {
+          "id": 272512
+         },
+         {
+          "id": 22385,
+          "enchant": 1506
+         },
+         {
+          "id": 287033,
+          "enchant": 1887
+         },
+         {
+          "id": 284716
+         },
+         {
+          "id": 19325
+         },
+         {
+          "id": 272437
+         },
+         {
+          "id": 280065
+         },
+         {
+          "id": 20580,
+          "enchant": 1900
+         },
+         {
+          "id": 18168,
+          "enchant": 7664
+         },
+         {
+          "id": 19107
+         }
+        ]
+       },
+       "consumables": {
+        "conjuredId": 9421,
+        "elixirIds": [
+         12820,
+         13445,
+         13452,
+         247755,
+         250329,
+         250350
+        ],
+        "explosiveId": 260817,
+        "extraIds": [
+         8410,
+         10646,
+         17048
+        ],
+        "flaskId": 274275,
+        "foodId": 20452,
+        "mhImbueId": 18262,
+        "offensivePotId": 13442
+       },
+       "protectionWarrior": {
+        "options": {
+         "classOptions": {
+          "stanceSnapshot": true,
+          "queueDelay": 250,
+          "defaultStance": "WarriorStanceBerserker",
+          "useBattleShout": true
+         }
+        }
+       },
+       "talentsString": "35301003002-03-250230120330001351",
+       "profession1": "Engineering",
+       "profession2": "Blacksmithing",
+       "rotation": {
+        "type": "TypeAPL",
+        "prepullActions": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1719
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-3.4s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 2457
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-3.3s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20230
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.8s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 71
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-0.2s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 2565
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-0.2s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 2687
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-0.1s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionOffensivePotion"
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-0.05s"
+           }
+          }
+         }
+        ],
+        "priorityList": [
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "4"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "3s, 6s, 9s, 12s, 15s, 18s, 21s, 24s, 27s, 30s, 33s, 36s, 39s, 42s, 45s, 48s, 51s, 54s, 57s, 60s, 63s, 66s, 69s, 72s, 75s, 78s, 81s, 84s, 87s, 90s, 93s, 96s, 99s, 102s, 105s, 108s, 111s, 114s, 117s, 120s, 123s, 126s, 129s, 132s, 135s, 138s, 141s, 144s, 147s, 150s, 153s, 156s, 159s, 162s, 165s, 168s, 171s, 174s, 177s, 180s, 183s, 186s, 189s, 192s, 195s, 198s, 201s, 204s, 207s, 210s, 213s, 216s, 219s, 222s, 225s, 228s, 231s, 234s, 237s, 240s, 243s, 246s, 249s, 252s, 255s, 258s, 261s, 264s, 267s, 270s, 273s, 276s, 279s, 282s, 285s, 288s, 291s, 294s, 297s, 300s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "NextTarget"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "2s, 4s, 6s, 8s, 10s, 12s, 14s, 16s, 18s, 20s, 22s, 24s, 26s, 28s, 30s, 32s, 34s, 36s, 38s, 40s, 42s, 44s, 48s, 54s, 60s, 66s, 72s, 78s, 84s, 90s, 96s, 102s, 108s, 114s, 120s, 126s, 132s, 138s, 144s, 150s, 156s, 162s, 168s, 174s, 180s, 186s, 192s, 198s, 204s, 210s, 216s, 222s, 228s, 234s, 240s, 246s, 252s, 258s, 264s, 270s, 276s, 282s, 288s, 294s, 300s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "NextTarget"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Engineering"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "CD: Offensive Trinkets"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Defensive Cooldown Active"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentHealthPercent": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "40%"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 12975
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "or": {
+             "vals": [
+              {
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "currentHealthPercent": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "35%"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "Defensive Cooldown Active"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpEq",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "1"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentTime": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "240s"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "Defensive Cooldown Active"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 871
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "currentHealthPercent": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "30%"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 9421
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionOffensivePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLt",
+             "lhs": {
+              "currentRage": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "90"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2687
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 2565
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "2"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11581,
+             "rank": 6
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpGt",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "1"
+              }
+             }
+            }
+           },
+           "sequence": {
+            "name": "cycle11601",
+            "actions": [
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 11601
+               }
+              }
+             },
+             {
+              "changeTarget": {
+               "newTarget": {
+                "type": "NextTarget"
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpGt",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "1"
+              }
+             }
+            }
+           },
+           "resetSequence": {
+            "sequenceName": "cycle11601"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 11601
+            }
+           },
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "1"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 23925
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11581,
+             "rank": 6
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "auraIsInactive": {
+                "sourceUnit": {
+                 "type": "CurrentTarget"
+                },
+                "auraId": {
+                 "spellId": 11574,
+                 "rank": 7
+                },
+                "includeReactionTime": true
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "10s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11574,
+             "rank": 7
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "or": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "auraNumStacks": {
+                  "sourceUnit": {
+                   "type": "CurrentTarget"
+                  },
+                  "auraId": {
+                   "spellId": 11597
+                  },
+                  "includeReactionTime": true
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
+                 }
+                }
+               }
+              },
+              {
+               "and": {
+                "vals": [
+                 {
+                  "variableRef": {
+                   "name": "Delay Check"
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "auraRemainingTime": {
+                     "sourceUnit": {
+                      "type": "CurrentTarget"
+                     },
+                     "auraId": {
+                      "spellId": 11597
+                     }
+                    }
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "10s"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11597
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpGe",
+             "lhs": {
+              "currentRage": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "22"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11597
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "40"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20569,
+             "tag": 1
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "40"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11567,
+             "tag": 1
+            }
+           }
+          }
+         }
+        ],
+        "groups": [
+         {
+          "name": "Engineering",
+          "actions": [
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 10646
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "CD: Offensive Trinkets",
+          "actions": [
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 272437
+              }
+             }
+            }
+           }
+          ]
+         }
+        ],
+        "valueVariables": [
+         {
+          "name": "Battle Shout: No Raid Buff",
+          "value": {
+           "not": {
+            "val": {
+             "or": {
+              "vals": [
+               {
+                "auraIsKnown": {
+                 "auraId": {
+                  "spellId": 11551,
+                  "tag": -1
+                 }
+                }
+               },
+               {
+                "auraIsKnown": {
+                 "auraId": {
+                  "spellId": 11551,
+                  "tag": -1
+                 }
+                }
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Delay Check",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "spellTimeToReady": {
+                 "spellId": {
+                  "spellId": 23925
+                 }
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "1.5s"
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Shield Equipped",
+          "value": {
+           "cmp": {
+            "op": "OpEq",
+            "lhs": {
+             "autoSwingTime": {
+              "autoType": "OffHand"
+             }
+            },
+            "rhs": {
+             "const": {
+              "val": "0s"
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Defensive Cooldown Active",
+          "value": {
+           "or": {
+            "vals": [
+             {
+              "auraIsActive": {
+               "auraId": {
+                "spellId": 12975
+               }
+              }
+             },
+             {
+              "auraIsActive": {
+               "auraId": {
+                "spellId": 871
+               }
+              }
+             },
+             {}
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "reactionTimeMs": 100,
+       "inFrontOfTarget": true,
+       "healingModel": {
+        "hps": 815,
+        "cadenceSeconds": 0.3,
+        "cadenceVariation": 0.64,
+        "absorbFrac": 0.015,
+        "burstWindow": 6,
+        "inspirationUptime": 0.25
+       },
+       "buffs": {
+        "greaterBlessingOfKings": true,
+        "greaterBlessingOfMight": 1,
+        "thorns": true,
+        "thornsSpellPower": 450
+       }
+      }
+     ],
+     "buffs": {
+      "admiralsHat": true,
+      "bloodPact": true,
+      "darkInspiration": 5,
+      "darkspear": true,
+      "devotionAura": true,
+      "retributionAura": true,
+      "retributionAuraSpellPower": 450,
+      "stoneskinTotem": "TristateEffectImproved"
+     }
+    }
+   ],
+   "buffs": {
+    "battleShout": 1,
+    "furiousHowl": true,
+    "graceOfAirTotem": 1,
+    "leaderOfThePack": true,
+    "markOfTheWild": true,
+    "powerWordFortitude": true,
+    "shadowProtection": true,
+    "strengthOfEarthTotem": 1,
+    "trueshotAura": true,
+    "windfuryTotem": true
+   },
+   "debuffs": {
+    "armorShatter": true,
+    "curseOfElements": true,
+    "curseOfRecklessness": true,
+    "curseOfWeakness": true,
+    "demoralizingRoar": true,
+    "demoralizingScreech": true,
+    "demoralizingShout": true,
+    "dustCloud": true,
+    "exposeArmor": true,
+    "faerieFire": true,
+    "giftOfArthas": true,
+    "hexOfWeakness": true,
+    "huntersMark": true,
+    "insectSwarm": true,
+    "judgementOfLight": true,
+    "judgementOfTheCrusader": true,
+    "judgementOfWisdom": true,
+    "scorpidSting": true,
+    "thunderClap": true,
+    "vindication": true
+   },
+   "tanks": [
+    {
+     "type": "Player",
+     "index": 0
+    }
+   ]
+  },
+  "encounter": {
+   "apiVersion": 2,
+   "duration": 150.5,
+   "durationVariation": 149.5,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "targets": [
+    {
+     "id": 31146,
+     "name": "Raid Target",
+     "level": 63,
+     "mobType": "MobTypeMechanical",
+     "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      3731,
+      0,
+      1428900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "minBaseDamage": 2601,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": true
+    }
+   ]
+  }
+ },
+ "raid": {
+  "size": 20,
+  "party": [
+   "Druid",
+   "Shaman",
+   "Shaman"
+  ]
+ },
+ "identity": {
+  "anchor_talents": "35301003002-03-050530120301011351",
+  "tree_slack": 3,
+  "tree_floors": [
+   {
+    "tree": 0,
+    "points": 14,
+    "anchor": 17
+   },
+   {
+    "tree": 2,
+    "points": 28,
+    "anchor": 31
+   }
+  ],
+  "tree_caps": [
+   {
+    "tree": 1,
+    "points": 6,
+    "anchor": 3
+   }
+  ],
+  "forbidden_actions": []
+ },
+ "origin": {
+  "source": "upstream preset",
+  "upstream_commit": "b90e2b9581712cefe6efd4dd471ab948963713d9",
+  "preset": "warrior_protection__default.json",
+  "ui_path": "warrior/protection",
+  "build": "Default",
+  "group": "",
+  "rotation": "first APL preset Generic",
+  "gear_preset": "defaults",
+  "talents_preset": "defaults",
+  "imported_at": "2026-10-31T07:50:06+00:00",
+  "changes": [
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "spell 25289 -> 11551",
+   "spell 25288 -> 11601",
+   "spell 25286 -> 11567",
+   "upstream 88967b1fcb drops the item; slot 7: 21994 -> Sentinel's Waistguard (250572)"
+  ]
+ },
+ "history": [
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/warrior_tank-20261114-r01",
+   "promoted_at": "2026-11-14T02:07:14+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 2726.78674830253,
+    "standard_error": 8.812630443258742,
+    "fights": 5000,
+    "seed_start": 1069776169,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 1.9578745239414275,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/warrior_tank-20261114-r01/evaluations/2bf00db8219cd2b3f270c1ecb969f474d0af5bd8db419761b7ea2c8c1bdb84d9/holdout-result.json",
+    "candidate_id": "2bf00db8219cd2b3f270c1ecb969f474d0af5bd8db419761b7ea2c8c1bdb84d9",
+    "score_before_penalty": 2726.78674830253,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/warrior_tank-20261114-r01/evaluations/2bf00db8219cd2b3f270c1ecb969f474d0af5bd8db419761b7ea2c8c1bdb84d9/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 2500,
+       "dps": 2849.59,
+       "gain": 425.53
+      },
+      {
+       "targets": 2,
+       "fights": 625,
+       "dps": 1701.08,
+       "gain": 246.06
+      },
+      {
+       "targets": 3,
+       "fights": 625,
+       "dps": 1206.88,
+       "gain": 187.42
+      },
+      {
+       "targets": 4,
+       "fights": 625,
+       "dps": 965.18,
+       "gain": 181.13
+      },
+      {
+       "targets": 5,
+       "fights": 625,
+       "dps": 786.8,
+       "gain": 143.12
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 165,
+       "gain": 1599.3
+      },
+      {
+       "seconds": "10-30",
+       "fights": 339,
+       "gain": 1070.83
+      },
+      {
+       "seconds": "30-60",
+       "fights": 494,
+       "gain": 454.58
+      },
+      {
+       "seconds": "60-120",
+       "fights": 1010,
+       "gain": 263.17
+      },
+      {
+       "seconds": "120-180",
+       "fights": 952,
+       "gain": 174.25
+      },
+      {
+       "seconds": "180-240",
+       "fights": 1030,
+       "gain": 133.9
+      },
+      {
+       "seconds": "240-300",
+       "fights": 1010,
+       "gain": 115.18
+      }
+     ],
+     "by_starting_rage": [
+      {
+       "rage": 0,
+       "fights": 837,
+       "gain": 284.18
+      },
+      {
+       "rage": 10,
+       "fights": 833,
+       "gain": 316.03
+      },
+      {
+       "rage": 20,
+       "fights": 833,
+       "gain": 298.66
+      },
+      {
+       "rage": 30,
+       "fights": 833,
+       "gain": 313.04
+      },
+      {
+       "rage": 40,
+       "fights": 832,
+       "gain": 311.48
+      },
+      {
+       "rage": 50,
+       "fights": 832,
+       "gain": 321.62
+      }
+     ]
+    },
+    "paired_gain": 430.38393201363436,
+    "paired_standard_error": 7.7139885305351985,
+    "parse_dps": 307.4419526114558,
+    "parse_gain": 1.4250941810537177,
+    "parse_standard_error": 0.10271034851099903,
+    "guards": [
+     {
+      "metric": "dtps",
+      "parse_dps": 307.4419526114558,
+      "parse_gain": 1.4250941810537177,
+      "parse_standard_error": 0.10271034851099903
+     },
+     {
+      "metric": "tps",
+      "parse_dps": 2501.232369741247,
+      "parse_gain": 147.15387163526594,
+      "parse_standard_error": 1.1654304992106899
+     }
+    ],
+    "agent": "agent-02",
+    "familywise_lower_bound": 415.26479231663035,
+    "familywise_upper_bound": 445.5030717106384,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   }
+  }
+ ],
+ "start_request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "Default",
        "race": "RaceOrc",
        "class": "ClassWarrior",
        "equipment": {
@@ -1474,57 +2759,5 @@
     }
    ]
   }
- },
- "raid": {
-  "size": 20,
-  "party": [
-   "Shaman",
-   "Shaman",
-   "Druid"
-  ]
- },
- "identity": {
-  "anchor_talents": "35301003002-03-050530120301011351",
-  "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 14,
-    "anchor": 17
-   },
-   {
-    "tree": 2,
-    "points": 28,
-    "anchor": 31
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 1,
-    "points": 6,
-    "anchor": 3
-   }
-  ],
-  "forbidden_actions": []
- },
- "origin": {
-  "source": "upstream preset",
-  "upstream_commit": "b90e2b9581712cefe6efd4dd471ab948963713d9",
-  "preset": "warrior_protection__default.json",
-  "ui_path": "warrior/protection",
-  "build": "Default",
-  "group": "",
-  "rotation": "first APL preset Generic",
-  "gear_preset": "defaults",
-  "talents_preset": "defaults",
-  "imported_at": "2026-10-31T07:50:06+00:00",
-  "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
-   "spell 25289 -> 11551",
-   "spell 25288 -> 11601",
-   "spell 25286 -> 11567",
-   "upstream 88967b1fcb drops the item; slot 7: 21994 -> Sentinel's Waistguard (250572)"
-  ]
- },
- "history": []
+ }
 }

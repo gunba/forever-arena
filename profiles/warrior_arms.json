@@ -10,6 +10,1321 @@
      "players": [
       {
        "name": "Pre-BiS",
+       "race": "RaceWindshaperSkyborne",
+       "class": "ClassWarrior",
+       "equipment": {
+        "items": [
+         {
+          "id": 12640,
+          "enchant": 2543
+         },
+         {
+          "id": 15411
+         },
+         {
+          "id": 272105
+         },
+         {
+          "id": 272414,
+          "enchant": 7667
+         },
+         {
+          "id": 252484,
+          "enchant": 1891
+         },
+         {
+          "id": 12936,
+          "enchant": 7656
+         },
+         {
+          "id": 272095,
+          "enchant": 8206
+         },
+         {
+          "id": 19044
+         },
+         {
+          "id": 22385,
+          "enchant": 2543
+         },
+         {
+          "id": 226857,
+          "enchant": 1887
+         },
+         {
+          "id": 19325
+         },
+         {
+          "id": 284716
+         },
+         {
+          "id": 11815
+         },
+         {
+          "id": 19289
+         },
+         {
+          "id": 12790,
+          "enchant": 1900
+         },
+         {},
+         {
+          "id": 19107
+         }
+        ]
+       },
+       "consumables": {
+        "elixirIds": [
+         12820,
+         13452,
+         247755,
+         250350
+        ],
+        "explosiveId": 18641,
+        "extraIds": [
+         10646
+        ],
+        "flaskId": 274274,
+        "foodId": 20452,
+        "mhImbueId": 18262,
+        "resourcePotId": 13442
+       },
+       "dpsWarrior": {
+        "options": {
+         "classOptions": {
+          "startingRage": 50,
+          "stanceSnapshot": true,
+          "queueDelay": 250,
+          "defaultStance": "WarriorStanceBerserker",
+          "useBattleShout": true
+         }
+        }
+       },
+       "talentsString": "20313213132215201-05050005002-2",
+       "profession1": "Engineering",
+       "profession2": "Blacksmithing",
+       "rotation": {
+        "type": "TypeAPL",
+        "simple": {},
+        "prepullActions": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1719
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-4s"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Pre-pull: Stance"
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-2.5s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 2687
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-0.8s"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Pre-pull: Move"
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-0.9s"
+           }
+          }
+         }
+        ],
+        "priorityList": [
+         {
+          "action": {
+           "autocastOtherCooldowns": {}
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Hamstring Weave ON/OFF"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Engineering"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "or": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Resource Potion: Rage"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "15"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionResourcePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 12723
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "actionGroupUsed": {
+                  "name": "Stance Dance ON/OFF"
+                 }
+                }
+               }
+              },
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 2457
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2457
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "spellCastTime": {
+                  "spellId": {
+                   "spellId": 11605
+                  }
+                 }
+                },
+                "rhs": {
+                 "spellGcdHastedDuration": {
+                  "spellId": {
+                   "spellId": 21553
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11605
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "actionGroupUsed": {
+                  "name": "Stance Dance ON/OFF"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "2"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1680,
+             "tag": 14
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "auraIsActive": {
+             "auraId": {
+              "spellId": 2457
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11585
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "actionGroupUsed": {
+                  "name": "Stance Dance ON/OFF"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "2"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "25"
+                 }
+                }
+               }
+              },
+              {
+               "gcdIsReady": {}
+              },
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 2458
+                }
+               }
+              },
+              {
+               "spellIsReady": {
+                "spellId": {
+                 "spellId": 1680,
+                 "tag": 14
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "45"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2458
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "isExecutePhase": {
+             "threshold": "E20"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20662
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "not": {
+             "val": {
+              "actionGroupUsed": {
+               "name": "Stance Dance ON/OFF"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 21553
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 2457
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "dotRemainingTime": {
+                  "spellId": {
+                   "spellId": 11574
+                  }
+                 }
+                },
+                "rhs": {
+                 "spellGcdHastedDuration": {
+                  "spellId": {
+                   "spellId": 11574
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11574
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 2457
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310222
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "actionGroupUsed": {
+                "name": "Hamstring Weave ON/OFF"
+               }
+              },
+              {
+               "auraIsKnown": {
+                "auraId": {
+                 "spellId": 10612,
+                 "tag": -1
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 10610,
+                 "tag": -1
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "spellIsCasting": {
+                  "spellId": {
+                   "spellId": 11605
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 7373
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "35"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20569,
+             "tag": 1
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpGe",
+             "lhs": {
+              "currentRage": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "95"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11567,
+             "tag": 1
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLt",
+             "lhs": {
+              "currentRage": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "90"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2687
+            }
+           }
+          }
+         }
+        ],
+        "groups": [
+         {
+          "name": "Pre-pull: Stance",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "not": {
+               "val": {
+                "actionGroupUsed": {
+                 "name": "Stance Dance ON/OFF"
+                }
+               }
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 2457
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Pre-pull: Move",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "auraIsActive": {
+               "auraId": {
+                "spellId": 2457
+               }
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 11578,
+               "rank": 3
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Hamstring Weave ON/OFF",
+          "actions": []
+         },
+         {
+          "name": "Engineering",
+          "actions": [
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 10646
+              }
+             }
+            }
+           }
+          ]
+         }
+        ],
+        "valueVariables": [
+         {
+          "name": "Battle Shout: No Raid Buff",
+          "value": {
+           "not": {
+            "val": {
+             "or": {
+              "vals": [
+               {
+                "auraIsKnown": {
+                 "auraId": {
+                  "spellId": 11551,
+                  "tag": -1
+                 }
+                }
+               },
+               {
+                "auraIsKnown": {
+                 "auraId": {
+                  "spellId": 11551,
+                  "tag": -1
+                 }
+                }
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Delay Check",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "spellTimeToReady": {
+                 "spellId": {
+                  "spellId": 21553
+                 }
+                }
+               },
+               "rhs": {
+                "spellGcdHastedDuration": {
+                 "spellId": {
+                  "spellId": 21553
+                 }
+                }
+               }
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "actionGroupUsed": {
+                    "name": "Stance Dance ON/OFF"
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGe",
+                  "lhs": {
+                   "spellTimeToReady": {
+                    "spellId": {
+                     "spellId": 1680,
+                     "tag": 14
+                    }
+                   }
+                  },
+                  "rhs": {
+                   "spellGcdHastedDuration": {
+                    "spellId": {
+                     "spellId": 1680,
+                     "tag": 14
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Battle Stance: Swap Ready",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "actionGroupUsed": {
+               "name": "Stance Dance ON/OFF"
+              }
+             },
+             {
+              "not": {
+               "val": {
+                "isExecutePhase": {
+                 "threshold": "E20"
+                }
+               }
+              }
+             },
+             {
+              "auraIsActive": {
+               "auraId": {
+                "spellId": 2458
+               }
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpLe",
+               "lhs": {
+                "spellTimeToReady": {
+                 "spellId": {
+                  "spellId": 2457
+                 }
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "0s"
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Recklessness: Used",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "actionGroupUsed": {
+               "name": "Recklessness ON/OFF"
+              }
+             },
+             {
+              "actionGroupUsed": {
+               "name": "Stance Dance ON/OFF"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Resource Potion: Rage",
+          "value": {
+           "or": {
+            "vals": [
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5631
+               },
+               "slot": "OtherActionResourcePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5633
+               },
+               "slot": "OtherActionResourcePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 13442
+               },
+               "slot": "OtherActionResourcePotion"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Offensive Potion: Rage",
+          "value": {
+           "or": {
+            "vals": [
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5631
+               },
+               "slot": "OtherActionOffensivePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5633
+               },
+               "slot": "OtherActionOffensivePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 13442
+               },
+               "slot": "OtherActionOffensivePotion"
+              }
+             }
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "reactionTimeMs": 100,
+       "distanceFromTarget": 25,
+       "buffs": {
+        "greaterBlessingOfKings": true,
+        "greaterBlessingOfMight": 1
+       }
+      }
+     ],
+     "buffs": {
+      "admiralsHat": true,
+      "darkInspiration": 5,
+      "darkspear": true
+     }
+    }
+   ],
+   "buffs": {
+    "battleShout": 1,
+    "furiousHowl": true,
+    "graceOfAirTotem": 1,
+    "leaderOfThePack": true,
+    "markOfTheWild": true,
+    "powerWordFortitude": true,
+    "strengthOfEarthTotem": 1,
+    "trueshotAura": true,
+    "windfuryTotem": true
+   },
+   "debuffs": {
+    "armorShatter": true,
+    "curseOfElements": true,
+    "curseOfRecklessness": true,
+    "exposeArmor": true,
+    "faerieFire": true,
+    "giftOfArthas": true,
+    "huntersMark": true,
+    "judgementOfTheCrusader": true,
+    "sunderArmor": true
+   }
+  },
+  "encounter": {
+   "apiVersion": 2,
+   "duration": 150.5,
+   "durationVariation": 149.5,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "targets": [
+    {
+     "id": 31146,
+     "name": "Raid Target",
+     "level": 63,
+     "mobType": "MobTypeMechanical",
+     "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      3731,
+      0,
+      1428900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "minBaseDamage": 2601,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": true
+    }
+   ]
+  }
+ },
+ "raid": {
+  "size": 20,
+  "party": [
+   "Druid",
+   "Shaman",
+   "Shaman"
+  ]
+ },
+ "identity": {
+  "anchor_talents": "30323213132215201-05050005-2",
+  "tree_slack": 3,
+  "tree_floors": [],
+  "tree_caps": [],
+  "forbidden_actions": [],
+  "weapon_style": "two-hand"
+ },
+ "origin": {
+  "source": "upstream preset",
+  "upstream_commit": "8ba6bcea56d7affe08cb465849f1718d8ea5de5e",
+  "preset": "warrior__arms_pre_bis.json",
+  "ui_path": "warrior/dps",
+  "build": "Pre-BiS",
+  "group": "Arms",
+  "rotation": "simple; generated",
+  "gear_preset": "Pre-BiS",
+  "talents_preset": "Arms",
+  "imported_at": "2026-10-30T11:27:17+00:00",
+  "changes": [
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "spell 25289 -> 11551",
+   "trinket1: replaced item 249469 (Frozen Heart of the Mountain (249469) binds to its crafter and needs Enchanting) with Rune of the Guard Captain (19120)",
+   "2026-10-31 rules update: pre-pull Bloodrage moved from -3 s to -0.8 s, after Charge: Bloodrage counts as combat, which refuses Charge",
+   "upstream 88967b1fcb drops the item; slot 6: 21998 -> Gauntlets of Heroism (226861)",
+   "upstream 88967b1fcb drops the item; slot 9: 21995 -> Battleboots of Heroism (226857)"
+  ]
+ },
+ "history": [
+  {
+   "changed_at": "2026-11-03T23:11:31.160769+00:00",
+   "note": "3 Nov talent tree (upstream c5a01a377d): 30325213132515201-0505-2 re-encoded and capped, freed points spent greedily on the 1-8 target bank: 30323213132215201-05050005-2"
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/warrior_arms-20261114-r02",
+   "promoted_at": "2026-11-14T02:07:14+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1083.0186361470503,
+    "standard_error": 6.288335856545895,
+    "fights": 5000,
+    "seed_start": 1362921760,
+    "warnings": [
+     "A condition branch in this 'And' check could not be resolved and was dropped.",
+     "No aura found on Pre-BiS (#1) for: {SpellID: 10610, Tag: -1}"
+    ],
+    "prepull_damage_note": "",
+    "seconds": 1.0973884309642017,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/warrior_arms-20261114-r02/evaluations/774308282e952f4d09f1a4ee4176ebca986fbc4913b081ad05637eef2d9a3605/holdout-result.json",
+    "candidate_id": "774308282e952f4d09f1a4ee4176ebca986fbc4913b081ad05637eef2d9a3605",
+    "score_before_penalty": 1083.0186361470503,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/warrior_arms-20261114-r02/evaluations/774308282e952f4d09f1a4ee4176ebca986fbc4913b081ad05637eef2d9a3605/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 1707,
+       "dps": 1075.0,
+       "gain": 308.93
+      },
+      {
+       "targets": 2,
+       "fights": 854,
+       "dps": 1323.1,
+       "gain": 382.33
+      },
+      {
+       "targets": 3,
+       "fights": 569,
+       "dps": 1443.6,
+       "gain": 446.09
+      },
+      {
+       "targets": 4,
+       "fights": 427,
+       "dps": 1520.91,
+       "gain": 453.28
+      },
+      {
+       "targets": 5,
+       "fights": 341,
+       "dps": 1575.64,
+       "gain": 474.49
+      },
+      {
+       "targets": 6,
+       "fights": 284,
+       "dps": 1520.26,
+       "gain": 452.25
+      },
+      {
+       "targets": 7,
+       "fights": 244,
+       "dps": 1616.84,
+       "gain": 498.53
+      },
+      {
+       "targets": 8,
+       "fights": 213,
+       "dps": 1633.27,
+       "gain": 499.59
+      },
+      {
+       "targets": 9,
+       "fights": 190,
+       "dps": 1707.98,
+       "gain": 544.6
+      },
+      {
+       "targets": 10,
+       "fights": 171,
+       "dps": 1625.09,
+       "gain": 499.03
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 149,
+       "gain": 1580.38
+      },
+      {
+       "seconds": "10-30",
+       "fights": 320,
+       "gain": 756.19
+      },
+      {
+       "seconds": "30-60",
+       "fights": 484,
+       "gain": 473.75
+      },
+      {
+       "seconds": "60-120",
+       "fights": 1040,
+       "gain": 364.06
+      },
+      {
+       "seconds": "120-180",
+       "fights": 1005,
+       "gain": 320.08
+      },
+      {
+       "seconds": "180-240",
+       "fights": 984,
+       "gain": 301.92
+      },
+      {
+       "seconds": "240-300",
+       "fights": 1018,
+       "gain": 298.82
+      }
+     ],
+     "by_starting_rage": [
+      {
+       "rage": 0,
+       "fights": 838,
+       "gain": 428.01
+      },
+      {
+       "rage": 10,
+       "fights": 837,
+       "gain": 394.88
+      },
+      {
+       "rage": 20,
+       "fights": 835,
+       "gain": 407.3
+      },
+      {
+       "rage": 30,
+       "fights": 832,
+       "gain": 406.31
+      },
+      {
+       "rage": 40,
+       "fights": 830,
+       "gain": 373.19
+      },
+      {
+       "rage": 50,
+       "fights": 828,
+       "gain": 400.07
+      }
+     ]
+    },
+    "paired_gain": 320.96684603087147,
+    "paired_standard_error": 3.3535813864748905,
+    "parse_dps": 973.3774963139173,
+    "parse_gain": 230.65984467634973,
+    "parse_standard_error": 0.5732271479638243,
+    "agent": "agent-07",
+    "confirmed_improvement": true,
+    "winner_stage": true,
+    "familywise_lower_bound": 315.4506955240513,
+    "scope": "One-sided 95% lower bound; the winner's stage build beat the confirmed winner on the same fights"
+   }
+  }
+ ],
+ "start_request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "Pre-BiS",
        "race": "RaceOrc",
        "class": "ClassWarrior",
        "equipment": {
@@ -2107,47 +3422,5 @@
     }
    ]
   }
- },
- "raid": {
-  "size": 20,
-  "party": [
-   "Shaman",
-   "Shaman",
-   "Druid"
-  ]
- },
- "identity": {
-  "anchor_talents": "30323213132215201-05050005-2",
-  "tree_slack": 3,
-  "tree_floors": [],
-  "tree_caps": [],
-  "forbidden_actions": [],
-  "weapon_style": "two-hand"
- },
- "origin": {
-  "source": "upstream preset",
-  "upstream_commit": "8ba6bcea56d7affe08cb465849f1718d8ea5de5e",
-  "preset": "warrior__arms_pre_bis.json",
-  "ui_path": "warrior/dps",
-  "build": "Pre-BiS",
-  "group": "Arms",
-  "rotation": "simple; generated",
-  "gear_preset": "Pre-BiS",
-  "talents_preset": "Arms",
-  "imported_at": "2026-10-30T11:27:17+00:00",
-  "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
-   "spell 25289 -> 11551",
-   "trinket1: replaced item 249469 (Frozen Heart of the Mountain (249469) binds to its crafter and needs Enchanting) with Rune of the Guard Captain (19120)",
-   "2026-10-31 rules update: pre-pull Bloodrage moved from -3 s to -0.8 s, after Charge: Bloodrage counts as combat, which refuses Charge",
-   "upstream 88967b1fcb drops the item; slot 6: 21998 -> Gauntlets of Heroism (226861)",
-   "upstream 88967b1fcb drops the item; slot 9: 21995 -> Battleboots of Heroism (226857)"
-  ]
- },
- "history": [
-  {
-   "changed_at": "2026-11-03T23:11:31.160769+00:00",
-   "note": "3 Nov talent tree (upstream c5a01a377d): 30325213132515201-0505-2 re-encoded and capped, freed points spent greedily on the 1-8 target bank: 30323213132215201-05050005-2"
-  }
- ]
+ }
 }

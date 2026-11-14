@@ -10,7 +10,7 @@
      "players": [
       {
        "name": "Pre-BiS",
-       "race": "RaceOrc",
+       "race": "RaceWindshaperSkyborne",
        "class": "ClassWarrior",
        "equipment": {
         "items": [
@@ -19,13 +19,13 @@
           "enchant": 2543
          },
          {
-          "id": 22659
+          "id": 15411
          },
          {
-          "id": 272105
+          "id": 20212
          },
          {
-          "id": 20068,
+          "id": 272414,
           "enchant": 7667
          },
          {
@@ -55,7 +55,7 @@
           "id": 19325
          },
          {
-          "id": 275981
+          "id": 284716
          },
          {
           "id": 272437
@@ -68,12 +68,11 @@
           "enchant": 1900
          },
          {
-          "id": 15219,
-          "enchant": 1900,
-          "randomSuffix": 12727
+          "id": 22317,
+          "enchant": 1900
          },
          {
-          "id": 22656
+          "id": 19107
          }
         ]
        },
@@ -86,14 +85,14 @@
          247755,
          250350
         ],
-        "explosiveId": 11566,
+        "explosiveId": 18641,
         "extraIds": [
          8410,
          10646,
          12217,
          12460
         ],
-        "flaskId": 274273,
+        "flaskId": 13512,
         "foodId": 20452,
         "mhImbueId": 18262,
         "ohImbueId": 3824,
@@ -890,20 +889,6 @@
           "action": {
            "castSpell": {
             "spellId": {
-             "spellId": 20572
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-0.2s"
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
              "spellId": 1329555
             }
            }
@@ -916,15 +901,6 @@
          }
         ],
         "priorityList": [
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 20572
-            }
-           }
-          }
-         },
          {
           "action": {
            "groupReference": {
@@ -1224,7 +1200,7 @@
                    "op": "OpGe",
                    "rhs": {
                     "const": {
-                     "val": "40"
+                     "val": "60"
                     }
                    }
                   }
@@ -1309,7 +1285,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "34"
+                  "val": "30"
                  }
                 }
                }
@@ -1343,7 +1319,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "34"
+                  "val": "30"
                  }
                 }
                }
@@ -1748,7 +1724,7 @@
             "action": {
              "castSpell": {
               "spellId": {
-               "itemId": 11566
+               "itemId": 18641
               }
              }
             }
@@ -2527,7 +2503,7 @@
          {},
          {},
          {
-          "id": 19289
+          "id": 11815
          },
          {},
          {},
@@ -2969,6 +2945,172 @@
     "agent": "agent-10",
     "familywise_lower_bound": 28.383769292816417,
     "familywise_upper_bound": 32.387019642181734,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   }
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/warrior-20261114-r02",
+   "promoted_at": "2026-11-14T02:07:14+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1294.682055634591,
+    "standard_error": 7.377298260014121,
+    "fights": 5000,
+    "seed_start": 1967520268,
+    "warnings": [
+     "Nothing swaps back to the main set, so the swapped set stays on for the whole fight. Add an Item Swap: Main to the rotation."
+    ],
+    "prepull_damage_note": "",
+    "seconds": 4.320544431917369,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/warrior-20261114-r02/evaluations/710d3989a2deef197648b0e6596515446f07540446cab5de40343d95907920ed/holdout-result.json",
+    "candidate_id": "710d3989a2deef197648b0e6596515446f07540446cab5de40343d95907920ed",
+    "score_before_penalty": 1294.682055634591,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/warrior-20261114-r02/evaluations/710d3989a2deef197648b0e6596515446f07540446cab5de40343d95907920ed/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 1707,
+       "dps": 1285.08,
+       "gain": 28.04
+      },
+      {
+       "targets": 2,
+       "fights": 854,
+       "dps": 1649.86,
+       "gain": 52.51
+      },
+      {
+       "targets": 3,
+       "fights": 569,
+       "dps": 1832.12,
+       "gain": 70.07
+      },
+      {
+       "targets": 4,
+       "fights": 427,
+       "dps": 1991.36,
+       "gain": 80.84
+      },
+      {
+       "targets": 5,
+       "fights": 341,
+       "dps": 2104.02,
+       "gain": 104.43
+      },
+      {
+       "targets": 6,
+       "fights": 284,
+       "dps": 2181.77,
+       "gain": 125.12
+      },
+      {
+       "targets": 7,
+       "fights": 244,
+       "dps": 2216.69,
+       "gain": 127.42
+      },
+      {
+       "targets": 8,
+       "fights": 213,
+       "dps": 2203.84,
+       "gain": 133.82
+      },
+      {
+       "targets": 9,
+       "fights": 190,
+       "dps": 2302.66,
+       "gain": 180.31
+      },
+      {
+       "targets": 10,
+       "fights": 171,
+       "dps": 2318.78,
+       "gain": 160.0
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 132,
+       "gain": 195.93
+      },
+      {
+       "seconds": "10-30",
+       "fights": 314,
+       "gain": 147.42
+      },
+      {
+       "seconds": "30-60",
+       "fights": 541,
+       "gain": 75.21
+      },
+      {
+       "seconds": "60-120",
+       "fights": 1030,
+       "gain": 68.0
+      },
+      {
+       "seconds": "120-180",
+       "fights": 983,
+       "gain": 62.79
+      },
+      {
+       "seconds": "180-240",
+       "fights": 1063,
+       "gain": 57.74
+      },
+      {
+       "seconds": "240-300",
+       "fights": 937,
+       "gain": 57.06
+      }
+     ],
+     "by_starting_rage": [
+      {
+       "rage": 0,
+       "fights": 838,
+       "gain": 69.36
+      },
+      {
+       "rage": 10,
+       "fights": 837,
+       "gain": 67.36
+      },
+      {
+       "rage": 20,
+       "fights": 835,
+       "gain": 76.73
+      },
+      {
+       "rage": 30,
+       "fights": 832,
+       "gain": 76.7
+      },
+      {
+       "rage": 40,
+       "fights": 830,
+       "gain": 74.01
+      },
+      {
+       "rage": 50,
+       "fights": 828,
+       "gain": 67.2
+      }
+     ]
+    },
+    "paired_gain": 49.63746309524721,
+    "paired_standard_error": 1.1312913378921667,
+    "parse_dps": 1090.2167926558861,
+    "parse_gain": 14.619493035499836,
+    "parse_standard_error": 0.5286536796423054,
+    "agent": "agent-06",
+    "familywise_lower_bound": 47.42017281695644,
+    "familywise_upper_bound": 51.85475337353799,
     "confirmed_improvement": true,
     "confirmation_alpha": 0.05,
     "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
