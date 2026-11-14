@@ -39,7 +39,7 @@
          },
          {
           "id": 19049,
-          "enchant": 8206
+          "enchant": 2563
          },
          {
           "id": 272396
@@ -126,7 +126,7 @@
          "assumeBleedActive": true
         }
        },
-       "talentsString": "050022-35200032123010125011-055",
+       "talentsString": "050022-53200032123012124001-055",
        "profession1": "Engineering",
        "profession2": "Enchanting",
        "rotation": {
@@ -162,27 +162,6 @@
           "doAtValue": {
            "const": {
             "val": "-1s"
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "not": {
-             "val": {
-              "activeItemSwapSet": {
-               "swapSet": "Swap1"
-              }
-             }
-            }
-           },
-           "itemSwap": {
-            "swapSet": "Main"
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-0.01s"
            }
           }
          },
@@ -435,7 +414,7 @@
           }
          },
          {
-          "notes": "With 2/2 Blood Frenzy, Bite spare combo points while Rip has time remaining",
+          "notes": "With Predatory Discipline, pool for Bite while Rip has time left; use the smaller pool at five combo points",
           "action": {
            "condition": {
             "variableRef": {
@@ -533,16 +512,31 @@
             "and": {
              "vals": [
               {
-               "auraIsActive": {
-                "auraId": {
-                 "spellId": 768
-                }
+               "and": {
+                "vals": [
+                 {
+                  "auraIsActive": {
+                   "auraId": {
+                    "spellId": 768
+                   }
+                  }
+                 },
+                 {
+                  "auraIsActive": {
+                   "auraId": {
+                    "spellId": 16870
+                   }
+                  }
+                 }
+                ]
                }
               },
               {
-               "auraIsActive": {
-                "auraId": {
-                 "spellId": 16870
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Pool energy for Bite"
+                 }
                 }
                }
               }
@@ -613,29 +607,44 @@
           }
          },
          {
-          "notes": "Shred with spare energy",
+          "notes": "Build combo points when affordable unless pooling for Bite",
           "action": {
            "condition": {
             "and": {
              "vals": [
               {
-               "auraIsActive": {
-                "auraId": {
-                 "spellId": 768
-                }
+               "and": {
+                "vals": [
+                 {
+                  "auraIsActive": {
+                   "auraId": {
+                    "spellId": 768
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentEnergy": {}
+                   },
+                   "rhs": {
+                    "spellCurrentCost": {
+                     "spellId": {
+                      "spellId": 9830
+                     }
+                    }
+                   }
+                  }
+                 }
+                ]
                }
               },
               {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "druidExcessEnergy": {}
-                },
-                "rhs": {
-                 "spellCurrentCost": {
-                  "spellId": {
-                   "spellId": 9830
-                  }
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Pool energy for Bite"
                  }
                 }
                }
@@ -651,27 +660,42 @@
           }
          },
          {
-          "notes": "Use Claw when Shred cannot land, with the same bleed reserve",
+          "notes": "Use Claw when Shred cannot land, unless pooling for Bite",
           "action": {
            "condition": {
             "and": {
              "vals": [
               {
-               "variableRef": {
-                "name": "Claw can replace Shred"
+               "and": {
+                "vals": [
+                 {
+                  "variableRef": {
+                   "name": "Claw can replace Shred"
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentEnergy": {}
+                   },
+                   "rhs": {
+                    "spellCurrentCost": {
+                     "spellId": {
+                      "spellId": 9850
+                     }
+                    }
+                   }
+                  }
+                 }
+                ]
                }
               },
               {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "druidExcessEnergy": {}
-                },
-                "rhs": {
-                 "spellCurrentCost": {
-                  "spellId": {
-                   "spellId": 9850
-                  }
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Pool energy for Bite"
                  }
                 }
                }
@@ -723,7 +747,7 @@
           "name": "Rip minimum fight left",
           "value": {
            "const": {
-            "val": "6s"
+            "val": "8s"
            }
           }
          },
@@ -739,7 +763,7 @@
           "name": "Tea energy ceiling",
           "value": {
            "const": {
-            "val": "30"
+            "val": "20"
            }
           }
          },
@@ -819,15 +843,7 @@
           "name": "Midfight Bite minimum Rip remaining",
           "value": {
            "const": {
-            "val": "5s"
-           }
-          }
-         },
-         {
-          "name": "Midfight Bite energy ceiling",
-          "value": {
-           "const": {
-            "val": "40"
+            "val": "2s"
            }
           }
          },
@@ -836,6 +852,38 @@
           "value": {
            "const": {
             "val": "25"
+           }
+          }
+         },
+         {
+          "name": "Bite energy target",
+          "value": {
+           "const": {
+            "val": "85"
+           }
+          }
+         },
+         {
+          "name": "Bite energy target with Clearcasting",
+          "value": {
+           "const": {
+            "val": "60"
+           }
+          }
+         },
+         {
+          "name": "Five-point Bite energy target",
+          "value": {
+           "const": {
+            "val": "70"
+           }
+          }
+         },
+         {
+          "name": "Five-point Bite energy target with Clearcasting",
+          "value": {
+           "const": {
+            "val": "50"
            }
           }
          },
@@ -1495,16 +1543,27 @@
               }
              },
              {
-              "cmp": {
-               "op": "OpLe",
-               "lhs": {
-                "currentEnergy": {}
-               },
-               "rhs": {
-                "variableRef": {
-                 "name": "Fight-end Bite energy ceiling"
+              "or": {
+               "vals": [
+                {
+                 "variableRef": {
+                  "name": "Predatory Discipline keeps Bite energy"
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpLe",
+                  "lhs": {
+                   "currentEnergy": {}
+                  },
+                  "rhs": {
+                   "variableRef": {
+                    "name": "Fight-end Bite energy ceiling"
+                   }
+                  }
+                 }
                 }
-               }
+               ]
               }
              },
              {
@@ -1993,8 +2052,18 @@
                 "remainingTime": {}
                },
                "rhs": {
-                "const": {
-                 "val": "7s"
+                "math": {
+                 "op": "OpAdd",
+                 "lhs": {
+                  "variableRef": {
+                   "name": "Rip minimum fight left"
+                  }
+                 },
+                 "rhs": {
+                  "const": {
+                   "val": "1s"
+                  }
+                 }
                 }
                }
               }
@@ -2047,39 +2116,196 @@
             "vals": [
              {
               "variableRef": {
-               "name": "Two Blood Frenzy points with Shifting Power"
+               "name": "Bite combo points and Rip window"
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "or": {
+                  "vals": [
+                   {
+                    "and": {
+                     "vals": [
+                      {
+                       "auraIsActive": {
+                        "auraId": {
+                         "spellId": 16870
+                        }
+                       }
+                      },
+                      {
+                       "cmp": {
+                        "op": "OpGe",
+                        "lhs": {
+                         "currentEnergy": {}
+                        },
+                        "rhs": {
+                         "variableRef": {
+                          "name": "Bite energy target with Clearcasting"
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "and": {
+                     "vals": [
+                      {
+                       "not": {
+                        "val": {
+                         "auraIsActive": {
+                          "auraId": {
+                           "spellId": 16870
+                          }
+                         }
+                        }
+                       }
+                      },
+                      {
+                       "cmp": {
+                        "op": "OpGe",
+                        "lhs": {
+                         "currentEnergy": {}
+                        },
+                        "rhs": {
+                         "variableRef": {
+                          "name": "Bite energy target"
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "and": {
+                  "vals": [
+                   {
+                    "cmp": {
+                     "op": "OpGe",
+                     "lhs": {
+                      "currentComboPoints": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "5"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "or": {
+                     "vals": [
+                      {
+                       "and": {
+                        "vals": [
+                         {
+                          "not": {
+                           "val": {
+                            "auraIsActive": {
+                             "auraId": {
+                              "spellId": 16870
+                             }
+                            }
+                           }
+                          }
+                         },
+                         {
+                          "cmp": {
+                           "op": "OpGe",
+                           "lhs": {
+                            "currentEnergy": {}
+                           },
+                           "rhs": {
+                            "variableRef": {
+                             "name": "Five-point Bite energy target"
+                            }
+                           }
+                          }
+                         }
+                        ]
+                       }
+                      },
+                      {
+                       "and": {
+                        "vals": [
+                         {
+                          "auraIsActive": {
+                           "auraId": {
+                            "spellId": 16870
+                           }
+                          }
+                         },
+                         {
+                          "cmp": {
+                           "op": "OpGe",
+                           "lhs": {
+                            "currentEnergy": {}
+                           },
+                           "rhs": {
+                            "variableRef": {
+                             "name": "Five-point Bite energy target with Clearcasting"
+                            }
+                           }
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "No Blood Frenzy points",
+          "value": {
+           "cmp": {
+            "op": "OpEq",
+            "lhs": {
+             "talentRank": {
+              "talentId": {
+               "spellId": 16958
+              }
+             }
+            },
+            "rhs": {
+             "const": {
+              "val": "0"
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Bite combo points and Rip window",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "variableRef": {
+               "name": "Predatory Discipline keeps Bite energy"
               }
              },
              {
               "auraIsActive": {
                "auraId": {
                 "spellId": 768
-               }
-              }
-             },
-             {
-              "cmp": {
-               "op": "OpGe",
-               "lhs": {
-                "currentMana": {}
-               },
-               "rhs": {
-                "spellCurrentCost": {
-                 "spellId": {
-                  "spellId": 1322605
-                 }
-                }
-               }
-              }
-             },
-             {
-              "not": {
-               "val": {
-                "auraIsActive": {
-                 "auraId": {
-                  "spellId": 16870
-                 }
-                }
                }
               }
              },
@@ -2112,16 +2338,26 @@
                 }
                }
               }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Pool energy for Bite",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "variableRef": {
+               "name": "Bite combo points and Rip window"
+              }
              },
              {
-              "cmp": {
-               "op": "OpLe",
-               "lhs": {
-                "currentEnergy": {}
-               },
-               "rhs": {
+              "not": {
+               "val": {
                 "variableRef": {
-                 "name": "Midfight Bite energy ceiling"
+                 "name": "Midfight Bite is worthwhile"
                 }
                }
               }
@@ -2131,21 +2367,11 @@
           }
          },
          {
-          "name": "No Blood Frenzy points",
+          "name": "Predatory Discipline keeps Bite energy",
           "value": {
-           "cmp": {
-            "op": "OpEq",
-            "lhs": {
-             "talentRank": {
-              "talentId": {
-               "spellId": 16958
-              }
-             }
-            },
-            "rhs": {
-             "const": {
-              "val": "0"
-             }
+           "talentIsKnown": {
+            "talentId": {
+             "spellId": 1328613
             }
            }
           }
@@ -2167,14 +2393,14 @@
     }
    ],
    "buffs": {
+    "arcaneIntellect": true,
     "prayerOfSpirit": true,
+    "markOfTheWild": true,
+    "powerWordFortitude": true,
     "strengthOfEarthTotem": 1,
     "graceOfAirTotem": 1,
     "windfuryTotem": true,
-    "battleShout": 1,
-    "arcaneIntellect": true,
-    "markOfTheWild": true,
-    "powerWordFortitude": true
+    "battleShout": 1
    },
    "debuffs": {
     "judgementOfWisdom": true,
@@ -2259,7 +2485,7 @@
   ]
  },
  "identity": {
-  "anchor_talents": "050022-35200032123010125011-055",
+  "anchor_talents": "050022-53200032123012124001-055",
   "tree_slack": 3,
   "tree_floors": [
    {
@@ -2274,7 +2500,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "b90e2b9581712cefe6efd4dd471ab948963713d9",
+  "upstream_commit": "88967b1fcb794064937cad34f2976d9f9cb9a96b",
   "preset": "feral__default.json",
   "ui_path": "druid/feralcat",
   "build": "Default",
@@ -2282,16 +2508,12 @@
   "rotation": "defaults",
   "gear_preset": "defaults",
   "talents_preset": "defaults",
-  "imported_at": "2026-10-31T00:32:48+00:00",
+  "imported_at": "2026-11-14T11:02:49+00:00",
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
-   "shoulder: replaced item 271955 (Theramore Pauldrons (271955) belongs to the other faction) with Darkspear Pauldrons (272105)"
+   "shoulder: replaced item 271955 (Theramore Pauldrons (271955) belongs to the other faction) with Darkspear Pauldrons (272105)",
+   "hands: enchant 2564 is not obtainable on hands; replaced with Enchant Gloves - Superior Strength (2563)"
   ]
  },
- "history": [
-  {
-   "at": "2026-10-31",
-   "change": "Raid-gated consumables and enchants replaced: hands enchant 2564->8206"
-  }
- ]
+ "history": []
 }
