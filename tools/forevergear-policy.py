@@ -68,10 +68,8 @@ HORDE_REWARD = re.compile(r"^(Defiler's|Outrider's|Advisor's|Battle Healer's Clo
 ALLIANCE_ITEMS = {20069}
 HORDE_ITEMS = {20220, 19120}
 # Items ForeverGear counts as obtainable that are not: Blackfury needs Lava and Fiery Cores, which only Molten
-# Core drops; the rest drop only from the bosses that Dungeon Set 2's Brazier of Beckoning and Banner of
-# Provocation summon (Lord Valthalak, Theldren and his Ring of Law gladiators), a Classic phase 5 quest line
-# whose items upstream removed.
-DENY_ITEMS = {19167, 22302, 22303, 22304, 22305, 22306, 22317, 22318, 22330}
+# Core drops.
+DENY_ITEMS = {19167}
 # Enchants in upstream's leftover database that no player can apply: the placeholder Greater and Legendary
 # Arcane Amalgamations.
 DENY_ENCHANTS = {1523, 1524, 1525, 1526, 1527, 1528, 1529, 1530, 1532, 1543}

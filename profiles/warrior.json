@@ -68,7 +68,7 @@
           "enchant": 1900
          },
          {
-          "id": 280012,
+          "id": 22317,
           "enchant": 1900
          },
          {
@@ -2628,8 +2628,7 @@
    "2026-10-31 rules update: dropped consumable: Very Berry Cream (22238) is not obtainable",
    "2026-10-31 rules update: dropped consumable: Midsummer Sausage (23326) is not obtainable",
    "upstream 88967b1fcb drops the item; slot 9: 21995 -> Battleboots of Heroism (226857)",
-   "upstream 88967b1fcb drops the item; consumables: Bogling Root dropped (does not stack with Elixir of Minor Force)",
-   "2026-11-14 rules update: off hand Lefty's Brass Knuckle (22317) -> Talon of Tor'Rel (280012), the best legal off hand on the warrior_10 bank (1298.8 against 1304.3 at 20,000 fights): Lefty's drops only from Theldren, whom Dungeon Set 2's Banner of Provocation summons"
+   "upstream 88967b1fcb drops the item; consumables: Bogling Root dropped (does not stack with Elixir of Minor Force)"
   ]
  },
  "history": [
