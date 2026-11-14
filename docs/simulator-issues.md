@@ -60,6 +60,10 @@ fires; `upstream/tools/APL.md` lists the actions and values.
 - No target ever dies, so Victorious never comes and Victory Rush is never cast (`sim/warrior/victory_rush.go`:
   "the Sim never kills a target"). In levelling, where every pull ends in kills, its value cannot be measured.
   Reported by agent-08 of warrior_levelling_prot_battle-20261105-r01.
+- The feral specs register only feral spells (`RegisterFeralSpells` in `sim/druid/druid.go`), so a cat or bear cannot
+  leave form to cast Hurricane, Moonfire, Wrath or Starfire, which every druid learns; the rotation warns that it does
+  not know them. Whether a feral gains by shifting out to Hurricane on large packs cannot be measured. Reported by
+  agents 03, 06, 07, 08, 09 and 10 of feral-20261114-r01.
 - Berserker Rage doubles the rage from damage taken while it lasts (`berserkerRageDamageTakenRageMultiplier = 2.0`
   in `sim/warrior/berserker_rage.go`), a value upstream marks as untested in game: the game files give no amount.
   Reported by agent-02 of warrior_levelling_prot_2h-20261105-r01.
