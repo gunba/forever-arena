@@ -2,8 +2,10 @@
 """Refresh profiles/gear-policy.json from ForeverGear's availability data.
 
 ForeverGear (gunba/wow-addons, projects/ForeverGear) records, from Wowhead's Forever database, which items
-open only with content that has a date or none yet, and which are placeholders. An item with no known source
-stays allowed. Enchants whose applying item is not in the game's data are denied too. This writes the policy's
+open only with content that has a date or none yet, and which are placeholders, and in its per-class item data
+which items only one faction can get (a quest or vendor reward of one side, such as Highborne Research Tablet).
+An item with no known source stays allowed. A refresh only adds to deny and deny_enchants: entries
+made by hand (the Ahn'Qiraj enchanting formulas) or from older ForeverGear data stay until removed by hand. Enchants whose applying item is not in the game's data are denied too. This writes the policy's
 `deny`, `deny_enchants`, `alliance_only` and `horde_only` lists from it, for builds as of --at (by default
 Forever's launch) and a PvP rank of at most --pvp-rank, and leaves the policy's other settings alone. Upstream's database has no source or
 faction data for most of these items, so the engine cannot tell on its own.
@@ -23,7 +25,11 @@ ROOT = Path(__file__).resolve().parent.parent
 POLICY = ROOT / 'profiles' / 'gear-policy.json'
 REPO, BASE = 'gunba/wow-addons', 'projects/ForeverGear'
 FILES = {'unavailable': 'data/unavailable.tsv', 'index': 'data/index.tsv', 'availability': 'pipeline/availability.json',
-         'enchants': 'addon/ForeverGear/Data/Enchants.lua'}
+         'enchants': 'addon/ForeverGear/Data/Enchants.lua',
+         **{f'items_{c}': f'addon/ForeverGear_{c}/Items.lua'
+            for c in ('Druid', 'Hunter', 'Mage', 'Paladin', 'Priest', 'Rogue', 'Shaman', 'Warlock', 'Warrior')}}
+# An item record's faction in ForeverGear's item data: fa=1 Alliance, fa=2 Horde.
+ITEM_FACTION = re.compile(r'^\[(\d+)\]=\{[^\n]*?\bfa=([12])\b', re.M)
 
 # Honor-rank titles in item names. Sergeant is both factions' rank 3 and is left out; Knight-Champion is
 # matched before Champion.
@@ -68,8 +74,9 @@ HORDE_REWARD = re.compile(r"^(Defiler's|Outrider's|Advisor's|Battle Healer's Clo
 ALLIANCE_ITEMS = {20069}
 HORDE_ITEMS = {20220, 19120}
 # Items ForeverGear counts as obtainable that are not: Blackfury needs Lava and Fiery Cores, which only Molten
-# Core drops.
-DENY_ITEMS = {19167}
+# Core drops; SAF-T Nitro Boosts and EZ-Thro Magnetic Displacer are made from belt tinker schematics (238786-238788)
+# that are not in the game.
+DENY_ITEMS = {19167, 260828, 260829}
 # Enchants in upstream's leftover database that no player can apply: the placeholder Greater and Legendary
 # Arcane Amalgamations.
 DENY_ENCHANTS = {1523, 1524, 1525, 1526, 1527, 1528, 1529, 1530, 1532, 1543}
@@ -132,6 +139,10 @@ def main():
     deny |= DENY_ITEMS
     alliance |= ALLIANCE_ITEMS
     horde |= HORDE_ITEMS
+    for name in FILES:
+        if name.startswith('items_'):
+            for item, side in ITEM_FACTION.findall(fetch(args.source, name)):
+                (alliance if side == '1' else horde).add(int(item))
 
     for row in csv.reader(io.StringIO(fetch(args.source, 'index')), delimiter='\t'):
         if not (row and row[0].isdigit()):
@@ -150,6 +161,8 @@ def main():
             deny_enchants.add(int(effect.group(1)))
 
     policy = json.loads(POLICY.read_text())
+    deny |= set(policy.get('deny', []))
+    deny_enchants |= set(policy.get('deny_enchants', []))
     policy.update(deny=sorted(deny), deny_enchants=sorted(deny_enchants),
                   alliance_only=sorted(alliance - deny), horde_only=sorted(horde - deny),
                   forevergear={'commit': commit(args.source), 'pvp_rank': args.pvp_rank,
