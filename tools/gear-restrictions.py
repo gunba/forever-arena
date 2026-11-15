@@ -41,7 +41,7 @@ VENDOR_EXALTED = {
 ITEM = re.compile(r'^\[(\d+)\]=\{(.*)\},?$', re.M)
 REP = re.compile(r'rep=\{f=(\d+),n="([^"]*)",s="(\w+)"\}')
 # Items with no source on Wowhead, upstream or in ForeverGear that Jordan could not place.
-UNKNOWN_SOURCE = {284716: 'Band of the Better Half'}
+UNKNOWN_SOURCE = {284716: 'Band of the Better Half', 284086: "Scarlet Executioner's Guise"}
 # ForeverGear source kinds that are the open world: a mob's or a zone's drop outside an instance, or "world drop".
 WORLD = {'W', 'D', 'Z'}
 
