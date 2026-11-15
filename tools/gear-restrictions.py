@@ -43,7 +43,10 @@ REP = re.compile(r'rep=\{f=(\d+),n="([^"]*)",s="(\w+)"\}')
 # Items with no source on Wowhead, upstream or in ForeverGear that Jordan could not place.
 UNKNOWN_SOURCE = {284716: 'Band of the Better Half', 284086: "Scarlet Executioner's Guise"}
 # Items whose simulated value a damage dealer does not get in game.
-REFUSED = {272437: "Adaptive Combat Assistant: its shield pays out only when the wearer takes damage"}
+REFUSED = {272437: "Adaptive Combat Assistant: its shield pays out only when the wearer takes damage",
+           # docs/simulator-issues.md: the simulator overstates both.
+           22268: 'Draconic Infused Emblem: upstream procs it on every harmful cast; the game gives it a chance',
+           280071: "Flamebreak Talisman: upstream gives its elemental-only Agility against any target"}
 # ForeverGear source kinds that are the open world: a mob's or a zone's drop outside an instance, or "world drop".
 WORLD = {'W', 'D', 'Z'}
 
