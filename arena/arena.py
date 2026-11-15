@@ -669,7 +669,7 @@ class Arena:
         key=(identity,label,guard)
         if key not in self.parse_cache:
             request=candidates.apply(self.base,candidate);(self.root/'evaluations'/identity).mkdir(parents=True,exist_ok=True)
-            output=banks.run(self.engine,request,banks.parse_scenarios(banks.guards(self.bank)[guard],seed,count),self.manifest['threads'],
+            output=banks.run(self.engine,request,banks.parse_scenarios(banks.guards(self.bank)[guard],seed,count,self.bank),self.manifest['threads'],
                 policy=self.root/'gear-policy.json',folder=self.root/'evaluations'/identity)
             self.parse_cache[key]=output['scenarios'][0]['dps_values']
             self.native_fights+=count

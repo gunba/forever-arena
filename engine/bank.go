@@ -44,6 +44,15 @@ type BankSpec struct {
 	// targets), "tps_min" (its threat per second on the least-threatened target, for a tank holding a pack) or
 	// "dtps" (damage it takes per second).
 	Metric string `json:"metric"`
+	// DefenseFloor, when above zero, is the defense skill every gear set the first player can wear must reach
+	// (tankSheets); a build below it is refused as not legal.
+	DefenseFloor float64 `json:"defense_floor"`
+	// EffectiveHealth multiplies each fight's score by the first player's effective health (the least of its
+	// gear sets', tankSheets) divided by EffectiveHealthReference, so that a tank's threat and its effective
+	// health count alike: one percent more of either raises the score one percent. Without a reference the
+	// factor is 1 and the output reports the effective health, for a calibration to take as its reference.
+	EffectiveHealth          bool    `json:"effective_health"`
+	EffectiveHealthReference float64 `json:"effective_health_reference"`
 }
 
 // entryRef locates one APL entry: a pre-pull action, a priority list item, a group's item, or an action
@@ -120,6 +129,21 @@ func runBank(args []string) {
 			fail(problems[0])
 		}
 	}
+	factor := 1.0
+	var sheets []tankSheet
+	if spec.DefenseFloor > 0 || spec.EffectiveHealth {
+		var err error
+		if sheets, err = tankSheets(request); err != nil {
+			fail(err.Error())
+		}
+		if problems := tankProblems(sheets, spec.DefenseFloor); len(problems) > 0 {
+			writeJSON(*outputPath, map[string]any{"error": map[string]any{"message": problems[0]}, "legality": problems})
+			fail(problems[0])
+		}
+		if spec.EffectiveHealth && spec.EffectiveHealthReference > 0 {
+			factor = weakestHealth(sheets) / spec.EffectiveHealthReference
+		}
+	}
 	most := 0
 	for _, s := range spec.Scenarios {
 		most = max(most, s.Targets)
@@ -149,6 +173,9 @@ func runBank(args []string) {
 		fights := scoreValues(result, spec.Metric, records)
 		if int32(len(fights)) != s.Fights {
 			fail("a scenario returned the wrong number of fights")
+		}
+		for j := range fights {
+			fights[j] *= factor
 		}
 		base[i] = fingerprint(result)
 		sum := 0.0
@@ -199,6 +226,9 @@ func runBank(args []string) {
 		},
 		"scenarios":     scenarioOut,
 		"rotationStats": map[string]any{"warnings": sortedKeys(warnings)},
+	}
+	if sheets != nil {
+		output["tank"] = map[string]any{"sets": sheets, "effective_health": weakestHealth(sheets), "factor": factor}
 	}
 	if spec.Ablate {
 		unused, stats := ablate(request, spec, base, *threads)

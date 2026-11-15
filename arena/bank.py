@@ -68,6 +68,12 @@ def load_spec(path):
     reference = spec.get('scale_reference', 'own')
     if reference not in ('own', 'even_share') or (reference == 'even_share' and metric != 'tps_min'):
         raise ValueError('scale_reference is own, or even_share for the tps_min metric')
+    floor = float(spec.get('defense_floor', 0))
+    if not 0 <= floor <= 600:
+        raise ValueError('A defense floor is a defense skill from 0 to 600')
+    effective_health = bool(spec.get('effective_health', False))
+    if effective_health and metric not in ('tps', 'tps_min'):
+        raise ValueError('Effective health weighs a tank\'s threat: it needs the tps or tps_min metric')
     guard_list = []
     for guard in guards({'parse': spec.get('parse')}):
         guard_metric = guard.get('metric', 'dps')
@@ -84,7 +90,18 @@ def load_spec(path):
             'unused_entry_penalty_pct': penalty, 'screen_fights': int(spec.get('screen_fights', 20)),
             **({'scale_reference': reference} if reference != 'own' else {}),
             **({'starting_rage': rage} if rage else {}),
+            **({'defense_floor': floor} if floor else {}),
+            **({'effective_health': True} if effective_health else {}),
             **({'parse': guard_list[0] if len(guard_list) == 1 else guard_list} if guard_list else {})}
+
+
+# The tank settings the engine reads from a bank spec (engine/bank.go BankSpec): the defense floor, and the
+# effective health factor with the reference a calibration sets.
+TANK_FIELDS = ('defense_floor', 'effective_health', 'effective_health_reference')
+
+
+def tank_fields(bank):
+    return {key: bank[key] for key in TANK_FIELDS if (bank or {}).get(key)}
 
 
 def guards(bank):
@@ -95,10 +112,11 @@ def guards(bank):
     return list(guard) if isinstance(guard, list) else [guard]
 
 
-def parse_scenarios(guard, seed, count):
-    """The parse: one target for exactly guard['seconds'], at the request's own starting rage."""
+def parse_scenarios(guard, seed, count, bank=None):
+    """The parse: one target for exactly guard['seconds'], at the request's own starting rage, under the bank's
+    tank settings."""
     return {'scenarios': [{'targets': 1, 'duration': guard['seconds'], 'variation': 0, 'fights': count, 'seed': seed,
-                           'scale': 1.0}], 'ablate': False, 'metric': guard.get('metric', 'dps')}
+                           'scale': 1.0}], 'ablate': False, 'metric': guard.get('metric', 'dps'), **tank_fields(bank)}
 
 
 def split(count, parts):
@@ -127,7 +145,7 @@ def scenarios(bank, seed, count, ablate=True):
                             'scale': scales.get(k, 1.0), **({'starting_rage': rage} if rage is not None else {})})
                 next_seed += n
     return {'scenarios': out, 'ablate': ablate, 'screen_fights': bank.get('screen_fights', 20), 'metric': bank.get('metric', 'dps'),
-            **({'levelling': bank['levelling']} if bank.get('levelling') else {})}
+            **({'levelling': bank['levelling']} if bank.get('levelling') else {}), **tank_fields(bank)}
 
 
 def run(binary, request, spec, threads, policy=None, results=None, folder=None):
@@ -173,8 +191,11 @@ def calibrate(binary, request, bank, threads, fights=5000):
     Returns the bank with `reference_dps` and `scales`, and the engine output (with the unused entries)."""
     counts = sorted(int(k) for k in bank['targets'])
     even = {**bank, 'targets': {str(k): 1 / len(counts) for k in counts}, 'scales': {}}
+    # The starting build's own effective health becomes the reference, so its factor is 1.
+    even.pop('effective_health_reference', None)
     spec = scenarios(even, CALIBRATION_SEED, fights * len(counts))
     output = run(binary, request, spec, threads)
+    tank = {'effective_health_reference': output['tank']['effective_health']} if bank.get('effective_health') else {}
     measured = output
     if bank.get('scale_reference') == 'even_share':
         measured = run(binary, request, {**spec, 'ablate': False, 'metric': 'tps'}, threads)
@@ -185,7 +206,7 @@ def calibrate(binary, request, bank, threads, fights=5000):
         total[0] += row['mean_dps'] * share * row['fights']; total[1] += row['fights']
     reference = {k: value / n for k, (value, n) in totals.items()}
     scales = {k: reference['1'] / value for k, value in reference.items()}
-    return {**bank, 'reference_dps': reference, 'scales': scales, 'calibration_seed': CALIBRATION_SEED,
+    return {**bank, **tank, 'reference_dps': reference, 'scales': scales, 'calibration_seed': CALIBRATION_SEED,
             'calibration_fights': fights}, output
 
 
@@ -297,6 +318,17 @@ def describe(bank, fights):
                 'so each target count weighs by its share of fights.')
     if label != 'DPS':
         text += f' Every score, gain and field named dps in this round is {label}.'
+    if bank.get('effective_health'):
+        text += (f' Each fight\'s {label} is then multiplied by your effective health divided by the starting build\'s, so one '
+                 f'percent more effective health counts the same as one percent more {label}. Effective health is the '
+                 'physical damage you can take from full health: your health divided by the share of a hit your armor lets '
+                 'through against a level-63 boss (armor / (armor + 5755), capped at 75%), read from the character sheet '
+                 'before combat (gear, talents, buffs and consumables). Stamina and armor raise it; dodge, parry and block do '
+                 'not. With an item swap set it is the lower of the two sets\'.')
+    if bank.get('defense_floor'):
+        text += (f' Every gear set you can wear (your equipment and, with item swapping, your equipment with the swap set\'s '
+                 f'items in place) must reach {bank["defense_floor"]:g} defense skill on the character sheet; a build below '
+                 'it is refused as not legal.')
     if bank.get('scale_reference') == 'even_share':
         text += (' At two or more targets the scale compares the least-threatened target with an even share of the starting '
                  'build\'s threat: its threat per second over all the targets divided by their number.')

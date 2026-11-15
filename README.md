@@ -154,7 +154,12 @@ lineage's scales. `--rotation-only` fixes everything but the APL for one round, 
 the listed candidate fields; neither is carried over.
 
 A bank's `metric` is what a fight scores: `dps` (the default), `tps` or `tps_min` (a tank's threat on its
-least-threatened target). The levelling banks and profiles (`profiles/banks/warrior_levelling.json`,
+least-threatened target). A tank bank can also set `defense_floor` (a defense skill every gear set the build can
+wear must reach, or the build is not legal) and `effective_health` (each fight's threat is multiplied by the build's
+effective health over the starting build's, so a percent of either counts alike; the calibration records the
+starting build's as `effective_health_reference`). Effective health is health over the share of a boss's hit the
+armor lets through, from the character sheet before combat. `profiles/banks/tank_eh.json` is the tank bank with a
+440 floor (no crits from a level-63 boss) and effective health. The levelling banks and profiles (`profiles/banks/warrior_levelling.json`,
 `profiles/warrior_levelling_*.json`) scored pulls fought until the mobs' pooled health was gone, over the pull's
 whole time including the walk to it and eating back the damage. WoWSims dropped fights that end on health
 (7b667d65ca), so they hold the November 2026 levelling winners but can no longer be run.

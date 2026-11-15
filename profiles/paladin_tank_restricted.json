@@ -1,6 +1,6 @@
 {
  "key": "paladin_tank_restricted",
- "label": "Protection Paladin \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Protection Paladin — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassPaladin",
  "spec": "SpecProtectionPaladin",
  "request": {
@@ -15,52 +15,60 @@
        "equipment": {
         "items": [
          {
-          "id": 250593
+          "id": 250597,
+          "enchant": 1507
          },
          {
-          "id": 275736
+          "id": 19426,
+          "enchant": 8218
          },
          {
-          "id": 272745
+          "id": 250578
          },
          {
-          "id": 18413
+          "id": 18495,
+          "enchant": 1889
          },
          {
-          "id": 272852
+          "id": 250595,
+          "enchant": 8719
          },
          {
-          "id": 16722
+          "id": 250583,
+          "enchant": 8214
          },
          {
-          "id": 19057
+          "id": 250553,
+          "enchant": 8719
          },
          {
-          "id": 274235
+          "id": 250573
          },
          {
-          "id": 12619
+          "id": 284261,
+          "enchant": 8719
          },
          {
-          "id": 274237
+          "id": 274237,
+          "enchant": 8719
          },
          {
-          "id": 15855
+          "id": 22680
          },
          {
-          "id": 272409
-         },
-         {
-          "id": 19024
+          "id": 275980
          },
          {
           "id": 272440
          },
          {
+          "id": 20072
+         },
+         {
           "id": 19103
          },
          {
-          "id": 18696
+          "id": 281637
          },
          {
           "id": 23203
@@ -96,8 +104,8 @@
         }
        },
        "talentsString": "050050002-05302102213301531-502",
-       "profession1": "Engineering",
-       "profession2": "Enchanting",
+       "profession1": "Blacksmithing",
+       "profession2": "Engineering",
        "rotation": {
         "type": "TypeAPL",
         "prepullActions": [
@@ -516,7 +524,8 @@
    "hands: replaced item 271940 (Theramore Gauntlets (271940) belongs to the other faction) with Gloves of the Dawn (19057)",
    "waist: replaced item 272779 (Premier Knight-Captain's Chevalier Belt (272779) belongs to the other faction) with Premier Legionnaire's Scaled Belt (274235)",
    "feet: replaced item 272781 (Premier Knight-Champion's Chevalier Boots (272781) belongs to the other faction) with Premier Centurion's Scaled Boots (274237)",
-   "offhand: replaced item 18168 (listed as unobtainable) with Intricately Runed Shield (18696)"
+   "offhand: replaced item 18168 (listed as unobtainable) with Intricately Runed Shield (18696)",
+   "gear and enchants: refitted to 440 defense skill (Blacksmithing and Engineering) for the tank_eh bank: each slot takes the item and enchant with the most stamina, armor and spell power while the gear reaches the floor; weapons and libram unchanged"
   ]
  },
  "history": []
