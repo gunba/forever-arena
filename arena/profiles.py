@@ -136,11 +136,15 @@ def engine(*args, check=False):
 
 def policy_for(profile):
     """The gear policy file a profile's builds are held to: the arena's, with the items its gear_restrictions refuse
-    added to deny."""
+    added to deny and taken out of allow."""
     name = (profile or {}).get('gear_restrictions')
     if not name:return POLICY
     policy = json.loads(POLICY.read_text())
-    policy['deny'] = sorted(set(policy['deny']) | {int(i) for i in json.loads((RESTRICTIONS / f'{name}.json').read_text())['deny']})
+    refused = {int(i) for i in json.loads((RESTRICTIONS / f'{name}.json').read_text())['deny']}
+    # allow admits an item past the policy's other rules (a world boss's drop above the item level cap); a
+    # restriction still refuses it.
+    policy['allow'] = [i for i in policy['allow'] if i not in refused]
+    policy['deny'] = sorted(set(policy['deny']) | refused)
     POLICIES.mkdir(parents=True, exist_ok=True)
     path = POLICIES / f'{name}.json'
     path.write_text(json.dumps(policy, indent=1) + '\n')
