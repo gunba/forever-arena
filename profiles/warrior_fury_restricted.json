@@ -1,6 +1,6 @@
 {
  "key": "warrior_fury_restricted",
- "label": "Fury \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Fury — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassWarrior",
  "spec": "SpecDpsWarrior",
  "request": {
@@ -15,11 +15,11 @@
        "equipment": {
         "items": [
          {
-          "id": 22411,
+          "id": 20521,
           "enchant": 1506
          },
          {
-          "id": 22150,
+          "id": 15411,
           "enchant": 856
          },
          {
@@ -30,33 +30,33 @@
           "enchant": 7667
          },
          {
-          "id": 12615,
+          "id": 252484,
           "enchant": 1891
          },
          {
-          "id": 280061,
+          "id": 12936,
           "enchant": 1885
          },
          {
-          "id": 18722,
+          "id": 15063,
           "enchant": 2563
          },
          {
           "id": 4264
          },
          {
-          "id": 15065,
-          "enchant": 1506
+          "id": 15062,
+          "enchant": 2543
          },
          {
-          "id": 287033,
-          "enchant": 8491
+          "id": 226857,
+          "enchant": 1887
          },
          {
           "id": 275976
          },
          {
-          "id": 18522
+          "id": 260219
          },
          {
           "id": 11815
@@ -73,7 +73,7 @@
           "enchant": 1900
          },
          {
-          "id": 280020
+          "id": 19107
          }
         ]
        },
@@ -2182,52 +2182,25 @@
        },
        "itemSwap": {
         "items": [
-         {
-          "id": 20521,
-          "enchant": 1506
-         },
-         {
-          "id": 15411,
-          "enchant": 856
-         },
-         {
-          "id": 12927
-         },
          {},
-         {
-          "id": 252484,
-          "enchant": 1891
-         },
-         {
-          "id": 12936,
-          "enchant": 1885
-         },
-         {
-          "id": 15063,
-          "enchant": 2563
-         },
+         {},
+         {},
+         {},
+         {},
+         {},
+         {},
          {
           "id": 272403
          },
-         {
-          "id": 15062,
-          "enchant": 2543
-         },
-         {
-          "id": 226857,
-          "enchant": 1887
-         },
-         {},
-         {
-          "id": 260219
-         },
          {},
          {},
          {},
          {},
-         {
-          "id": 19107
-         }
+         {},
+         {},
+         {},
+         {},
+         {}
         ]
        },
        "enableItemSwap": true
