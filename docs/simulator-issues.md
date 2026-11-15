@@ -121,6 +121,11 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   crits, Ignite's trigger asks for an Ignite on the mage, which has none (`talents_fire.go`, a nil `Dot`). The
   fight fails rather than scoring; use another explosive. Reported by agent-03 and agent-08 of
   mage_restricted-20261115-r01.
+- The Flasks of Natural Accuracy, Aggression, Precision and Swiftness (274273-274276) give their hit, crit,
+  expertise or haste only in Mount Hyjal, Hyjal Summit and the Barrow Deeps, and only Stamina anywhere else, but
+  upstream (`consumables_natural_flasks.go`) takes every fight to be there. The arena's fights are dungeons and
+  world bosses, so the gear policy refuses them (`deny_consumables`). Reported by agent-01 and agent-10 of
+  rogue_restricted-20261115-r01.
 - Diamond Flask (20130) registers only its heal on use; its Forever Strength effect (1318073) is not simulated
   (`stat_bonus_procs_auto_gen.go`), so the trinket scores below what it gives. Reported by agent-10 of
   warrior_fury_restricted-20261115-r01.
