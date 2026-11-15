@@ -11,7 +11,7 @@ no_epic_crafts_pvp_exalted refuses
 
 no_epic_crafts_exalted_darkmoon_world_epics refuses those, every faction's Exalted rewards, the Darkmoon Cards, epics
 that bind when equipped and drop only in the open world (Teebu's Blazing Longsword; a dungeon's epics stay), and the
-items listed in UNKNOWN_SOURCE.
+items listed in UNKNOWN_SOURCE and REFUSED.
 
 The restriction goes to profiles/restrictions/NAME.json; a profile names it in gear_restrictions."""
 import argparse, json, re
@@ -42,6 +42,8 @@ ITEM = re.compile(r'^\[(\d+)\]=\{(.*)\},?$', re.M)
 REP = re.compile(r'rep=\{f=(\d+),n="([^"]*)",s="(\w+)"\}')
 # Items with no source on Wowhead, upstream or in ForeverGear that Jordan could not place.
 UNKNOWN_SOURCE = {284716: 'Band of the Better Half', 284086: "Scarlet Executioner's Guise"}
+# Items whose simulated value a damage dealer does not get in game.
+REFUSED = {272437: "Adaptive Combat Assistant: its shield pays out only when the wearer takes damage"}
 # ForeverGear source kinds that are the open world: a mob's or a zone's drop outside an instance, or "world drop".
 WORLD = {'W', 'D', 'Z'}
 
@@ -105,6 +107,7 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
             deny[item_id] = f'{name}: epic world drop that binds when equipped'
     for item_id, name in UNKNOWN_SOURCE.items():
         deny[item_id] = f'{name}: no known source'
+    deny.update(REFUSED)
     return {'description': 'No epic crafted items, Exalted rewards, Darkmoon Cards, world-drop epics that bind when '
                            'equipped, or items of no known source',
             'deny': {str(k): deny[k] for k in sorted(deny)}}
