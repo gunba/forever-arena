@@ -71,6 +71,7 @@ KEYS = {
     'rogue__combat_muti': ('rogue_combat_mutilate', {}),
     'rogue__combat_ss': ('rogue_combat_sinister_strike', {}),
     'rogue__combat_bs': ('rogue_combat_backstab', {}),
+    'rogue__combat_venom': ('rogue_combat_venom', {}),
     'rogue__subtlety_hemo': ('rogue_subtlety_hemorrhage', {}),
     'rogue__subtlety_bs': ('rogue_subtlety_backstab', {}),
     'elemental__testing': ('elemental', {}),

@@ -61,7 +61,7 @@
           "id": 272437
          },
          {
-          "id": 270275
+          "id": 280065
          },
          {
           "id": 22384,
@@ -72,7 +72,7 @@
           "enchant": 2564
          },
          {
-          "id": 22656
+          "id": 12651
          }
         ]
        },
@@ -96,7 +96,7 @@
          "classOptions": {}
         }
        },
-       "talentsString": "005323101012-32030320201515231",
+       "talentsString": "00530320201-3200132202012321551",
        "rotation": {
         "type": "TypeAPL",
         "prepullActions": [
@@ -110,7 +110,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-2s"
+            "val": "-3"
            }
           }
          },
@@ -130,6 +130,11 @@
          },
          {
           "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Start In Stealth"
+            }
+           },
            "castSpell": {
             "spellId": {
              "spellId": 1787,
@@ -163,33 +168,13 @@
             "and": {
              "vals": [
               {
-               "or": {
-                "vals": [
-                 {
-                  "auraIsActive": {
-                   "auraId": {
-                    "spellId": 462707
-                   },
-                   "includeReactionTime": true
-                  }
-                 },
-                 {
-                  "and": {
-                   "vals": [
-                    {
-                     "variableRef": {
-                      "name": "Use Stealth/Vanish for Damage"
-                     }
-                    },
-                    {
-                     "variableRef": {
-                      "name": "Use Ambush Opener"
-                     }
-                    }
-                   ]
-                  }
-                 }
-                ]
+               "variableRef": {
+                "name": "Use Vanish for Damage"
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Use Ambush Opener"
                }
               },
               {
@@ -223,7 +208,7 @@
               },
               {
                "variableRef": {
-                "name": "Use Stealth/Vanish for Damage"
+                "name": "Use Vanish for Damage"
                }
               },
               {
@@ -294,7 +279,7 @@
               },
               {
                "variableRef": {
-                "name": "Use Stealth/Vanish for Damage"
+                "name": "Use Vanish for Damage"
                }
               },
               {
@@ -307,6 +292,19 @@
                 "val": {
                  "variableRef": {
                   "name": "SnD Fall Imminent"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1s"
                  }
                 }
                }
@@ -349,7 +347,7 @@
               },
               {
                "variableRef": {
-                "name": "Use Stealth/Vanish for Damage"
+                "name": "Use Vanish for Damage"
                }
               },
               {
@@ -362,6 +360,19 @@
                 "val": {
                  "variableRef": {
                   "name": "SnD Fall Imminent"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1s"
                  }
                 }
                }
@@ -406,6 +417,89 @@
          },
          {
           "action": {
+           "condition": {
+            "or": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "spellIsKnown": {
+                  "spellId": {
+                   "spellId": 13877
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 13877
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20572
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "spellIsReady": {
+                "spellId": {
+                 "spellId": 13877
+                }
+               }
+              },
+              {
+               "spellIsKnown": {
+                "spellId": {
+                 "spellId": 20572
+                }
+               }
+              }
+             ]
+            }
+           },
+           "strictSequence": {
+            "actions": [
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 20572
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 13877
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "auraIsActive": {
+             "auraId": {
+              "spellId": 6774
+             },
+             "includeReactionTime": true
+            }
+           },
            "autocastOtherCooldowns": {}
           }
          },
@@ -413,6 +507,86 @@
           "action": {
            "groupReference": {
             "groupName": "Energy Pooling Checks"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "or": {
+             "vals": [
+              {
+               "and": {
+                "vals": [
+                 {
+                  "variableRef": {
+                   "name": "Boot Knife Known"
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "currentComboPoints": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "3"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "currentEnergy": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "80"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "and": {
+                "vals": [
+                 {
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "Boot Knife Known"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "currentEnergy": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "80"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1329549
+            }
            }
           }
          },
@@ -628,32 +802,6 @@
            },
            "castSpell": {
             "spellId": {
-             "spellId": 20572
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "cmp": {
-             "op": "OpGe",
-             "lhs": {
-              "spellTimeToReady": {
-               "spellId": {
-                "spellId": 13750
-               }
-              }
-             },
-             "rhs": {
-              "const": {
-               "val": "1.9m"
-              }
-             }
-            }
-           },
-           "castSpell": {
-            "spellId": {
              "spellId": 1259799
             }
            }
@@ -716,16 +864,34 @@
                "or": {
                 "vals": [
                  {
-                  "cmp": {
-                   "op": "OpLe",
-                   "lhs": {
-                    "currentEnergy": {}
-                   },
-                   "rhs": {
-                    "const": {
-                     "val": "15"
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpLe",
+                      "lhs": {
+                       "currentEnergy": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "15"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "not": {
+                      "val": {
+                       "talentIsKnown": {
+                        "talentId": {
+                         "spellId": 1316709,
+                         "rank": 1
+                        }
+                       }
+                      }
+                     }
                     }
-                   }
+                   ]
                   }
                  },
                  {
@@ -752,11 +918,42 @@
                      }
                     },
                     {
-                     "auraIsActive": {
-                      "auraId": {
-                       "spellId": 1259812
+                     "cmp": {
+                      "op": "OpLe",
+                      "lhs": {
+                       "currentEnergy": {}
                       },
-                      "includeReactionTime": true
+                      "rhs": {
+                       "const": {
+                        "val": "25"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpLe",
+                      "lhs": {
+                       "currentEnergy": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "25"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "dotIsActive": {
+                      "spellId": {
+                       "spellId": 1325758
+                      }
                      }
                     }
                    ]
@@ -810,30 +1007,6 @@
          {
           "action": {
            "condition": {
-            "and": {
-             "vals": [
-              {
-               "not": {
-                "val": {
-                 "variableRef": {
-                  "name": "SnD Fall Imminent"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 13877
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
             "cmp": {
              "op": "OpLe",
              "lhs": {
@@ -849,6 +1022,131 @@
            "castSpell": {
             "spellId": {
              "spellId": 14183
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentComboPoints": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "4"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1325758
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "or": {
+                "vals": [
+                 {
+                  "talentIsKnown": {
+                   "talentId": {
+                    "spellId": 1329256,
+                    "rank": 1
+                   }
+                  }
+                 },
+                 {
+                  "talentIsKnown": {
+                   "talentId": {
+                    "spellId": 16511,
+                    "rank": 1
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentComboPoints": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "3"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "dotIsActive": {
+                  "spellId": {
+                   "spellId": 11275
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Fight About to End"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Expose - Prevent Other Finishers"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "talentIsKnown": {
+                  "talentId": {
+                   "spellId": 1310711,
+                   "rank": 1
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11275
             }
            }
           }
@@ -903,132 +1201,6 @@
             "and": {
              "vals": [
               {
-               "auraIsInactive": {
-                "auraId": {
-                 "spellId": 1310703
-                },
-                "includeReactionTime": true
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "currentComboPoints": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "3"
-                 }
-                }
-               }
-              },
-              {
-               "not": {
-                "val": {
-                 "variableRef": {
-                  "name": "Expose - Prevent Other Finishers"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 1310703
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "currentComboPoints": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "3"
-                 }
-                }
-               }
-              },
-              {
-               "not": {
-                "val": {
-                 "dotIsActive": {
-                  "spellId": {
-                   "spellId": 11275
-                  }
-                 }
-                }
-               }
-              },
-              {
-               "or": {
-                "vals": [
-                 {
-                  "auraIsKnown": {
-                   "auraId": {
-                    "spellId": 1310723
-                   }
-                  }
-                 },
-                 {
-                  "auraIsActive": {
-                   "sourceUnit": {
-                    "type": "CurrentTarget"
-                   },
-                   "auraId": {
-                    "spellId": 16511
-                   },
-                   "includeReactionTime": true
-                  }
-                 }
-                ]
-               }
-              },
-              {
-               "not": {
-                "val": {
-                 "variableRef": {
-                  "name": "Fight About to End"
-                 }
-                }
-               }
-              },
-              {
-               "not": {
-                "val": {
-                 "variableRef": {
-                  "name": "Expose - Prevent Other Finishers"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 11275
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
                "cmp": {
                 "op": "OpEq",
                 "lhs": {
@@ -1059,7 +1231,7 @@
                 "rhs": {
                  "spellCurrentCost": {
                   "spellId": {
-                   "spellId": 31016
+                   "spellId": 11300
                   }
                  }
                 }
@@ -1137,7 +1309,7 @@
                      "spellIsKnown": {
                       "spellId": {
                        "spellId": 1241584,
-                       "rank": 4
+                       "rank": 3
                       }
                      }
                     }
@@ -1217,55 +1389,22 @@
                }
               },
               {
-               "or": {
-                "vals": [
-                 {
-                  "not": {
-                   "val": {
-                    "talentIsKnown": {
-                     "talentId": {
-                      "spellId": 1310721,
-                      "rank": 1
-                     }
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "op": "OpGe",
-                   "lhs": {
-                    "dotRemainingTime": {
-                     "spellId": {
-                      "spellId": 11275
-                     }
-                    }
-                   },
-                   "rhs": {
-                    "const": {
-                     "val": "4"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "variableRef": {
-                   "name": "In Danger of Energy Capping"
-                  }
-                 },
-                 {
-                  "variableRef": {
-                   "name": "Fight About to End"
-                  }
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Expose - Prevent Other Finishers"
                  }
-                ]
+                }
                }
               },
               {
                "not": {
                 "val": {
-                 "variableRef": {
-                  "name": "Expose - Prevent Other Finishers"
+                 "talentIsKnown": {
+                  "talentId": {
+                   "spellId": 1316709,
+                   "rank": 1
+                  }
                  }
                 }
                }
@@ -1283,8 +1422,49 @@
          {
           "action": {
            "condition": {
-            "variableRef": {
-             "name": "Current Points less than 5"
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Current Points less than 5"
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "not": {
+                   "val": {
+                    "frontOfTarget": {}
+                   }
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "Dirty Deeds Known"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "dotRemainingTime": {
+                  "spellId": {
+                   "spellId": 11290
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "4s"
+                 }
+                }
+               }
+              }
+             ]
             }
            },
            "castSpell": {
@@ -1344,7 +1524,7 @@
                 "val": {
                  "auraIsActive": {
                   "auraId": {
-                   "spellId": 462707
+                   "spellId": 1329326
                   },
                   "includeReactionTime": true
                  }
@@ -1549,7 +1729,7 @@
            "castSpell": {
             "spellId": {
              "spellId": 1241584,
-             "rank": 4
+             "rank": 3
             }
            }
           }
@@ -1653,6 +1833,41 @@
                "variableRef": {
                 "name": "Gnome Eureka - Active or Not Ready"
                }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "dotRemainingTime": {
+                     "spellId": {
+                      "spellId": 11290
+                     }
+                    }
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "8s"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "not": {
+                   "val": {
+                    "talentIsKnown": {
+                     "talentId": {
+                      "spellId": 14278,
+                      "rank": 1
+                     }
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
               }
              ]
             }
@@ -1675,7 +1890,7 @@
                  "spellIsKnown": {
                   "spellId": {
                    "spellId": 1241584,
-                   "rank": 4
+                   "rank": 3
                   }
                  }
                 }
@@ -1856,6 +2071,14 @@
         ],
         "valueVariables": [
          {
+          "name": "Start In Stealth",
+          "value": {
+           "const": {
+            "val": "false"
+           }
+          }
+         },
+         {
           "name": "Use Backstab",
           "value": {
            "const": {
@@ -1872,7 +2095,7 @@
           }
          },
          {
-          "name": "Use Stealth/Vanish for Damage",
+          "name": "Use Vanish for Damage",
           "value": {
            "const": {
             "val": "true"
@@ -1881,6 +2104,14 @@
          },
          {
           "name": "Use Ambush Opener",
+          "value": {
+           "const": {
+            "val": "false"
+           }
+          }
+         },
+         {
+          "name": "Prio Slice and Dice",
           "value": {
            "const": {
             "val": "false"
@@ -1906,20 +2137,31 @@
          {
           "name": "SnD Fall Imminent",
           "value": {
-           "cmp": {
-            "op": "OpLe",
-            "lhs": {
-             "auraRemainingTime": {
-              "auraId": {
-               "spellId": 6774
+           "and": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpLe",
+               "lhs": {
+                "auraRemainingTime": {
+                 "auraId": {
+                  "spellId": 6774
+                 }
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "2s"
+                }
+               }
+              }
+             },
+             {
+              "variableRef": {
+               "name": "Prio Slice and Dice"
               }
              }
-            },
-            "rhs": {
-             "const": {
-              "val": "2s"
-             }
-            }
+            ]
            }
           }
          },
@@ -1942,16 +2184,27 @@
          {
           "name": "Above SnD Point Threshold",
           "value": {
-           "cmp": {
-            "op": "OpGe",
-            "lhs": {
-             "currentComboPoints": {}
-            },
-            "rhs": {
-             "const": {
-              "val": "1"
+           "or": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "currentComboPoints": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "1"
+                }
+               }
+              }
+             },
+             {
+              "variableRef": {
+               "name": "Prio Slice and Dice"
+              }
              }
-            }
+            ]
            }
           }
          },
@@ -2259,6 +2512,66 @@
             ]
            }
           }
+         },
+         {
+          "name": "Boot Knife Known",
+          "value": {
+           "or": {
+            "vals": [
+             {
+              "talentIsKnown": {
+               "talentId": {
+                "spellId": 1329286,
+                "rank": 5
+               }
+              }
+             },
+             {
+              "talentIsKnown": {
+               "talentId": {
+                "spellId": 1329286,
+                "rank": 4
+               }
+              }
+             },
+             {
+              "talentIsKnown": {
+               "talentId": {
+                "spellId": 1329286,
+                "rank": 3
+               }
+              }
+             },
+             {
+              "talentIsKnown": {
+               "talentId": {
+                "spellId": 1329286,
+                "rank": 2
+               }
+              }
+             },
+             {
+              "talentIsKnown": {
+               "talentId": {
+                "spellId": 1329286,
+                "rank": 1
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Dirty Deeds Known",
+          "value": {
+           "talentIsKnown": {
+            "talentId": {
+             "spellId": 14082,
+             "rank": 2
+            }
+           }
+          }
          }
         ]
        },
@@ -2266,8 +2579,7 @@
        "distanceFromTarget": 5,
        "buffs": {
         "greaterBlessingOfKings": true,
-        "greaterBlessingOfMight": 1,
-        "greaterBlessingOfSalvation": true
+        "greaterBlessingOfMight": 1
        }
       }
      ],
@@ -2275,14 +2587,14 @@
     }
    ],
    "buffs": {
+    "markOfTheWild": true,
+    "powerWordFortitude": true,
     "strengthOfEarthTotem": 1,
     "graceOfAirTotem": 1,
     "windfuryTotem": true,
     "battleShout": 1,
     "leaderOfThePack": true,
-    "moonkinAura": true,
-    "markOfTheWild": true,
-    "powerWordFortitude": true
+    "moonkinAura": true
    },
    "debuffs": {
     "curseOfElements": true,
@@ -2365,18 +2677,18 @@
   ]
  },
  "identity": {
-  "anchor_talents": "005323101012-32030320201515231",
+  "anchor_talents": "00530320201-3200132202012321551",
   "tree_slack": 3,
   "tree_floors": [
    {
     "tree": 0,
-    "points": 15,
-    "anchor": 18
+    "points": 13,
+    "anchor": 16
    },
    {
     "tree": 1,
-    "points": 30,
-    "anchor": 33
+    "points": 32,
+    "anchor": 35
    }
   ],
   "tree_caps": [
@@ -2390,7 +2702,7 @@
  },
  "origin": {
   "source": "upstream preset",
-  "upstream_commit": "8ba6bcea56d7affe08cb465849f1718d8ea5de5e",
+  "upstream_commit": "88967b1fcb794064937cad34f2976d9f9cb9a96b",
   "preset": "rogue__combat_ss.json",
   "ui_path": "rogue/dps",
   "build": "Combat SS",
@@ -2398,24 +2710,16 @@
   "rotation": "simple; generated",
   "gear_preset": "Slow Main Hand",
   "talents_preset": "Combat SS",
-  "imported_at": "2026-10-30T03:30:13+00:00",
+  "imported_at": "2026-11-15T03:09:18+00:00",
   "changes": [
    "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "shoulder: replaced item 272105 (Darkspear Pauldrons (272105) belongs to the other faction) with Theramore Pauldrons (271955)",
    "back: replaced item 21187 (listed as unobtainable) with Shifting Cloak (18511)",
    "finger2: replaced item 21189 (listed as unobtainable) with Warden's Signet of Ferocity (275981)",
-   "trinket2: replaced item 19120 (Rune of the Guard Captain (19120) belongs to the other faction) with Cleansed Vilebranch Medallion (270275)",
+   "trinket2: replaced item 19120 (Rune of the Guard Captain (19120) belongs to the other faction) with Behemoth Bones (280065)",
    "offhand: replaced item 17016 (its recipe needs Lava Core (Molten Core)) with Frostbite (19103)",
-   "upstream 88967b1fcb drops the item; head: 22005 -> 11735",
-   "upstream 88967b1fcb drops the item; chest: 22009 -> 13944",
-   "upstream 88967b1fcb drops the item; wrist: 22004 -> 22204",
-   "upstream 88967b1fcb drops the item; legs: 22007 -> 15062"
+   "ranged: replaced item 22347 (listed as unobtainable) with Blackcrow (12651)"
   ]
  },
- "history": [
-  {
-   "at": "2026-10-31",
-   "change": "Ranged 22347 (a reward of The Perfect Poison, which needs closed raids) replaced by The Purifier (22656), the best legal ranged weapon in a 2,000-fight check"
-  }
- ]
+ "history": []
 }
