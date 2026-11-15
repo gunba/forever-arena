@@ -4,7 +4,9 @@
     tools/gear-restrictions.py NAME [--forevergear DIR]
 
 no_epic_crafts_pvp_exalted refuses
-- epic crafted items: epic quality with a crafting source in upstream's database, whoever crafts them;
+- epic crafted items: epic quality with a crafting source in upstream's database, whoever crafts them, except those
+  every recipe of which is new in Forever and takes no Arcanite Bar (Timbermaw Tunic), whose reagents are read from
+  Wowhead's Forever recipe tooltips;
 - the battleground factions' Exalted rewards: Arathi Basin's and the Darkspear Islands', whose items state the standing
   (read from ForeverGear's item data), and Alterac Valley's and Warsong Gulch's, whose quartermasters ask for it and
   whose items do not, listed here by name from the classic reward lists.
@@ -13,8 +15,10 @@ no_epic_crafts_exalted_darkmoon_world_epics refuses those, every faction's Exalt
 that bind when equipped and drop only in the open world (Teebu's Blazing Longsword; a dungeon's epics stay), and the
 items listed in UNKNOWN_SOURCE and REFUSED.
 
-The restriction goes to profiles/restrictions/NAME.json; a profile names it in gear_restrictions."""
-import argparse, json, re
+no_ironfoe_persuader refuses Ironfoe and Persuader, two maces the restricted Fury builds leave out.
+
+The restriction goes to profiles/restrictions/NAME.json; a profile names it, or a list of them, in gear_restrictions."""
+import argparse, concurrent.futures, importlib.util, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,9 +48,11 @@ REP = re.compile(r'rep=\{f=(\d+),n="([^"]*)",s="(\w+)"\}')
 UNKNOWN_SOURCE = {284716: 'Band of the Better Half', 284086: "Scarlet Executioner's Guise", 284102: 'Signet of the Soulless Rider'}
 # Items whose simulated value a damage dealer does not get in game.
 REFUSED = {272437: "Adaptive Combat Assistant: its shield pays out only when the wearer takes damage",
-           # docs/simulator-issues.md: the simulator overstates both.
-           22268: 'Draconic Infused Emblem: upstream procs it on every harmful cast; the game gives it a chance',
+           # docs/simulator-issues.md: the simulator overstates it.
            280071: "Flamebreak Talisman: upstream gives its elemental-only Agility against any target"}
+ARCANITE_BAR = 12360
+# Forever's new recipes have spell ids above every classic one.
+FIRST_NEW_RECIPE = 1_000_000
 # ForeverGear source kinds that are the open world: a mob's or a zone's drop outside an instance, or "world drop".
 WORLD = {'W', 'D', 'Z'}
 
@@ -67,12 +73,32 @@ def item_names():
     return {item['id']: item['name'] for item in json.loads(DB.read_text())['items']}
 
 
+def new_crafts_without_arcanite(items):
+    """The ids of epic crafted items every recipe of which is new in Forever and takes no Arcanite Bar."""
+    spec = importlib.util.spec_from_file_location('crafter_policy', ROOT / 'tools/crafter-policy.py')
+    crafter_policy = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(crafter_policy)
+    recipes = {}
+    for item in items:
+        spells = [s['crafted'].get('spellId') for s in item.get('sources', []) if 'crafted' in s]
+        if item.get('quality') == 4 and spells and all(spell and spell >= FIRST_NEW_RECIPE for spell in spells):
+            recipes[item['id']] = spells
+    spells = sorted({spell for ids in recipes.values() for spell in ids})
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        reagents = dict(zip(spells, pool.map(crafter_policy.reagents, spells)))
+    unread = [spell for spell, taken in reagents.items() if taken is None]
+    if unread:
+        raise SystemExit(f'could not read {len(unread)} recipe tooltips, such as {unread[:5]}; nothing written')
+    return {item for item, ids in recipes.items() if not any(ARCANITE_BAR in reagents[spell] for spell in ids)}
+
+
 def no_epic_crafts_pvp_exalted(forevergear):
     items = json.loads(DB.read_text())['items']
     names = item_names()
+    allowed = new_crafts_without_arcanite(items)
     deny = {}
     for item in items:
-        if item.get('quality') == 4 and any('crafted' in s for s in item.get('sources', [])):
+        if item.get('quality') == 4 and any('crafted' in s for s in item.get('sources', [])) and item['id'] not in allowed:
             deny[item['id']] = f'{item["name"]}: epic crafted item'
     by_name = {}
     for item in items:
@@ -88,7 +114,8 @@ def no_epic_crafts_pvp_exalted(forevergear):
         if rep and rep[3] == 'Exalted' and int(rep[1]) in PVP_FACTIONS:
             name = names.get(item_id, item_id)
             deny[item_id] = f'{name}: {PVP_FACTIONS[int(rep[1])]} reward at Exalted'
-    return {'description': 'No epic crafted items and no battleground factions\' Exalted rewards',
+    return {'description': 'No epic crafted items (but Forever\'s new recipes without Arcanite Bar) and no battleground '
+                           'factions\' Exalted rewards',
             'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
@@ -111,13 +138,19 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
     for item_id, name in UNKNOWN_SOURCE.items():
         deny[item_id] = f'{name}: no known source'
     deny.update(REFUSED)
-    return {'description': 'No epic crafted items, Exalted rewards, Darkmoon Cards, world-drop epics that bind when '
-                           'equipped, or items of no known source',
+    return {'description': 'No epic crafted items (but Forever\'s new recipes without Arcanite Bar), Exalted rewards, '
+                           'Darkmoon Cards, world-drop epics that bind when equipped, or items of no known source',
             'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
+def no_ironfoe_persuader(_):
+    return {'description': 'No Ironfoe or Persuader',
+            'deny': {'11684': 'Ironfoe: left out of the restricted Fury builds', '22384': 'Persuader: left out of the restricted Fury builds'}}
+
+
 RESTRICTIONS = {'no_epic_crafts_pvp_exalted': no_epic_crafts_pvp_exalted,
-                'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics}
+                'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics,
+                'no_ironfoe_persuader': no_ironfoe_persuader}
 
 
 def main():

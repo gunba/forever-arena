@@ -1,0 +1,7 @@
+{
+ "description": "No Ironfoe or Persuader",
+ "deny": {
+  "11684": "Ironfoe: left out of the restricted Fury builds",
+  "22384": "Persuader: left out of the restricted Fury builds"
+ }
+}

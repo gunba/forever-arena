@@ -113,9 +113,6 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   round's starting build has them moved to the trainer's rank.
   Upstream registers a trainer rank beside only these; other spells and raid buffs still use their highest
   rank, which may be a book rank nobody can learn yet.
-- Draconic Infused Emblem (22268) procs on every harmful spell cast in upstream (trigger 1318931 has no chance
-  in the spell data), though its tooltip says "chance on harmful spellcast". Its +35 spell damage (doubled
-  against Dragonkin) for 10 s is therefore up whenever a caster keeps casting: an upper bound on the trinket.
 - Goblin Sapper Charge (10646) crashes a mage with Ignite: the charge's damage to its user is a fire spell hit the
   mage deals itself (`registerCasterDamageSpell` in `sim/common/shared/consumable_explosives.go`), and when it
   crits, Ignite's trigger asks for an Ignite on the mage, which has none (`talents_fire.go`, a nil `Dot`). The
