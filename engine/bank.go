@@ -103,8 +103,9 @@ func runBank(args []string) {
 	switch spec.Metric {
 	case "", "dps", "tps", "dtps":
 	case "tps_min":
-		if request.GetRaid().GetParties()[0].GetPlayers()[0].GetProtectionWarrior() == nil {
-			fail("the tps_min metric needs a protection warrior, the spec that records threat by target")
+		if player := request.GetRaid().GetParties()[0].GetPlayers()[0]; player.GetProtectionWarrior() == nil &&
+			player.GetProtectionPaladin() == nil {
+			fail("the tps_min metric needs a protection warrior or paladin, the specs that record threat by target")
 		}
 	case "levelling":
 		fail("the levelling metric needs fights that end on their targets' health, which WoWSims dropped (7b667d65ca)")

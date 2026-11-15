@@ -27,7 +27,8 @@ import (
 
 // registerAll is upstream's sim.RegisterAll (sim/register_all.go), except that DPS warriors are built by a
 // factory that keeps them in combat while Bloodrage runs (bloodrageKeepsInCombat); rogues and DPS
-// warriors also give their auto attacks the weapons a pre-pull swap equips (prepullSwapsRefreshAutoAttacks).
+// warriors also give their auto attacks the weapons a pre-pull swap equips (prepullSwapsRefreshAutoAttacks),
+// and the two tanks, protection warriors and paladins, record their threat on each target (recordTargetThreat).
 // Upstream
 // panics on a second factory for a spec, so the list is repeated here rather than amended;
 // tools/update-upstream.sh shows any change to upstream's list.
@@ -55,7 +56,22 @@ func registerAll() {
 	mage.RegisterMage()
 
 	holyPaladin.RegisterHolyPaladin()
-	protPaladin.RegisterProtectionPaladin()
+	core.RegisterAgentFactory(
+		proto.Player_ProtectionPaladin{},
+		proto.Spec_SpecProtectionPaladin,
+		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
+			agent := protPaladin.NewProtectionPaladin(character, options)
+			recordTargetThreat(agent.GetCharacter())
+			return agent
+		},
+		func(player *proto.Player, spec interface{}) {
+			playerSpec, ok := spec.(*proto.Player_ProtectionPaladin)
+			if !ok {
+				panic("Invalid spec value for Protection Paladin!")
+			}
+			player.Spec = playerSpec
+		},
+	)
 	retribution.RegisterRetributionPaladin()
 
 	priest.RegisterPriest()
