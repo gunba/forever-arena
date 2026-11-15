@@ -30,6 +30,19 @@ FILES = {'unavailable': 'data/unavailable.tsv', 'index': 'data/index.tsv', 'avai
             for c in ('Druid', 'Hunter', 'Mage', 'Paladin', 'Priest', 'Rogue', 'Shaman', 'Warlock', 'Warrior')}}
 # An item record's faction in ForeverGear's item data: fa=1 Alliance, fa=2 Horde.
 ITEM_FACTION = re.compile(r'^\[(\d+)\]=\{[^\n]*?\bfa=([12])\b', re.M)
+DATABASE = ROOT / 'upstream' / 'assets' / 'database' / 'db.json'
+
+
+def database_factions():
+    """{item: 1 or 2} for the items upstream's database says only one faction can get: every source is a vendor or
+    a quest of that faction (Crackling Staff, sold only by the Stormpike quartermasters). ForeverGear leaves some of
+    these unmarked."""
+    out = {}
+    for item in json.loads(DATABASE.read_text())['items']:
+        sides = {(source.get('soldBy') or source.get('quest') or {}).get('faction') for source in item.get('sources', [])}
+        if item.get('sources') and len(sides) == 1 and (side := sides.pop()) in (1, 2):
+            out[item['id']] = side
+    return out
 
 # Honor-rank titles in item names. Sergeant is both factions' rank 3 and is left out; Knight-Champion is
 # matched before Champion.
@@ -143,6 +156,8 @@ def main():
         if name.startswith('items_'):
             for item, side in ITEM_FACTION.findall(fetch(args.source, name)):
                 (alliance if side == '1' else horde).add(int(item))
+    for item, side in database_factions().items():
+        (alliance if side == 1 else horde).add(item)
 
     for row in csv.reader(io.StringIO(fetch(args.source, 'index')), delimiter='\t'):
         if not (row and row[0].isdigit()):
