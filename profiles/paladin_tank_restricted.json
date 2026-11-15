@@ -1,6 +1,6 @@
 {
  "key": "paladin_tank_restricted",
- "label": "Protection Paladin \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Protection Paladin — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassPaladin",
  "spec": "SpecProtectionPaladin",
  "request": {
@@ -563,7 +563,7 @@
         "greaterBlessingOfWisdom": 1,
         "innervates": 1,
         "thorns": true,
-        "thornsSpellPower": 710
+        "thornsSpellPower": 450
        }
       }
      ],
@@ -576,7 +576,7 @@
       "manaSpringTotem": "TristateEffectRegular",
       "manaTideTotems": 1,
       "retributionAura": true,
-      "retributionAuraSpellPower": 705
+      "retributionAuraSpellPower": 450
      }
     }
    ],
