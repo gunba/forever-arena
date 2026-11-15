@@ -9,7 +9,7 @@
     {
      "players": [
       {
-       "name": "Twist of Light",
+       "name": "Unsealed Wrath",
        "race": "RaceUndead",
        "class": "ClassPaladin",
        "equipment": {
@@ -23,14 +23,14 @@
           "enchant": 904
          },
          {
-          "id": 18686
+          "id": 14503
          },
          {
           "id": 18496,
           "enchant": 849
          },
          {
-          "id": 14456,
+          "id": 287020,
           "enchant": 1891
          },
          {
@@ -38,25 +38,25 @@
           "enchant": 2566
          },
          {
-          "id": 234819,
+          "id": 19049,
           "enchant": 8206
          },
          {
-          "id": 226971
+          "id": 19044
          },
          {
           "id": 11802,
           "enchant": 2543
          },
          {
-          "id": 274237,
+          "id": 275618,
           "enchant": 1887
          },
          {
-          "id": 275973
+          "id": 12548
          },
          {
-          "id": 17713
+          "id": 275976
          },
          {
           "id": 274759
@@ -78,7 +78,7 @@
         "flaskId": 13512,
         "foodId": 13933,
         "conjuredId": 12662,
-        "mhImbueId": 20750,
+        "mhImbueId": 3824,
         "extraIds": [
          8410,
          10646,
@@ -96,7 +96,7 @@
          250341,
          12460
         ],
-        "swapMhImbueId": 20750,
+        "resourcePotId": 13444,
         "offensivePotId": 250937
        },
        "retributionPaladin": {
@@ -104,7 +104,7 @@
          "classOptions": {}
         }
        },
-       "talentsString": "55003003--05225331101330321",
+       "talentsString": "050250002-501-05233011201301351",
        "profession1": "Engineering",
        "profession2": "Blacksmithing",
        "rotation": {
@@ -298,32 +298,8 @@
                }
               },
               {
-               "cmp": {
-                "op": "OpLe",
-                "lhs": {
-                 "spellTimeToReady": {
-                  "spellId": {
-                   "spellId": 20271
-                  }
-                 }
-                },
-                "rhs": {
-                 "math": {
-                  "op": "OpSub",
-                  "lhs": {
-                   "spellFullCooldown": {
-                    "spellId": {
-                     "spellId": 20271
-                    }
-                   }
-                  },
-                  "rhs": {
-                   "const": {
-                    "val": "0.1s"
-                   }
-                  }
-                 }
-                }
+               "variableRef": {
+                "name": "Judge realism protection"
                }
               }
              ]
@@ -436,22 +412,8 @@
                  }
                 },
                 {
-                 "or": {
-                  "vals": [
-                   {
-                    "variableRef": {
-                     "name": "Use Seal of Command"
-                    }
-                   },
-                   {
-                    "talentIsKnown": {
-                     "talentId": {
-                      "spellId": 1310735,
-                      "rank": 1
-                     }
-                    }
-                   }
-                  ]
+                 "variableRef": {
+                  "name": "Use Seal of Command"
                  }
                 }
                ]
@@ -512,14 +474,6 @@
                       }
                      }
                     }
-                   },
-                   {
-                    "talentIsKnown": {
-                     "talentId": {
-                      "spellId": 1310735,
-                      "rank": 1
-                     }
-                    }
                    }
                   ]
                  }
@@ -553,141 +507,6 @@
                 {
                  "talentIsKnown": {
                   "talentId": {
-                   "spellId": 1310735,
-                   "rank": 1
-                  }
-                 }
-                },
-                {
-                 "talentIsKnown": {
-                  "talentId": {
-                   "spellId": 20375,
-                   "rank": 1
-                  }
-                 }
-                },
-                {
-                 "not": {
-                  "val": {
-                   "sequenceIsComplete": {
-                    "sequenceName": "move1"
-                   }
-                  }
-                 }
-                }
-               ]
-              }
-             },
-             "sequence": {
-              "name": "move1",
-              "actions": [
-               {
-                "move": {
-                 "rangeFromTarget": {
-                  "variableRef": {
-                   "name": "Prep range"
-                  }
-                 }
-                }
-               },
-               {
-                "waitUntil": {
-                 "condition": {
-                  "spellInRange": {
-                   "spellId": {
-                    "spellId": 20271
-                   }
-                  }
-                 }
-                }
-               },
-               {
-                "castSpell": {
-                 "spellId": {
-                  "spellId": 20271
-                 }
-                }
-               },
-               {
-                "wait": {
-                 "duration": {
-                  "inputDelay": {}
-                 }
-                }
-               },
-               {
-                "castSpell": {
-                 "spellId": {
-                  "spellId": 20920,
-                  "rank": 5
-                 }
-                }
-               },
-               {
-                "waitUntil": {
-                 "condition": {
-                  "gcdIsReady": {}
-                 }
-                }
-               },
-               {
-                "castSpell": {
-                 "spellId": {
-                  "spellId": 20293,
-                  "rank": 8
-                 }
-                }
-               },
-               {
-                "move": {
-                 "rangeFromTarget": {
-                  "variableRef": {
-                   "name": "Melee range"
-                  }
-                 }
-                }
-               },
-               {
-                "waitUntil": {
-                 "condition": {
-                  "spellInRange": {
-                   "spellId": {
-                    "spellId": 10333,
-                    "rank": 8
-                   }
-                  }
-                 }
-                }
-               }
-              ]
-             }
-            }
-           },
-           {
-            "action": {
-             "condition": {
-              "and": {
-               "vals": [
-                {
-                 "variableRef": {
-                  "name": "Has assigned judgement"
-                 }
-                },
-                {
-                 "not": {
-                  "val": {
-                   "talentIsKnown": {
-                    "talentId": {
-                     "spellId": 1310735,
-                     "rank": 1
-                    }
-                   }
-                  }
-                 }
-                },
-                {
-                 "talentIsKnown": {
-                  "talentId": {
                    "spellId": 20375,
                    "rank": 1
                   }
@@ -709,6 +528,13 @@
                       }
                      }
                     }
+                   },
+                   {
+                    "talentIsKnown": {
+                     "talentId": {
+                      "spellId": 1310735
+                     }
+                    }
                    }
                   ]
                  }
@@ -717,7 +543,7 @@
                  "not": {
                   "val": {
                    "sequenceIsComplete": {
-                    "sequenceName": "move2"
+                    "sequenceName": "move1"
                    }
                   }
                  }
@@ -726,7 +552,7 @@
               }
              },
              "sequence": {
-              "name": "move2",
+              "name": "move1",
               "actions": [
                {
                 "move": {
@@ -804,8 +630,7 @@
                      "val": {
                       "talentIsKnown": {
                        "talentId": {
-                        "spellId": 1310735,
-                        "rank": 1
+                        "spellId": 1310735
                        }
                       }
                      }
@@ -839,7 +664,7 @@
                  "not": {
                   "val": {
                    "sequenceIsComplete": {
-                    "sequenceName": "move3"
+                    "sequenceName": "move2"
                    }
                   }
                  }
@@ -848,7 +673,7 @@
               }
              },
              "sequence": {
-              "name": "move3",
+              "name": "move2",
               "actions": [
                {
                 "move": {
@@ -926,7 +751,7 @@
                  "not": {
                   "val": {
                    "sequenceIsComplete": {
-                    "sequenceName": "move4"
+                    "sequenceName": "move3"
                    }
                   }
                  }
@@ -935,7 +760,7 @@
               }
              },
              "sequence": {
-              "name": "move4",
+              "name": "move3",
               "actions": [
                {
                 "move": {
@@ -1169,14 +994,6 @@
           }
          },
          {
-          "name": "Prep range",
-          "value": {
-           "const": {
-            "val": "6"
-           }
-          }
-         },
-         {
           "name": "Melee range",
           "value": {
            "const": {
@@ -1248,35 +1065,8 @@
                 {
                  "talentIsKnown": {
                   "talentId": {
-                   "spellId": 1310735,
-                   "rank": 1
+                   "spellId": 1310735
                   }
-                 }
-                }
-               ]
-              }
-             },
-             {
-              "or": {
-               "vals": [
-                {
-                 "not": {
-                  "val": {
-                   "talentIsKnown": {
-                    "talentId": {
-                     "spellId": 1310735,
-                     "rank": 1
-                    }
-                   }
-                  }
-                 }
-                },
-                {
-                 "auraIsInactive": {
-                  "auraId": {
-                   "spellId": 1311703
-                  },
-                  "includeReactionTime": true
                  }
                 }
                ]
@@ -1288,8 +1078,7 @@
                 {
                  "auraIsInactive": {
                   "auraId": {
-                   "spellId": 20920,
-                   "rank": 5
+                   "spellId": 20920
                   }
                  }
                 },
@@ -1299,8 +1088,7 @@
                    {
                     "auraIsActive": {
                      "auraId": {
-                      "spellId": 20920,
-                      "rank": 5
+                      "spellId": 20920
                      }
                     }
                    },
@@ -1310,8 +1098,7 @@
                      "lhs": {
                       "auraRemainingTime": {
                        "auraId": {
-                        "spellId": 20920,
-                        "rank": 5
+                        "spellId": 20920
                        }
                       }
                      },
@@ -1326,6 +1113,60 @@
                  }
                 }
                ]
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "talentIsKnown": {
+                    "talentId": {
+                     "spellId": 1310735
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "and": {
+                  "vals": [
+                   {
+                    "auraIsInactive": {
+                     "auraId": {
+                      "spellId": 20920
+                     },
+                     "includeReactionTime": true
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "op": "OpGe",
+                     "lhs": {
+                      "auraNumStacks": {
+                       "auraId": {
+                        "spellId": 1311704
+                       },
+                       "includeReactionTime": true
+                      }
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "1"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "variableRef": {
+               "name": "Judge realism protection"
               }
              }
             ]
@@ -1360,8 +1201,7 @@
                 {
                  "talentIsKnown": {
                   "talentId": {
-                   "spellId": 1310735,
-                   "rank": 1
+                   "spellId": 1310735
                   }
                  }
                 }
@@ -1395,35 +1235,8 @@
                 {
                  "talentIsKnown": {
                   "talentId": {
-                   "spellId": 1310735,
-                   "rank": 1
+                   "spellId": 1310735
                   }
-                 }
-                }
-               ]
-              }
-             },
-             {
-              "or": {
-               "vals": [
-                {
-                 "not": {
-                  "val": {
-                   "talentIsKnown": {
-                    "talentId": {
-                     "spellId": 1310735,
-                     "rank": 1
-                    }
-                   }
-                  }
-                 }
-                },
-                {
-                 "auraIsInactive": {
-                  "auraId": {
-                   "spellId": 1311704
-                  },
-                  "includeReactionTime": true
                  }
                 }
                ]
@@ -1435,8 +1248,7 @@
                 {
                  "auraIsInactive": {
                   "auraId": {
-                   "spellId": 20293,
-                   "rank": 8
+                   "spellId": 20293
                   }
                  }
                 },
@@ -1446,8 +1258,7 @@
                    {
                     "auraIsActive": {
                      "auraId": {
-                      "spellId": 20293,
-                      "rank": 8
+                      "spellId": 20293
                      }
                     }
                    },
@@ -1457,8 +1268,7 @@
                      "lhs": {
                       "auraRemainingTime": {
                        "auraId": {
-                        "spellId": 20293,
-                        "rank": 8
+                        "spellId": 20293
                        }
                       }
                      },
@@ -1474,8 +1284,104 @@
                 }
                ]
               }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "talentIsKnown": {
+                    "talentId": {
+                     "spellId": 1310735
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "talentIsKnown": {
+                    "talentId": {
+                     "spellId": 20375,
+                     "rank": 1
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "and": {
+                  "vals": [
+                   {
+                    "auraIsInactive": {
+                     "auraId": {
+                      "spellId": 20293
+                     },
+                     "includeReactionTime": true
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "op": "OpEq",
+                     "lhs": {
+                      "auraNumStacks": {
+                       "auraId": {
+                        "spellId": 1311703
+                       },
+                       "includeReactionTime": true
+                      }
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "3"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "variableRef": {
+               "name": "Judge realism protection"
+              }
              }
             ]
+           }
+          }
+         },
+         {
+          "name": "Judge realism protection",
+          "value": {
+           "cmp": {
+            "op": "OpLe",
+            "lhs": {
+             "spellTimeToReady": {
+              "spellId": {
+               "spellId": 20271
+              }
+             }
+            },
+            "rhs": {
+             "math": {
+              "op": "OpSub",
+              "lhs": {
+               "spellFullCooldown": {
+                "spellId": {
+                 "spellId": 20271
+                }
+               }
+              },
+              "rhs": {
+               "inputDelay": {}
+              }
+             }
+            }
            }
           }
          }
@@ -1486,8 +1392,7 @@
        "buffs": {
         "greaterBlessingOfKings": true,
         "greaterBlessingOfMight": 1,
-        "greaterBlessingOfWisdom": 1,
-        "greaterBlessingOfSalvation": true
+        "greaterBlessingOfWisdom": 1
        }
       }
      ],
@@ -1497,14 +1402,15 @@
     }
    ],
    "buffs": {
+    "arcaneIntellect": true,
     "prayerOfSpirit": true,
+    "markOfTheWild": true,
+    "powerWordFortitude": true,
     "strengthOfEarthTotem": 1,
+    "graceOfAirTotem": 1,
     "windfuryTotem": true,
     "battleShout": 1,
-    "leaderOfThePack": true,
-    "arcaneIntellect": true,
-    "markOfTheWild": true,
-    "powerWordFortitude": true
+    "leaderOfThePack": true
    },
    "debuffs": {
     "judgementOfLight": true,
@@ -1517,7 +1423,6 @@
    }
   },
   "encounter": {
-   "apiVersion": 2,
    "duration": 300,
    "durationVariation": 0,
    "executeProportion20": 0.2,
@@ -1582,18 +1487,19 @@
   "size": 20,
   "party": [
    "Shaman",
+   "Shaman",
    "Warrior",
    "Druid"
   ]
  },
  "identity": {
-  "anchor_talents": "55003003--05225331101330321",
+  "anchor_talents": "050250002-501-05233011201301351",
   "tree_slack": 3,
   "tree_floors": [
    {
     "tree": 2,
     "points": 21,
-    "anchor": 35,
+    "anchor": 31,
     "fixed": true
    }
   ],
@@ -1602,11 +1508,12 @@
  },
  "gear_restrictions": "no_epic_crafts_exalted_darkmoon_world_epics",
  "origin": {
-  "source": "retribution (upstream Twist of Light preset), Undead, gear held to the no_epic_crafts_exalted_darkmoon_world_epics restriction",
-  "profile": "retribution",
-  "made_at": "2026-11-15T08:47:10+00:00",
+  "source": "retribution_unsealed_wrath (upstream Unsealed Wrath preset), Undead, gear held to the no_epic_crafts_exalted_darkmoon_world_epics restriction",
+  "profile": "retribution_unsealed_wrath",
+  "made_at": "2026-11-15T09:08:44+00:00",
   "chosen_over": {
-   "retribution": 628.3,
+   "retribution_unsealed_wrath": 850.4,
+   "retribution (Twist of Light, before the 2 November talent rework)": 628.3,
    "retribution_holy_shock": 607.1,
    "measure": "general_10 bank, unscaled DPS, 3000 fights"
   }

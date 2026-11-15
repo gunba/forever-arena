@@ -63,7 +63,7 @@ KEYS = {
     'mage__ffb_ffb': ('mage_frostfire', {}),
     'mage__fire_fire': ('mage_fire', {}),
     'mage__frost_frost': ('mage_frost', {}),
-    'retribution__twist_of_light': ('retribution', {}),
+    'retribution__unsealed_wrath': ('retribution_unsealed_wrath', {}),
     'retribution__holy_shock': ('retribution_holy_shock', {}),
     'priest__shadow_testing': ('shadow', {}),
     'priest__smite_testing': ('smite', {}),
