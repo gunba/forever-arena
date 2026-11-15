@@ -15,6 +15,762 @@
        "equipment": {
         "items": [
          {
+          "id": 22267,
+          "enchant": 2544
+         },
+         {
+          "id": 22403,
+          "enchant": 8218
+         },
+         {
+          "id": 19050
+         },
+         {
+          "id": 272411,
+          "enchant": 7667
+         },
+         {
+          "id": 280057,
+          "enchant": 1891
+         },
+         {
+          "id": 12936,
+          "enchant": 7665
+         },
+         {
+          "id": 12632,
+          "enchant": 7646
+         },
+         {
+          "id": 272404
+         },
+         {
+          "id": 13170,
+          "enchant": 2544
+         },
+         {
+          "id": 274237,
+          "enchant": 8492
+         },
+         {
+          "id": 20632
+         },
+         {
+          "id": 275977
+         },
+         {
+          "id": 22678
+         },
+         {
+          "id": 272438
+         },
+         {
+          "id": 280056,
+          "enchant": 7662
+         },
+         {},
+         {
+          "id": 272435
+         }
+        ]
+       },
+       "consumables": {
+        "conjuredId": 12662,
+        "elixirIds": [
+         12460,
+         13454,
+         21546,
+         250328,
+         250329,
+         250337,
+         250338,
+         250341,
+         250351
+        ],
+        "explosiveId": 284868,
+        "extraIds": [
+         5206,
+         8410,
+         10646,
+         12217,
+         18269
+        ],
+        "flaskId": 13512,
+        "foodId": 13933,
+        "mhImbueId": 3824,
+        "offensivePotId": 250953,
+        "potions": [
+         250937
+        ],
+        "resourcePotId": 13444
+       },
+       "retributionPaladin": {
+        "options": {
+         "classOptions": {}
+        }
+       },
+       "talentsString": "25025200220021--0523301120130133",
+       "profession1": "Engineering",
+       "profession2": "Blacksmithing",
+       "rotation": {
+        "type": "TypeAPL",
+        "prepullActions": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20920,
+             "rank": 5
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.5s"
+           }
+          }
+         }
+        ],
+        "priorityList": [
+         {
+          "action": {
+           "condition": {
+            "not": {
+             "val": {
+              "spellInRange": {
+               "spellId": {
+                "spellId": 10333,
+                "rank": 8
+               }
+              }
+             }
+            }
+           },
+           "groupReference": {
+            "groupName": "Move direct"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLt",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "2"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 250937
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpGe",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "2"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 250953
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpGe",
+             "lhs": {
+              "currentTime": {}
+             },
+             "rhs": {
+              "variableRef": {
+               "name": "Delay Major CDs"
+              }
+             }
+            }
+           },
+           "autocastOtherCooldowns": {}
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "or": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "spellCastTime": {
+                  "spellId": {
+                   "spellId": 24239,
+                   "rank": 3
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0s"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "autoTimeSinceLast": {
+                  "autoType": "MainHandAuto"
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0.2s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 24239,
+             "rank": 3
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 25911
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Consecration"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 10333,
+             "rank": 8
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20271
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Should refresh SoC"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20920,
+             "rank": 5
+            }
+           }
+          }
+         }
+        ],
+        "groups": [
+         {
+          "name": "Consecration",
+          "actions": [
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "spellId": 20924,
+               "rank": 5
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Move direct",
+          "actions": [
+           {
+            "action": {
+             "move": {
+              "rangeFromTarget": {
+               "const": {
+                "val": "5"
+               }
+              }
+             }
+            }
+           }
+          ]
+         }
+        ],
+        "valueVariables": [
+         {
+          "name": "Has assigned judgement",
+          "value": {
+           "const": {
+            "val": "true"
+           }
+          }
+         },
+         {
+          "name": "Use Seal of Command",
+          "value": {
+           "const": {
+            "val": "true"
+           }
+          }
+         },
+         {
+          "name": "Use Seal of Righteousness",
+          "value": {
+           "const": {
+            "val": "true"
+           }
+          }
+         },
+         {
+          "name": "Delay Major CDs",
+          "value": {
+           "const": {
+            "val": "0s"
+           }
+          }
+         },
+         {
+          "name": "Pull range",
+          "value": {
+           "const": {
+            "val": "25"
+           }
+          }
+         },
+         {
+          "name": "Melee range",
+          "value": {
+           "const": {
+            "val": "5"
+           }
+          }
+         },
+         {
+          "name": "WF guard",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "autoTimeSinceLast": {
+                 "autoType": "MainHandAuto"
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "0.1s"
+                }
+               }
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "autoTimeToNext": {
+                 "autoType": "MainHandAuto"
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "0.1s"
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Should refresh SoC",
+          "value": {
+           "auraIsInactive": {
+            "auraId": {
+             "spellId": 20920
+            }
+           }
+          }
+         },
+         {
+          "name": "Should refresh SoR",
+          "value": {
+           "const": {
+            "val": "false"
+           }
+          }
+         },
+         {
+          "name": "Judge realism protection",
+          "value": {
+           "cmp": {
+            "op": "OpLe",
+            "lhs": {
+             "spellTimeToReady": {
+              "spellId": {
+               "spellId": 20271
+              }
+             }
+            },
+            "rhs": {
+             "math": {
+              "op": "OpSub",
+              "lhs": {
+               "spellFullCooldown": {
+                "spellId": {
+                 "spellId": 20271
+                }
+               }
+              },
+              "rhs": {
+               "inputDelay": {}
+              }
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       "reactionTimeMs": 100,
+       "distanceFromTarget": 25,
+       "buffs": {
+        "greaterBlessingOfKings": true,
+        "greaterBlessingOfMight": 1,
+        "greaterBlessingOfWisdom": 1,
+        "innervates": 1
+       }
+      }
+     ],
+     "buffs": {
+      "admiralsHat": true,
+      "darkInspiration": 3,
+      "darkspear": true,
+      "manaSpringTotem": "TristateEffectImproved",
+      "manaTideTotems": 1
+     }
+    }
+   ],
+   "buffs": {
+    "arcaneIntellect": true,
+    "battleShout": 1,
+    "furiousHowl": true,
+    "graceOfAirTotem": 1,
+    "leaderOfThePack": true,
+    "markOfTheWild": true,
+    "moonkinAura": true,
+    "powerWordFortitude": true,
+    "prayerOfSpirit": true,
+    "strengthOfEarthTotem": 1,
+    "trueshotAura": true,
+    "windfuryTotem": true
+   },
+   "debuffs": {
+    "armorShatter": true,
+    "curseOfElements": true,
+    "curseOfRecklessness": true,
+    "exposeArmor": true,
+    "faerieFire": true,
+    "giftOfArthas": true,
+    "judgementOfLight": true,
+    "judgementOfTheCrusader": true,
+    "judgementOfWisdom": true,
+    "sunderArmor": true
+   }
+  },
+  "encounter": {
+   "duration": 150.5,
+   "durationVariation": 149.5,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "targets": [
+    {
+     "id": 31146,
+     "name": "Raid Target",
+     "level": 63,
+     "mobType": "MobTypeMechanical",
+     "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      3731,
+      0,
+      1428900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "minBaseDamage": 2601,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": true
+    }
+   ]
+  }
+ },
+ "raid": {
+  "size": 20,
+  "party": [
+   "Druid",
+   "Shaman",
+   "Shaman",
+   "Warrior"
+  ]
+ },
+ "identity": {
+  "anchor_talents": "050250002-501-05233011201301351",
+  "tree_slack": 3,
+  "tree_floors": [
+   {
+    "tree": 2,
+    "points": 21,
+    "anchor": 31,
+    "fixed": true
+   }
+  ],
+  "tree_caps": [],
+  "forbidden_actions": []
+ },
+ "gear_restrictions": "no_epic_crafts_exalted_darkmoon_world_epics",
+ "origin": {
+  "source": "retribution_unsealed_wrath (upstream Unsealed Wrath preset), Undead, gear held to the no_epic_crafts_exalted_darkmoon_world_epics restriction",
+  "profile": "retribution_unsealed_wrath",
+  "made_at": "2026-11-15T09:08:44+00:00",
+  "chosen_over": {
+   "retribution_unsealed_wrath": 850.4,
+   "retribution (Twist of Light, before the 2 November talent rework)": 628.3,
+   "retribution_holy_shock": 607.1,
+   "measure": "general_10 bank, unscaled DPS, 3000 fights"
+  }
+ },
+ "history": [
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/paladin_ret_restricted-20261115-r01",
+   "promoted_at": "2026-11-15T10:23:40+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 974.4942990770827,
+    "standard_error": 2.183645388088781,
+    "fights": 5000,
+    "seed_start": 1903715374,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 0.7594164670445025,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/paladin_ret_restricted-20261115-r01/evaluations/f35afaaeecc0f6a4619ba4bd8fd307f760dc0b108b40dbc2af19b8a4ea58231b/holdout-result.json",
+    "candidate_id": "f35afaaeecc0f6a4619ba4bd8fd307f760dc0b108b40dbc2af19b8a4ea58231b",
+    "score_before_penalty": 974.4942990770827,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/paladin_ret_restricted-20261115-r01/evaluations/f35afaaeecc0f6a4619ba4bd8fd307f760dc0b108b40dbc2af19b8a4ea58231b/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 1707,
+       "dps": 879.08,
+       "gain": 174.84
+      },
+      {
+       "targets": 2,
+       "fights": 854,
+       "dps": 1045.37,
+       "gain": 264.38
+      },
+      {
+       "targets": 3,
+       "fights": 569,
+       "dps": 1214.32,
+       "gain": 355.24
+      },
+      {
+       "targets": 4,
+       "fights": 427,
+       "dps": 1365.15,
+       "gain": 431.48
+      },
+      {
+       "targets": 5,
+       "fights": 341,
+       "dps": 1443.71,
+       "gain": 470.1
+      },
+      {
+       "targets": 6,
+       "fights": 284,
+       "dps": 1510.79,
+       "gain": 507.25
+      },
+      {
+       "targets": 7,
+       "fights": 244,
+       "dps": 1567.8,
+       "gain": 535.18
+      },
+      {
+       "targets": 8,
+       "fights": 213,
+       "dps": 1652.65,
+       "gain": 589.32
+      },
+      {
+       "targets": 9,
+       "fights": 190,
+       "dps": 1676.96,
+       "gain": 584.88
+      },
+      {
+       "targets": 10,
+       "fights": 171,
+       "dps": 1788.52,
+       "gain": 657.48
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 152,
+       "gain": 747.58
+      },
+      {
+       "seconds": "10-30",
+       "fights": 330,
+       "gain": 505.3
+      },
+      {
+       "seconds": "30-60",
+       "fights": 489,
+       "gain": 342.85
+      },
+      {
+       "seconds": "60-120",
+       "fights": 973,
+       "gain": 316.09
+      },
+      {
+       "seconds": "120-180",
+       "fights": 997,
+       "gain": 312.82
+      },
+      {
+       "seconds": "180-240",
+       "fights": 993,
+       "gain": 303.55
+      },
+      {
+       "seconds": "240-300",
+       "fights": 1066,
+       "gain": 305.58
+      }
+     ]
+    },
+    "paired_gain": 268.39010424320986,
+    "paired_standard_error": 2.0258295433996776,
+    "parse_dps": 858.4941771424576,
+    "parse_gain": 141.9939060443837,
+    "parse_standard_error": 0.39768055760041,
+    "agent": "agent-05",
+    "confirmed_improvement": true,
+    "winner_stage": true,
+    "familywise_lower_bound": 265.0579111711635,
+    "scope": "One-sided 95% lower bound; the winner's stage build beat the confirmed winner on the same fights"
+   }
+  }
+ ],
+ "start_request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "Unsealed Wrath",
+       "race": "RaceUndead",
+       "class": "ClassPaladin",
+       "equipment": {
+        "items": [
+         {
           "id": 20521,
           "enchant": 2543
          },
@@ -1482,41 +2238,5 @@
     }
    ]
   }
- },
- "raid": {
-  "size": 20,
-  "party": [
-   "Shaman",
-   "Shaman",
-   "Warrior",
-   "Druid"
-  ]
- },
- "identity": {
-  "anchor_talents": "050250002-501-05233011201301351",
-  "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 2,
-    "points": 21,
-    "anchor": 31,
-    "fixed": true
-   }
-  ],
-  "tree_caps": [],
-  "forbidden_actions": []
- },
- "gear_restrictions": "no_epic_crafts_exalted_darkmoon_world_epics",
- "origin": {
-  "source": "retribution_unsealed_wrath (upstream Unsealed Wrath preset), Undead, gear held to the no_epic_crafts_exalted_darkmoon_world_epics restriction",
-  "profile": "retribution_unsealed_wrath",
-  "made_at": "2026-11-15T09:08:44+00:00",
-  "chosen_over": {
-   "retribution_unsealed_wrath": 850.4,
-   "retribution (Twist of Light, before the 2 November talent rework)": 628.3,
-   "retribution_holy_shock": 607.1,
-   "measure": "general_10 bank, unscaled DPS, 3000 fights"
-  }
- },
- "history": []
+ }
 }
