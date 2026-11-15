@@ -93,7 +93,11 @@ CAPS = {('raidBuffs', 'battleShout'): (1, f"Battle Shout above 1 needs rank 7, t
         ('raidBuffs', 'strengthOfEarthTotem'): (1, f"Strength of Earth Totem 2 is rank 5, taught by Tablet of Strength of Earth Totem V {_AQ20}"),
         ('raidBuffs', 'graceOfAirTotem'): (1, f"Grace of Air Totem 2 is rank 3, taught by Tablet of Grace of Air Totem III {_AQ20}"),
         ('individualBuffs', 'greaterBlessingOfMight'): (1, f"Greater Blessing of Might 2 is rank 2, which comes with Libram: Blessing of Might VII {_AQ20}"),
-        ('individualBuffs', 'greaterBlessingOfWisdom'): (1, f"Greater Blessing of Wisdom 2 is rank 2, which comes with Libram: Blessing of Wisdom VI {_AQ20}")}
+        ('individualBuffs', 'greaterBlessingOfWisdom'): (1, f"Greater Blessing of Wisdom 2 is rank 2, which comes with Libram: Blessing of Wisdom VI {_AQ20}"),
+        # A damage shield's hits are the wearer's threat, but their size is another player's spell power, which a build
+        # does not choose; upstream's own tank preset gives both 450.
+        ('individualBuffs', 'thornsSpellPower'): (450, "Thorns' spell power is its druid's, held at 450 as upstream's tank preset has it"),
+        ('partyBuffs', 'retributionAuraSpellPower'): (450, "Retribution Aura's spell power is its paladin's, held at 450 as upstream's tank preset has it")}
 # Power Infusion raises magic damage by 20% for 15 seconds, and a raid's priests give it to its spellcasters: at most one
 # for a damage-dealing caster spec, none for anyone else.
 CASTER_SPECS = {'mage', 'warlock', 'dpsPriest', 'balanceDruid', 'elementalShaman'}
