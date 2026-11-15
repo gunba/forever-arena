@@ -1,9 +1,834 @@
 {
  "key": "paladin_tank_restricted",
- "label": "Protection Paladin — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Protection Paladin \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassPaladin",
  "spec": "SpecProtectionPaladin",
  "request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "Default",
+       "race": "RaceUndead",
+       "class": "ClassPaladin",
+       "equipment": {
+        "items": [
+         {
+          "id": 250597,
+          "enchant": 1507
+         },
+         {
+          "id": 275736,
+          "enchant": 8218
+         },
+         {
+          "id": 226987
+         },
+         {
+          "id": 272415,
+          "enchant": 1889
+         },
+         {
+          "id": 12895,
+          "enchant": 8719
+         },
+         {
+          "id": 250583,
+          "enchant": 8214
+         },
+         {
+          "id": 250553,
+          "enchant": 8719
+         },
+         {
+          "id": 250573
+         },
+         {
+          "id": 284261,
+          "enchant": 8719
+         },
+         {
+          "id": 274237,
+          "enchant": 8719
+         },
+         {
+          "id": 22680
+         },
+         {
+          "id": 275980
+         },
+         {
+          "id": 272440
+         },
+         {
+          "id": 22678
+         },
+         {
+          "id": 18048,
+          "enchant": 2504
+         },
+         {
+          "id": 12602,
+          "enchant": 7603
+         },
+         {
+          "id": 272435
+         }
+        ]
+       },
+       "consumables": {
+        "conjuredId": 12662,
+        "elixirIds": [
+         13445,
+         13452,
+         13453,
+         13454,
+         21546,
+         250329,
+         250337,
+         250338,
+         250341
+        ],
+        "explosiveId": 18641,
+        "extraIds": [
+         8411,
+         10307,
+         10646,
+         12460,
+         21151,
+         23196
+        ],
+        "flaskId": 13510,
+        "foodId": 21023,
+        "mhImbueId": 20750,
+        "offensivePotId": 250937,
+        "resourcePotId": 13444
+       },
+       "protectionPaladin": {
+        "options": {
+         "classOptions": {}
+        }
+       },
+       "talentsString": "05005-05302102510501531-0511",
+       "profession1": "Blacksmithing",
+       "profession2": "Engineering",
+       "rotation": {
+        "type": "TypeAPL",
+        "prepullActions": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 25780
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-20s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "itemId": 22678
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-6.8s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 19750,
+             "rank": 1
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-6.6s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 19750,
+             "rank": 1
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-5.0s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20293,
+             "rank": 8
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-3s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1239570,
+             "rank": 4
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.5s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "itemId": 250937
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-0.1s"
+           }
+          }
+         }
+        ],
+        "priorityList": [
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "sequence": {
+            "name": "five",
+            "actions": [
+             {
+              "changeTarget": {
+               "newTarget": {
+                "type": "Target",
+                "index": 4
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 20924,
+                "rank": 5
+               }
+              }
+             },
+             {
+              "changeTarget": {
+               "newTarget": {
+                "type": "Target",
+                "index": 1
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 20924,
+                "rank": 5
+               }
+              }
+             },
+             {
+              "changeTarget": {
+               "newTarget": {
+                "type": "Target",
+                "index": 3
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 20924,
+                "rank": 5
+               }
+              }
+             },
+             {
+              "changeTarget": {
+               "newTarget": {
+                "type": "Target",
+                "index": 4
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 20924,
+                "rank": 5
+               }
+              }
+             },
+             {
+              "changeTarget": {
+               "newTarget": {
+                "type": "Target",
+                "index": 2
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 20924,
+                "rank": 5
+               }
+              }
+             },
+             {
+              "changeTarget": {
+               "newTarget": {
+                "type": "Target",
+                "index": 0
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 20924,
+                "rank": 5
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "sequenceIsComplete": {
+             "sequenceName": "five"
+            }
+           },
+           "resetSequence": {
+            "sequenceName": "five"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "2"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "0s, 4.8s, 9.6s, 14.4s, 19.2s, 24s, 28.8s, 33.6s, 38.4s, 43.2s, 48s, 52.8s, 57.6s, 62.4s, 67.2s, 72s, 76.8s, 81.6s, 86.4s, 91.2s, 96s, 100.8s, 105.6s, 110.4s, 115.2s, 120s, 124.8s, 129.6s, 134.4s, 139.2s, 144s, 148.8s, 153.6s, 158.4s, 163.2s, 168s, 172.8s, 177.6s, 182.4s, 187.2s, 192s, 196.8s, 201.6s, 206.4s, 211.2s, 216s, 220.8s, 225.6s, 230.4s, 235.2s, 240s, 244.8s, 249.6s, 254.4s, 259.2s, 264s, 268.8s, 273.6s, 278.4s, 283.2s, 288s, 292.8s, 297.6s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "NextTarget"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "3"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "4"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "sequence": {
+            "name": "cycle",
+            "actions": [
+             {
+              "changeTarget": {
+               "newTarget": {
+                "type": "NextTarget"
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 20924,
+                "rank": 5
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "sequenceIsComplete": {
+             "sequenceName": "cycle"
+            }
+           },
+           "resetSequence": {
+            "sequenceName": "cycle"
+           }
+          }
+         },
+         {
+          "action": {
+           "autocastOtherCooldowns": {}
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20271
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310994
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "auraRemainingTime": {
+                  "auraId": {
+                   "spellId": 20293
+                  }
+                 }
+                },
+                "rhs": {
+                 "autoTimeToNext": {
+                  "autoType": "MainHandAuto"
+                 }
+                }
+               }
+              },
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 20293
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20293,
+             "rank": 8
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1239570,
+             "rank": 4
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 10333,
+             "rank": 8
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20924,
+             "rank": 5
+            }
+           }
+          }
+         }
+        ]
+       },
+       "reactionTimeMs": 100,
+       "inFrontOfTarget": true,
+       "distanceFromTarget": 5,
+       "healingModel": {
+        "hps": 2200,
+        "cadenceSeconds": 0.4,
+        "cadenceVariation": 1.2,
+        "absorbFrac": 0.02,
+        "burstWindow": 6,
+        "inspirationUptime": 0.25
+       },
+       "buffs": {
+        "greaterBlessingOfKings": true,
+        "greaterBlessingOfMight": 1,
+        "greaterBlessingOfWisdom": 1,
+        "innervates": 1,
+        "thorns": true,
+        "thornsSpellPower": 710
+       }
+      }
+     ],
+     "buffs": {
+      "admiralsHat": true,
+      "bloodPact": true,
+      "darkInspiration": 1,
+      "darkspear": true,
+      "devotionAura": true,
+      "manaSpringTotem": "TristateEffectRegular",
+      "manaTideTotems": 1,
+      "retributionAura": true,
+      "retributionAuraSpellPower": 705
+     }
+    }
+   ],
+   "buffs": {
+    "arcaneIntellect": true,
+    "battleShout": 1,
+    "furiousHowl": true,
+    "graceOfAirTotem": 1,
+    "leaderOfThePack": true,
+    "markOfTheWild": true,
+    "moonkinAura": true,
+    "powerWordFortitude": true,
+    "prayerOfSpirit": true,
+    "shadowProtection": true,
+    "strengthOfEarthTotem": 1,
+    "trueshotAura": true,
+    "windfuryTotem": true
+   },
+   "debuffs": {
+    "armorShatter": true,
+    "curseOfElements": true,
+    "curseOfRecklessness": true,
+    "demoralizingShout": true,
+    "exposeArmor": true,
+    "faerieFire": true,
+    "giftOfArthas": true,
+    "huntersMark": true,
+    "insectSwarm": true,
+    "judgementOfLight": true,
+    "judgementOfTheCrusader": true,
+    "judgementOfWisdom": true,
+    "sunderArmor": true
+   },
+   "tanks": [
+    {
+     "type": "Player",
+     "index": 0
+    }
+   ]
+  },
+  "encounter": {
+   "duration": 150.5,
+   "durationVariation": 149.5,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "targets": [
+    {
+     "id": 31146,
+     "name": "Raid Target",
+     "level": 63,
+     "mobType": "MobTypeMechanical",
+     "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      3731,
+      0,
+      1428900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "minBaseDamage": 2601,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": true
+    }
+   ]
+  }
+ },
+ "raid": {
+  "size": 20,
+  "party": [
+   "Druid",
+   "Shaman",
+   "Shaman",
+   "Warrior"
+  ]
+ },
+ "identity": {
+  "anchor_talents": "050050002-05302102213301531-502",
+  "tree_slack": 3,
+  "tree_floors": [
+   {
+    "tree": 0,
+    "points": 9,
+    "anchor": 12
+   },
+   {
+    "tree": 1,
+    "points": 29,
+    "anchor": 32
+   }
+  ],
+  "tree_caps": [
+   {
+    "tree": 2,
+    "points": 10,
+    "anchor": 7
+   }
+  ],
+  "forbidden_actions": []
+ },
+ "gear_restrictions": "no_epic_crafts_exalted_darkmoon_world_epics",
+ "origin": {
+  "source": "paladin_tank (upstream Protection preset), Undead, gear held to the no_epic_crafts_exalted_darkmoon_world_epics restriction",
+  "profile": "paladin_tank",
+  "made_at": "2026-11-15T04:43:49+00:00",
+  "changes": [
+   "head: replaced item 250599 (listed as unobtainable) with Blessed Plate Helm (250593)",
+   "hands: replaced item 271940 (Theramore Gauntlets (271940) belongs to the other faction) with Gloves of the Dawn (19057)",
+   "waist: replaced item 272779 (Premier Knight-Captain's Chevalier Belt (272779) belongs to the other faction) with Premier Legionnaire's Scaled Belt (274235)",
+   "feet: replaced item 272781 (Premier Knight-Champion's Chevalier Boots (272781) belongs to the other faction) with Premier Centurion's Scaled Boots (274237)",
+   "offhand: replaced item 18168 (listed as unobtainable) with Intricately Runed Shield (18696)",
+   "gear and enchants: refitted to 440 defense skill (Blacksmithing and Engineering) for the tank_eh bank: each slot takes the item and enchant with the most stamina, armor and spell power while the gear reaches the floor; weapons and libram unchanged"
+  ]
+ },
+ "history": [
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/paladin_tank_restricted-20261115-r02",
+   "promoted_at": "2026-11-15T14:20:59+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 2135.336649625915,
+    "standard_error": 7.688040660940733,
+    "fights": 5000,
+    "seed_start": 1888508466,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 0.8962528931442648,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/paladin_tank_restricted-20261115-r02/evaluations/82f03a9e8ce64e750e7f0cdc47956da2c02e1ca950083ee3a462dbaf72a3eaae/holdout-result.json",
+    "candidate_id": "82f03a9e8ce64e750e7f0cdc47956da2c02e1ca950083ee3a462dbaf72a3eaae",
+    "score_before_penalty": 2135.336649625915,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/paladin_tank_restricted-20261115-r02/evaluations/82f03a9e8ce64e750e7f0cdc47956da2c02e1ca950083ee3a462dbaf72a3eaae/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 2500,
+       "dps": 2266.67,
+       "gain": 1129.65
+      },
+      {
+       "targets": 2,
+       "fights": 625,
+       "dps": 1354.89,
+       "gain": 1015.22
+      },
+      {
+       "targets": 3,
+       "fights": 625,
+       "dps": 1014.16,
+       "gain": 729.98
+      },
+      {
+       "targets": 4,
+       "fights": 625,
+       "dps": 845.33,
+       "gain": 591.59
+      },
+      {
+       "targets": 5,
+       "fights": 625,
+       "dps": 673.75,
+       "gain": 528.86
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 158,
+       "gain": 2134.82
+      },
+      {
+       "seconds": "10-30",
+       "fights": 337,
+       "gain": 1061.29
+      },
+      {
+       "seconds": "30-60",
+       "fights": 465,
+       "gain": 906.35
+      },
+      {
+       "seconds": "60-120",
+       "fights": 1030,
+       "gain": 883.28
+      },
+      {
+       "seconds": "120-180",
+       "fights": 993,
+       "gain": 862.28
+      },
+      {
+       "seconds": "180-240",
+       "fights": 996,
+       "gain": 854.54
+      },
+      {
+       "seconds": "240-300",
+       "fights": 1021,
+       "gain": 863.48
+      }
+     ]
+    },
+    "paired_gain": 1304.1924694568947,
+    "paired_standard_error": 7.387785582454229,
+    "parse_dps": 2103.4316016411535,
+    "parse_gain": 984.24942800575,
+    "parse_standard_error": 0.7245683191445066,
+    "agent": "agent-01",
+    "confirmed_improvement": true,
+    "winner_stage": true,
+    "familywise_lower_bound": 1292.0406435464552,
+    "scope": "One-sided 95% lower bound; the winner's stage build beat the confirmed winner on the same fights"
+   }
+  }
+ ],
+ "start_request": {
   "raid": {
    "parties": [
     {
@@ -480,53 +1305,5 @@
     }
    ]
   }
- },
- "raid": {
-  "size": 20,
-  "party": [
-   "Shaman",
-   "Shaman",
-   "Warrior",
-   "Druid"
-  ]
- },
- "identity": {
-  "anchor_talents": "050050002-05302102213301531-502",
-  "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 9,
-    "anchor": 12
-   },
-   {
-    "tree": 1,
-    "points": 29,
-    "anchor": 32
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 2,
-    "points": 10,
-    "anchor": 7
-   }
-  ],
-  "forbidden_actions": []
- },
- "gear_restrictions": "no_epic_crafts_exalted_darkmoon_world_epics",
- "origin": {
-  "source": "paladin_tank (upstream Protection preset), Undead, gear held to the no_epic_crafts_exalted_darkmoon_world_epics restriction",
-  "profile": "paladin_tank",
-  "made_at": "2026-11-15T04:43:49+00:00",
-  "changes": [
-   "head: replaced item 250599 (listed as unobtainable) with Blessed Plate Helm (250593)",
-   "hands: replaced item 271940 (Theramore Gauntlets (271940) belongs to the other faction) with Gloves of the Dawn (19057)",
-   "waist: replaced item 272779 (Premier Knight-Captain's Chevalier Belt (272779) belongs to the other faction) with Premier Legionnaire's Scaled Belt (274235)",
-   "feet: replaced item 272781 (Premier Knight-Champion's Chevalier Boots (272781) belongs to the other faction) with Premier Centurion's Scaled Boots (274237)",
-   "offhand: replaced item 18168 (listed as unobtainable) with Intricately Runed Shield (18696)",
-   "gear and enchants: refitted to 440 defense skill (Blacksmithing and Engineering) for the tank_eh bank: each slot takes the item and enchant with the most stamina, armor and spell power while the gear reaches the floor; weapons and libram unchanged"
-  ]
- },
- "history": []
+ }
 }
