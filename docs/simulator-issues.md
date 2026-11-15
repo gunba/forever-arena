@@ -102,12 +102,18 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   Innervate, at most 1. The simulator decides what stacks.
 - Spell ranks taught by books from the Ruins of Ahn'Qiraj (Heroic Strike 9, Battle Shout 7, Revenge 6, Shadow
   Bolt 10, Immolate 8, Corruption 7, Frostbolt 11, Fireball 12, Arcane Missiles 8, Starfire 7, Healing Touch 11,
-  Rejuvenation 11) are refused when a fight casts them (`deny_spells` in the gear policy).
+  Rejuvenation 11, Serpent Sting 9, Aspect of the Hawk 7, Backstab 9, Feint 5, Deadly Poison V, Blessing of Might 7,
+  Blessing of Wisdom 6, Holy Light 9, Greater Heal 5, Renew 10, Prayer of Healing 5, Healing Wave 10, Grace of Air
+  Totem 3, Strength of Earth Totem 5) are refused when a fight casts them (`deny_spells` in the gear policy), and a
+  round's starting build has them moved to the trainer's rank.
   Upstream registers a trainer rank beside only these; other spells and raid buffs still use their highest
   rank, which may be a book rank nobody can learn yet.
 - Draconic Infused Emblem (22268) procs on every harmful spell cast in upstream (trigger 1318931 has no chance
   in the spell data), though its tooltip says "chance on harmful spellcast". Its +35 spell damage (doubled
   against Dragonkin) for 10 s is therefore up whenever a caster keeps casting: an upper bound on the trinket.
+- Diamond Flask (20130) registers only its heal on use; its Forever Strength effect (1318073) is not simulated
+  (`stat_bonus_procs_auto_gen.go`), so the trinket scores below what it gives. Reported by agent-10 of
+  warrior_fury_restricted-20261115-r01.
 - Flamebreak Talisman (280071) gives +33 Agility on use, and another +33 only near an elemental, but upstream
   (`NewSimpleStatActive` in `sim/common/forever/stat_bonus_cds_auto_gen.go`) applies both effects whatever the
   target, +66 against the arena's mechanical boss. Do not rely on it.

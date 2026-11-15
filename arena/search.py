@@ -735,6 +735,11 @@ async def campaign(args):
         if carried:
             request=candidates.apply(request,candidate)
             print(json.dumps({'event':'carried_forward','run':str(root),'changes':carried}),flush=True)
+    # A spell rank refused after the starting build was found (a raid book's) moves to the trainer's rank.
+    ranks_fitted=[];candidate=profile_store.fit_spell_ranks(candidate,ranks_fitted)
+    if ranks_fitted:
+        request=candidates.apply(request,candidate)
+        print(json.dumps({'event':'spell_ranks_fitted','run':str(root),'changes':ranks_fitted}),flush=True)
     # A buff rule made after the starting build was found (Power Infusion's limit, say) lowers its buffs too.
     fitted,dropped=raid.fit(candidate['buffs'],setup['raid_size'],candidate.get('party') or [],player['class'],candidates.spec_key(player))
     if dropped:
