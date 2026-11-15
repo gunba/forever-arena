@@ -7,7 +7,7 @@
  "rotationSource": "build",
  "gearPreset": "P1",
  "talentsPreset": "MM",
- "rotationPreset": "Turret",
+ "rotationPreset": "MM",
  "player": {
   "name": "MM",
   "race": "RaceOrc",
@@ -97,8 +97,8 @@
   },
   "buffs": {
    "greaterBlessingOfKings": true,
-   "greaterBlessingOfMight": true,
-   "greaterBlessingOfWisdom": true
+   "greaterBlessingOfMight": 1,
+   "greaterBlessingOfWisdom": 1
   },
   "hunter": {
    "options": {
@@ -106,13 +106,11 @@
      "quiverBonus": "AncientSinewWrappedLamina",
      "ammo": "ThoriumHeadedArrow",
      "petUptime": 1,
-     "cobraReflexes": true,
-     "petAggression": 5,
      "petAttackSpeed": "FasterAttackII"
     }
    }
   },
-  "talentsString": "5-005355251152205-5",
+  "talentsString": "5-0053452511522051-5",
   "profession1": "Engineering",
   "profession2": "Blacksmithing",
   "rotation": {
@@ -122,7 +120,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 14325
+        "spellId": 14325,
+        "rank": 4
        }
       }
      },
@@ -136,7 +135,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 25296
+        "spellId": 14322,
+        "rank": 6
        }
       }
      },
@@ -159,6 +159,39 @@
      "doAtValue": {
       "const": {
        "val": "-19s"
+      }
+     }
+    },
+    {
+     "action": {
+      "condition": {
+       "variableRef": {
+        "name": "Use Sniper Shot"
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "spellId": 1310786,
+        "rank": 3
+       }
+      }
+     },
+     "doAtValue": {
+      "math": {
+       "op": "OpMul",
+       "lhs": {
+        "spellCastTime": {
+         "spellId": {
+          "spellId": 1310786,
+          "rank": 3
+         }
+        }
+       },
+       "rhs": {
+        "const": {
+         "val": "-1"
+        }
+       }
       }
      }
     }
@@ -200,21 +233,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 14325
-       }
-      }
-     }
-    },
-    {
-     "action": {
-      "condition": {
-       "variableRef": {
-        "name": "Use Aimed Shot"
-       }
-      },
-      "castSpell": {
-       "spellId": {
-        "spellId": 20904
+        "spellId": 14325,
+        "rank": 4
        }
       }
      }
@@ -226,7 +246,8 @@
         "val": {
          "dotIsActive": {
           "spellId": {
-           "spellId": 25295
+           "spellId": 13555,
+           "rank": 8
           }
          }
         }
@@ -234,47 +255,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 25295
-       }
-      }
-     }
-    },
-    {
-     "action": {
-      "condition": {
-       "and": {
-        "vals": [
-         {
-          "variableRef": {
-           "name": "Use Sniper Shot"
-          }
-         },
-         {
-          "or": {
-           "vals": [
-            {
-             "auraIsActive": {
-              "auraId": {
-               "spellId": 3045
-              }
-             }
-            },
-            {
-             "auraIsActive": {
-              "auraId": {
-               "spellId": 6150
-              }
-             }
-            }
-           ]
-          }
-         }
-        ]
-       }
-      },
-      "castSpell": {
-       "spellId": {
-        "spellId": 1310786
+        "spellId": 13555,
+        "rank": 8
        }
       }
      }
@@ -337,21 +319,24 @@
         {
          "castSpell": {
           "spellId": {
-           "spellId": 1293527
+           "spellId": 1293527,
+           "rank": 4
           }
          }
         },
         {
          "castSpell": {
           "spellId": {
-           "spellId": 1293527
+           "spellId": 1293527,
+           "rank": 4
           }
          }
         },
         {
          "castSpell": {
           "spellId": {
-           "spellId": 14287
+           "spellId": 14287,
+           "rank": 8
           }
          }
         }
@@ -383,7 +368,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 1293527
+        "spellId": 1293527,
+        "rank": 4
        }
       }
      }
@@ -412,7 +398,23 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 14287
+        "spellId": 14287,
+        "rank": 8
+       }
+      }
+     }
+    },
+    {
+     "action": {
+      "condition": {
+       "variableRef": {
+        "name": "Use Aimed Shot"
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "spellId": 20904,
+        "rank": 6
        }
       }
      }
@@ -427,6 +429,22 @@
       "castSpell": {
        "spellId": {
         "spellId": 2643
+       }
+      }
+     }
+    },
+    {
+     "notes": "The least damage per second of casting, so it waits until none of the shots above is ready.",
+     "action": {
+      "condition": {
+       "variableRef": {
+        "name": "Use Sniper Shot"
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "spellId": 1310786,
+        "rank": 3
        }
       }
      }
@@ -462,7 +480,7 @@
      "name": "Walk in",
      "actions": [
       {
-       "notes": "Walk to my spot, looking again every reaction time. Stop while my Auto Shot is due here, and react to each shot before walking on.",
+       "notes": "Walk to my spot, looking again every reaction time. Stop while my Auto Shot's windup is close or running, and react to each shot before walking on.",
        "action": {
         "condition": {
          "not": {
@@ -472,7 +490,8 @@
              {
               "spellInRange": {
                "spellId": {
-                "spellId": 14287
+                "spellId": 14287,
+                "rank": 8
                }
               }
              },
@@ -481,7 +500,7 @@
                "vals": [
                 {
                  "variableRef": {
-                  "name": "Auto Shot due"
+                  "name": "Windup close"
                  }
                 },
                 {
@@ -549,7 +568,7 @@
      "name": "Use Sniper Shot",
      "value": {
       "const": {
-       "val": "false"
+       "val": "true"
       }
      }
     },
@@ -562,14 +581,6 @@
      }
     },
     {
-     "name": "Pull range",
-     "value": {
-      "const": {
-       "val": "25"
-      }
-     }
-    },
-    {
      "name": "Shoot spot",
      "value": {
       "const": {
@@ -578,38 +589,57 @@
      }
     },
     {
-     "name": "Auto Shot due",
+     "name": "Pull range",
      "value": {
-      "cmp": {
-       "op": "OpGe",
-       "lhs": {
-        "autoTimeSinceLast": {
-         "autoType": "RangedAuto"
-        }
-       },
-       "rhs": {
-        "math": {
-         "op": "OpSub",
-         "lhs": {
-          "math": {
-           "op": "OpSub",
-           "lhs": {
-            "autoSwingTime": {
-             "autoType": "Ranged"
-            }
-           },
-           "rhs": {
-            "const": {
-             "val": "500ms"
+      "const": {
+       "val": "25"
+      }
+     }
+    },
+    {
+     "name": "Windup close",
+     "value": {
+      "or": {
+       "vals": [
+        {
+         "cmp": {
+          "op": "OpLe",
+          "lhs": {
+           "autoTimeToNext": {
+            "autoType": "RangedAuto"
+           }
+          },
+          "rhs": {
+           "inputDelay": {}
+          }
+         }
+        },
+        {
+         "cmp": {
+          "op": "OpGe",
+          "lhs": {
+           "autoTimeToNext": {
+            "autoType": "RangedAuto"
+           }
+          },
+          "rhs": {
+           "math": {
+            "op": "OpSub",
+            "lhs": {
+             "autoSwingTime": {
+              "autoType": "Ranged"
+             }
+            },
+            "rhs": {
+             "autoTimeSinceLast": {
+              "autoType": "RangedAuto"
+             }
             }
            }
           }
-         },
-         "rhs": {
-          "inputDelay": {}
          }
         }
-       }
+       ]
       }
      }
     },
@@ -631,16 +661,17 @@
     }
    ]
   },
-  "reactionTimeMs": 250,
+  "reactionTimeMs": 150,
+  "channelClipDelayMs": 100,
   "distanceFromTarget": 12
  },
  "partyBuffs": {},
  "raidBuffs": {
-  "arcaneBrilliance": true,
+  "arcaneIntellect": true,
   "prayerOfSpirit": true,
-  "giftOfTheWild": true,
-  "strengthOfEarthTotem": true,
-  "graceOfAirTotem": true,
+  "markOfTheWild": true,
+  "strengthOfEarthTotem": 1,
+  "graceOfAirTotem": 1,
   "windfuryTotem": true,
   "battleShout": 1,
   "leaderOfThePack": true
@@ -657,7 +688,6 @@
   "insectSwarm": true
  },
  "encounter": {
-  "apiVersion": 2,
   "duration": 180,
   "durationVariation": 5,
   "executeProportion20": 0.2,
@@ -667,7 +697,7 @@
     "id": 31146,
     "name": "Raid Target",
     "level": 63,
-    "mobType": "MobTypeMechanical",
+    "mobType": "MobTypeDragonkin",
     "stats": [
      0,
      0,
@@ -716,5 +746,6 @@
     "canCrush": true
    }
   ]
- }
+ },
+ "tanks": []
 }

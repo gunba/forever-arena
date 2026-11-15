@@ -42,7 +42,7 @@
      "id": 14144
     },
     {
-     "id": 254013
+     "id": 275606
     },
     {
      "id": 275738
@@ -84,7 +84,7 @@
   },
   "buffs": {
    "greaterBlessingOfKings": true,
-   "greaterBlessingOfWisdom": true
+   "greaterBlessingOfWisdom": 1
   },
   "dpsPriest": {
    "options": {
@@ -399,10 +399,10 @@
   "manaSpringTotem": "TristateEffectRegular"
  },
  "raidBuffs": {
-  "arcaneBrilliance": true,
+  "arcaneIntellect": true,
   "prayerOfSpirit": true,
-  "giftOfTheWild": true,
-  "prayerOfFortitude": true,
+  "markOfTheWild": true,
+  "powerWordFortitude": true,
   "moonkinAura": true
  },
  "debuffs": {
@@ -470,5 +470,6 @@
     "canCrush": true
    }
   ]
- }
+ },
+ "tanks": []
 }

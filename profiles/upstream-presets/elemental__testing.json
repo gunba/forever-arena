@@ -40,7 +40,7 @@
      "enchant": 1901
     },
     {
-     "id": 17721,
+     "id": 21178,
      "enchant": 8213
     },
     {
@@ -97,14 +97,14 @@
   },
   "buffs": {
    "greaterBlessingOfKings": true,
-   "greaterBlessingOfWisdom": true
+   "greaterBlessingOfWisdom": 1
   },
   "elementalShaman": {
    "options": {
     "classOptions": {}
    }
   },
-  "talentsString": "5500331023001351-053002001-053",
+  "talentsString": "5500331023001351-05500001-053",
   "profession1": "Leatherworking",
   "profession2": "Enchanting",
   "rotation": {
@@ -128,7 +128,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 25361
+        "spellId": 10442,
+        "rank": 4
        }
       }
      },
@@ -169,16 +170,8 @@
     {
      "action": {
       "condition": {
-       "cmp": {
-        "op": "OpEq",
-        "lhs": {
-         "numberTargets": {}
-        },
-        "rhs": {
-         "const": {
-          "val": "1"
-         }
-        }
+       "variableRef": {
+        "name": "Single Target"
        }
       },
       "castSpell": {
@@ -196,16 +189,8 @@
     {
      "action": {
       "condition": {
-       "cmp": {
-        "op": "OpGt",
-        "lhs": {
-         "numberTargets": {}
-        },
-        "rhs": {
-         "const": {
-          "val": "1"
-         }
-        }
+       "variableRef": {
+        "name": "Multi Target"
        }
       },
       "castSpell": {
@@ -268,11 +253,6 @@
     },
     {
      "action": {
-      "autocastOtherCooldowns": {}
-     }
-    },
-    {
-     "action": {
       "condition": {
        "cmp": {
         "op": "OpLt",
@@ -296,19 +276,37 @@
     {
      "action": {
       "condition": {
+       "not": {
+        "val": {
+         "auraIsActive": {
+          "auraId": {
+           "spellId": 408510
+          },
+          "includeReactionTime": true
+         }
+        }
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "spellId": 408510
+       }
+      }
+     }
+    },
+    {
+     "action": {
+      "autocastOtherCooldowns": {}
+     }
+    },
+    {
+     "action": {
+      "condition": {
        "and": {
         "vals": [
          {
-          "cmp": {
-           "op": "OpEq",
-           "lhs": {
-            "numberTargets": {}
-           },
-           "rhs": {
-            "const": {
-             "val": "1"
-            }
-           }
+          "variableRef": {
+           "name": "Single Target"
           }
          },
          {
@@ -342,16 +340,8 @@
        "and": {
         "vals": [
          {
-          "cmp": {
-           "op": "OpGt",
-           "lhs": {
-            "numberTargets": {}
-           },
-           "rhs": {
-            "const": {
-             "val": "1"
-            }
-           }
+          "variableRef": {
+           "name": "Multi Target"
           }
          },
          {
@@ -375,28 +365,6 @@
       "castSpell": {
        "spellId": {
         "spellId": 10587
-       }
-      }
-     }
-    },
-    {
-     "action": {
-      "condition": {
-       "cmp": {
-        "op": "OpGt",
-        "lhs": {
-         "numberTargets": {}
-        },
-        "rhs": {
-         "const": {
-          "val": "1"
-         }
-        }
-       }
-      },
-      "castSpell": {
-       "spellId": {
-        "spellId": 408345
        }
       }
      }
@@ -455,16 +423,45 @@
     {
      "action": {
       "condition": {
-       "cmp": {
-        "op": "OpGt",
-        "lhs": {
-         "numberTargets": {}
-        },
-        "rhs": {
-         "const": {
-          "val": "1"
+       "or": {
+        "vals": [
+         {
+          "variableRef": {
+           "name": "Multi Target"
+          }
+         },
+         {
+          "and": {
+           "vals": [
+            {
+             "cmp": {
+              "op": "OpGe",
+              "lhs": {
+               "currentManaPercent": {}
+              },
+              "rhs": {
+               "const": {
+                "val": "40%"
+               }
+              }
+             }
+            },
+            {
+             "not": {
+              "val": {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 16166
+                },
+                "includeReactionTime": true
+               }
+              }
+             }
+            }
+           ]
+          }
          }
-        }
+        ]
        }
       },
       "castSpell": {
@@ -477,16 +474,13 @@
     {
      "action": {
       "condition": {
-       "dotIsActive": {
-        "spellId": {
-         "spellId": 10448,
-         "rank": 5
-        }
+       "variableRef": {
+        "name": "Multi Target"
        }
       },
       "castSpell": {
        "spellId": {
-        "spellId": 1326047
+        "spellId": 408345
        }
       }
      }
@@ -512,6 +506,11 @@
       "condition": {
        "and": {
         "vals": [
+         {
+          "variableRef": {
+           "name": "Single Target"
+          }
+         },
          {
           "auraIsKnown": {
            "auraId": {
@@ -570,17 +569,51 @@
       }
      }
     }
+   ],
+   "valueVariables": [
+    {
+     "name": "Single Target",
+     "value": {
+      "cmp": {
+       "op": "OpEq",
+       "lhs": {
+        "numberTargets": {}
+       },
+       "rhs": {
+        "const": {
+         "val": "1"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "Multi Target",
+     "value": {
+      "cmp": {
+       "op": "OpGt",
+       "lhs": {
+        "numberTargets": {}
+       },
+       "rhs": {
+        "const": {
+         "val": "1"
+        }
+       }
+      }
+     }
+    }
    ]
   },
   "reactionTimeMs": 100,
-  "distanceFromTarget": 20
+  "distanceFromTarget": 5
  },
  "partyBuffs": {},
  "raidBuffs": {
-  "arcaneBrilliance": true,
+  "arcaneIntellect": true,
   "prayerOfSpirit": true,
-  "giftOfTheWild": true,
-  "prayerOfFortitude": true,
+  "markOfTheWild": true,
+  "powerWordFortitude": true,
   "moonkinAura": true
  },
  "debuffs": {
@@ -594,7 +627,7 @@
  },
  "encounter": {
   "apiVersion": 2,
-  "duration": 180,
+  "duration": 60,
   "durationVariation": 5,
   "executeProportion20": 0.2,
   "executeProportion35": 0.35,
@@ -649,7 +682,112 @@
     "swingSpeed": 2,
     "parryHaste": true,
     "canCrush": true
+   },
+   {
+    "id": 31146,
+    "name": "Raid Target",
+    "level": 63,
+    "mobType": "MobTypeMechanical",
+    "stats": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     320,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     54,
+     0,
+     0,
+     3731,
+     0,
+     1428900,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minBaseDamage": 2601,
+    "damageSpread": 0.5,
+    "swingSpeed": 2,
+    "parryHaste": true,
+    "canCrush": true
+   },
+   {
+    "id": 31146,
+    "name": "Raid Target",
+    "level": 63,
+    "mobType": "MobTypeMechanical",
+    "stats": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     320,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     54,
+     0,
+     0,
+     3731,
+     0,
+     1428900,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minBaseDamage": 2601,
+    "damageSpread": 0.5,
+    "swingSpeed": 2,
+    "parryHaste": true,
+    "canCrush": true
    }
   ]
- }
+ },
+ "tanks": []
 }

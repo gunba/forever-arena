@@ -95,7 +95,7 @@
   },
   "buffs": {
    "greaterBlessingOfKings": true,
-   "greaterBlessingOfWisdom": true
+   "greaterBlessingOfWisdom": 1
   },
   "balanceDruid": {
    "options": {
@@ -104,7 +104,7 @@
     }
    }
   },
-  "talentsString": "5232220115501351--505003",
+  "talentsString": "5232220115501351--5053",
   "profession1": "Enchanting",
   "profession2": "Tailoring",
   "rotation": {
@@ -353,16 +353,17 @@
    ]
   },
   "reactionTimeMs": 100,
+  "channelClipDelayMs": 100,
   "distanceFromTarget": 20
  },
  "partyBuffs": {
   "manaSpringTotem": "TristateEffectRegular"
  },
  "raidBuffs": {
-  "arcaneBrilliance": true,
+  "arcaneIntellect": true,
   "prayerOfSpirit": true,
-  "giftOfTheWild": true,
-  "prayerOfFortitude": true
+  "markOfTheWild": true,
+  "powerWordFortitude": true
  },
  "debuffs": {
   "judgementOfWisdom": true,
@@ -428,5 +429,6 @@
     "canCrush": true
    }
   ]
- }
+ },
+ "tanks": []
 }

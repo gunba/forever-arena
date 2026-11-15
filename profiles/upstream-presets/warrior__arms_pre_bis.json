@@ -19,15 +19,14 @@
      "enchant": 2543
     },
     {
-     "id": 19491
+     "id": 15411
     },
     {
      "id": 10263,
      "randomSuffix": 12727
     },
     {
-     "id": 10249,
-     "randomSuffix": 12727,
+     "id": 13340,
      "enchant": 7667
     },
     {
@@ -35,12 +34,11 @@
      "enchant": 1891
     },
     {
-     "id": 10147,
-     "randomSuffix": 12727,
+     "id": 13400,
      "enchant": 7656
     },
     {
-     "id": 21998,
+     "id": 226861,
      "enchant": 8206
     },
     {
@@ -51,29 +49,28 @@
      "enchant": 2543
     },
     {
-     "id": 21995,
+     "id": 226857,
      "enchant": 1887
     },
     {
      "id": 272408
     },
     {
-     "id": 272409
+     "id": 13098
     },
     {
-     "id": 249469
+     "id": 11815
     },
     {
-     "id": 272437
+     "id": 13965
     },
     {
-     "id": 12784,
+     "id": 272604,
      "enchant": 1900
     },
     {},
     {
-     "id": 15289,
-     "randomSuffix": 12727
+     "id": 18323
     }
    ]
   },
@@ -93,7 +90,7 @@
   },
   "buffs": {
    "greaterBlessingOfKings": true,
-   "greaterBlessingOfMight": true
+   "greaterBlessingOfMight": 1
   },
   "dpsWarrior": {
    "options": {
@@ -106,7 +103,7 @@
     }
    }
   },
-  "talentsString": "30325213132515201-0505-2",
+  "talentsString": "30303213132215201-55050000002-2",
   "profession1": "Engineering",
   "profession2": "Blacksmithing",
   "rotation": {
@@ -459,37 +456,6 @@
     {
      "action": {
       "condition": {
-       "and": {
-        "vals": [
-         {
-          "not": {
-           "val": {
-            "actionGroupUsed": {
-             "name": "Stance Dance ON/OFF"
-            }
-           }
-          }
-         },
-         {
-          "auraIsInactive": {
-           "auraId": {
-            "spellId": 2457
-           }
-          }
-         }
-        ]
-       }
-      },
-      "castSpell": {
-       "spellId": {
-        "spellId": 2457
-       }
-      }
-     }
-    },
-    {
-     "action": {
-      "condition": {
        "actionGroupUsed": {
         "name": "Stance Dance ON/OFF"
        }
@@ -609,25 +575,8 @@
        "and": {
         "vals": [
          {
-          "not": {
-           "val": {
-            "actionGroupUsed": {
-             "name": "Stance Dance ON/OFF"
-            }
-           }
-          }
-         },
-         {
-          "cmp": {
-           "op": "OpGe",
-           "lhs": {
-            "numberTargets": {}
-           },
-           "rhs": {
-            "const": {
-             "val": "3"
-            }
-           }
+          "variableRef": {
+           "name": "Whirlwind Weave: Ready"
           }
          },
          {
@@ -652,14 +601,6 @@
             "spellId": 2458
            }
           }
-         },
-         {
-          "spellIsReady": {
-           "spellId": {
-            "spellId": 1680,
-            "tag": 14
-           }
-          }
          }
         ]
        }
@@ -674,31 +615,8 @@
     {
      "action": {
       "condition": {
-       "and": {
-        "vals": [
-         {
-          "not": {
-           "val": {
-            "actionGroupUsed": {
-             "name": "Stance Dance ON/OFF"
-            }
-           }
-          }
-         },
-         {
-          "cmp": {
-           "op": "OpGe",
-           "lhs": {
-            "numberTargets": {}
-           },
-           "rhs": {
-            "const": {
-             "val": "3"
-            }
-           }
-          }
-         }
-        ]
+       "variableRef": {
+        "name": "Whirlwind Weave"
        }
       },
       "castSpell": {
@@ -730,37 +648,22 @@
     {
      "action": {
       "condition": {
-       "and": {
-        "vals": [
-         {
-          "not": {
-           "val": {
-            "isExecutePhase": {
-             "threshold": "E20"
-            }
-           }
-          }
-         },
-         {
-          "cmp": {
-           "op": "OpLt",
-           "lhs": {
-            "spellCastTime": {
-             "spellId": {
-              "spellId": 11605
-             }
-            }
-           },
-           "rhs": {
-            "spellGcdHastedDuration": {
-             "spellId": {
-              "spellId": 21553
-             }
-            }
-           }
+       "cmp": {
+        "op": "OpLt",
+        "lhs": {
+         "spellCastTime": {
+          "spellId": {
+           "spellId": 11605
           }
          }
-        ]
+        },
+        "rhs": {
+         "spellGcdHastedDuration": {
+          "spellId": {
+           "spellId": 21553
+          }
+         }
+        }
        }
       },
       "castSpell": {
@@ -954,21 +857,46 @@
     {
      "action": {
       "condition": {
+       "auraIsActive": {
+        "auraId": {
+         "spellId": 2457
+        }
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "spellId": 1310222
+       }
+      }
+     }
+    },
+    {
+     "action": {
+      "condition": {
        "and": {
         "vals": [
          {
           "not": {
            "val": {
-            "isExecutePhase": {
-             "threshold": "E20"
+            "actionGroupUsed": {
+             "name": "Stance Dance ON/OFF"
             }
            }
           }
          },
          {
-          "auraIsActive": {
+          "auraIsInactive": {
            "auraId": {
             "spellId": 2457
+           }
+          }
+         },
+         {
+          "not": {
+           "val": {
+            "variableRef": {
+             "name": "Whirlwind Weave: Ready"
+            }
            }
           }
          }
@@ -977,7 +905,7 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 1310222
+        "spellId": 2457
        }
       }
      }
@@ -1089,20 +1017,25 @@
           }
          },
          {
-          "auraIsInactive": {
-           "auraId": {
-            "spellId": 10610,
-            "tag": -1
-           }
-          }
-         },
-         {
           "not": {
            "val": {
             "spellIsCasting": {
              "spellId": {
               "spellId": 11605
              }
+            }
+           }
+          }
+         },
+         {
+          "cmp": {
+           "op": "OpLt",
+           "lhs": {
+            "numberTargets": {}
+           },
+           "rhs": {
+            "const": {
+             "val": "2"
             }
            }
           }
@@ -1225,6 +1158,36 @@
        "spellId": {
         "spellId": 11567,
         "tag": 1
+       }
+      }
+     }
+    },
+    {
+     "action": {
+      "condition": {
+       "and": {
+        "vals": [
+         {
+          "variableRef": {
+           "name": "Whirlwind Weave: Ready"
+          }
+         },
+         {
+          "auraIsInactive": {
+           "auraId": {
+            "spellId": 2458
+           }
+          }
+         },
+         {
+          "gcdIsReady": {}
+         }
+        ]
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "spellId": 2458
        }
       }
      }
@@ -1791,6 +1754,134 @@
          }
         }
        }
+      },
+      {
+       "action": {
+        "condition": {
+         "and": {
+          "vals": [
+           {
+            "not": {
+             "val": {
+              "variableRef": {
+               "name": "Recklessness: Used"
+              }
+             }
+            }
+           },
+           {
+            "or": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "20s"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "310s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        "castSpell": {
+         "spellId": {
+          "itemId": 13965
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "condition": {
+         "and": {
+          "vals": [
+           {
+            "variableRef": {
+             "name": "Recklessness: Used"
+            }
+           },
+           {
+            "auraIsInactive": {
+             "auraId": {
+              "spellId": 1719
+             }
+            }
+           },
+           {
+            "cmp": {
+             "op": "OpGt",
+             "lhs": {
+              "remainingTime": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "15s"
+              }
+             }
+            }
+           },
+           {
+            "or": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "320s"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "35s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        "castSpell": {
+         "spellId": {
+          "itemId": 13965
+         }
+        }
+       }
       }
      ]
     }
@@ -1853,12 +1944,31 @@
          "or": {
           "vals": [
            {
-            "not": {
-             "val": {
-              "actionGroupUsed": {
-               "name": "Stance Dance ON/OFF"
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "actionGroupUsed": {
+                  "name": "Stance Dance ON/OFF"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "2"
+                 }
+                }
+               }
               }
-             }
+             ]
             }
            },
            {
@@ -1929,6 +2039,59 @@
            "const": {
             "val": "0s"
            }
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Whirlwind Weave",
+     "value": {
+      "and": {
+       "vals": [
+        {
+         "not": {
+          "val": {
+           "actionGroupUsed": {
+            "name": "Stance Dance ON/OFF"
+           }
+          }
+         }
+        },
+        {
+         "cmp": {
+          "op": "OpGe",
+          "lhs": {
+           "numberTargets": {}
+          },
+          "rhs": {
+           "const": {
+            "val": "2"
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Whirlwind Weave: Ready",
+     "value": {
+      "and": {
+       "vals": [
+        {
+         "variableRef": {
+          "name": "Whirlwind Weave"
+         }
+        },
+        {
+         "spellIsReady": {
+          "spellId": {
+           "spellId": 1680,
+           "tag": 14
           }
          }
         }
@@ -2028,10 +2191,10 @@
  },
  "partyBuffs": {},
  "raidBuffs": {
-  "giftOfTheWild": true,
-  "prayerOfFortitude": true,
-  "strengthOfEarthTotem": true,
-  "graceOfAirTotem": true,
+  "markOfTheWild": true,
+  "powerWordFortitude": true,
+  "strengthOfEarthTotem": 1,
+  "graceOfAirTotem": 1,
   "windfuryTotem": true,
   "leaderOfThePack": true
  },
@@ -2102,5 +2265,6 @@
     "canCrush": true
    }
   ]
- }
+ },
+ "tanks": []
 }

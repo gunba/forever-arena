@@ -95,15 +95,16 @@
     250335,
     13454,
     250337,
-    250347
+    250347,
+    9264,
+    6373
    ],
    "mhWeaponImbueId": 13701,
    "resourcePotId": 13444
   },
   "buffs": {
    "greaterBlessingOfKings": true,
-   "greaterBlessingOfWisdom": true,
-   "greaterBlessingOfSalvation": true
+   "greaterBlessingOfWisdom": 1
   },
   "warlock": {
    "options": {
@@ -497,21 +498,9 @@
        "cmp": {
         "op": "OpGt",
         "lhs": {
-         "math": {
-          "op": "OpAdd",
-          "lhs": {
-           "spellCastTime": {
-            "spellId": {
-             "spellId": 17923
-            }
-           }
-          },
-          "rhs": {
-           "spellTravelTime": {
-            "spellId": {
-             "spellId": 17923
-            }
-           }
+         "spellCastTime": {
+          "spellId": {
+           "spellId": 17923
           }
          }
         },
@@ -540,7 +529,7 @@
            },
            "rhs": {
             "const": {
-             "val": "30%"
+             "val": "35%"
             }
            }
           }
@@ -594,10 +583,25 @@
       {
        "action": {
         "condition": {
-         "not": {
-          "val": {
-           "warlockAssignedCurseIsActive": {}
-          }
+         "and": {
+          "vals": [
+           {
+            "not": {
+             "val": {
+              "warlockAssignedCurseIsActive": {}
+             }
+            }
+           },
+           {
+            "not": {
+             "val": {
+              "warlockIsAssignedCurse": {
+               "curseType": "NoCurse"
+              }
+             }
+            }
+           }
+          ]
          }
         },
         "castWarlockAssignedCurse": {}
@@ -1750,7 +1754,7 @@
              },
              "rhs": {
               "const": {
-               "val": "22s"
+               "val": "15s"
               }
              }
             }
@@ -2063,15 +2067,16 @@
    ]
   },
   "reactionTimeMs": 100,
+  "channelClipDelayMs": 100,
   "distanceFromTarget": 20
  },
  "partyBuffs": {},
  "raidBuffs": {
-  "arcaneBrilliance": true,
+  "arcaneIntellect": true,
   "prayerOfSpirit": true,
-  "giftOfTheWild": true,
-  "prayerOfFortitude": true,
-  "graceOfAirTotem": true,
+  "markOfTheWild": true,
+  "powerWordFortitude": true,
+  "graceOfAirTotem": 1,
   "windfuryTotem": true,
   "leaderOfThePack": true,
   "moonkinAura": true
@@ -2144,5 +2149,6 @@
     "canCrush": true
    }
   ]
- }
+ },
+ "tanks": []
 }

@@ -7,7 +7,7 @@
  "rotationSource": "build",
  "gearPreset": "P1 Dual Wield",
  "talentsPreset": "SV Melee",
- "rotationPreset": "Melee",
+ "rotationPreset": "SV Melee",
  "player": {
   "name": "SV Melee",
   "race": "RaceOrc",
@@ -101,8 +101,8 @@
   },
   "buffs": {
    "greaterBlessingOfKings": true,
-   "greaterBlessingOfMight": true,
-   "greaterBlessingOfWisdom": true
+   "greaterBlessingOfMight": 1,
+   "greaterBlessingOfWisdom": 1
   },
   "hunter": {
    "options": {
@@ -111,13 +111,11 @@
      "ammo": "ThoriumHeadedArrow",
      "petType": "Raptor",
      "petUptime": 1,
-     "cobraReflexes": true,
-     "petAggression": 5,
      "petAttackSpeed": "FasterAttackII"
     }
    }
   },
-  "talentsString": "53200005021-005003-5502000300500221",
+  "talentsString": "53200005001-005005-5302002300500221",
   "profession1": "Engineering",
   "profession2": "Blacksmithing",
   "rotation": {
@@ -127,7 +125,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 14325
+        "spellId": 14325,
+        "rank": 4
        }
       }
      },
@@ -141,7 +140,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 1299447
+        "spellId": 1299447,
+        "rank": 4
        }
       }
      },
@@ -165,29 +165,6 @@
     }
    ],
    "priorityList": [
-    {
-     "notes": "In melee range: turn on melee.",
-     "action": {
-      "condition": {
-       "cmp": {
-        "op": "OpLe",
-        "lhs": {
-         "unitDistance": {
-          "sourceUnit": {
-           "type": "Self"
-          }
-         }
-        },
-        "rhs": {
-         "variableRef": {
-          "name": "Melee range"
-         }
-        }
-       }
-      },
-      "startAttack": {}
-     }
-    },
     {
      "action": {
       "condition": {
@@ -234,7 +211,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 14325
+        "spellId": 14325,
+        "rank": 4
        }
       }
      }
@@ -268,7 +246,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 14271
+        "spellId": 14271,
+        "rank": 4
        }
       }
      }
@@ -277,7 +256,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 1317257
+        "spellId": 1317257,
+        "rank": 1
        }
       }
      }
@@ -286,7 +266,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 14305
+        "spellId": 14305,
+        "rank": 5
        }
       }
      }
@@ -300,7 +281,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 1293527
+        "spellId": 1293527,
+        "rank": 4
        }
       }
      }
@@ -309,7 +291,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 14268
+        "spellId": 14268,
+        "rank": 3
        }
       }
      }
@@ -343,8 +326,8 @@
           "val": {
            "dotIsActive": {
             "spellId": {
-             "spellId": 25295,
-             "rank": 9
+             "spellId": 13555,
+             "rank": 8
             }
            }
           }
@@ -352,8 +335,8 @@
         },
         "castSpell": {
          "spellId": {
-          "spellId": 25295,
-          "rank": 9
+          "spellId": 13555,
+          "rank": 8
          }
         }
        }
@@ -378,7 +361,7 @@
        }
       },
       {
-       "notes": "Walk into melee, looking again every reaction time. Stop while my Auto Shot is due here, and react to each shot before walking on.",
+       "notes": "Walk into melee, looking again every reaction time. Stop while my Auto Shot's windup is close or running, and react to each shot before walking on.",
        "action": {
         "condition": {
          "not": {
@@ -388,7 +371,8 @@
              {
               "spellInRange": {
                "spellId": {
-                "spellId": 14287
+                "spellId": 14287,
+                "rank": 8
                }
               }
              },
@@ -397,7 +381,7 @@
                "vals": [
                 {
                  "variableRef": {
-                  "name": "Auto Shot due"
+                  "name": "Windup close"
                  }
                 },
                 {
@@ -462,38 +446,49 @@
      }
     },
     {
-     "name": "Auto Shot due",
+     "name": "Windup close",
      "value": {
-      "cmp": {
-       "op": "OpGe",
-       "lhs": {
-        "autoTimeSinceLast": {
-         "autoType": "RangedAuto"
-        }
-       },
-       "rhs": {
-        "math": {
-         "op": "OpSub",
-         "lhs": {
-          "math": {
-           "op": "OpSub",
-           "lhs": {
-            "autoSwingTime": {
-             "autoType": "Ranged"
-            }
-           },
-           "rhs": {
-            "const": {
-             "val": "500ms"
+      "or": {
+       "vals": [
+        {
+         "cmp": {
+          "op": "OpLe",
+          "lhs": {
+           "autoTimeToNext": {
+            "autoType": "RangedAuto"
+           }
+          },
+          "rhs": {
+           "inputDelay": {}
+          }
+         }
+        },
+        {
+         "cmp": {
+          "op": "OpGe",
+          "lhs": {
+           "autoTimeToNext": {
+            "autoType": "RangedAuto"
+           }
+          },
+          "rhs": {
+           "math": {
+            "op": "OpSub",
+            "lhs": {
+             "autoSwingTime": {
+              "autoType": "Ranged"
+             }
+            },
+            "rhs": {
+             "autoTimeSinceLast": {
+              "autoType": "RangedAuto"
+             }
             }
            }
           }
-         },
-         "rhs": {
-          "inputDelay": {}
          }
         }
-       }
+       ]
       }
      }
     },
@@ -515,16 +510,17 @@
     }
    ]
   },
-  "reactionTimeMs": 250,
+  "reactionTimeMs": 150,
+  "channelClipDelayMs": 100,
   "distanceFromTarget": 5
  },
  "partyBuffs": {},
  "raidBuffs": {
-  "arcaneBrilliance": true,
+  "arcaneIntellect": true,
   "prayerOfSpirit": true,
-  "giftOfTheWild": true,
-  "strengthOfEarthTotem": true,
-  "graceOfAirTotem": true,
+  "markOfTheWild": true,
+  "strengthOfEarthTotem": 1,
+  "graceOfAirTotem": 1,
   "windfuryTotem": true,
   "battleShout": 1,
   "leaderOfThePack": true
@@ -541,7 +537,6 @@
   "insectSwarm": true
  },
  "encounter": {
-  "apiVersion": 2,
   "duration": 180,
   "durationVariation": 5,
   "executeProportion20": 0.2,
@@ -551,7 +546,7 @@
     "id": 31146,
     "name": "Raid Target",
     "level": 63,
-    "mobType": "MobTypeMechanical",
+    "mobType": "MobTypeDragonkin",
     "stats": [
      0,
      0,
@@ -600,5 +595,6 @@
     "canCrush": true
    }
   ]
- }
+ },
+ "tanks": []
 }

@@ -15,64 +15,64 @@
   "equipment": {
    "items": [
     {
-     "id": 10388,
-     "randomSuffix": 12736,
+     "id": 12640,
      "enchant": 2543
     },
     {
-     "id": 22150
+     "id": 275736
     },
     {
-     "id": 275737
+     "id": 10390,
+     "randomSuffix": 12736
     },
     {
-     "id": 18413,
+     "id": 272414,
      "enchant": 7667
     },
     {
-     "id": 252483,
+     "id": 10378,
+     "randomSuffix": 12736,
      "enchant": 1891
     },
     {
-     "id": 10147,
-     "randomSuffix": 12727,
+     "id": 250582,
      "enchant": 8214
     },
     {
-     "id": 250552,
+     "id": 9410,
+     "randomSuffix": 13103,
      "enchant": 8206
     },
     {
-     "id": 21994
+     "id": 250572
     },
     {
-     "id": 10389,
-     "randomSuffix": 12736,
+     "id": 22385,
      "enchant": 2543
     },
     {
-     "id": 10376,
-     "randomSuffix": 12736,
+     "id": 287033,
      "enchant": 1887
+    },
+    {
+     "id": 17713
     },
     {
      "id": 272409
     },
     {
-     "id": 15855
-    },
-    {
      "id": 272440
     },
     {
-     "id": 10779
+     "id": 19120
     },
     {
      "id": 12798,
      "enchant": 1900
     },
     {
-     "id": 16998,
+     "id": 10271,
+     "randomSuffix": 12736,
      "enchant": 1886
     },
     {
@@ -84,7 +84,7 @@
   "consumables": {
    "foodId": 20452,
    "conjuredId": 9421,
-   "explosiveId": 260817,
+   "explosiveId": 260814,
    "mhImbueId": 12404,
    "extraIds": [
     10646,
@@ -101,7 +101,7 @@
   },
   "buffs": {
    "greaterBlessingOfKings": true,
-   "greaterBlessingOfMight": true
+   "greaterBlessingOfMight": 1
   },
   "protectionWarrior": {
    "options": {
@@ -113,26 +113,12 @@
     }
    }
   },
-  "talentsString": "35301003002-03-050530120301011351",
+  "talentsString": "05-05050005-150531120300001351",
   "profession1": "Engineering",
   "profession2": "Blacksmithing",
   "rotation": {
    "type": "TypeAPL",
    "prepullActions": [
-    {
-     "action": {
-      "castSpell": {
-       "spellId": {
-        "spellId": 25289
-       }
-      }
-     },
-     "doAtValue": {
-      "const": {
-       "val": "-1.5s"
-      }
-     }
-    },
     {
      "action": {
       "castSpell": {
@@ -143,7 +129,64 @@
      },
      "doAtValue": {
       "const": {
-       "val": "-1.5s"
+       "val": "-6"
+      }
+     }
+    },
+    {
+     "action": {
+      "castSpell": {
+       "spellId": {
+        "spellId": 25289,
+        "rank": 7
+       }
+      }
+     },
+     "doAtValue": {
+      "const": {
+       "val": "-5"
+      }
+     }
+    },
+    {
+     "action": {
+      "castSpell": {
+       "spellId": {
+        "spellId": 2457
+       }
+      }
+     },
+     "doAtValue": {
+      "const": {
+       "val": "-4"
+      }
+     }
+    },
+    {
+     "action": {
+      "castSpell": {
+       "spellId": {
+        "spellId": 20230
+       }
+      }
+     },
+     "doAtValue": {
+      "const": {
+       "val": "-1.5"
+      }
+     }
+    },
+    {
+     "action": {
+      "castSpell": {
+       "spellId": {
+        "spellId": 71
+       }
+      }
+     },
+     "doAtValue": {
+      "const": {
+       "val": "-1"
       }
      }
     },
@@ -419,6 +462,15 @@
      "action": {
       "castSpell": {
        "spellId": {
+        "spellId": 1329555
+       }
+      }
+     }
+    },
+    {
+     "action": {
+      "castSpell": {
+       "spellId": {
         "otherId": "OtherActionResourcePotion"
        }
       }
@@ -464,7 +516,7 @@
             {
              "auraIsInactive": {
               "auraId": {
-               "spellId": 5302
+               "spellId": 25288
               },
               "includeReactionTime": true
              }
@@ -475,7 +527,8 @@
               "lhs": {
                "spellTimeToReady": {
                 "spellId": {
-                 "spellId": 25288
+                 "spellId": 25288,
+                 "rank": 6
                 }
                }
               },
@@ -568,7 +621,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 23925
+        "spellId": 25288,
+        "rank": 6
        }
       }
      }
@@ -577,7 +631,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 23894
+        "spellId": 23925,
+        "rank": 4
        }
       }
      }
@@ -586,7 +641,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 21553
+        "spellId": 23894,
+        "rank": 4
        }
       }
      }
@@ -595,7 +651,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 25288
+        "spellId": 21553,
+        "rank": 4
        }
       }
      }
@@ -654,7 +711,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 11556
+        "spellId": 11556,
+        "rank": 5
        }
       }
      }
@@ -683,8 +741,7 @@
               "type": "CurrentTarget"
              },
              "auraId": {
-              "spellId": 11581,
-              "rank": 6
+              "spellId": 11581
              }
             }
            },
@@ -712,8 +769,27 @@
        "and": {
         "vals": [
          {
-          "variableRef": {
-           "name": "Battle Shout: No Raid Buff"
+          "not": {
+           "val": {
+            "auraIsKnown": {
+             "auraId": {
+              "spellId": 11551,
+              "tag": -1
+             }
+            }
+           }
+          }
+         },
+         {
+          "not": {
+           "val": {
+            "auraIsKnown": {
+             "auraId": {
+              "spellId": 25289,
+              "tag": -1
+             }
+            }
+           }
           }
          },
          {
@@ -722,7 +798,8 @@
            "lhs": {
             "auraRemainingTime": {
              "auraId": {
-              "spellId": 25289
+              "spellId": 25289,
+              "rank": 7
              }
             }
            },
@@ -738,7 +815,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 25289
+        "spellId": 25289,
+        "rank": 7
        }
       }
      }
@@ -754,8 +832,7 @@
             "type": "CurrentTarget"
            },
            "auraId": {
-            "spellId": 11574,
-            "rank": 7
+            "spellId": 11574
            },
            "includeReactionTime": true
           }
@@ -870,7 +947,50 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 11597
+        "spellId": 11597,
+        "rank": 5
+       }
+      }
+     }
+    },
+    {
+     "action": {
+      "condition": {
+       "and": {
+        "vals": [
+         {
+          "cmp": {
+           "op": "OpEq",
+           "lhs": {
+            "numberTargets": {}
+           },
+           "rhs": {
+            "const": {
+             "val": "1"
+            }
+           }
+          }
+         },
+         {
+          "cmp": {
+           "op": "OpGe",
+           "lhs": {
+            "currentRage": {}
+           },
+           "rhs": {
+            "const": {
+             "val": "20"
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "spellId": 25286,
+        "tag": 1
        }
       }
      }
@@ -912,48 +1032,6 @@
       "castSpell": {
        "spellId": {
         "spellId": 20569,
-        "tag": 1
-       }
-      }
-     }
-    },
-    {
-     "action": {
-      "condition": {
-       "and": {
-        "vals": [
-         {
-          "cmp": {
-           "op": "OpEq",
-           "lhs": {
-            "numberTargets": {}
-           },
-           "rhs": {
-            "const": {
-             "val": "1"
-            }
-           }
-          }
-         },
-         {
-          "cmp": {
-           "op": "OpGe",
-           "lhs": {
-            "currentRage": {}
-           },
-           "rhs": {
-            "const": {
-             "val": "40"
-            }
-           }
-          }
-         }
-        ]
-       }
-      },
-      "castSpell": {
-       "spellId": {
-        "spellId": 25286,
         "tag": 1
        }
       }
@@ -1041,7 +1119,79 @@
        "action": {
         "castSpell": {
          "spellId": {
+          "itemId": 260817
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "itemId": 276145
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "itemId": 16005
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "itemId": 260816
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
           "itemId": 11566
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "itemId": 10830
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "itemId": 15993
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "itemId": 284868
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "itemId": 260814
          }
         }
        }
@@ -1092,6 +1242,24 @@
         "castSpell": {
          "spellId": {
           "itemId": 272440
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "itemId": 272437
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "itemId": 13965
          }
         }
        }
@@ -1151,7 +1319,7 @@
         },
         "castSpell": {
          "spellId": {
-          "spellId": 2457
+          "spellId": 2458
          }
         }
        }
@@ -1165,7 +1333,22 @@
         },
         "castSpell": {
          "spellId": {
-          "spellId": 20662
+          "spellId": 1719
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "condition": {
+         "isExecutePhase": {
+          "threshold": "E20"
+         }
+        },
+        "castSpell": {
+         "spellId": {
+          "spellId": 20662,
+          "rank": 5
          }
         }
        }
@@ -1276,35 +1459,6 @@
    ],
    "valueVariables": [
     {
-     "name": "Battle Shout: No Raid Buff",
-     "value": {
-      "not": {
-       "val": {
-        "or": {
-         "vals": [
-          {
-           "auraIsKnown": {
-            "auraId": {
-             "spellId": 11551,
-             "tag": -1
-            }
-           }
-          },
-          {
-           "auraIsKnown": {
-            "auraId": {
-             "spellId": 25289,
-             "tag": -1
-            }
-           }
-          }
-         ]
-        }
-       }
-      }
-     }
-    },
-    {
      "name": "Delay Check",
      "value": {
       "and": {
@@ -1315,7 +1469,8 @@
           "lhs": {
            "spellTimeToReady": {
             "spellId": {
-             "spellId": 23925
+             "spellId": 23925,
+             "rank": 4
             }
            }
           },
@@ -1377,7 +1532,7 @@
   "reactionTimeMs": 100,
   "inFrontOfTarget": true,
   "healingModel": {
-   "hps": 815,
+   "hps": 750,
    "cadenceSeconds": 0.3,
    "cadenceVariation": 0.64,
    "absorbFrac": 0.015,
@@ -1387,11 +1542,11 @@
  },
  "partyBuffs": {},
  "raidBuffs": {
-  "giftOfTheWild": true,
-  "prayerOfFortitude": true,
-  "prayerOfShadowProtection": true,
-  "strengthOfEarthTotem": true,
-  "graceOfAirTotem": true,
+  "markOfTheWild": true,
+  "powerWordFortitude": true,
+  "shadowProtection": true,
+  "strengthOfEarthTotem": 1,
+  "graceOfAirTotem": 1,
   "windfuryTotem": true,
   "leaderOfThePack": true
  },

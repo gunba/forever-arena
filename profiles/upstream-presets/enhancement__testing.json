@@ -30,11 +30,11 @@
      "enchant": 849
     },
     {
-     "id": 22102,
+     "id": 21183,
      "enchant": 1893
     },
     {
-     "id": 22095,
+     "id": 21186,
      "enchant": 1901
     },
     {
@@ -49,7 +49,7 @@
      "enchant": 1509
     },
     {
-     "id": 22096,
+     "id": 275621,
      "enchant": 8492
     },
     {
@@ -152,9 +152,8 @@
   },
   "buffs": {
    "greaterBlessingOfKings": true,
-   "greaterBlessingOfMight": true,
-   "greaterBlessingOfWisdom": true,
-   "greaterBlessingOfSalvation": true
+   "greaterBlessingOfMight": 1,
+   "greaterBlessingOfWisdom": 1
   },
   "enhancementShaman": {
    "options": {
@@ -164,7 +163,7 @@
     }
    }
   },
-  "talentsString": "053303102-053030031005102251-03",
+  "talentsString": "053303102-053030310051002251-03",
   "profession1": "Engineering",
   "profession2": "Leatherworking",
   "rotation": {
@@ -216,7 +215,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 25361
+        "spellId": 10442,
+        "rank": 4
        }
       }
      },
@@ -292,7 +292,9 @@
        "not": {
         "val": {
          "auraIsActive": {
-          "auraId": {},
+          "auraId": {
+           "spellId": 408510
+          },
           "includeReactionTime": true
          }
         }
@@ -348,7 +350,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 25361
+        "spellId": 10442,
+        "rank": 4
        }
       }
      }
@@ -742,11 +745,11 @@
  },
  "partyBuffs": {},
  "raidBuffs": {
-  "arcaneBrilliance": true,
+  "arcaneIntellect": true,
   "prayerOfSpirit": true,
-  "giftOfTheWild": true,
-  "prayerOfFortitude": true,
-  "graceOfAirTotem": true,
+  "markOfTheWild": true,
+  "powerWordFortitude": true,
+  "graceOfAirTotem": 1,
   "battleShout": 1,
   "leaderOfThePack": true,
   "moonkinAura": true
@@ -821,5 +824,6 @@
     "canCrush": true
    }
   ]
- }
+ },
+ "tanks": []
 }

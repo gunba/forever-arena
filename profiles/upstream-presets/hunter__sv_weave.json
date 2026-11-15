@@ -7,7 +7,7 @@
  "rotationSource": "build",
  "gearPreset": "P1",
  "talentsPreset": "SV Weave",
- "rotationPreset": "Melee Weave",
+ "rotationPreset": "SV Weave",
  "player": {
   "name": "SV Weave",
   "race": "RaceOrc",
@@ -97,8 +97,8 @@
   },
   "buffs": {
    "greaterBlessingOfKings": true,
-   "greaterBlessingOfMight": true,
-   "greaterBlessingOfWisdom": true
+   "greaterBlessingOfMight": 1,
+   "greaterBlessingOfWisdom": 1
   },
   "hunter": {
    "options": {
@@ -106,13 +106,11 @@
      "quiverBonus": "AncientSinewWrappedLamina",
      "ammo": "ThoriumHeadedArrow",
      "petUptime": 1,
-     "cobraReflexes": true,
-     "petAggression": 5,
      "petAttackSpeed": "FasterAttackII"
     }
    }
   },
-  "talentsString": "-00530501114-550200030050220151",
+  "talentsString": "-00530501114-530200230050220151",
   "profession1": "Engineering",
   "profession2": "Blacksmithing",
   "rotation": {
@@ -122,7 +120,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 14325
+        "spellId": 14325,
+        "rank": 4
        }
       }
      },
@@ -136,7 +135,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 25296
+        "spellId": 14322,
+        "rank": 6
        }
       }
      },
@@ -164,6 +164,63 @@
     }
    ],
    "priorityList": [
+    {
+     "notes": "Rapid Fire at range: from the pull, or like the other cooldowns after the first 5 s.",
+     "action": {
+      "condition": {
+       "and": {
+        "vals": [
+         {
+          "cmp": {
+           "op": "OpGt",
+           "lhs": {
+            "unitDistance": {
+             "sourceUnit": {
+              "type": "Self"
+             }
+            }
+           },
+           "rhs": {
+            "const": {
+             "val": "5"
+            }
+           }
+          }
+         },
+         {
+          "or": {
+           "vals": [
+            {
+             "variableRef": {
+              "name": "Rapid Fire at the pull"
+             }
+            },
+            {
+             "cmp": {
+              "op": "OpGe",
+              "lhs": {
+               "currentTime": {}
+              },
+              "rhs": {
+               "const": {
+                "val": "5s"
+               }
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "spellId": 3045
+       }
+      }
+     }
+    },
     {
      "action": {
       "condition": {
@@ -223,7 +280,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 14325
+        "spellId": 14325,
+        "rank": 4
        }
       }
      }
@@ -242,7 +300,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 1317257
+        "spellId": 1317257,
+        "rank": 1
        }
       }
      }
@@ -251,7 +310,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 14271
+        "spellId": 14271,
+        "rank": 4
        }
       }
      }
@@ -277,7 +337,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 14305
+        "spellId": 14305,
+        "rank": 5
        }
       }
      }
@@ -292,7 +353,8 @@
            "val": {
             "spellIsKnown": {
              "spellId": {
-              "spellId": 1317257
+              "spellId": 1317257,
+              "rank": 1
              }
             }
            }
@@ -304,7 +366,8 @@
            "lhs": {
             "spellTimeToReady": {
              "spellId": {
-              "spellId": 1317257
+              "spellId": 1317257,
+              "rank": 1
              }
             }
            },
@@ -320,7 +383,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 14268
+        "spellId": 14268,
+        "rank": 3
        }
       }
      }
@@ -332,7 +396,8 @@
         "val": {
          "dotIsActive": {
           "spellId": {
-           "spellId": 25295
+           "spellId": 13555,
+           "rank": 8
           }
          }
         }
@@ -340,7 +405,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 25295
+        "spellId": 13555,
+        "rank": 8
        }
       }
      }
@@ -403,21 +469,24 @@
         {
          "castSpell": {
           "spellId": {
-           "spellId": 1293527
+           "spellId": 1293527,
+           "rank": 4
           }
          }
         },
         {
          "castSpell": {
           "spellId": {
-           "spellId": 1293527
+           "spellId": 1293527,
+           "rank": 4
           }
          }
         },
         {
          "castSpell": {
           "spellId": {
-           "spellId": 14287
+           "spellId": 14287,
+           "rank": 8
           }
          }
         }
@@ -449,7 +518,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 1293527
+        "spellId": 1293527,
+        "rank": 4
        }
       }
      }
@@ -478,7 +548,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 14287
+        "spellId": 14287,
+        "rank": 8
        }
       }
      }
@@ -519,7 +590,8 @@
                 "lhs": {
                  "spellCastTime": {
                   "spellId": {
-                   "spellId": 20904
+                   "spellId": 20904,
+                   "rank": 6
                   }
                  }
                 },
@@ -554,7 +626,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 20904
+        "spellId": 20904,
+        "rank": 6
        }
       }
      }
@@ -565,6 +638,11 @@
       "condition": {
        "and": {
         "vals": [
+         {
+          "variableRef": {
+           "name": "Walk to my spot first"
+          }
+         },
          {
           "cmp": {
            "op": "OpNe",
@@ -635,10 +713,28 @@
        }
       },
       {
+       "notes": "In melee with the GCD about to come up: wait for it, so the melee key goes out before I leave.",
        "action": {
         "condition": {
          "and": {
           "vals": [
+           {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "unitDistance": {
+               "sourceUnit": {
+                "type": "Self"
+               }
+              }
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
            {
             "cmp": {
              "op": "OpGt",
@@ -676,6 +772,7 @@
        }
       },
       {
+       "notes": "In melee with Strider Kick about to come up: wait for it.",
        "action": {
         "condition": {
          "and": {
@@ -700,7 +797,8 @@
            {
             "spellIsKnown": {
              "spellId": {
-              "spellId": 1317257
+              "spellId": 1317257,
+              "rank": 1
              }
             }
            },
@@ -710,7 +808,8 @@
              "lhs": {
               "spellCurrentCost": {
                "spellId": {
-                "spellId": 1317257
+                "spellId": 1317257,
+                "rank": 1
                }
               }
              },
@@ -728,7 +827,8 @@
                 {
                  "spellTimeToReady": {
                   "spellId": {
-                   "spellId": 1317257
+                   "spellId": 1317257,
+                   "rank": 1
                   }
                  }
                 },
@@ -754,7 +854,8 @@
                 {
                  "spellTimeToReady": {
                   "spellId": {
-                   "spellId": 1317257
+                   "spellId": 1317257,
+                   "rank": 1
                   }
                  }
                 },
@@ -781,7 +882,8 @@
             {
              "spellTimeToReady": {
               "spellId": {
-               "spellId": 1317257
+               "spellId": 1317257,
+               "rank": 1
               }
              }
             },
@@ -795,190 +897,27 @@
        }
       },
       {
-       "action": {
-        "wait": {
-         "duration": {
-          "min": {
-           "vals": [
-            {
-             "math": {
-              "op": "OpSub",
-              "lhs": {
-               "variableRef": {
-                "name": "Wait at melee"
-               }
-              },
-              "rhs": {
-               "autoTimeSinceLast": {
-                "autoType": "MainHandAuto"
-               }
-              }
-             }
-            },
-            {
-             "max": {
-              "vals": [
-               {
-                "gcdTimeToReady": {}
-               },
-               {
-                "inputDelay": {}
-               }
-              ]
-             }
-            }
-           ]
-          }
-         }
-        }
-       }
-      },
-      {
+       "notes": "I swung since my last Auto Shot: walk out to my spot and shoot.",
        "action": {
         "condition": {
-         "and": {
-          "vals": [
-           {
-            "cmp": {
-             "op": "OpLe",
-             "lhs": {
-              "unitDistance": {
-               "sourceUnit": {
-                "type": "Self"
-               }
-              }
-             },
-             "rhs": {
-              "const": {
-               "val": "5"
-              }
+         "not": {
+          "val": {
+           "cmp": {
+            "op": "OpLe",
+            "lhs": {
+             "autoTimeSinceLast": {
+              "autoType": "RangedAuto"
              }
-            }
-           },
-           {
-            "cmp": {
-             "op": "OpGt",
-             "lhs": {
-              "autoTimeSinceLast": {
-               "autoType": "MainHandAuto"
-              }
-             },
-             "rhs": {
-              "variableRef": {
-               "name": "Time to range"
-              }
+            },
+            "rhs": {
+             "autoTimeSinceLast": {
+              "autoType": "MainHandAuto"
              }
             }
            }
-          ]
-         }
-        },
-        "wait": {
-         "duration": {
-          "min": {
-           "vals": [
-            {
-             "math": {
-              "op": "OpAdd",
-              "lhs": {
-               "autoTimeToNext": {
-                "autoType": "MainHandAuto"
-               }
-              },
-              "rhs": {
-               "inputDelay": {}
-              }
-             }
-            },
-            {
-             "max": {
-              "vals": [
-               {
-                "gcdTimeToReady": {}
-               },
-               {
-                "inputDelay": {}
-               }
-              ]
-             }
-            }
-           ]
           }
          }
-        }
-       }
-      },
-      {
-       "action": {
-        "condition": {
-         "and": {
-          "vals": [
-           {
-            "cmp": {
-             "op": "OpLe",
-             "lhs": {
-              "variableRef": {
-               "name": "Time to walk in"
-              }
-             },
-             "rhs": {
-              "const": {
-               "val": "0s"
-              }
-             }
-            }
-           },
-           {
-            "variableRef": {
-             "name": "Weave fits"
-            }
-           },
-           {
-            "cmp": {
-             "op": "OpGt",
-             "lhs": {
-              "autoTimeToNext": {
-               "autoType": "RangedAuto"
-              }
-             },
-             "rhs": {
-              "const": {
-               "val": "500ms"
-              }
-             }
-            }
-           },
-           {
-            "cmp": {
-             "op": "OpGt",
-             "lhs": {
-              "unitDistance": {
-               "sourceUnit": {
-                "type": "Self"
-               }
-              }
-             },
-             "rhs": {
-              "const": {
-               "val": "5"
-              }
-             }
-            }
-           }
-          ]
-         }
         },
-        "move": {
-         "rangeFromTarget": {
-          "variableRef": {
-           "name": "Melee spot"
-          }
-         }
-        }
-       }
-      },
-      {
-       "action": {
         "move": {
          "rangeFromTarget": {
           "variableRef": {
@@ -989,55 +928,27 @@
        }
       },
       {
+       "notes": "Auto Shot went off since my last swing: walk in and swing.",
        "action": {
         "condition": {
-         "and": {
-          "vals": [
-           {
-            "cmp": {
-             "op": "OpGt",
-             "lhs": {
-              "variableRef": {
-               "name": "Time to walk in"
-              }
-             },
-             "rhs": {
-              "const": {
-               "val": "0s"
-              }
-             }
-            }
-           },
-           {
-            "variableRef": {
-             "name": "Weave fits"
-            }
+         "cmp": {
+          "op": "OpLe",
+          "lhs": {
+           "autoTimeSinceLast": {
+            "autoType": "RangedAuto"
            }
-          ]
+          },
+          "rhs": {
+           "autoTimeSinceLast": {
+            "autoType": "MainHandAuto"
+           }
+          }
          }
         },
-        "wait": {
-         "duration": {
-          "min": {
-           "vals": [
-            {
-             "variableRef": {
-              "name": "Time to walk in"
-             }
-            },
-            {
-             "max": {
-              "vals": [
-               {
-                "gcdTimeToReady": {}
-               },
-               {
-                "inputDelay": {}
-               }
-              ]
-             }
-            }
-           ]
+        "move": {
+         "rangeFromTarget": {
+          "variableRef": {
+           "name": "Melee spot"
           }
          }
         }
@@ -1049,7 +960,7 @@
      "name": "Walk in",
      "actions": [
       {
-       "notes": "Walk to my spot, looking again every reaction time. Stop while my Auto Shot is due here, and react to each shot before walking on.",
+       "notes": "Walk to my spot, looking again every reaction time. Stop while my Auto Shot's windup is close or running, and react to each shot before walking on.",
        "action": {
         "condition": {
          "not": {
@@ -1059,7 +970,8 @@
              {
               "spellInRange": {
                "spellId": {
-                "spellId": 14287
+                "spellId": 14287,
+                "rank": 8
                }
               }
              },
@@ -1068,7 +980,7 @@
                "vals": [
                 {
                  "variableRef": {
-                  "name": "Auto Shot due"
+                  "name": "Windup close"
                  }
                 },
                 {
@@ -1117,107 +1029,50 @@
      }
     },
     {
-     "name": "Time to weave",
+     "name": "Use Aimed Shot",
      "value": {
       "const": {
-       "val": "250ms"
+       "val": "false"
       }
      }
     },
     {
-     "name": "Ranged range",
+     "name": "Use Multi-Shot",
      "value": {
       "const": {
-       "val": "13.19"
+       "val": "true"
       }
      }
     },
     {
-     "name": "Walk-in range",
+     "name": "Use Arcane Shot",
      "value": {
       "const": {
-       "val": "4.99"
+       "val": "true"
       }
      }
     },
     {
-     "name": "Wait at melee",
-     "value": {
-      "max": {
-       "vals": [
-        {
-         "inputDelay": {}
-        },
-        {
-         "variableRef": {
-          "name": "Time to weave"
-         }
-        }
-       ]
-      }
-     }
-    },
-    {
-     "name": "Max Auto Shot delay",
+     "name": "Use Summon Hawk",
      "value": {
       "const": {
-       "val": "2.4s"
+       "val": "false"
       }
      }
     },
     {
-     "name": "Max long weave delay",
+     "name": "Rapid Fire at the pull",
      "value": {
       "const": {
-       "val": "4s"
+       "val": "false"
       }
      }
     },
     {
-     "name": "Shoot spot",
+     "name": "Walk to my spot first",
      "value": {
-      "max": {
-       "vals": [
-        {
-         "variableRef": {
-          "name": "Ranged range"
-         }
-        },
-        {
-         "const": {
-          "val": "11.67"
-         }
-        }
-       ]
-      }
-     }
-    },
-    {
-     "name": "Melee spot",
-     "value": {
-      "min": {
-       "vals": [
-        {
-         "variableRef": {
-          "name": "Walk-in range"
-         }
-        },
-        {
-         "const": {
-          "val": "4.99"
-         }
-        }
-       ]
-      }
-     }
-    },
-    {
-     "name": "Run speed",
-     "value": {
-      "unitMovementSpeed": {
-       "sourceUnit": {
-        "type": "Self"
-       }
+      "const": {
+       "val": "true"
       }
      }
     },
@@ -1252,47 +1107,11 @@
           }
          },
          "rhs": {
-          "variableRef": {
-           "name": "Run speed"
-          }
-         }
-        }
-       }
-      }
-     }
-    },
-    {
-     "name": "Time to range",
-     "value": {
-      "math": {
-       "op": "OpMul",
-       "lhs": {
-        "const": {
-         "val": "1s"
-        }
-       },
-       "rhs": {
-        "math": {
-         "op": "OpDiv",
-         "lhs": {
-          "math": {
-           "op": "OpSub",
-           "lhs": {
-            "variableRef": {
-             "name": "Shoot spot"
-            }
-           },
-           "rhs": {
-            "variableRef": {
-             "name": "Melee spot"
-            }
+          "unitMovementSpeed": {
+           "sourceUnit": {
+            "type": "Self"
            }
           }
-         },
-         "rhs": {
-          "variableRef": {
-           "name": "Run speed"
-          }
          }
         }
        }
@@ -1300,245 +1119,37 @@
      }
     },
     {
-     "name": "Time to walk in",
+     "name": "Ranged range",
      "value": {
-      "math": {
-       "op": "OpSub",
-       "lhs": {
-        "math": {
-         "op": "OpSub",
-         "lhs": {
-          "autoTimeToNext": {
-           "autoType": "MainHandAuto"
-          }
-         },
-         "rhs": {
-          "variableRef": {
-           "name": "Time to melee"
-          }
-         }
-        }
-       },
-       "rhs": {
-        "inputDelay": {}
-       }
+      "const": {
+       "val": "13.19"
       }
      }
     },
     {
-     "name": "Weave done",
+     "name": "Walk-in range",
      "value": {
-      "math": {
-       "op": "OpAdd",
-       "lhs": {
-        "math": {
-         "op": "OpAdd",
-         "lhs": {
-          "max": {
-           "vals": [
-            {
-             "autoTimeToNext": {
-              "autoType": "MainHandAuto"
-             }
-            },
-            {
-             "variableRef": {
-              "name": "Time to melee"
-             }
-            }
-           ]
-          }
-         },
-         "rhs": {
-          "variableRef": {
-           "name": "Time to range"
-          }
-         }
-        }
-       },
-       "rhs": {
-        "math": {
-         "op": "OpAdd",
-         "lhs": {
-          "variableRef": {
-           "name": "Wait at melee"
-          }
-         },
-         "rhs": {
-          "inputDelay": {}
-         }
-        }
-       }
+      "const": {
+       "val": "4.99"
       }
      }
     },
     {
-     "name": "Allowed delay",
+     "name": "Melee spot",
      "value": {
-      "max": {
+      "min": {
        "vals": [
         {
          "variableRef": {
-          "name": "Max Auto Shot delay"
+          "name": "Walk-in range"
          }
         },
         {
-         "min": {
-          "vals": [
-           {
-            "variableRef": {
-             "name": "Max long weave delay"
-            }
-           },
-           {
-            "math": {
-             "op": "OpAdd",
-             "lhs": {
-              "math": {
-               "op": "OpSub",
-               "lhs": {
-                "variableRef": {
-                 "name": "Weave done"
-                }
-               },
-               "rhs": {
-                "autoSwingTime": {
-                 "autoType": "Ranged"
-                }
-               }
-              }
-             },
-             "rhs": {
-              "const": {
-               "val": "1s"
-              }
-             }
-            }
-           }
-          ]
+         "const": {
+          "val": "4.99"
          }
         }
        ]
-      }
-     }
-    },
-    {
-     "name": "Weave fits",
-     "value": {
-      "cmp": {
-       "op": "OpGe",
-       "lhs": {
-        "math": {
-         "op": "OpAdd",
-         "lhs": {
-          "autoTimeToNext": {
-           "autoType": "RangedAuto"
-          }
-         },
-         "rhs": {
-          "variableRef": {
-           "name": "Allowed delay"
-          }
-         }
-        }
-       },
-       "rhs": {
-        "variableRef": {
-         "name": "Weave done"
-        }
-       }
-      }
-     }
-    },
-    {
-     "name": "Use Aimed Shot",
-     "value": {
-      "const": {
-       "val": "false"
-      }
-     }
-    },
-    {
-     "name": "Use Multi-Shot",
-     "value": {
-      "const": {
-       "val": "true"
-      }
-     }
-    },
-    {
-     "name": "Use Arcane Shot",
-     "value": {
-      "const": {
-       "val": "true"
-      }
-     }
-    },
-    {
-     "name": "Use Summon Hawk",
-     "value": {
-      "const": {
-       "val": "false"
-      }
-     }
-    },
-    {
-     "name": "Pull range",
-     "value": {
-      "const": {
-       "val": "25"
-      }
-     }
-    },
-    {
-     "name": "Auto Shot due",
-     "value": {
-      "cmp": {
-       "op": "OpGe",
-       "lhs": {
-        "autoTimeSinceLast": {
-         "autoType": "RangedAuto"
-        }
-       },
-       "rhs": {
-        "math": {
-         "op": "OpSub",
-         "lhs": {
-          "math": {
-           "op": "OpSub",
-           "lhs": {
-            "autoSwingTime": {
-             "autoType": "Ranged"
-            }
-           },
-           "rhs": {
-            "const": {
-             "val": "500ms"
-            }
-           }
-          }
-         },
-         "rhs": {
-          "inputDelay": {}
-         }
-        }
-       }
-      }
-     }
-    },
-    {
-     "name": "Just shot",
-     "value": {
-      "cmp": {
-       "op": "OpLt",
-       "lhs": {
-        "autoTimeSinceLast": {
-         "autoType": "RangedAuto"
-        }
-       },
-       "rhs": {
-        "inputDelay": {}
-       }
       }
      }
     },
@@ -1557,19 +1168,110 @@
        }
       }
      }
+    },
+    {
+     "name": "Shoot spot",
+     "value": {
+      "max": {
+       "vals": [
+        {
+         "variableRef": {
+          "name": "Ranged range"
+         }
+        },
+        {
+         "const": {
+          "val": "11.67"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Pull range",
+     "value": {
+      "const": {
+       "val": "25"
+      }
+     }
+    },
+    {
+     "name": "Windup close",
+     "value": {
+      "or": {
+       "vals": [
+        {
+         "cmp": {
+          "op": "OpLe",
+          "lhs": {
+           "autoTimeToNext": {
+            "autoType": "RangedAuto"
+           }
+          },
+          "rhs": {
+           "inputDelay": {}
+          }
+         }
+        },
+        {
+         "cmp": {
+          "op": "OpGe",
+          "lhs": {
+           "autoTimeToNext": {
+            "autoType": "RangedAuto"
+           }
+          },
+          "rhs": {
+           "math": {
+            "op": "OpSub",
+            "lhs": {
+             "autoSwingTime": {
+              "autoType": "Ranged"
+             }
+            },
+            "rhs": {
+             "autoTimeSinceLast": {
+              "autoType": "RangedAuto"
+             }
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Just shot",
+     "value": {
+      "cmp": {
+       "op": "OpLt",
+       "lhs": {
+        "autoTimeSinceLast": {
+         "autoType": "RangedAuto"
+        }
+       },
+       "rhs": {
+        "inputDelay": {}
+       }
+      }
+     }
     }
    ]
   },
-  "reactionTimeMs": 250,
+  "reactionTimeMs": 150,
+  "channelClipDelayMs": 100,
   "distanceFromTarget": 12
  },
  "partyBuffs": {},
  "raidBuffs": {
-  "arcaneBrilliance": true,
+  "arcaneIntellect": true,
   "prayerOfSpirit": true,
-  "giftOfTheWild": true,
-  "strengthOfEarthTotem": true,
-  "graceOfAirTotem": true,
+  "markOfTheWild": true,
+  "strengthOfEarthTotem": 1,
+  "graceOfAirTotem": 1,
   "windfuryTotem": true,
   "battleShout": 1,
   "leaderOfThePack": true
@@ -1586,7 +1288,6 @@
   "insectSwarm": true
  },
  "encounter": {
-  "apiVersion": 2,
   "duration": 180,
   "durationVariation": 5,
   "executeProportion20": 0.2,
@@ -1596,7 +1297,7 @@
     "id": 31146,
     "name": "Raid Target",
     "level": 63,
-    "mobType": "MobTypeMechanical",
+    "mobType": "MobTypeDragonkin",
     "stats": [
      0,
      0,
@@ -1645,5 +1346,6 @@
     "canCrush": true
    }
   ]
- }
+ },
+ "tanks": []
 }

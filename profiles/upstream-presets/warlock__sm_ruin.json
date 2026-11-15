@@ -102,8 +102,7 @@
   },
   "buffs": {
    "greaterBlessingOfKings": true,
-   "greaterBlessingOfWisdom": true,
-   "greaterBlessingOfSalvation": true
+   "greaterBlessingOfWisdom": 1
   },
   "warlock": {
    "options": {
@@ -632,15 +631,16 @@
    ]
   },
   "reactionTimeMs": 100,
+  "channelClipDelayMs": 100,
   "distanceFromTarget": 20
  },
  "partyBuffs": {},
  "raidBuffs": {
-  "arcaneBrilliance": true,
+  "arcaneIntellect": true,
   "prayerOfSpirit": true,
-  "giftOfTheWild": true,
-  "prayerOfFortitude": true,
-  "graceOfAirTotem": true,
+  "markOfTheWild": true,
+  "powerWordFortitude": true,
+  "graceOfAirTotem": 1,
   "windfuryTotem": true,
   "leaderOfThePack": true,
   "moonkinAura": true
@@ -713,5 +713,6 @@
     "canCrush": true
    }
   ]
- }
+ },
+ "tanks": []
 }

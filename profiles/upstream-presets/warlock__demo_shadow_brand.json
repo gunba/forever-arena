@@ -95,15 +95,16 @@
     250335,
     13454,
     250337,
-    250347
+    250347,
+    9264,
+    6373
    ],
    "mhWeaponImbueId": 13603,
    "resourcePotId": 13444
   },
   "buffs": {
    "greaterBlessingOfKings": true,
-   "greaterBlessingOfWisdom": true,
-   "greaterBlessingOfSalvation": true
+   "greaterBlessingOfWisdom": 1
   },
   "warlock": {
    "options": {
@@ -560,21 +561,9 @@
        "cmp": {
         "op": "OpGt",
         "lhs": {
-         "math": {
-          "op": "OpAdd",
-          "lhs": {
-           "spellCastTime": {
-            "spellId": {
-             "spellId": 17923
-            }
-           }
-          },
-          "rhs": {
-           "spellTravelTime": {
-            "spellId": {
-             "spellId": 17923
-            }
-           }
+         "spellCastTime": {
+          "spellId": {
+           "spellId": 17923
           }
          }
         },
@@ -657,10 +646,25 @@
       {
        "action": {
         "condition": {
-         "not": {
-          "val": {
-           "warlockAssignedCurseIsActive": {}
-          }
+         "and": {
+          "vals": [
+           {
+            "not": {
+             "val": {
+              "warlockAssignedCurseIsActive": {}
+             }
+            }
+           },
+           {
+            "not": {
+             "val": {
+              "warlockIsAssignedCurse": {
+               "curseType": "NoCurse"
+              }
+             }
+            }
+           }
+          ]
          }
         },
         "castWarlockAssignedCurse": {}
@@ -1983,19 +1987,6 @@
      }
     },
     {
-     "name": "Improved Shadow Bolt Known",
-     "value": {
-      "auraIsKnown": {
-       "sourceUnit": {
-        "type": "CurrentTarget"
-       },
-       "auraId": {
-        "spellId": 17794
-       }
-      }
-     }
-    },
-    {
      "name": "Amount of Dooms left",
      "value": {
       "math": {
@@ -2019,6 +2010,19 @@
           "spellId": 603
          }
         }
+       }
+      }
+     }
+    },
+    {
+     "name": "Improved Shadow Bolt Known",
+     "value": {
+      "auraIsKnown": {
+       "sourceUnit": {
+        "type": "CurrentTarget"
+       },
+       "auraId": {
+        "spellId": 17794
        }
       }
      }
@@ -2169,15 +2173,16 @@
    ]
   },
   "reactionTimeMs": 100,
+  "channelClipDelayMs": 100,
   "distanceFromTarget": 20
  },
  "partyBuffs": {},
  "raidBuffs": {
-  "arcaneBrilliance": true,
+  "arcaneIntellect": true,
   "prayerOfSpirit": true,
-  "giftOfTheWild": true,
-  "prayerOfFortitude": true,
-  "graceOfAirTotem": true,
+  "markOfTheWild": true,
+  "powerWordFortitude": true,
+  "graceOfAirTotem": 1,
   "windfuryTotem": true,
   "leaderOfThePack": true,
   "moonkinAura": true
@@ -2250,5 +2255,6 @@
     "canCrush": true
    }
   ]
- }
+ },
+ "tanks": []
 }
