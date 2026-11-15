@@ -1,6 +1,6 @@
 {
  "key": "balance_restricted",
- "label": "Balance \u2014 no epic crafts or PvP Exalted rewards",
+ "label": "Balance \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassDruid",
  "spec": "SpecBalanceDruid",
  "request": {
@@ -1021,7 +1021,7 @@
   ],
   "forbidden_actions": []
  },
- "gear_restrictions": "no_epic_crafts_pvp_exalted",
+ "gear_restrictions": "no_epic_crafts_exalted_darkmoon_world_epics",
  "origin": {
   "source": "balance profile with its gear held to the no_epic_crafts_pvp_exalted restriction",
   "profile": "balance",
@@ -1034,5 +1034,10 @@
    "mainhand: replaced item 20220 (listed as unobtainable) with Crackling Staff (19102)"
   ]
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-11-15",
+   "change": "gear restriction no_epic_crafts_pvp_exalted -> no_epic_crafts_exalted_darkmoon_world_epics"
+  }
+ ]
 }

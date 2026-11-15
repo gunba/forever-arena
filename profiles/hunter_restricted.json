@@ -1,6 +1,6 @@
 {
  "key": "hunter_restricted",
- "label": "Hunter \u2014 no epic crafts or PvP Exalted rewards",
+ "label": "Hunter \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassHunter",
  "spec": "SpecHunter",
  "request": {
@@ -1488,7 +1488,7 @@
   ],
   "forbidden_actions": []
  },
- "gear_restrictions": "no_epic_crafts_pvp_exalted",
+ "gear_restrictions": "no_epic_crafts_exalted_darkmoon_world_epics",
  "origin": {
   "source": "hunter_sv_weave profile with its gear held to the no_epic_crafts_pvp_exalted restriction",
   "profile": "hunter_sv_weave",
@@ -1502,5 +1502,10 @@
    "finger1: replaced item 19325 (listed as unobtainable) with Warden's Signet of Ferocity (275981)"
   ]
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-11-15",
+   "change": "gear restriction no_epic_crafts_pvp_exalted -> no_epic_crafts_exalted_darkmoon_world_epics"
+  }
+ ]
 }

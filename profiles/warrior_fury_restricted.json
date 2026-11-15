@@ -1,6 +1,6 @@
 {
  "key": "warrior_fury_restricted",
- "label": "Fury \u2014 no epic crafts or PvP Exalted rewards",
+ "label": "Fury \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassWarrior",
  "spec": "SpecDpsWarrior",
  "request": {
@@ -2512,7 +2512,7 @@
   "forbidden_actions": [],
   "weapon_style": "dual wield"
  },
- "gear_restrictions": "no_epic_crafts_pvp_exalted",
+ "gear_restrictions": "no_epic_crafts_exalted_darkmoon_world_epics",
  "origin": {
   "source": "warrior profile with its gear held to the no_epic_crafts_pvp_exalted restriction",
   "profile": "warrior",
@@ -2663,6 +2663,10 @@
     "confirmation_alpha": 0.05,
     "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
    }
+  },
+  {
+   "at": "2026-11-15",
+   "change": "gear restriction no_epic_crafts_pvp_exalted -> no_epic_crafts_exalted_darkmoon_world_epics"
   }
  ],
  "start_request": {

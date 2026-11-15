@@ -1,6 +1,6 @@
 {
  "key": "rogue_restricted",
- "label": "Rogue, any spec \u2014 no epic crafts or PvP Exalted rewards",
+ "label": "Rogue, any spec \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassRogue",
  "spec": "SpecRogue",
  "request": {
@@ -2683,7 +2683,7 @@
   "tree_caps": [],
   "forbidden_actions": []
  },
- "gear_restrictions": "no_epic_crafts_pvp_exalted",
+ "gear_restrictions": "no_epic_crafts_exalted_darkmoon_world_epics",
  "origin": {
   "source": "rogue_combat_backstab (upstream Combat BS preset), Undead, gear held to the no_epic_crafts_pvp_exalted restriction",
   "profile": "rogue_combat_backstab",
@@ -2697,5 +2697,10 @@
    "measure": "general_10 bank, unscaled DPS, 3000 fights"
   }
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-11-15",
+   "change": "gear restriction no_epic_crafts_pvp_exalted -> no_epic_crafts_exalted_darkmoon_world_epics"
+  }
+ ]
 }
