@@ -286,7 +286,9 @@ def make_legal(request, notes, policy=POLICY):
     """Replace illegal items and drop illegal enchants and consumables until the engine accepts the player."""
     player = request['raid']['parties'][0]['players'][0]
     full = None
-    for _ in range(6):
+    # Items in a unique-equipped clash: the catalog does not name their category, so none of them is picked again.
+    clashing = set()
+    for _ in range(10):
         problems = legality(request, policy)
         if not problems:return
         items = player.setdefault('equipment', {}).setdefault('items', [])
@@ -304,6 +306,7 @@ def make_legal(request, notes, policy=POLICY):
             match = re.search(r'\((\d+)\)', problem)
             item_id = int(match[1]) if match else None
             if item_id in by_name and ('not obtainable' in problem or 'faction' in problem or 'needs' in problem or 'unique' in problem):
+                if 'unique' in problem:clashing.update(int(i) for i in re.findall(r'\((\d+)\)', problem))
                 index = by_name[item_id];slot = SLOTS[index]
                 full = full or catalog_for(request, policy)
                 every = {item['id']: item for options in full['slots'].values() for item in options}
@@ -312,7 +315,7 @@ def make_legal(request, notes, policy=POLICY):
                 for item in full.get('equipped', {}).values():
                     for stat, value in useful(item).items():
                         if stat != 'WeaponDPS':build_stats[stat] = build_stats.get(stat, 0) + value
-                taken = {spec.get('id') for spec in items if spec}
+                taken = {spec.get('id') for spec in items if spec} | clashing
                 choice = replacement(full, slot, every.get(item_id), taken, player, build_stats)
                 old = items[index]
                 items[index] = {'id': choice['id']} if choice else {}
@@ -346,7 +349,7 @@ def make_legal(request, notes, policy=POLICY):
                 notes.append(f'race: {problem}')
         if not changed:
             raise RuntimeError('cannot make legal: ' + '; '.join(problems))
-    problems = legality(request)
+    problems = legality(request, policy)
     if problems:raise RuntimeError('cannot make legal: ' + '; '.join(problems))
 
 
