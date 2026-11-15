@@ -116,6 +116,11 @@ fires; `upstream/tools/APL.md` lists the actions and values.
 - Draconic Infused Emblem (22268) procs on every harmful spell cast in upstream (trigger 1318931 has no chance
   in the spell data), though its tooltip says "chance on harmful spellcast". Its +35 spell damage (doubled
   against Dragonkin) for 10 s is therefore up whenever a caster keeps casting: an upper bound on the trinket.
+- Goblin Sapper Charge (10646) crashes a mage with Ignite: the charge's damage to its user is a fire spell hit the
+  mage deals itself (`registerCasterDamageSpell` in `sim/common/shared/consumable_explosives.go`), and when it
+  crits, Ignite's trigger asks for an Ignite on the mage, which has none (`talents_fire.go`, a nil `Dot`). The
+  fight fails rather than scoring; use another explosive. Reported by agent-03 and agent-08 of
+  mage_restricted-20261115-r01.
 - Diamond Flask (20130) registers only its heal on use; its Forever Strength effect (1318073) is not simulated
   (`stat_bonus_procs_auto_gen.go`), so the trinket scores below what it gives. Reported by agent-10 of
   warrior_fury_restricted-20261115-r01.
