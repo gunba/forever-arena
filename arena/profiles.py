@@ -290,7 +290,8 @@ def best_imbue(request, field, refused):
 
 
 def make_legal(request, notes, policy=POLICY):
-    """Replace illegal items and drop illegal enchants and consumables until the engine accepts the player."""
+    """Replace illegal items and drop illegal enchants and consumables until the engine accepts the player. An illegal
+    item in the swap set is taken out of it, so the worn item stays on in that slot when the set is swapped in."""
     player = request['raid']['parties'][0]['players'][0]
     full = None
     # Items in a unique-equipped clash: the catalog does not name their category, so none of them is picked again.
@@ -309,9 +310,17 @@ def make_legal(request, notes, policy=POLICY):
                 if spec and spec.get('id') in seen:by_name[spec['id']] = index
                 if spec:seen.add(spec.get('id'))
         changed = False
+        swap = (player.get('itemSwap') or {}).get('items', [])
         for problem in problems:
             match = re.search(r'\((\d+)\)', problem)
             item_id = int(match[1]) if match else None
+            if problem.startswith('swap set: ') and item_id is not None:
+                for index, spec in enumerate(swap):
+                    if spec and spec.get('id') == item_id:
+                        swap[index] = {};changed = True
+                        notes.append(f'swap set {SLOTS[index]}: removed item {item_id} ({problem.split(": ", 2)[-1]}); '
+                                     'the worn item stays on')
+                continue
             if item_id in by_name and ('not obtainable' in problem or 'faction' in problem or 'needs' in problem or 'unique' in problem):
                 if 'unique' in problem:clashing.update(int(i) for i in re.findall(r'\((\d+)\)', problem))
                 index = by_name[item_id];slot = SLOTS[index]
