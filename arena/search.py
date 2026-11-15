@@ -394,8 +394,9 @@ def carry_forward(request,candidate,profile):
     An item or enchant the policy no longer admits (content found closed, an item of the other faction) goes
     back to the lineage's starting build in that slot (the profile's request before its first promotion), so the
     new round starts from a build it can score. Returns the changes made."""
-    policy=decode(profile_store.POLICY.read_text());denied=set(policy.get('deny_enchants',[]))
     stored=profile_store.load(profile) if profile else {}
+    policy_path=profile_store.policy_for(stored)
+    policy=decode(policy_path.read_text());denied=set(policy.get('deny_enchants',[]))
     stored=stored.get('start_request') or stored.get('request')
     start=stored['raid']['parties'][0]['players'][0]['equipment']['items'] if stored else []
     start=start+[{}]*(len(candidate['equipment'])-len(start))
@@ -409,7 +410,7 @@ def carry_forward(request,candidate,profile):
                 if fallback and fallback not in denied:spec['enchant']=fallback
                 else:spec.pop('enchant',None)
                 changed=True
-        problems=profile_store.legality(candidates.apply(request,candidate))
+        problems=profile_store.legality(candidates.apply(request,candidate),policy_path)
         for problem in problems:
             match=re.search(r'\((\d+)\)',problem)
             index=next((i for i,spec in enumerate(items) if match and spec and spec.get('id')==int(match[1])),None)
@@ -420,9 +421,9 @@ def carry_forward(request,candidate,profile):
             if problems:
                 # The starting build's item is not legal here either (the winner changed race to another
                 # faction, say), so pick a replacement the way imports do.
-                fitted=candidates.apply(request,candidate);profile_store.make_legal(fitted,notes)
+                fitted=candidates.apply(request,candidate);profile_store.make_legal(fitted,notes,policy_path)
                 candidate['equipment']=candidates.normalize_equipment(fitted['raid']['parties'][0]['players'][0]['equipment']['items'])
-                problems=profile_store.legality(candidates.apply(request,candidate))
+                problems=profile_store.legality(candidates.apply(request,candidate),policy_path)
                 if problems:raise ValueError('The previous winner cannot be fitted to the gear policy: '+'; '.join(problems))
             return notes
     raise ValueError('The previous winner cannot be fitted to the gear policy')
@@ -757,7 +758,8 @@ async def campaign(args):
     atomic_json(root/'base-request.json',request);atomic_json(root/'baseline-candidate.json',candidate)
     class_name=player['class'].removeprefix('Class').lower()
     shutil.copy2(UPSTREAM/'ui/sim/talents/trees'/f'{class_name}.json',root/'talents.json')
-    shutil.copy2(profile_store.POLICY,root/'gear-policy.json')
+    # A profile's gear restrictions hold for its runs: the run's copy of the policy carries them.
+    shutil.copy2(profile_store.policy_for(profile_store.load(setup['profile']) if setup['profile'] else None),root/'gear-policy.json')
     catalog=subprocess.run([str(binary),'catalog','--request',str(root/'base-request.json'),'--policy',str(root/'gear-policy.json'),
         '--output',str(root/'catalog.json')],capture_output=True,text=True,timeout=120)
     if catalog.returncode:raise RuntimeError('Could not list the legal gear: '+catalog.stderr[-2000:])

@@ -33,6 +33,9 @@ import candidate as candidates  # noqa: E402
 
 PROFILES = ROOT / 'profiles'
 POLICY = PROFILES / 'gear-policy.json'
+# Gear restrictions (tools/gear-restrictions.py): items a profile's builds may not use on top of the gear policy.
+RESTRICTIONS = PROFILES / 'restrictions'
+POLICIES = ROOT / 'build/policies'
 ENGINE = ROOT / 'build/arena-sim'
 EXPORTS = ROOT / 'build/upstream-presets'
 SNAPSHOT = PROFILES / 'upstream-presets'
@@ -129,17 +132,30 @@ def engine(*args, check=False):
     return result
 
 
-def legality(request):
+def policy_for(profile):
+    """The gear policy file a profile's builds are held to: the arena's, with the items its gear_restrictions refuse
+    added to deny."""
+    name = (profile or {}).get('gear_restrictions')
+    if not name:return POLICY
+    policy = json.loads(POLICY.read_text())
+    policy['deny'] = sorted(set(policy['deny']) | {int(i) for i in json.loads((RESTRICTIONS / f'{name}.json').read_text())['deny']})
+    POLICIES.mkdir(parents=True, exist_ok=True)
+    path = POLICIES / f'{name}.json'
+    path.write_text(json.dumps(policy, indent=1) + '\n')
+    return path
+
+
+def legality(request, policy=POLICY):
     with tempfile.NamedTemporaryFile('w', suffix='.json') as handle:
         json.dump(request, handle);handle.flush()
-        result = engine('check', '--request', handle.name, '--policy', POLICY)
+        result = engine('check', '--request', handle.name, '--policy', policy)
     return json.loads(result.stdout)['problems'] if result.stdout.strip() else [result.stderr.strip()]
 
 
-def catalog_for(request):
+def catalog_for(request, policy=POLICY):
     with tempfile.NamedTemporaryFile('w', suffix='.json') as handle:
         json.dump(request, handle);handle.flush()
-        return json.loads(engine('catalog', '--request', handle.name, '--policy', POLICY, check=True).stdout)
+        return json.loads(engine('catalog', '--request', handle.name, '--policy', policy, check=True).stdout)
 
 
 SLOTS = ['head', 'neck', 'shoulder', 'back', 'chest', 'wrist', 'hands', 'waist', 'legs', 'feet', 'finger1', 'finger2',
@@ -265,12 +281,12 @@ def best_imbue(request, field, refused):
     return best
 
 
-def make_legal(request, notes):
+def make_legal(request, notes, policy=POLICY):
     """Replace illegal items and drop illegal enchants and consumables until the engine accepts the player."""
     player = request['raid']['parties'][0]['players'][0]
     full = None
     for _ in range(6):
-        problems = legality(request)
+        problems = legality(request, policy)
         if not problems:return
         items = player.setdefault('equipment', {}).setdefault('items', [])
         by_name = {}
@@ -288,7 +304,7 @@ def make_legal(request, notes):
             item_id = int(match[1]) if match else None
             if item_id in by_name and ('not obtainable' in problem or 'faction' in problem or 'needs' in problem or 'unique' in problem):
                 index = by_name[item_id];slot = SLOTS[index]
-                full = full or catalog_for(request)
+                full = full or catalog_for(request, policy)
                 every = {item['id']: item for options in full['slots'].values() for item in options}
                 every.update({int(key): item for key, item in full.get('equipped', {}).items()})
                 build_stats = {}
@@ -419,15 +435,16 @@ def check(fights):
     previous = json.loads(LAST_CHECK.read_text()) if LAST_CHECK.exists() else {}
     report, failed = {'upstream_commit': upstream_commit(), 'checked_at': utc_now(), 'profiles': {}}, []
     for key in keys():
-        request = copy.deepcopy(load(key)['request'])
-        problems = legality(request)
+        profile = load(key)
+        request, policy = copy.deepcopy(profile['request']), policy_for(profile)
+        problems = legality(request, policy)
         row = {'problems': problems}
         if not problems:
             request['simOptions'] = {'iterations': fights, 'randomSeed': '1'}
             with tempfile.TemporaryDirectory() as folder:
                 source, output = Path(folder) / 'request.json', Path(folder) / 'result.json'
                 source.write_text(json.dumps(request))
-                result = engine('sim', '--request', source, '--output', output, '--threads', 16, '--policy', POLICY)
+                result = engine('sim', '--request', source, '--output', output, '--threads', 16, '--policy', policy)
                 data = json.loads(output.read_text()) if output.exists() else {}
             if result.returncode or data.get('error'):
                 row['problems'] = [str(data.get('error') or result.stderr.strip()[-500:])]
