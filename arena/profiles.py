@@ -84,6 +84,7 @@ KEYS = {
     'warrior__fury_pre_bis': ('warrior_fury', {'weapon_style': 'dual wield', 'floors': [(1, 21)]}),
     'warrior__arms_pre_bis': ('warrior_arms', {'weapon_style': 'two-hand', 'free_talents': True}),
     'warrior_protection__default': ('warrior_tank', {}),
+    'paladin_protection__default': ('paladin_tank', {}),
 }
 # A tree with at least this many points in the starting build is part of the build's identity.
 IDENTITY_TREE_POINTS = 11

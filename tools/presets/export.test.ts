@@ -14,6 +14,7 @@ import BalanceSpec from '@specs/druid/balance/spec';
 import FeralSpec from '@specs/druid/feralcat/spec';
 import HunterSpec from '@specs/hunter/dps/spec';
 import MageSpec from '@specs/mage/dps/spec';
+import ProtectionPaladinSpec from '@specs/paladin/protection/spec';
 import RetributionSpec from '@specs/paladin/retribution/spec';
 import PriestSpec from '@specs/priest/dps/spec';
 import RogueSpec from '@specs/rogue/dps/spec';
@@ -29,6 +30,7 @@ const SPECS: Array<[string, string, any]> = [
 	['hunter', 'hunter/dps', HunterSpec],
 	['mage', 'mage/dps', MageSpec],
 	['retribution', 'paladin/retribution', RetributionSpec],
+	['paladin_protection', 'paladin/protection', ProtectionPaladinSpec],
 	['priest', 'priest/dps', PriestSpec],
 	['rogue', 'rogue/dps', RogueSpec],
 	['elemental', 'shaman/elemental', ElementalSpec],
@@ -38,7 +40,7 @@ const SPECS: Array<[string, string, any]> = [
 	['warrior_protection', 'warrior/protection', ProtectionWarriorSpec],
 ];
 // Specs the UI runs as the raid's main tank: the encounter's targets attack the player.
-const TANK_SPECS = new Set(['warrior_protection']);
+const TANK_SPECS = new Set(['warrior_protection', 'paladin_protection']);
 
 const out = process.env.PRESET_EXPORT_DIR as string;
 
