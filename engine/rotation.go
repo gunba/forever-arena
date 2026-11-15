@@ -80,11 +80,27 @@ func UncastableProblems(request *proto.RaidSimRequest) []string {
 // ranged) can be changed in combat, so a swap set that lists any other slot is refused when the rotation swaps
 // during the fight: an item swap in the priority list or in a group. Swaps among the pre-pull actions happen out of
 // combat and may change any slot.
+//
+// A swap set that lists an off hand but no main hand is refused too: upstream's enableItemSwap swaps the main
+// hand slot with the off hand, so the swap leaves the character unarmed in the main hand, which the game never
+// does. The set must name the main hand, the worn one to keep it.
 func SwapProblems(player *proto.Player) []string {
 	swap := player.GetItemSwap().GetItems()
 	rotation := player.GetRotation()
 	if len(swap) == 0 || rotation == nil || rotation.GetType() != proto.APLRotation_TypeAPL {
 		return nil
+	}
+	listed := func(slot proto.ItemSlot) bool {
+		return int(slot) < len(swap) && swap[slot] != nil && swap[slot].Id != 0
+	}
+	equipment := player.GetEquipment().GetItems()
+	mainHand := proto.ItemSlot_ItemSlotMainHand
+	wearsMainHand := int(mainHand) < len(equipment) && equipment[mainHand] != nil && equipment[mainHand].Id != 0
+	var problems []string
+	if listed(proto.ItemSlot_ItemSlotOffHand) && !listed(mainHand) && wearsMainHand {
+		item := equipment[mainHand].Id
+		problems = append(problems, fmt.Sprintf("the swap set lists an off hand but no main hand, so the swap would "+
+			"unequip %s (%d); list the main hand in the swap set, the same item to keep it", uiItems[item].Name, item))
 	}
 	var swaps func(action *proto.APLAction) bool
 	swaps = func(action *proto.APLAction) bool {
@@ -117,9 +133,8 @@ func SwapProblems(player *proto.Player) []string {
 		}
 	}
 	if !inCombat {
-		return nil
+		return problems
 	}
-	problems := []string{}
 	for index, item := range swap {
 		slot := proto.ItemSlot(index)
 		if item == nil || item.Id == 0 || slot == proto.ItemSlot_ItemSlotMainHand || slot == proto.ItemSlot_ItemSlotOffHand ||

@@ -30,6 +30,11 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   and speed (upstream `ItemSwap.swapItem` returns early before the pull). For warriors and rogues the engine
   hands the auto attacks the worn weapons at the encounter's start (`engine/prepullswap.go`); the first off-hand
   swing keeps the time the old weapon's speed set.
+- A swap set that lists an off hand but leaves the main hand empty unequips the main hand when it swaps: upstream's
+  `enableItemSwap` swaps the main-hand slot along with the off hand. The warrior then swings unarmed, Heroic Strike
+  never fires and the main hand's procs stop, about half the damage. The legality check refuses such a set; name the
+  main hand in it too, the worn one to keep it. Reported by agent-05 and agent-07 of
+  warrior_fury_restricted-20261115-r03.
 - The warrior option `hasBsT2` adds Battlegear of Wrath's 3-piece bonus to the warrior's own Battle Shout whether
   or not the set is worn; the legality check refuses it without three pieces (the set is not in the game files).
 - Two pre-pull actions that reference the same group fail with "Group reference not found" and do nothing; put
