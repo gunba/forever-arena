@@ -2682,7 +2682,10 @@
   "forbidden_actions": [],
   "weapon_style": "dual wield"
  },
- "gear_restrictions": "no_epic_crafts_exalted_darkmoon_world_epics",
+ "gear_restrictions": [
+  "no_epic_crafts_exalted_darkmoon_world_epics",
+  "no_ironfoe_persuader"
+ ],
  "origin": {
   "source": "warrior profile with its gear held to the no_epic_crafts_pvp_exalted restriction",
   "profile": "warrior",
