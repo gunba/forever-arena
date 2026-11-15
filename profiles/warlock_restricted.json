@@ -1,6 +1,6 @@
 {
  "key": "warlock_restricted",
- "label": "Warlock, any spec \u2014 no epic crafts, Exalted reputation rewards, Darkmoon cards or world-drop epics",
+ "label": "Warlock, any spec — no epic crafts, Exalted reputation rewards, Darkmoon cards or world-drop epics",
  "class": "ClassWarlock",
  "spec": "SpecWarlock",
  "request": {
@@ -12,7 +12,61 @@
        "name": "Demo (Fire Brand)",
        "race": "RaceUndead",
        "class": "ClassWarlock",
-       "equipment": {},
+       "equipment": {
+        "items": [
+         {
+          "id": 16698
+         },
+         {
+          "id": 22149
+         },
+         {
+          "id": 16701
+         },
+         {
+          "id": 272413
+         },
+         {
+          "id": 18385
+         },
+         {
+          "id": 16703
+         },
+         {
+          "id": 16705
+         },
+         {
+          "id": 16702
+         },
+         {
+          "id": 16699
+         },
+         {
+          "id": 16704
+         },
+         {
+          "id": 275738
+         },
+         {
+          "id": 19518
+         },
+         {
+          "id": 272438
+         },
+         {
+          "id": 270225
+         },
+         {
+          "id": 22688
+         },
+         {
+          "id": 22253
+         },
+         {
+          "id": 280031
+         }
+        ]
+       },
        "consumables": {
         "flaskId": 13512,
         "foodId": 13931,
@@ -2171,13 +2225,16 @@
   "profile": "warlock_demonology_fire",
   "made_at": "2026-11-15T07:41:02+00:00",
   "chosen_over": {
-   "warlock_demonology_fire": 917.4,
-   "warlock_demonology_shadow": 784.1,
-   "warlock_destruction": 459.1,
-   "warlock_sm_ruin": 386.1,
-   "warlock_affliction": 344.6,
-   "measure": "general_10 bank, unscaled DPS, 3000 fights"
-  }
+   "warlock_demonology_fire": 1081.1,
+   "warlock_demonology_shadow": 930.7,
+   "warlock_destruction": 734.9,
+   "warlock_sm_ruin": 643.1,
+   "warlock_affliction": 560.7,
+   "measure": "general_10 bank, unscaled DPS, 3000 fights, pre-raid gear"
+  },
+  "changes": [
+   "equipment: upstream's warlock presets carry no gear (gearPreset \"defaults\" is empty), so the start wears upstream's pre-raid set (ui/specs/warlock/dps/gear_sets/preraid.gear.json) made legal: Robe of Everlasting Night, Verimonde's Last Resort, Tome of the Lost and Sparklance Wand replace unobtainable or crafter-bound items"
+  ]
  },
  "history": []
 }
