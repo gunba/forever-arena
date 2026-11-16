@@ -56,7 +56,7 @@
           "id": 272408
          },
          {
-          "id": 20624
+          "id": 13098
          },
          {
           "id": 280065
@@ -1661,7 +1661,8 @@
    "chest: replaced item 252483 (listed as unobtainable) with Shadowcraft Tunic (16721)",
    "legs: replaced item 22673 (listed as unobtainable) with Legguards of the Chromatic Defier (12903)",
    "finger1: replaced item 19325 (listed as unobtainable) with Warden's Signet of Ferocity (275981)",
-   "after promotion: Flask of Supreme Power for Flask of Natural Aggression (zone-bound)"
+   "after promotion: Flask of Supreme Power for Flask of Natural Aggression (zone-bound)",
+   "after promotion: Ring of the Unliving -> Painweaver Band (world boss loot refused)"
   ]
  },
  "history": [
