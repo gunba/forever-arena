@@ -63,7 +63,7 @@
           "id": 272438
          },
          {
-          "id": 280082,
+          "id": 873,
           "enchant": 7941
          },
          {},
@@ -1359,7 +1359,8 @@
    "waist: replaced item 18405 (listed as unobtainable) with Magician's Cord (272393)",
    "finger2: replaced item 19325 (listed as unobtainable) with Warden's Signet of Ferocity (275981)",
    "mainhand: replaced item 20220 (listed as unobtainable) with Crackling Staff (19102)",
-   "after promotion: no Highborne Research Tablet (Alliance only)"
+   "after promotion: no Highborne Research Tablet (Alliance only)",
+   "after promotion: Staff of Jordan for Staff of Sorrow, which has no known source"
   ]
  },
  "history": [
