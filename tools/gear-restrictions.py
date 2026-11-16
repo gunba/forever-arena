@@ -15,7 +15,8 @@ no_epic_crafts_pvp_exalted refuses
 
 no_epic_crafts_exalted_darkmoon_world_epics refuses those, every faction's Exalted rewards, the Darkmoon Cards, epics
 that bind when equipped and drop only in the open world (Teebu's Blazing Longsword; a dungeon's epics stay, as do those
-in WORLD_EPICS_ALLOWED), and the items listed in UNKNOWN_SOURCE, REPORTED_UNOBTAINABLE and REFUSED.
+in WORLD_EPICS_ALLOWED), the Argent Dawn's Armaments of Battle rewards, and the items listed in UNKNOWN_SOURCE,
+REPORTED_UNOBTAINABLE and REFUSED.
 
 no_ironfoe_persuader refuses Ironfoe and Persuader, two maces the restricted Fury builds leave out.
 
@@ -182,6 +183,12 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
         deny[item_id] = f'{name}: no known source'
     for item_id, name in REPORTED_UNOBTAINABLE.items():
         deny[item_id] = f'{name}: reported not obtainable'
+    # Players report Talisman of Ascendance not obtainable; the Argent Dawn's Armaments of Battle quests that give it
+    # pay out for Valor Tokens, so their other rewards go with it.
+    for item in json.loads(DB.read_text())['items']:
+        quests = [s['quest'].get('name', '') for s in item.get('sources') or [] if 'quest' in s]
+        if quests and all('Armaments of Battle' in q for q in quests):
+            deny.setdefault(item['id'], f'{item["name"]}: Argent Dawn Armaments of Battle reward, reported not obtainable')
     deny.update(REFUSED)
     return {'description': 'No epic crafted items (but Forever\'s new recipes without Arcanite Bar), crafts whose recipes '
                            'take Arcanite Bar, Exalted rewards, '
