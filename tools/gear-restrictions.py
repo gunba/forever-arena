@@ -61,7 +61,9 @@ REPORTED_CLOSED_FACTIONS = {2819: 'The Watchers'}
 WORLD_BOSS_LOOT = {17111: 'Blazefury Medallion', 18543: 'Ring of Entropy', 18665: 'The Eye of Shadow',
                    20580: 'Hammer of Bestial Fury', 20622: 'Dragonheart Necklace', 20624: 'Ring of the Unliving',
                    20632: 'Mindtear Band', 20636: 'Hibernation Crystal', 20639: 'Strangely Glyphed Legplates',
-                   21531: 'Drake Tooth Necklace', 21532: 'Drudge Boots'}
+                   21531: 'Drake Tooth Necklace', 21532: 'Drudge Boots',
+                   # Silithus's summoned Abyssal Council lords, outdoor bosses that come with Ahn'Qiraj.
+                   20682: 'Elemental Focus Band', 20685: 'Wavefront Necklace'}
 # Open-world epics that bind when equipped which the restricted builds may still wear.
 WORLD_EPICS_ALLOWED = {14552: 'Stockade Pauldrons'}
 # Items whose simulated value a damage dealer does not get in game.
