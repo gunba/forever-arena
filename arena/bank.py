@@ -12,6 +12,7 @@ leave every fight unchanged (see engine/bank.go).
 import copy
 import json
 import math
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -86,7 +87,11 @@ def load_spec(path):
         if not 0 < guard['seconds'] <= 3600 or not 100 <= guard['fights'] <= 20000 or guard['tolerance_dps'] < 0:
             raise ValueError('A parse guard needs 0-3600 seconds, 100-20000 fights and a nonnegative tolerance')
         guard_list.append(guard)
+    mob_type = spec.get('mob_type', NEUTRAL_MOB_TYPE)
+    if not re.fullmatch(r'MobType[A-Z][a-z]+', mob_type):
+        raise ValueError('A bank\'s mob_type is a WoWSims MobType name, such as MobTypeUndead')
     return {'metric': metric, 'targets': {str(k): shares[k] for k in sorted(shares)}, 'duration_min': low, 'duration_max': high,
+            **({'mob_type': mob_type} if mob_type != NEUTRAL_MOB_TYPE else {}),
             'unused_entry_penalty_pct': penalty, 'screen_fights': int(spec.get('screen_fights', 20)),
             **({'scale_reference': reference} if reference != 'own' else {}),
             **({'starting_rage': rage} if rage else {}),
@@ -172,10 +177,17 @@ def run(binary, request, spec, threads, policy=None, results=None, folder=None):
     return output
 
 
+# The creature type of a bank's target unless the bank names one. Upstream's Raid Target is Mechanical, which hands
+# gear with a bonus against Mechanical targets (Counterattack Lodestone) a bonus most bosses do not give it.
+NEUTRAL_MOB_TYPE = 'MobTypeUnknown'
+
+
 def bank_encounter(request, bank):
-    """The request with one target and the bank's length range, as the run's base request."""
+    """The request with one target of the bank's creature type (none by default) and the bank's length range, as the
+    run's base request."""
     request = copy.deepcopy(request)
     request['encounter']['targets'] = request['encounter']['targets'][:1]
+    request['encounter']['targets'][0]['mobType'] = bank.get('mob_type', NEUTRAL_MOB_TYPE)
     request['encounter']['duration'] = (bank['duration_min'] + bank['duration_max']) / 2
     request['encounter']['durationVariation'] = (bank['duration_max'] - bank['duration_min']) / 2
     return request
@@ -312,8 +324,10 @@ def describe(bank, fights):
                 f'{pace["rest_hps"]:g} health per second. It counts relative to the starting build\'s average at its mob '
                 f'count, scaled to single-target {label}, so each mob count weighs by its share of fights.')
     else:
+        kind = bank.get('mob_type', NEUTRAL_MOB_TYPE).removeprefix('MobType')
+        kind = 'of no creature type, so bonuses against a creature type (Undead, Mechanical and the like) never apply'             if kind == 'Unknown' else f'of creature type {kind}'
         text = (f'Every score covers {fights:,} fights. Each fight lasts a random {bank["duration_min"]:g}–{bank["duration_max"]:g} '
-                f'seconds (uniform) against a random number of identical targets: {"; ".join(parts)}. A fight scores its {label} '
+                f'seconds (uniform) against a random number of identical targets {kind}: {"; ".join(parts)}. A fight scores its {label} '
                 f'({meaning}) relative to the starting build\'s average {label} at its target count, scaled to single-target {label}, '
                 'so each target count weighs by its share of fights.')
     if label != 'DPS':

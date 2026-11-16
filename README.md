@@ -153,6 +153,10 @@ and on the round's search bank before the round. The bank is inherited by `--con
 lineage's scales. `--rotation-only` fixes everything but the APL for one round, and `--lock race,equipment,...` fixes
 the listed candidate fields; neither is carried over.
 
+A bank's targets have no creature type unless the bank sets `mob_type` (a WoWSims MobType name such as
+`MobTypeUndead`): upstream's Raid Target is Mechanical, and against it gear with a bonus against Mechanical targets
+won rounds it would lose on most bosses.
+
 A bank's `metric` is what a fight scores: `dps` (the default), `tps` or `tps_min` (a tank's threat on its
 least-threatened target). A tank bank can also set `defense_floor` (a defense skill every gear set the build can
 wear must reach, or the build is not legal) and `effective_health` (each fight's threat is multiplied by the build's
