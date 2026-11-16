@@ -23,14 +23,14 @@
           "enchant": 8218
          },
          {
-          "id": 226987
+          "id": 14552
          },
          {
           "id": 272415,
           "enchant": 1889
          },
          {
-          "id": 12895,
+          "id": 226992,
           "enchant": 8719
          },
          {
@@ -49,20 +49,20 @@
           "enchant": 8719
          },
          {
-          "id": 274237,
+          "id": 226991,
           "enchant": 8719
          },
          {
-          "id": 22680
+          "id": 275975
          },
          {
-          "id": 275980
+          "id": 20624
          },
          {
           "id": 272440
          },
          {
-          "id": 22678
+          "id": 20072
          },
          {
           "id": 18048,
@@ -127,20 +127,6 @@
           "doAtValue": {
            "const": {
             "val": "-20s"
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "itemId": 22678
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-6.8s"
            }
           }
          },
@@ -722,7 +708,8 @@
    "waist: replaced item 272779 (Premier Knight-Captain's Chevalier Belt (272779) belongs to the other faction) with Premier Legionnaire's Scaled Belt (274235)",
    "feet: replaced item 272781 (Premier Knight-Champion's Chevalier Boots (272781) belongs to the other faction) with Premier Centurion's Scaled Boots (274237)",
    "offhand: replaced item 18168 (listed as unobtainable) with Intricately Runed Shield (18696)",
-   "gear and enchants: refitted to 440 defense skill (Blacksmithing and Engineering) for the tank_eh bank: each slot takes the item and enchant with the most stamina, armor and spell power while the gear reaches the floor; weapons and libram unchanged"
+   "gear and enchants: refitted to 440 defense skill (Blacksmithing and Engineering) for the tank_eh bank: each slot takes the item and enchant with the most stamina, armor and spell power while the gear reaches the floor; weapons and libram unchanged",
+   "after promotion: refit without Breastplate of the Chromatic Flight, Premier Centurion's Scaled Boots, Band of Resolution, Watcher's Signet of Vigilance and Talisman of Ascendance (reported not obtainable); Stockade Pauldrons allowed"
   ]
  },
  "history": [
