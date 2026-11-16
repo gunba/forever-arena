@@ -303,7 +303,9 @@ def agent_prompt(build,args,variation,workspace,include_ledger=True):
         'Do not rely on hostile effects landing before the pull, except Hunter\'s Mark; ordinary pre-casts landing at the pull are fine. When you change talents or race, check that the rotation\'s conditions still resolve: a missing aura or spell can make a guarded action unconditional, and the simulator warns about it. '
         f'When no change you can find raises the score, run `cd {workspace} && ./sim finish --note "what you tried and why nothing more helps"` and report what you found. '
         f'Do not message the coordinator{"" if getattr(args,"prompt_experiment",False) else " or the leader"} with progress: `./sim` records every result and the dashboard shows it. '
-        f'If you are blocked, explain why.{arena}{theme}{goal}{framing}{focus}{coordination}{record}')
+        f'If you are blocked, explain why. The scoring service is a process every agent shares: stop only processes you started, '
+        'by PID, and never by name (pkill, killall), which would end the round for everyone.'
+        f'{arena}{theme}{goal}{framing}{focus}{coordination}{record}')
 
 
 def finalist_count(spec,agents):
