@@ -51,10 +51,10 @@
           "enchant": 8492
          },
          {
-          "id": 20632
+          "id": 272406
          },
          {
-          "id": 275977
+          "id": 20682
          },
          {
           "id": 13171
@@ -1347,7 +1347,8 @@
    "mainhand: replaced item 20220 (listed as unobtainable) with Crackling Staff (19102)",
    "after promotion: no Highborne Research Tablet (Alliance only)",
    "after promotion: Staff of Jordan for Staff of Sorrow, which has no known source",
-   "after promotion: Smokey's Lighter for Talisman of Ascendance (reported not obtainable)"
+   "after promotion: Smokey's Lighter for Talisman of Ascendance (reported not obtainable)",
+   "after promotion: Mindtear Band -> Channeler's Ring; Watcher's Signet of Brilliance -> Elemental Focus Band (world boss loot and The Watchers' rewards refused)"
   ]
  },
  "history": [

@@ -55,7 +55,7 @@
           "id": 272406
          },
          {
-          "id": 20632
+          "id": 20682
          },
          {
           "id": 13968
@@ -2953,7 +2953,8 @@
   "changes": [
    "equipment: upstream's warlock presets carry no gear (gearPreset \"defaults\" is empty), so the start wears upstream's pre-raid set (ui/specs/warlock/dps/gear_sets/preraid.gear.json) made legal: Robe of Everlasting Night, Verimonde's Last Resort, Tome of the Lost and Sparklance Wand replace unobtainable or crafter-bound items",
    "after promotion: Lord Valthalak's Staff of Command for Crackling Staff (Alliance only)",
-   "after promotion: Eye of the Beast for Talisman of Ascendance (reported not obtainable)"
+   "after promotion: Eye of the Beast for Talisman of Ascendance (reported not obtainable)",
+   "after promotion: Mindtear Band -> Elemental Focus Band (world boss loot and The Watchers' rewards refused)"
   ]
  },
  "history": [

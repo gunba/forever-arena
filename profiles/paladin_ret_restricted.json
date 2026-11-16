@@ -53,10 +53,10 @@
           "enchant": 8492
          },
          {
-          "id": 20632
+          "id": 20682
          },
          {
-          "id": 275977
+          "id": 22433
          },
          {
           "id": 13965
@@ -932,7 +932,8 @@
   },
   "changes": [
    "after promotion: Stormcarver for Arcanite Champion (Arcanite Bar crafts refused)",
-   "after promotion: Blackhand's Breadth for Talisman of Ascendance (reported not obtainable)"
+   "after promotion: Blackhand's Breadth for Talisman of Ascendance (reported not obtainable)",
+   "after promotion: Mindtear Band -> Elemental Focus Band; Watcher's Signet of Brilliance -> Don Mauricio's Band of Domination (world boss loot and The Watchers' rewards refused)"
   ]
  },
  "history": [
