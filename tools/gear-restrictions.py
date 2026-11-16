@@ -45,8 +45,10 @@ VENDOR_EXALTED = {
 }
 ITEM = re.compile(r'^\[(\d+)\]=\{(.*)\},?$', re.M)
 REP = re.compile(r'rep=\{f=(\d+),n="([^"]*)",s="(\w+)"\}')
-# Items with no source on Wowhead, upstream or in ForeverGear that Jordan could not place.
-UNKNOWN_SOURCE = {284716: 'Band of the Better Half', 284086: "Scarlet Executioner's Guise", 284102: 'Signet of the Soulless Rider'}
+# Items with no source on Wowhead, upstream, ForeverGear or Forever's item databases, which the game client hides
+# until one first drops.
+UNKNOWN_SOURCE = {284716: 'Band of the Better Half', 284086: "Scarlet Executioner's Guise", 284102: 'Signet of the Soulless Rider',
+                  280082: 'Staff of Sorrow'}
 # Items whose simulated value a damage dealer does not get in game.
 REFUSED = {272437: "Adaptive Combat Assistant: its shield pays out only when the wearer takes damage",
            # docs/simulator-issues.md: the simulator overstates it.
