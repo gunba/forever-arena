@@ -15,8 +15,8 @@ no_epic_crafts_pvp_exalted refuses
 
 no_epic_crafts_exalted_darkmoon_world_epics refuses those, every faction's Exalted rewards, the Darkmoon Cards, epics
 that bind when equipped and drop only in the open world (Teebu's Blazing Longsword; a dungeon's epics stay, as do those
-in WORLD_EPICS_ALLOWED), the Argent Dawn's Armaments of Battle rewards, the rewards of REPORTED_CLOSED_FACTIONS, and the
-items listed in UNKNOWN_SOURCE, REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED.
+in WORLD_EPICS_ALLOWED), the Argent Dawn's Armaments of Battle rewards, the rewards of REPORTED_CLOSED_FACTIONS, every
+battleground faction's reputation rewards, and the items listed in UNKNOWN_SOURCE, REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED.
 
 no_ironfoe_persuader refuses Ironfoe and Persuader, two maces the restricted Fury builds leave out.
 
@@ -53,7 +53,7 @@ UNKNOWN_SOURCE = {284716: 'Band of the Better Half', 284086: "Scarlet Executione
                   280082: 'Staff of Sorrow'}
 # Items players report they cannot get, whatever the databases say.
 REPORTED_UNOBTAINABLE = {12895: 'Breastplate of the Chromatic Flight', 22678: 'Talisman of Ascendance',
-                         274237: "Premier Centurion's Scaled Boots"}
+                         274237: "Premier Centurion's Scaled Boots", 284261: 'Magically Fortified Legguards'}
 # Factions players report no reputation can be earned with, so none of their rewards can be had.
 REPORTED_CLOSED_FACTIONS = {2819: 'The Watchers'}
 # World boss loot: the epics in Wowhead Classic's drop tables of Azuregos, Lord Kazzak and the four Emerald Dragons that
@@ -195,6 +195,15 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
         deny[item_id] = f'{name}: reported not obtainable'
     for item_id, name in WORLD_BOSS_LOOT.items():
         deny[item_id] = f'{name}: world boss loot'
+    # Battleground reputation rewards at any standing, as the tank asked; honor gear stays.
+    for item in json.loads(DB.read_text())['items']:
+        factions = [s['rep'].get('repFactionId') for s in item.get('sources') or [] if 'rep' in s]
+        if any(f in PVP_FACTIONS for f in factions):
+            deny.setdefault(item['id'], f'{item["name"]}: {PVP_FACTIONS[next(f for f in factions if f in PVP_FACTIONS)]} reward')
+    for item_id, (record, _) in forevergear_items(forevergear).items():
+        rep = REP.search(record)
+        if rep and int(rep[1]) in PVP_FACTIONS:
+            deny.setdefault(item_id, f'{names.get(item_id, item_id)}: {PVP_FACTIONS[int(rep[1])]} reward')
     # Players report Talisman of Ascendance not obtainable; the Argent Dawn's Armaments of Battle quests that give it
     # pay out for Valor Tokens, so their other rewards go with it.
     for item in json.loads(DB.read_text())['items']:
