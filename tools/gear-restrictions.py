@@ -7,6 +7,7 @@ no_epic_crafts_pvp_exalted refuses
 - epic crafted items: epic quality with a crafting source in upstream's database, whoever crafts them, except those
   every recipe of which is new in Forever and takes no Arcanite Bar (Timbermaw Tunic), whose reagents are read from
   Wowhead's Forever recipe tooltips;
+- crafts of any quality whose every recipe takes Arcanite Bar (Arcanite Champion, Heartseeker);
 - the battleground factions' Exalted rewards: Arathi Basin's and the Darkspear Islands', whose items state the standing
   (read from ForeverGear's item data), and Alterac Valley's and Warsong Gulch's, whose quartermasters ask for it and
   whose items do not, listed here by name from the classic reward lists.
@@ -73,23 +74,46 @@ def item_names():
     return {item['id']: item['name'] for item in json.loads(DB.read_text())['items']}
 
 
-def new_crafts_without_arcanite(items):
-    """The ids of epic crafted items every recipe of which is new in Forever and takes no Arcanite Bar."""
-    spec = importlib.util.spec_from_file_location('crafter_policy', ROOT / 'tools/crafter-policy.py')
-    crafter_policy = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(crafter_policy)
-    recipes = {}
-    for item in items:
-        spells = [s['crafted'].get('spellId') for s in item.get('sources', []) if 'crafted' in s]
-        if item.get('quality') == 4 and spells and all(spell and spell >= FIRST_NEW_RECIPE for spell in spells):
-            recipes[item['id']] = spells
-    spells = sorted({spell for ids in recipes.values() for spell in ids})
-    with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        reagents = dict(zip(spells, pool.map(crafter_policy.reagents, spells)))
-    unread = [spell for spell, taken in reagents.items() if taken is None]
+def recipe_reagents(spells):
+    """{recipe spell: the item ids it takes}, from Wowhead's Forever recipe tooltips, read once per run."""
+    missing = sorted(set(spells) - set(REAGENTS))
+    if missing:
+        spec = importlib.util.spec_from_file_location('crafter_policy', ROOT / 'tools/crafter-policy.py')
+        crafter_policy = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(crafter_policy)
+        with concurrent.futures.ThreadPoolExecutor(8) as pool:
+            REAGENTS.update(zip(missing, pool.map(crafter_policy.reagents, missing)))
+    unread = [spell for spell in spells if REAGENTS[spell] is None]
     if unread:
         raise SystemExit(f'could not read {len(unread)} recipe tooltips, such as {unread[:5]}; nothing written')
-    return {item for item, ids in recipes.items() if not any(ARCANITE_BAR in reagents[spell] for spell in ids)}
+    return {spell: REAGENTS[spell] for spell in spells}
+
+
+REAGENTS = {}
+
+
+def recipes(item):
+    return [s['crafted'].get('spellId') for s in item.get('sources', []) if 'crafted' in s]
+
+
+def new_crafts_without_arcanite(items):
+    """The ids of epic crafted items every recipe of which is new in Forever and takes no Arcanite Bar."""
+    chosen = {item['id']: recipes(item) for item in items
+              if item.get('quality') == 4 and recipes(item) and all(spell and spell >= FIRST_NEW_RECIPE for spell in recipes(item))}
+    taken = recipe_reagents({spell for ids in chosen.values() for spell in ids})
+    return {item for item, ids in chosen.items() if not any(ARCANITE_BAR in taken[spell] for spell in ids)}
+
+
+def arcanite_crafts(items):
+    """{id: name} of the items whose only sources are recipes, each of which takes Arcanite Bar (Arcanite Champion,
+    Heartseeker). Arcanite Bar needs a transmute on a day's cooldown, so these are refused whatever their quality.
+    Items below level 50 are not read: Arcanite Bar is a skill 275 material."""
+    chosen = {item['id']: recipes(item) for item in items
+              if item.get('sources') and all('crafted' in s for s in item['sources']) and all(recipes(item))
+              and max(item.get('reqLvl') or 0, *(o.get('ilvl', 0) for o in (item.get('scalingOptions') or {}).values())) >= 50}
+    taken = recipe_reagents({spell for ids in chosen.values() for spell in ids})
+    names = {item['id']: item['name'] for item in items}
+    return {item: names[item] for item, ids in chosen.items() if all(ARCANITE_BAR in taken[spell] for spell in ids)}
 
 
 def no_epic_crafts_pvp_exalted(forevergear):
@@ -100,6 +124,8 @@ def no_epic_crafts_pvp_exalted(forevergear):
     for item in items:
         if item.get('quality') == 4 and any('crafted' in s for s in item.get('sources', [])) and item['id'] not in allowed:
             deny[item['id']] = f'{item["name"]}: epic crafted item'
+    for item_id, name in arcanite_crafts(items).items():
+        deny.setdefault(item_id, f'{name}: its recipe takes Arcanite Bar')
     by_name = {}
     for item in items:
         by_name.setdefault(item['name'], []).append(item['id'])
@@ -114,8 +140,8 @@ def no_epic_crafts_pvp_exalted(forevergear):
         if rep and rep[3] == 'Exalted' and int(rep[1]) in PVP_FACTIONS:
             name = names.get(item_id, item_id)
             deny[item_id] = f'{name}: {PVP_FACTIONS[int(rep[1])]} reward at Exalted'
-    return {'description': 'No epic crafted items (but Forever\'s new recipes without Arcanite Bar) and no battleground '
-                           'factions\' Exalted rewards',
+    return {'description': 'No epic crafted items (but Forever\'s new recipes without Arcanite Bar), no crafts whose '
+                           'recipes take Arcanite Bar, and no battleground factions\' Exalted rewards',
             'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
@@ -138,7 +164,8 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
     for item_id, name in UNKNOWN_SOURCE.items():
         deny[item_id] = f'{name}: no known source'
     deny.update(REFUSED)
-    return {'description': 'No epic crafted items (but Forever\'s new recipes without Arcanite Bar), Exalted rewards, '
+    return {'description': 'No epic crafted items (but Forever\'s new recipes without Arcanite Bar), crafts whose recipes '
+                           'take Arcanite Bar, Exalted rewards, '
                            'Darkmoon Cards, world-drop epics that bind when equipped, or items of no known source',
             'deny': {str(k): deny[k] for k in sorted(deny)}}
 
