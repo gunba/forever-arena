@@ -61,7 +61,7 @@
           "id": 272438
          },
          {
-          "id": 22678
+          "id": 12930
          },
          {
           "id": 280023,
@@ -226,20 +226,6 @@
           "doAtValue": {
            "const": {
             "val": "-8s"
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "itemId": 22678
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-0.01s"
            }
           }
          }
@@ -1310,7 +1296,8 @@
    "waist: replaced item 18405 (listed as unobtainable) with Defiler's Cloth Girdle (20163)",
    "legs: replaced item 252486 (listed as unobtainable) with Luminary Kilt (11823)",
    "mainhand: replaced item 20220 (listed as unobtainable) with Crackling Staff (19102)",
-   "after promotion: Nanaya's Control Spire for Crackling Staff (Alliance only); no Highborne Research Tablet (Alliance only)"
+   "after promotion: Nanaya's Control Spire for Crackling Staff (Alliance only); no Highborne Research Tablet (Alliance only)",
+   "after promotion: Briarwood Reed for Talisman of Ascendance (reported not obtainable)"
   ]
  },
  "history": [
