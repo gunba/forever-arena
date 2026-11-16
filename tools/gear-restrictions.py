@@ -16,7 +16,7 @@ no_epic_crafts_pvp_exalted refuses
 no_epic_crafts_exalted_darkmoon_world_epics refuses those, every faction's Exalted rewards, the Darkmoon Cards, epics
 that bind when equipped and drop only in the open world (Teebu's Blazing Longsword; a dungeon's epics stay, as do those
 in WORLD_EPICS_ALLOWED), the Argent Dawn's Armaments of Battle rewards, the rewards of REPORTED_CLOSED_FACTIONS, and the
-items listed in UNKNOWN_SOURCE, REPORTED_UNOBTAINABLE and REFUSED.
+items listed in UNKNOWN_SOURCE, REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED.
 
 no_ironfoe_persuader refuses Ironfoe and Persuader, two maces the restricted Fury builds leave out.
 
@@ -56,6 +56,12 @@ REPORTED_UNOBTAINABLE = {12895: 'Breastplate of the Chromatic Flight', 22678: 'T
                          274237: "Premier Centurion's Scaled Boots"}
 # Factions players report no reputation can be earned with, so none of their rewards can be had.
 REPORTED_CLOSED_FACTIONS = {2819: 'The Watchers'}
+# World boss loot: the epics in Wowhead Classic's drop tables of Azuregos, Lord Kazzak and the four Emerald Dragons that
+# upstream's database has, and the rewards of The Nightmare Manifests, the quest a Nightmare Engulfed Object starts.
+WORLD_BOSS_LOOT = {17111: 'Blazefury Medallion', 18543: 'Ring of Entropy', 18665: 'The Eye of Shadow',
+                   20580: 'Hammer of Bestial Fury', 20622: 'Dragonheart Necklace', 20624: 'Ring of the Unliving',
+                   20632: 'Mindtear Band', 20636: 'Hibernation Crystal', 20639: 'Strangely Glyphed Legplates',
+                   21531: 'Drake Tooth Necklace', 21532: 'Drudge Boots'}
 # Open-world epics that bind when equipped which the restricted builds may still wear.
 WORLD_EPICS_ALLOWED = {14552: 'Stockade Pauldrons'}
 # Items whose simulated value a damage dealer does not get in game.
@@ -187,6 +193,8 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
         deny[item_id] = f'{name}: no known source'
     for item_id, name in REPORTED_UNOBTAINABLE.items():
         deny[item_id] = f'{name}: reported not obtainable'
+    for item_id, name in WORLD_BOSS_LOOT.items():
+        deny[item_id] = f'{name}: world boss loot'
     # Players report Talisman of Ascendance not obtainable; the Argent Dawn's Armaments of Battle quests that give it
     # pay out for Valor Tokens, so their other rewards go with it.
     for item in json.loads(DB.read_text())['items']:
