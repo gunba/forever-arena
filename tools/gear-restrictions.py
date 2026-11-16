@@ -15,7 +15,7 @@ no_epic_crafts_pvp_exalted refuses
 
 no_epic_crafts_exalted_darkmoon_world_epics refuses those, every faction's Exalted rewards, the Darkmoon Cards, epics
 that bind when equipped and drop only in the open world (Teebu's Blazing Longsword; a dungeon's epics stay, as do those
-in WORLD_EPICS_ALLOWED), the Argent Dawn's Armaments of Battle rewards, the rewards REPORTED_STANDING names, and the
+in WORLD_EPICS_ALLOWED), the Argent Dawn's Armaments of Battle rewards, the rewards of REPORTED_CLOSED_FACTIONS, and the
 items listed in UNKNOWN_SOURCE, REPORTED_UNOBTAINABLE and REFUSED.
 
 no_ironfoe_persuader refuses Ironfoe and Persuader, two maces the restricted Fury builds leave out.
@@ -54,9 +54,8 @@ UNKNOWN_SOURCE = {284716: 'Band of the Better Half', 284086: "Scarlet Executione
 # Items players report they cannot get, whatever the databases say.
 REPORTED_UNOBTAINABLE = {12895: 'Breastplate of the Chromatic Flight', 22678: 'Talisman of Ascendance',
                          274237: "Premier Centurion's Scaled Boots"}
-# Factions whose rewards from this standing up players report not obtainable: The Watchers' Revered signets.
-REPORTED_STANDING = {2819: 'Revered'}
-STANDINGS = ('Friendly', 'Honored', 'Revered', 'Exalted')
+# Factions players report no reputation can be earned with, so none of their rewards can be had.
+REPORTED_CLOSED_FACTIONS = {2819: 'The Watchers'}
 # Open-world epics that bind when equipped which the restricted builds may still wear.
 WORLD_EPICS_ALLOWED = {14552: 'Stockade Pauldrons'}
 # Items whose simulated value a damage dealer does not get in game.
@@ -177,9 +176,8 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
         rep = REP.search(record)
         if rep and rep[3] == 'Exalted':
             deny[item_id] = f'{name}: {rep[2]} reward at Exalted'
-        elif rep and int(rep[1]) in REPORTED_STANDING and rep[3] in STANDINGS \
-                and STANDINGS.index(rep[3]) >= STANDINGS.index(REPORTED_STANDING[int(rep[1])]):
-            deny[item_id] = f'{name}: {rep[2]} reward at {rep[3]}, reported not obtainable'
+        elif rep and int(rep[1]) in REPORTED_CLOSED_FACTIONS:
+            deny[item_id] = f'{name}: {rep[2]} reward; players report the reputation cannot be earned'
         kinds = {re.search(r'k="(\w)"', s)[1] for s in sources if 'inst=1' not in s and re.search(r'k="(\w)"', s)}
         in_instance = any('inst=1' in s for s in sources)
         if re.search(r'\bq=4\b', record) and re.search(r'\bb=2\b', record) and not in_instance and kinds <= WORLD \
