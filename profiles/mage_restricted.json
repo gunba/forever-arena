@@ -57,7 +57,7 @@
           "id": 275977
          },
          {
-          "id": 22678
+          "id": 13171
          },
          {
           "id": 272438
@@ -264,20 +264,6 @@
            "castSpell": {
             "spellId": {
              "itemId": 250937
-            }
-           }
-          }
-         },
-         {
-          "doAtValue": {
-           "const": {
-            "val": "-0.2s"
-           }
-          },
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "itemId": 22678
             }
            }
           }
@@ -1360,7 +1346,8 @@
    "finger2: replaced item 19325 (listed as unobtainable) with Warden's Signet of Ferocity (275981)",
    "mainhand: replaced item 20220 (listed as unobtainable) with Crackling Staff (19102)",
    "after promotion: no Highborne Research Tablet (Alliance only)",
-   "after promotion: Staff of Jordan for Staff of Sorrow, which has no known source"
+   "after promotion: Staff of Jordan for Staff of Sorrow, which has no known source",
+   "after promotion: Smokey's Lighter for Talisman of Ascendance (reported not obtainable)"
   ]
  },
  "history": [

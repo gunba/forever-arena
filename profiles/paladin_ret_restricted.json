@@ -59,7 +59,7 @@
           "id": 275977
          },
          {
-          "id": 22678
+          "id": 13965
          },
          {
           "id": 272438
@@ -931,7 +931,8 @@
    "measure": "general_10 bank, unscaled DPS, 3000 fights"
   },
   "changes": [
-   "after promotion: Stormcarver for Arcanite Champion (Arcanite Bar crafts refused)"
+   "after promotion: Stormcarver for Arcanite Champion (Arcanite Bar crafts refused)",
+   "after promotion: Blackhand's Breadth for Talisman of Ascendance (reported not obtainable)"
   ]
  },
  "history": [
