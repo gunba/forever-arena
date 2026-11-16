@@ -1,6 +1,6 @@
 {
  "key": "warrior_fury_restricted",
- "label": "Fury \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Fury — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassWarrior",
  "spec": "SpecDpsWarrior",
  "request": {
@@ -53,7 +53,7 @@
           "enchant": 1887
          },
          {
-          "id": 275976
+          "id": 272408
          },
          {
           "id": 260219
@@ -4158,7 +4158,8 @@
    "hands: replaced item 272095 (listed as unobtainable) with Blood Guard's Plate Gauntlets (22868)",
    "legs: replaced item 22385 (listed as unobtainable) with Legplates of Heroism (226859)",
    "finger1: replaced item 19325 (listed as unobtainable) with Warden's Signet of Ferocity (275981)",
-   "mainhand: replaced item 22384 (listed as unobtainable) with Stormstrike Hammer (19104)"
+   "mainhand: replaced item 22384 (listed as unobtainable) with Stormstrike Hammer (19104)",
+   "after promotion: Cutthroat's Signet for Watcher's Signet of Ferocity (The Watchers' reputation cannot be earned)"
   ]
  },
  "history": [

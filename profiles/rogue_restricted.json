@@ -52,7 +52,7 @@
           "enchant": 1887
          },
          {
-          "id": 275976
+          "id": 17713
          },
          {
           "id": 272408
@@ -972,7 +972,8 @@
    "measure": "general_10 bank, unscaled DPS, 3000 fights"
   },
   "changes": [
-   "after promotion: Felstriker for Heartseeker (Arcanite Bar crafts refused); Flask of the Titans for Flask of Natural Precision (zone-bound)"
+   "after promotion: Felstriker for Heartseeker (Arcanite Bar crafts refused); Flask of the Titans for Flask of Natural Precision (zone-bound)",
+   "after promotion: Blackstone Ring for Watcher's Signet of Ferocity (The Watchers' reputation cannot be earned)"
   ]
  },
  "history": [
