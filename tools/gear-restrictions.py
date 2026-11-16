@@ -8,6 +8,7 @@ no_epic_crafts_pvp_exalted refuses
   every recipe of which is new in Forever and takes no Arcanite Bar (Timbermaw Tunic), whose reagents are read from
   Wowhead's Forever recipe tooltips;
 - crafts of any quality whose every recipe takes Arcanite Bar (Arcanite Champion, Heartseeker);
+- epic honor gear (not reputation rewards), which in Forever needs rank 14;
 - the battleground factions' Exalted rewards: Arathi Basin's and the Darkspear Islands', whose items state the standing
   (read from ForeverGear's item data), and Alterac Valley's and Warsong Gulch's, whose quartermasters ask for it and
   whose items do not, listed here by name from the classic reward lists.
@@ -31,12 +32,12 @@ FOREVERGEAR = Path.home() / 'Desktop/Projects/wow-addons/projects/ForeverGear'
 PVP_FACTIONS = {509: 'The League of Arathor', 510: 'The Defilers', 729: 'Frostwolf Clan', 730: 'Stormpike Guard',
                 889: 'Warsong Outriders', 890: 'Silverwing Sentinels', 2798: 'Darkspear Raiders',
                 2799: 'Theramore Expeditionary Force'}
-# Exalted at the quartermaster (warcraft.wiki.gg "Alterac Valley rewards"; Wowhead's Warsong Outriders guide). Every
-# level's version of an item has the same name.
+# Exalted at the quartermaster, and the Insignia Rank 6 quest rewards (warcraft.wiki.gg "Alterac Valley rewards";
+# Wowhead's Warsong Outriders guide). Every level's version of an item has the same name.
 VENDOR_EXALTED = {
     'Alterac Valley': ['The Unstoppable Force', 'The Immovable Object', "Don Julio's Band", "Don Rodrigo's Band",
                        'The Lobotomizer', 'Tome of Fiery Arcana', 'Tome of the Ice Lord', 'Tome of Shadow Force',
-                       "Therazane's Touch", 'Lei of the Lifegiver'],
+                       "Therazane's Touch", 'Lei of the Lifegiver', 'Stormpike Insignia Rank 6', 'Frostwolf Insignia Rank 6'],
     'Warsong Gulch': ['Berserker Bracers', "Dryad's Wrist Bindings", "Forest Stalker's Bracers", "Windtalker's Wristguards",
                       "Outrider's Silk Leggings", "Outrider's Leather Pants", "Outrider's Lizardhide Pants",
                       "Outrider's Chain Leggings", "Outrider's Mail Leggings", "Outrider's Plate Legguards",
@@ -142,13 +143,22 @@ def no_epic_crafts_pvp_exalted(forevergear):
                 raise SystemExit(f'{name} is not in upstream\'s database')
             for item_id in by_name[name]:
                 deny[item_id] = f'{name}: {place} reward at Exalted'
+    reputation_rewards = set()
     for item_id, (record, _) in forevergear_items(forevergear).items():
         rep = REP.search(record)
+        if rep:
+            reputation_rewards.add(item_id)
         if rep and rep[3] == 'Exalted' and int(rep[1]) in PVP_FACTIONS:
             name = names.get(item_id, item_id)
             deny[item_id] = f'{name}: {PVP_FACTIONS[int(rep[1])]} reward at Exalted'
+    # Forever's epic honor gear needs rank 14, whatever rank the item itself names; reputation rewards stay.
+    for item in items:
+        sources = item.get('sources', [])
+        if item['id'] not in deny and item.get('quality') == 4 and any('pvp' in s for s in sources) and not any('rep' in s for s in sources) \
+                and item['id'] not in reputation_rewards:
+            deny.setdefault(item['id'], f'{item["name"]}: epic honor gear, which needs rank 14')
     return {'description': 'No epic crafted items (but Forever\'s new recipes without Arcanite Bar), no crafts whose '
-                           'recipes take Arcanite Bar, and no battleground factions\' Exalted rewards',
+                           'recipes take Arcanite Bar, no epic honor gear and no battleground factions\' Exalted rewards',
             'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
