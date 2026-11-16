@@ -1,6 +1,6 @@
 {
  "key": "warlock_restricted",
- "label": "Warlock, any spec — no epic crafts, Exalted reputation rewards, Darkmoon cards or world-drop epics",
+ "label": "Warlock, any spec \u2014 no epic crafts, Exalted reputation rewards, Darkmoon cards or world-drop epics",
  "class": "ClassWarlock",
  "spec": "SpecWarlock",
  "request": {
@@ -33,12 +33,11 @@
           "enchant": 8492
          },
          {
-          "id": 10248,
-          "randomSuffix": 12734,
+          "id": 18497,
           "enchant": 7665
          },
          {
-          "id": 226911,
+          "id": 22865,
           "enchant": 8492
          },
          {
@@ -49,7 +48,7 @@
           "enchant": 2544
          },
          {
-          "id": 22231,
+          "id": 22855,
           "enchant": 8492
          },
          {
@@ -102,6 +101,7 @@
         "explosiveId": 18641,
         "extraIds": [
          8423,
+         10646,
          18269
         ],
         "flaskId": 13512,
@@ -259,16 +259,35 @@
          {
           "action": {
            "condition": {
-            "cmp": {
-             "op": "OpLt",
-             "lhs": {
-              "remainingTime": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "165s"
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "160s"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "10"
+                 }
+                }
+               }
               }
-             }
+             ]
             }
            },
            "castSpell": {
@@ -302,11 +321,6 @@
         "priorityList": [
          {
           "action": {
-           "autocastOtherCooldowns": {}
-          }
-         },
-         {
-          "action": {
            "condition": {
             "and": {
              "vals": [
@@ -321,7 +335,7 @@
                    },
                    "rhs": {
                     "const": {
-                     "val": "4"
+                     "val": "2"
                     }
                    }
                   }
@@ -337,28 +351,7 @@
                       },
                       "rhs": {
                        "const": {
-                        "val": "3"
-                       }
-                      }
-                     }
-                    },
-                    {
-                     "cmp": {
-                      "op": "OpGe",
-                      "lhs": {
-                       "math": {
-                        "op": "OpAdd",
-                        "lhs": {
-                         "currentTime": {}
-                        },
-                        "rhs": {
-                         "remainingTime": {}
-                        }
-                       }
-                      },
-                      "rhs": {
-                       "const": {
-                        "val": "10s"
+                        "val": "1"
                        }
                       }
                      }
@@ -379,7 +372,7 @@
                       },
                       "rhs": {
                        "const": {
-                        "val": "25s"
+                        "val": "270s"
                        }
                       }
                      }
@@ -402,7 +395,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "5"
+                  "val": "0"
                  }
                 }
                }
@@ -424,10 +417,56 @@
            "move": {
             "rangeFromTarget": {
              "const": {
-              "val": "5"
+              "val": "0"
              }
             },
             "recheckWhileMoving": true
+           }
+          }
+         },
+         {
+          "action": {
+           "autocastOtherCooldowns": {}
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "10"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "12s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 250953
+            }
            }
           }
          },
@@ -496,7 +535,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "2s"
+                  "val": "4s"
                  }
                 }
                }
@@ -541,7 +580,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "9"
+                  "val": "11"
                  }
                 }
                }
@@ -861,47 +900,6 @@
          {
           "action": {
            "condition": {
-            "and": {
-             "vals": [
-              {
-               "cmp": {
-                "op": "OpLt",
-                "lhs": {
-                 "currentManaPercent": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "25%"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGt",
-                "lhs": {
-                 "remainingTime": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "60s"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 11689
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
             "cmp": {
              "op": "OpLt",
              "lhs": {
@@ -1108,7 +1106,7 @@
                   },
                   "rhs": {
                    "const": {
-                    "val": "9s"
+                    "val": "12s"
                    }
                   }
                  }
@@ -1266,10 +1264,8 @@
                    "remainingTime": {}
                   },
                   "rhs": {
-                   "dotBaseDuration": {
-                    "spellId": {
-                     "spellId": 11672
-                    }
+                   "const": {
+                    "val": "12s"
                    }
                   }
                  }
@@ -1515,56 +1511,6 @@
                   "val": {
                    "dotIsActive": {
                     "spellId": {
-                     "spellId": 603
-                    }
-                   }
-                  }
-                 }
-                },
-                {
-                 "not": {
-                  "val": {
-                   "dotIsActive": {
-                    "spellId": {
-                     "spellId": 11713
-                    }
-                   }
-                  }
-                 }
-                },
-                {
-                 "cmp": {
-                  "op": "OpGt",
-                  "lhs": {
-                   "remainingTime": {}
-                  },
-                  "rhs": {
-                   "const": {
-                    "val": "9s"
-                   }
-                  }
-                 }
-                }
-               ]
-              }
-             },
-             "castSpell": {
-              "spellId": {
-               "spellId": 11713
-              }
-             }
-            }
-           },
-           {
-            "action": {
-             "condition": {
-              "and": {
-               "vals": [
-                {
-                 "not": {
-                  "val": {
-                   "dotIsActive": {
-                    "spellId": {
                      "spellId": 11668
                     }
                    }
@@ -1619,10 +1565,8 @@
                    "remainingTime": {}
                   },
                   "rhs": {
-                   "dotBaseDuration": {
-                    "spellId": {
-                     "spellId": 11672
-                    }
+                   "const": {
+                    "val": "12s"
                    }
                   }
                  }
@@ -1633,6 +1577,56 @@
              "castSpell": {
               "spellId": {
                "spellId": 11672
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "dotIsActive": {
+                    "spellId": {
+                     "spellId": 603
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "dotIsActive": {
+                    "spellId": {
+                     "spellId": 11713
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "9s"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 11713
               }
              }
             }
@@ -1715,64 +1709,6 @@
              "castSpell": {
               "spellId": {
                "spellId": 11668
-              }
-             }
-            }
-           },
-           {
-            "action": {
-             "condition": {
-              "and": {
-               "vals": [
-                {
-                 "cmp": {
-                  "op": "OpLt",
-                  "lhs": {
-                   "dotRemainingTime": {
-                    "targetUnit": {
-                     "type": "Target"
-                    },
-                    "spellId": {
-                     "spellId": 603
-                    }
-                   }
-                  },
-                  "rhs": {
-                   "const": {
-                    "val": "15s"
-                   }
-                  }
-                 }
-                },
-                {
-                 "dotIsActive": {
-                  "targetUnit": {
-                   "type": "Target"
-                  },
-                  "spellId": {
-                   "spellId": 603
-                  }
-                 }
-                },
-                {
-                 "cmp": {
-                  "op": "OpEq",
-                  "lhs": {
-                   "numberTargets": {}
-                  },
-                  "rhs": {
-                   "const": {
-                    "val": "1"
-                   }
-                  }
-                 }
-                }
-               ]
-              }
-             },
-             "castSpell": {
-              "spellId": {
-               "spellId": 1293813
               }
              }
             }
@@ -1962,7 +1898,7 @@
                   },
                   "rhs": {
                    "const": {
-                    "val": "3s"
+                    "val": "18s"
                    }
                   }
                  }
@@ -1975,7 +1911,7 @@
                   },
                   "rhs": {
                    "const": {
-                    "val": "6s"
+                    "val": "18s"
                    }
                   }
                  }
@@ -1988,7 +1924,7 @@
                   },
                   "rhs": {
                    "const": {
-                    "val": "9s"
+                    "val": "18s"
                    }
                   }
                  }
@@ -2001,7 +1937,7 @@
                   },
                   "rhs": {
                    "const": {
-                    "val": "12s"
+                    "val": "18s"
                    }
                   }
                  }
@@ -2079,7 +2015,7 @@
                   },
                   "rhs": {
                    "const": {
-                    "val": "3s"
+                    "val": "18s"
                    }
                   }
                  }
@@ -2092,7 +2028,7 @@
                   },
                   "rhs": {
                    "const": {
-                    "val": "6s"
+                    "val": "18s"
                    }
                   }
                  }
@@ -2105,7 +2041,7 @@
                   },
                   "rhs": {
                    "const": {
-                    "val": "9s"
+                    "val": "18s"
                    }
                   }
                  }
@@ -2118,7 +2054,7 @@
                   },
                   "rhs": {
                    "const": {
-                    "val": "12s"
+                    "val": "18s"
                    }
                   }
                  }
@@ -2406,10 +2342,8 @@
                    "remainingTime": {}
                   },
                   "rhs": {
-                   "dotBaseDuration": {
-                    "spellId": {
-                     "spellId": 11672
-                    }
+                   "const": {
+                    "val": "13s"
                    }
                   }
                  }
@@ -2530,10 +2464,8 @@
                       "remainingTime": {}
                      },
                      "rhs": {
-                      "dotBaseDuration": {
-                       "spellId": {
-                        "spellId": 11672
-                       }
+                      "const": {
+                       "val": "6s"
                       }
                      }
                     }
@@ -2674,10 +2606,8 @@
                            "remainingTime": {}
                           },
                           "rhs": {
-                           "dotBaseDuration": {
-                            "spellId": {
-                             "spellId": 11672
-                            }
+                           "const": {
+                            "val": "6s"
                            }
                           }
                          }
@@ -2804,7 +2734,7 @@
                      },
                      "rhs": {
                       "const": {
-                       "val": "10s"
+                       "val": "0s"
                       }
                      }
                     }
@@ -2825,7 +2755,7 @@
                      },
                      "rhs": {
                       "const": {
-                       "val": "25s"
+                       "val": "60s"
                       }
                      }
                     }
@@ -2897,6 +2827,7 @@
        "distanceFromTarget": 20,
        "buffs": {
         "greaterBlessingOfKings": true,
+        "greaterBlessingOfMight": 1,
         "greaterBlessingOfSalvation": true,
         "greaterBlessingOfWisdom": 1,
         "innervates": 1,
@@ -2916,21 +2847,28 @@
    ],
    "buffs": {
     "arcaneIntellect": true,
+    "battleShout": 1,
+    "flametongueTotem": true,
+    "furiousHowl": true,
     "graceOfAirTotem": 1,
     "leaderOfThePack": true,
     "markOfTheWild": true,
     "moonkinAura": true,
     "powerWordFortitude": true,
     "prayerOfSpirit": true,
+    "strengthOfEarthTotem": 1,
+    "trueshotAura": true,
     "windfuryTotem": true
    },
    "debuffs": {
+    "armorShatter": true,
     "curseOfElements": true,
     "curseOfRecklessness": true,
     "curseOfWeakness": true,
     "exposeArmor": true,
     "faerieFire": true,
     "giftOfArthas": true,
+    "huntersMark": true,
     "judgementOfWisdom": true,
     "sunderArmor": true
    }
@@ -2946,7 +2884,7 @@
      "id": 31146,
      "name": "Raid Target",
      "level": 63,
-     "mobType": "MobTypeMechanical",
+     "mobType": "MobTypeUnknown",
      "stats": [
       0,
       0,
@@ -3160,6 +3098,137 @@
     "confirmed_improvement": true,
     "winner_stage": true,
     "familywise_lower_bound": 410.4792026343719,
+    "scope": "One-sided 95% lower bound; the winner's stage build beat the confirmed winner on the same fights"
+   }
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/warlock_restricted-20261116-r02",
+   "promoted_at": "2026-11-16T08:34:55+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1138.062311192224,
+    "standard_error": 2.466692035062516,
+    "fights": 5000,
+    "seed_start": 1439764098,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 0.9645090610720217,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/warlock_restricted-20261116-r02/evaluations/0ad7e6c5288cf228f4310ef1876810baf08488d5cb14f7d6f6f418bc7015844b/holdout-result.json",
+    "candidate_id": "0ad7e6c5288cf228f4310ef1876810baf08488d5cb14f7d6f6f418bc7015844b",
+    "score_before_penalty": 1138.062311192224,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/warlock_restricted-20261116-r02/evaluations/0ad7e6c5288cf228f4310ef1876810baf08488d5cb14f7d6f6f418bc7015844b/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 1707,
+       "dps": 1141.99,
+       "gain": 28.64
+      },
+      {
+       "targets": 2,
+       "fights": 854,
+       "dps": 1325.09,
+       "gain": 44.84
+      },
+      {
+       "targets": 3,
+       "fights": 569,
+       "dps": 1493.68,
+       "gain": 32.74
+      },
+      {
+       "targets": 4,
+       "fights": 427,
+       "dps": 1757.63,
+       "gain": 14.31
+      },
+      {
+       "targets": 5,
+       "fights": 341,
+       "dps": 2066.71,
+       "gain": 24.77
+      },
+      {
+       "targets": 6,
+       "fights": 284,
+       "dps": 2393.09,
+       "gain": 10.8
+      },
+      {
+       "targets": 7,
+       "fights": 244,
+       "dps": 2751.46,
+       "gain": 9.97
+      },
+      {
+       "targets": 8,
+       "fights": 213,
+       "dps": 3108.59,
+       "gain": 8.99
+      },
+      {
+       "targets": 9,
+       "fights": 190,
+       "dps": 3453.61,
+       "gain": 68.97
+      },
+      {
+       "targets": 10,
+       "fights": 171,
+       "dps": 3834.25,
+       "gain": 100.53
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 163,
+       "gain": 394.34
+      },
+      {
+       "seconds": "10-30",
+       "fights": 348,
+       "gain": 81.67
+      },
+      {
+       "seconds": "30-60",
+       "fights": 470,
+       "gain": 54.94
+      },
+      {
+       "seconds": "60-120",
+       "fights": 1008,
+       "gain": 22.2
+      },
+      {
+       "seconds": "120-180",
+       "fights": 1021,
+       "gain": 12.16
+      },
+      {
+       "seconds": "180-240",
+       "fights": 1026,
+       "gain": 4.21
+      },
+      {
+       "seconds": "240-300",
+       "fights": 964,
+       "gain": 0.45
+      }
+     ]
+    },
+    "paired_gain": 23.485441716970687,
+    "paired_standard_error": 1.248388105434647,
+    "parse_dps": 1020.1287776710258,
+    "parse_gain": 21.610743164485893,
+    "parse_standard_error": 0.41927414370699,
+    "agent": "agent-02",
+    "confirmed_improvement": true,
+    "winner_stage": true,
+    "familywise_lower_bound": 21.43202601390343,
     "scope": "One-sided 95% lower bound; the winner's stage build beat the confirmed winner on the same fights"
    }
   }
