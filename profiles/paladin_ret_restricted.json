@@ -1,6 +1,6 @@
 {
  "key": "paladin_ret_restricted",
- "label": "Retribution Paladin \u2014 no epic crafts, Exalted reputation rewards, Darkmoon cards or world-drop epics",
+ "label": "Retribution Paladin — no epic crafts, Exalted reputation rewards, Darkmoon cards or world-drop epics",
  "class": "ClassPaladin",
  "spec": "SpecRetributionPaladin",
  "request": {
@@ -65,7 +65,7 @@
           "id": 272438
          },
          {
-          "id": 12790,
+          "id": 250617,
           "enchant": 7662
          },
          {},
@@ -929,7 +929,10 @@
    "retribution (Twist of Light, before the 2 November talent rework)": 628.3,
    "retribution_holy_shock": 607.1,
    "measure": "general_10 bank, unscaled DPS, 3000 fights"
-  }
+  },
+  "changes": [
+   "after promotion: Stormcarver for Arcanite Champion (Arcanite Bar crafts refused)"
+  ]
  },
  "history": [
   {

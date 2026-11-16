@@ -1,6 +1,6 @@
 {
  "key": "balance_restricted",
- "label": "Balance \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Balance — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassDruid",
  "spec": "SpecBalanceDruid",
  "request": {
@@ -58,14 +58,14 @@
           "id": 275977
          },
          {
-          "id": 260205
+          "id": 272438
          },
          {
           "id": 22678
          },
          {
-          "id": 19102,
-          "enchant": 7941
+          "id": 280023,
+          "enchant": 7662
          },
          {},
          {
@@ -1309,7 +1309,8 @@
    "wrist: replaced item 19595 (listed as unobtainable) with Sublime Wristguards (18497)",
    "waist: replaced item 18405 (listed as unobtainable) with Defiler's Cloth Girdle (20163)",
    "legs: replaced item 252486 (listed as unobtainable) with Luminary Kilt (11823)",
-   "mainhand: replaced item 20220 (listed as unobtainable) with Crackling Staff (19102)"
+   "mainhand: replaced item 20220 (listed as unobtainable) with Crackling Staff (19102)",
+   "after promotion: Nanaya's Control Spire for Crackling Staff (Alliance only); no Highborne Research Tablet (Alliance only)"
   ]
  },
  "history": [

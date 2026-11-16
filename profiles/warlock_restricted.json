@@ -1,6 +1,6 @@
 {
  "key": "warlock_restricted",
- "label": "Warlock, any spec \u2014 no epic crafts, Exalted reputation rewards, Darkmoon cards or world-drop epics",
+ "label": "Warlock, any spec — no epic crafts, Exalted reputation rewards, Darkmoon cards or world-drop epics",
  "class": "ClassWarlock",
  "spec": "SpecWarlock",
  "request": {
@@ -65,7 +65,7 @@
           "id": 272438
          },
          {
-          "id": 19102,
+          "id": 22335,
           "enchant": 7662
          },
          {},
@@ -3027,7 +3027,8 @@
    "measure": "general_10 bank, unscaled DPS, 3000 fights, pre-raid gear"
   },
   "changes": [
-   "equipment: upstream's warlock presets carry no gear (gearPreset \"defaults\" is empty), so the start wears upstream's pre-raid set (ui/specs/warlock/dps/gear_sets/preraid.gear.json) made legal: Robe of Everlasting Night, Verimonde's Last Resort, Tome of the Lost and Sparklance Wand replace unobtainable or crafter-bound items"
+   "equipment: upstream's warlock presets carry no gear (gearPreset \"defaults\" is empty), so the start wears upstream's pre-raid set (ui/specs/warlock/dps/gear_sets/preraid.gear.json) made legal: Robe of Everlasting Night, Verimonde's Last Resort, Tome of the Lost and Sparklance Wand replace unobtainable or crafter-bound items",
+   "after promotion: Lord Valthalak's Staff of Command for Crackling Staff (Alliance only)"
   ]
  },
  "history": [

@@ -1,6 +1,6 @@
 {
  "key": "mage_restricted",
- "label": "Mage, any spec \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Mage, any spec — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassMage",
  "spec": "SpecMage",
  "request": {
@@ -60,7 +60,7 @@
           "id": 22678
          },
          {
-          "id": 260205
+          "id": 272438
          },
          {
           "id": 280082,
@@ -1358,7 +1358,8 @@
    "hands: replaced item 14146 (listed as unobtainable) with Brightspark Gloves (18387)",
    "waist: replaced item 18405 (listed as unobtainable) with Magician's Cord (272393)",
    "finger2: replaced item 19325 (listed as unobtainable) with Warden's Signet of Ferocity (275981)",
-   "mainhand: replaced item 20220 (listed as unobtainable) with Crackling Staff (19102)"
+   "mainhand: replaced item 20220 (listed as unobtainable) with Crackling Staff (19102)",
+   "after promotion: no Highborne Research Tablet (Alliance only)"
   ]
  },
  "history": [

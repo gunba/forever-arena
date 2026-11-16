@@ -1,6 +1,6 @@
 {
  "key": "rogue_restricted",
- "label": "Rogue, any spec \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Rogue, any spec — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassRogue",
  "spec": "SpecRogue",
  "request": {
@@ -15,7 +15,7 @@
        "equipment": {
         "items": [
          {
-          "id": 12587,
+          "id": 13404,
           "enchant": 1508
          },
          {
@@ -64,7 +64,7 @@
           "id": 280065
          },
          {
-          "id": 12783,
+          "id": 12590,
           "enchant": 1900
          },
          {
@@ -93,8 +93,8 @@
          18641,
          247755
         ],
-        "flaskId": 274275,
-        "foodId": 250072,
+        "flaskId": 13510,
+        "foodId": 13932,
         "mhImbueId": 12404,
         "mhWeaponImbueId": 8928,
         "offensivePotId": 250953,
@@ -274,7 +274,7 @@
              },
              "rhs": {
               "const": {
-               "val": "60"
+               "val": "55"
               }
              }
             }
@@ -403,7 +403,7 @@
                    },
                    "rhs": {
                     "const": {
-                     "val": "2"
+                     "val": "1"
                     }
                    }
                   }
@@ -416,7 +416,7 @@
                    },
                    "rhs": {
                     "const": {
-                     "val": "1s"
+                     "val": "0.1s"
                     }
                    }
                   }
@@ -721,7 +721,7 @@
             },
             "rhs": {
              "const": {
-              "val": "6s"
+              "val": "5s"
              }
             }
            }
@@ -970,7 +970,10 @@
    "rogue_subtlety_hemorrhage": 774.0,
    "rogue_combat_backstab": 923.2,
    "measure": "general_10 bank, unscaled DPS, 3000 fights"
-  }
+  },
+  "changes": [
+   "after promotion: Felstriker for Heartseeker (Arcanite Bar crafts refused); Flask of the Titans for Flask of Natural Precision (zone-bound)"
+  ]
  },
  "history": [
   {

@@ -1,6 +1,6 @@
 {
  "key": "hunter_restricted",
- "label": "Hunter \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Hunter — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassHunter",
  "spec": "SpecHunter",
  "request": {
@@ -96,7 +96,7 @@
          12217,
          12460
         ],
-        "flaskId": 274274,
+        "flaskId": 13512,
         "foodId": 250072,
         "mhImbueId": 18262,
         "offensivePotId": 250953,
@@ -1660,7 +1660,8 @@
    "shoulder: replaced item 272106 (listed as unobtainable) with Stratholme Militia Shoulderguard (18742)",
    "chest: replaced item 252483 (listed as unobtainable) with Shadowcraft Tunic (16721)",
    "legs: replaced item 22673 (listed as unobtainable) with Legguards of the Chromatic Defier (12903)",
-   "finger1: replaced item 19325 (listed as unobtainable) with Warden's Signet of Ferocity (275981)"
+   "finger1: replaced item 19325 (listed as unobtainable) with Warden's Signet of Ferocity (275981)",
+   "after promotion: Flask of Supreme Power for Flask of Natural Aggression (zone-bound)"
   ]
  },
  "history": [
