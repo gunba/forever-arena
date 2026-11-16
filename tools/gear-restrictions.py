@@ -13,8 +13,8 @@ no_epic_crafts_pvp_exalted refuses
   whose items do not, listed here by name from the classic reward lists.
 
 no_epic_crafts_exalted_darkmoon_world_epics refuses those, every faction's Exalted rewards, the Darkmoon Cards, epics
-that bind when equipped and drop only in the open world (Teebu's Blazing Longsword; a dungeon's epics stay), and the
-items listed in UNKNOWN_SOURCE and REFUSED.
+that bind when equipped and drop only in the open world (Teebu's Blazing Longsword; a dungeon's epics stay, as do those
+in WORLD_EPICS_ALLOWED), and the items listed in UNKNOWN_SOURCE, REPORTED_UNOBTAINABLE and REFUSED.
 
 no_ironfoe_persuader refuses Ironfoe and Persuader, two maces the restricted Fury builds leave out.
 
@@ -49,6 +49,11 @@ REP = re.compile(r'rep=\{f=(\d+),n="([^"]*)",s="(\w+)"\}')
 # until one first drops.
 UNKNOWN_SOURCE = {284716: 'Band of the Better Half', 284086: "Scarlet Executioner's Guise", 284102: 'Signet of the Soulless Rider',
                   280082: 'Staff of Sorrow'}
+# Items players report they cannot get, whatever the databases say.
+REPORTED_UNOBTAINABLE = {12895: 'Breastplate of the Chromatic Flight', 22678: 'Talisman of Ascendance',
+                         275980: "Watcher's Signet of Vigilance", 274237: "Premier Centurion's Scaled Boots"}
+# Open-world epics that bind when equipped which the restricted builds may still wear.
+WORLD_EPICS_ALLOWED = {14552: 'Stockade Pauldrons'}
 # Items whose simulated value a damage dealer does not get in game.
 REFUSED = {272437: "Adaptive Combat Assistant: its shield pays out only when the wearer takes damage",
            # docs/simulator-issues.md: the simulator overstates it.
@@ -161,10 +166,12 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
         kinds = {re.search(r'k="(\w)"', s)[1] for s in sources if 'inst=1' not in s and re.search(r'k="(\w)"', s)}
         in_instance = any('inst=1' in s for s in sources)
         if re.search(r'\bq=4\b', record) and re.search(r'\bb=2\b', record) and not in_instance and kinds <= WORLD \
-                and item_id not in deny:
+                and item_id not in deny and item_id not in WORLD_EPICS_ALLOWED:
             deny[item_id] = f'{name}: epic world drop that binds when equipped'
     for item_id, name in UNKNOWN_SOURCE.items():
         deny[item_id] = f'{name}: no known source'
+    for item_id, name in REPORTED_UNOBTAINABLE.items():
+        deny[item_id] = f'{name}: reported not obtainable'
     deny.update(REFUSED)
     return {'description': 'No epic crafted items (but Forever\'s new recipes without Arcanite Bar), crafts whose recipes '
                            'take Arcanite Bar, Exalted rewards, '
