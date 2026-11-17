@@ -15,8 +15,8 @@
        "equipment": {
         "items": [
          {
-          "id": 13404,
-          "enchant": 1507
+          "id": 226869,
+          "enchant": 1503
          },
          {
           "id": 275736,
@@ -26,74 +26,77 @@
           "id": 14552
          },
          {
-          "id": 18495,
-          "enchant": 7667
+          "id": 272415,
+          "enchant": 1889
          },
          {
-          "id": 14624,
+          "id": 226862,
           "enchant": 8719
          },
          {
-          "id": 12936,
+          "id": 226865,
           "enchant": 8214
          },
          {
-          "id": 21278,
+          "id": 226870,
           "enchant": 8719
          },
          {
-          "id": 13962
+          "id": 226866
          },
          {
           "id": 22328,
           "enchant": 8719
          },
          {
-          "id": 14621,
+          "id": 226857,
           "enchant": 8719
          },
          {
-          "id": 13098
+          "id": 272409
          },
          {
-          "id": 22433
+          "id": 22331
          },
          {
           "id": 272440
          },
          {
-          "id": 276743
+          "id": 13213
          },
          {
-          "id": 19550,
+          "id": 12590,
           "enchant": 1900
          },
          {
-          "id": 12602
+          "id": 12602,
+          "enchant": 7663
          },
          {
-          "id": 19107
+          "id": 280020
          }
         ]
        },
        "consumables": {
         "conjuredId": 9421,
         "elixirIds": [
+         9088,
          12820,
          13445,
          13452,
+         13453,
          247755,
-         250329,
-         250350
+         250329
         ],
         "explosiveId": 260817,
         "extraIds": [
-         8410,
+         8411,
+         10307,
          10646,
-         17048
+         21151
         ],
         "flaskId": 13510,
-        "foodId": 20452,
+        "foodId": 21023,
         "mhImbueId": 18262,
         "offensivePotId": 13442
        },
@@ -107,7 +110,7 @@
          }
         }
        },
-       "talentsString": "35301003002-03-250230120330001351",
+       "talentsString": "30323013002-03-050530120320001351",
        "profession1": "Blacksmithing",
        "profession2": "Engineering",
        "rotation": {
@@ -123,7 +126,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-3.4s"
+            "val": "-3.2s"
            }
           }
          },
@@ -137,7 +140,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-3.3s"
+            "val": "-3.1s"
            }
           }
          },
@@ -151,7 +154,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-1.8s"
+            "val": "-1.6s"
            }
           }
          },
@@ -165,21 +168,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-0.2s"
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 2565
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-0.2s"
+            "val": "-0.05s"
            }
           }
          },
@@ -193,7 +182,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-0.1s"
+            "val": "-0.01s"
            }
           }
          },
@@ -207,12 +196,96 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-0.05s"
+            "val": "0s"
            }
           }
          }
         ],
         "priorityList": [
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "15"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20569,
+             "tag": 1
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "30"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11567,
+             "tag": 1
+            }
+           }
+          }
+         },
          {
           "action": {
            "condition": {
@@ -256,7 +329,7 @@
             }
            },
            "schedule": {
-            "schedule": "2s, 4s, 6s, 8s, 10s, 12s, 14s, 16s, 18s, 20s, 22s, 24s, 26s, 28s, 30s, 32s, 34s, 36s, 38s, 40s, 42s, 44s, 48s, 54s, 60s, 66s, 72s, 78s, 84s, 90s, 96s, 102s, 108s, 114s, 120s, 126s, 132s, 138s, 144s, 150s, 156s, 162s, 168s, 174s, 180s, 186s, 192s, 198s, 204s, 210s, 216s, 222s, 228s, 234s, 240s, 246s, 252s, 258s, 264s, 270s, 276s, 282s, 288s, 294s, 300s",
+            "schedule": "2s, 4s, 6s, 8s, 10s, 12s, 14s, 16s, 18s, 20s, 22s, 24s, 26s, 28s, 30s, 32s, 34s, 36s, 38s, 40s, 42s, 44s, 46s, 48s, 50s, 52s, 54s, 56s, 58s, 60s, 62s, 64s, 66s, 68s, 70s, 72s, 74s, 76s, 78s, 80s, 82s, 84s, 86s, 88s, 90s, 92s, 94s, 96s, 98s, 100s, 102s, 104s, 106s, 108s, 110s, 112s, 114s, 116s, 118s, 120s, 122s, 124s, 126s, 128s, 130s, 132s, 134s, 136s, 138s, 140s, 142s, 144s, 146s, 148s, 150s, 152s, 154s, 156s, 158s, 160s, 162s, 164s, 166s, 168s, 170s, 172s, 174s, 176s, 178s, 180s, 182s, 184s, 186s, 188s, 190s, 192s, 194s, 196s, 198s, 200s, 202s, 204s, 206s, 208s, 210s, 212s, 214s, 216s, 218s, 220s, 222s, 224s, 226s, 228s, 230s, 232s, 234s, 236s, 238s, 240s, 242s, 244s, 246s, 248s, 250s, 252s, 254s, 256s, 258s, 260s, 262s, 264s, 266s, 268s, 270s, 272s, 274s, 276s, 278s, 280s, 282s, 284s, 286s, 288s, 290s, 292s, 294s, 296s, 298s, 300s",
             "innerAction": {
              "changeTarget": {
               "newTarget": {
@@ -271,13 +344,6 @@
           "action": {
            "groupReference": {
             "groupName": "Engineering"
-           }
-          }
-         },
-         {
-          "action": {
-           "groupReference": {
-            "groupName": "CD: Offensive Trinkets"
            }
           }
          },
@@ -460,6 +526,19 @@
            "castSpell": {
             "spellId": {
              "spellId": 2565
+            }
+           },
+           "condition": {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "4"
+              }
+             }
             }
            }
           }
@@ -653,73 +732,6 @@
          {
           "action": {
            "condition": {
-            "or": {
-             "vals": [
-              {
-               "cmp": {
-                "op": "OpLt",
-                "lhs": {
-                 "auraNumStacks": {
-                  "sourceUnit": {
-                   "type": "CurrentTarget"
-                  },
-                  "auraId": {
-                   "spellId": 11597
-                  },
-                  "includeReactionTime": true
-                 }
-                },
-                "rhs": {
-                 "const": {
-                  "val": "5"
-                 }
-                }
-               }
-              },
-              {
-               "and": {
-                "vals": [
-                 {
-                  "variableRef": {
-                   "name": "Delay Check"
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "op": "OpLe",
-                   "lhs": {
-                    "auraRemainingTime": {
-                     "sourceUnit": {
-                      "type": "CurrentTarget"
-                     },
-                     "auraId": {
-                      "spellId": 11597
-                     }
-                    }
-                   },
-                   "rhs": {
-                    "const": {
-                     "val": "10s"
-                    }
-                   }
-                  }
-                 }
-                ]
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 11597
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
             "cmp": {
              "op": "OpGe",
              "lhs": {
@@ -727,7 +739,7 @@
              },
              "rhs": {
               "const": {
-               "val": "22"
+               "val": "15"
               }
              }
             }
@@ -735,90 +747,6 @@
            "castSpell": {
             "spellId": {
              "spellId": 11597
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "cmp": {
-                "op": "OpGt",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "1"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "currentRage": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "40"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 20569,
-             "tag": 1
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "cmp": {
-                "op": "OpEq",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "1"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "currentRage": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "40"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 11567,
-             "tag": 1
             }
            }
           }
@@ -833,20 +761,6 @@
              "castSpell": {
               "spellId": {
                "itemId": 10646
-              }
-             }
-            }
-           }
-          ]
-         },
-         {
-          "name": "CD: Offensive Trinkets",
-          "actions": [
-           {
-            "action": {
-             "castSpell": {
-              "spellId": {
-               "itemId": 272437
               }
              }
             }
@@ -1036,7 +950,7 @@
      "id": 31146,
      "name": "Raid Target",
      "level": 63,
-     "mobType": "MobTypeMechanical",
+     "mobType": "MobTypeUnknown",
      "stats": [
       0,
       0,
@@ -1140,7 +1054,22 @@
    "gear and enchants refitted to 440 defense skill (Blacksmithing and Engineering) for the tank_eh bank: each armor slot takes the item and enchant with the most stamina, armor and threat stats while the gear reaches the floor; main hand the best of the strongest legal one-handers there; Flask of the Titans for the refused Flask of Natural Precision"
   ]
  },
- "history": [],
+ "history": [
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/warrior_tank_restricted-20261117-r01",
+   "promoted_at": "2026-11-17T11:25:24+00:00",
+   "candidate_id": "7aeca1a13678de41aaf1c145466dda78df87b48eb127134f4225cc0f517f1818",
+   "agent": "agent-06 (winner stage)",
+   "note": "The coordinator's pick turned off the raid's damage-reducing debuffs and used Greater Mark of the Dawn, both refused mid-round; this is the best of the finalists' compliant builds, confirmed by hand on 5,000 fresh fights (seed 1717000001) and the 300 s guard (1,000 fights)",
+   "winner": {
+    "mean_dps": 2537.9,
+    "baseline": 1773.1,
+    "gain": 764.8,
+    "parse_dps": 2380.5,
+    "parse_gain": 708.5
+   }
+  }
+ ],
  "start_request": {
   "raid": {
    "parties": [
