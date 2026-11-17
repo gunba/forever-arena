@@ -34,7 +34,7 @@
           "enchant": 1891
          },
          {
-          "id": 19587,
+          "id": 18375,
           "enchant": 7656
          },
          {
@@ -49,11 +49,11 @@
           "enchant": 1508
          },
          {
-          "id": 20715,
+          "id": 12553,
           "enchant": 1887
          },
          {
-          "id": 19325
+          "id": 18500
          },
          {
           "id": 272408
@@ -65,7 +65,7 @@
           "id": 13965
          },
          {
-          "id": 19323,
+          "id": 18420,
           "enchant": 1900
          },
          {},
@@ -2529,7 +2529,8 @@
    "shoulder: replaced item 271955 (Theramore Pauldrons (271955) belongs to the other faction) with Darkspear Pauldrons (272105)",
    "hands: enchant 2564 is not obtainable on hands; replaced with Enchant Gloves - Superior Strength (2563)",
    "copied from feral (its feral-20261114-r01 winner, Sky Elf) under rules refusing PvP rewards, Darkmoon Cards, Arcanite Bar crafts and world boss loot",
-   "after promotion: Darkspear Pauldrons -> Golden Mantle of the Dawn; Raider Gloves -> Gloves of Holy Might; Band of the Better Half -> Cutthroat's Signet (refused items refit on feral-20261114-r01 bank, flask Titans for Natural Aggression)"
+   "after promotion: Darkspear Pauldrons -> Golden Mantle of the Dawn; Raider Gloves -> Gloves of Holy Might; Band of the Better Half -> Cutthroat's Signet (refused items refit on feral-20261114-r01 bank, flask Titans for Natural Aggression)",
+   "after promotion: Forest Stalker's Bracers -> Bracers of the Eclipse; Dunestalker's Boots -> Swiftwalker Boots; Don Julio's Band -> Tarnished Elven Ring; The Unstoppable Force -> Bonecrusher (refit on corrected PvP rules: quartermaster items and Armaments of War rewards refused)"
   ]
  },
  "history": [],
