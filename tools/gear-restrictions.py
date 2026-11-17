@@ -76,7 +76,8 @@ REFUSED = {272437: "Adaptive Combat Assistant: its shield pays out only when the
            280071: "Flamebreak Talisman: upstream gives its elemental-only Agility against any target"}
 # Consumables refused for the same reasons, or because the event that gives them is not in the game.
 REFUSED_CONSUMABLES = {284868: 'Holy Hand Grenade of Alterac: the simulator leaves out its backfire',
-                       23196: 'Greater Mark of the Dawn: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date'}
+                       **{i: f'{n}: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date'
+                          for i, n in ((23194, 'Lesser Mark of the Dawn'), (23195, 'Mark of the Dawn'), (23196, 'Greater Mark of the Dawn'))}}
 ARCANITE_BAR = 12360
 # Forever's new recipes have spell ids above every classic one.
 FIRST_NEW_RECIPE = 1_000_000
