@@ -185,6 +185,9 @@ def unobtainable(forevergear):
         rep = REP.search(record)
         if rep and int(rep[1]) in REPORTED_CLOSED_FACTIONS:
             deny[item_id] = f'{names.get(item_id, item_id)}: {rep[2]} reward; players report the reputation cannot be earned'
+    for item in json.loads(DB.read_text())['items']:
+        if item['name'].startswith('Darkmoon Card:'):
+            deny[item['id']] = f'{item["name"]}: Darkmoon Card, reported not obtainable'
     for item_id, name in UNKNOWN_SOURCE.items():
         deny[item_id] = f'{name}: no known source'
     for item_id, name in REPORTED_UNOBTAINABLE.items():
@@ -198,7 +201,7 @@ def unobtainable(forevergear):
         if quests and all('Armaments of Battle' in q for q in quests):
             deny.setdefault(item['id'], f'{item["name"]}: Argent Dawn Armaments of Battle reward, reported not obtainable')
     deny.update(REFUSED)
-    return {'description': 'Items of no known source, world boss loot, The Watchers\' and the Armaments of Battle rewards, '
+    return {'description': 'Darkmoon Cards, items of no known source, world boss loot, The Watchers\' and the Armaments of Battle rewards, '
                            'items players report they cannot get, and items whose simulated value the wearer does not get',
             'deny': {str(k): deny[k] for k in sorted(deny)}}
 

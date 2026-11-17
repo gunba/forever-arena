@@ -1,10 +1,14 @@
 {
- "description": "Items of no known source, world boss loot, The Watchers' and the Armaments of Battle rewards, items players report they cannot get, and items whose simulated value the wearer does not get",
+ "description": "Darkmoon Cards, items of no known source, world boss loot, The Watchers' and the Armaments of Battle rewards, items players report they cannot get, and items whose simulated value the wearer does not get",
  "deny": {
   "12895": "Breastplate of the Chromatic Flight: reported not obtainable",
   "17111": "Blazefury Medallion: world boss loot",
   "18543": "Ring of Entropy: world boss loot",
   "18665": "The Eye of Shadow: world boss loot",
+  "19287": "Darkmoon Card: Heroism: Darkmoon Card, reported not obtainable",
+  "19288": "Darkmoon Card: Blue Dragon: Darkmoon Card, reported not obtainable",
+  "19289": "Darkmoon Card: Maelstrom: Darkmoon Card, reported not obtainable",
+  "19290": "Darkmoon Card: Twisting Nether: Darkmoon Card, reported not obtainable",
   "20580": "Hammer of Bestial Fury: world boss loot",
   "20622": "Dragonheart Necklace: world boss loot",
   "20624": "Ring of the Unliving: world boss loot",
