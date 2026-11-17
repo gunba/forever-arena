@@ -1,6 +1,6 @@
 {
  "key": "shadow_open",
- "label": "Shadow Priest, single target — PvP and crafted gear allowed; only unobtainable items refused",
+ "label": "Shadow Priest, single target \u2014 PvP and crafted gear allowed; only unobtainable items refused",
  "class": "ClassPriest",
  "spec": "SpecDpsPriest",
  "request": {
@@ -62,7 +62,7 @@
           "id": 272438
          },
          {
-          "id": 13968
+          "id": 12930
          },
          {
           "id": 20220,
@@ -78,8 +78,10 @@
         "conjuredId": 12662,
         "elixirIds": [
          9264,
+         13453,
          13454,
          250328,
+         250329,
          250337,
          250338,
          250341
@@ -87,7 +89,8 @@
         "explosiveId": 18641,
         "extraIds": [
          8423,
-         10646
+         10646,
+         21151
         ],
         "flaskId": 13512,
         "foodId": 13933,
@@ -103,12 +106,24 @@
          }
         }
        },
-       "talentsString": "00510502103--50052001251302251",
+       "talentsString": "10510501103--50052001251302251",
        "profession1": "Engineering",
        "profession2": "Tailoring",
        "rotation": {
         "type": "TypeAPL",
         "prepullActions": [
+         {
+          "action": {
+           "itemSwap": {
+            "swapSet": "Swap1"
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-40s"
+           }
+          }
+         },
          {
           "action": {
            "move": {
@@ -122,6 +137,46 @@
           "doAtValue": {
            "const": {
             "val": "-5s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "itemId": 14134
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.9s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "itemId": 13968
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.8s"
+           }
+          }
+         },
+         {
+          "action": {
+           "itemSwap": {
+            "swapSet": "Main"
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.7s"
            }
           }
          },
@@ -153,20 +208,6 @@
             "val": "-0.8s"
            }
           }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "itemId": 13968
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-0.4s"
-           }
-          }
          }
         ],
         "priorityList": [
@@ -195,11 +236,6 @@
          },
          {
           "action": {
-           "autocastOtherCooldowns": {}
-          }
-         },
-         {
-          "action": {
            "condition": {
             "and": {
              "vals": [
@@ -216,7 +252,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "6s"
+                  "val": "6.5s"
                  }
                 }
                }
@@ -255,7 +291,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "12s"
+                  "val": "10.5s"
                  }
                 }
                }
@@ -290,6 +326,19 @@
             "spellId": {
              "spellId": 10947
             }
+           },
+           "condition": {
+            "cmp": {
+             "op": "OpGt",
+             "lhs": {
+              "remainingTime": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "1.5s"
+              }
+             }
+            }
            }
           }
          },
@@ -315,6 +364,11 @@
              }
             ]
            }
+          }
+         },
+         {
+          "action": {
+           "autocastOtherCooldowns": {}
           }
          },
          {
@@ -371,7 +425,7 @@
                     },
                     "rhs": {
                      "const": {
-                      "val": "2.5s"
+                      "val": "2s"
                      }
                     }
                    }
@@ -634,7 +688,33 @@
        "buffs": {
         "greaterBlessingOfKings": true,
         "greaterBlessingOfWisdom": 1
-       }
+       },
+       "itemSwap": {
+        "items": [
+         {},
+         {},
+         {},
+         {
+          "id": 14134
+         },
+         {},
+         {},
+         {},
+         {},
+         {},
+         {},
+         {},
+         {},
+         {
+          "id": 13968
+         },
+         {},
+         {},
+         {},
+         {}
+        ]
+       },
+       "enableItemSwap": true
       }
      ],
      "buffs": {
@@ -760,7 +840,7 @@
   "talents_preset": "Shadow Testing",
   "imported_at": "2026-10-29T09:14:59+00:00",
   "changes": [
-   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "2026-10-31 rules update: back: replaced item 279269 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Chromatic Cloak (18509)",
    "copied from shadow (the upstream Shadow Testing preset) under the restricted gear rules, as an Undead (Horde)",
    "after promotion: Chromatic Cloak -> Arcanoweave Cloak; Belt of the Archmage -> Ban'thok Sash; Tracker's Signet of Brilliance -> Channeler's Ring; Verimonde's Last Resort -> Grove Subjugator's Blade; Lunar Wand -> Skul's Ghastly Touch (refit of the items the restricted rules refuse, on 2-5 minute single-target fights)",
@@ -768,7 +848,66 @@
    "after promotion: Master's Bracers -> Dryad's Wrist Bindings; Felcloth Gloves -> Gloves of Spell Mastery; Master's Belt -> Belt of the Archmage; Don Mauricio's Band of Domination -> Don Julio's Band; Rod of the Ogre Magi -> Ironbark Staff (open-rules seed: best open item per slot on shadow_restricted-20261117-r01 single-target bank)"
   ]
  },
- "history": [],
+ "history": [
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/shadow_open-20261117-r01",
+   "promoted_at": "2026-11-17T16:28:48+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 868.4310604317387,
+    "standard_error": 0.3727674213697026,
+    "fights": 5000,
+    "seed_start": 1969616467,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 0.2901351049076766,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/shadow_open-20261117-r01/evaluations/66bd9d344ce5c1d42c5ddbec9f285011837cacfe2c66956eff07cf893e69bbb0/holdout-result.json",
+    "candidate_id": "66bd9d344ce5c1d42c5ddbec9f285011837cacfe2c66956eff07cf893e69bbb0",
+    "score_before_penalty": 868.4310604317387,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/shadow_open-20261117-r01/evaluations/66bd9d344ce5c1d42c5ddbec9f285011837cacfe2c66956eff07cf893e69bbb0/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 5000,
+       "dps": 868.43,
+       "gain": 3.44
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "120-180",
+       "fights": 1627,
+       "gain": 3.79
+      },
+      {
+       "seconds": "180-240",
+       "fights": 1726,
+       "gain": 3.2
+      },
+      {
+       "seconds": "240-300",
+       "fights": 1647,
+       "gain": 3.34
+      }
+     ]
+    },
+    "paired_gain": 3.439425524985955,
+    "paired_standard_error": 0.2690023656813151,
+    "parse_dps": 864.4398015020381,
+    "parse_gain": 2.383843806232676,
+    "parse_standard_error": 0.21456736156050996,
+    "agent": "agent-09",
+    "familywise_lower_bound": 2.9121905764945044,
+    "familywise_upper_bound": 3.966660473477406,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   }
+  }
+ ],
  "gear_restrictions": [
   "unobtainable",
   "no_adaptive"
