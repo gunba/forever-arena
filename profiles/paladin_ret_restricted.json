@@ -212,7 +212,7 @@
            },
            "castSpell": {
             "spellId": {
-             "itemId": 284868
+             "itemId": 260803
             }
            }
           },
@@ -934,7 +934,8 @@
    "after promotion: Stormcarver for Arcanite Champion (Arcanite Bar crafts refused)",
    "after promotion: Blackhand's Breadth for Talisman of Ascendance (reported not obtainable)",
    "after promotion: Mindtear Band -> Elemental Focus Band; Watcher's Signet of Brilliance -> Don Mauricio's Band of Domination (world boss loot and The Watchers' rewards refused)",
-   "after promotion: Elemental Focus Band -> Channeler's Ring (world boss and Abyssal Council loot, The Watchers' rewards refused)"
+   "after promotion: Elemental Focus Band -> Channeler's Ring (world boss and Abyssal Council loot, The Watchers' rewards refused)",
+   "after promotion:  (Holy Hand Grenade of Alterac refused: the simulator leaves out its backfire; EZ-Thro Grenade, -7.6 on the ret bank)"
   ]
  },
  "history": [

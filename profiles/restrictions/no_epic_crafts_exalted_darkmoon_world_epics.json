@@ -1134,5 +1134,8 @@
   "289296": "289296: epic world drop that binds when equipped",
   "289297": "289297: epic world drop that binds when equipped",
   "289303": "289303: epic world drop that binds when equipped"
+ },
+ "deny_consumables": {
+  "284868": "Holy Hand Grenade of Alterac: the simulator leaves out its backfire"
  }
 }

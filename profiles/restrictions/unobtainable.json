@@ -1,5 +1,5 @@
 {
- "description": "Darkmoon Cards, items of no known source, world boss loot, The Watchers' and the Armaments of Battle rewards, items players report they cannot get, and items whose simulated value the wearer does not get",
+ "description": "Darkmoon Cards, items of no known source, world boss loot, The Watchers' and the Armaments of Battle rewards, items players report they cannot get, and items and consumables whose simulated value the wearer does not get",
  "deny": {
   "12895": "Breastplate of the Chromatic Flight: reported not obtainable",
   "17111": "Blazefury Medallion: world boss loot",
@@ -135,5 +135,8 @@
   "284102": "Signet of the Soulless Rider: no known source",
   "284261": "Magically Fortified Legguards: reported not obtainable",
   "284716": "Band of the Better Half: no known source"
+ },
+ "deny_consumables": {
+  "284868": "Holy Hand Grenade of Alterac: the simulator leaves out its backfire"
  }
 }

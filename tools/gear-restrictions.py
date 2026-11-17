@@ -22,7 +22,7 @@ no_ironfoe_persuader refuses Ironfoe and Persuader, two maces the restricted Fur
 
 unobtainable refuses only what cannot be had or does not work as simulated: the items in UNKNOWN_SOURCE,
 REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED, set pieces of no known source, and the rewards of REPORTED_CLOSED_FACTIONS and the Armaments of
-Battle quests. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
+Battle quests, and the consumables in REFUSED_CONSUMABLES. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
 
 The restriction goes to profiles/restrictions/NAME.json; a profile names it, or a list of them, in gear_restrictions."""
 import argparse, concurrent.futures, importlib.util, json, re
@@ -74,6 +74,8 @@ WORLD_EPICS_ALLOWED = {14552: 'Stockade Pauldrons'}
 REFUSED = {272437: "Adaptive Combat Assistant: its shield pays out only when the wearer takes damage",
            # docs/simulator-issues.md: the simulator overstates it.
            280071: "Flamebreak Talisman: upstream gives its elemental-only Agility against any target"}
+# Consumables refused for the same reason.
+REFUSED_CONSUMABLES = {284868: 'Holy Hand Grenade of Alterac: the simulator leaves out its backfire'}
 ARCANITE_BAR = 12360
 # Forever's new recipes have spell ids above every classic one.
 FIRST_NEW_RECIPE = 1_000_000
@@ -214,8 +216,9 @@ def unobtainable(forevergear):
                     deny.setdefault(item['id'], f'{item["name"]}: set piece of no known source')
     deny.update(REFUSED)
     return {'description': 'Darkmoon Cards, items of no known source, world boss loot, The Watchers\' and the Armaments of Battle rewards, '
-                           'items players report they cannot get, and items whose simulated value the wearer does not get',
-            'deny': {str(k): deny[k] for k in sorted(deny)}}
+                           'items players report they cannot get, and items and consumables whose simulated value the wearer does not get',
+            'deny': {str(k): deny[k] for k in sorted(deny)},
+            'deny_consumables': {str(k): v for k, v in sorted(REFUSED_CONSUMABLES.items())}}
 
 
 def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
@@ -247,7 +250,8 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
     return {'description': 'No epic crafted items (but Forever\'s new recipes without Arcanite Bar), crafts whose recipes '
                            'take Arcanite Bar, Exalted rewards, '
                            'Darkmoon Cards, world-drop epics that bind when equipped, or items of no known source',
-            'deny': {str(k): deny[k] for k in sorted(deny)}}
+            'deny': {str(k): deny[k] for k in sorted(deny)},
+            'deny_consumables': {str(k): v for k, v in sorted(REFUSED_CONSUMABLES.items())}}
 
 
 def no_ironfoe_persuader(_):
