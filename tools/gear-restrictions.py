@@ -27,7 +27,7 @@ Enriched Thorium Helm.
 
 unobtainable refuses only what cannot be had or does not work as simulated: the items in UNKNOWN_SOURCE,
 REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED, set pieces of no known source, and the rewards of REPORTED_CLOSED_FACTIONS and the Armaments of
-Battle quests, and the consumables in REFUSED_CONSUMABLES. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
+Battle quests, the consumables in REFUSED_CONSUMABLES and the enchants in REFUSED_ENCHANTS. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
 
 The restriction goes to profiles/restrictions/NAME.json; a profile names it, or a list of them, in gear_restrictions."""
 import argparse, concurrent.futures, importlib.util, json, re
@@ -78,6 +78,10 @@ WORLD_EPICS_ALLOWED = {14552: 'Stockade Pauldrons'}
 # Items whose simulated value a damage dealer does not get in game.
 REFUSED = {# docs/simulator-issues.md: the simulator overstates it.
            280071: "Flamebreak Talisman: upstream gives its elemental-only Agility against any target"}
+# Enchants that Wowhead's Forever database knows only as a PTR scroll (or a Season of Discovery discovery it says may
+# not be in Forever), with no formula that teaches them.
+REFUSED_ENCHANTS = {7603: 'Enchant Shield - Law of Nature', 7645: 'Enchant Chest - Living Stats',
+                    7941: 'Enchant 2H Weapon - Grand Arcanist'}
 # Consumables refused for the same reasons, or because the event that gives them is not in the game.
 REFUSED_CONSUMABLES = {284868: 'Holy Hand Grenade of Alterac: the simulator leaves out its backfire',
                        **{i: f'{n}: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date'
@@ -225,7 +229,8 @@ def unobtainable(forevergear):
     return {'description': 'Darkmoon Cards, items of no known source, world boss loot, The Watchers\' and the Armaments of Battle rewards, '
                            'items players report they cannot get, and items and consumables whose simulated value the wearer does not get',
             'deny': {str(k): deny[k] for k in sorted(deny)},
-            'deny_consumables': {str(k): v for k, v in sorted(REFUSED_CONSUMABLES.items())}}
+            'deny_consumables': {str(k): v for k, v in sorted(REFUSED_CONSUMABLES.items())},
+            'deny_enchants': {str(k): f'{v}: only a PTR scroll, no formula, in Forever' for k, v in sorted(REFUSED_ENCHANTS.items())}}
 
 
 def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
@@ -258,7 +263,8 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
                            'take Arcanite Bar, Exalted rewards, '
                            'Darkmoon Cards, world-drop epics that bind when equipped, or items of no known source',
             'deny': {str(k): deny[k] for k in sorted(deny)},
-            'deny_consumables': {str(k): v for k, v in sorted(REFUSED_CONSUMABLES.items())}}
+            'deny_consumables': {str(k): v for k, v in sorted(REFUSED_CONSUMABLES.items())},
+            'deny_enchants': {str(k): f'{v}: only a PTR scroll, no formula, in Forever' for k, v in sorted(REFUSED_ENCHANTS.items())}}
 
 
 def no_blacksmithing(_):

@@ -136,8 +136,8 @@ def engine(*args, check=False):
 
 def policy_for(profile):
     """The gear policy file a profile's builds are held to: the arena's, with the items its gear_restrictions (a
-    restriction's name or a list of them) refuse added to deny and taken out of allow, and the consumables they refuse
-    added to deny_consumables."""
+    restriction's name or a list of them) refuse added to deny and taken out of allow, and the consumables and enchants they
+    refuse added to deny_consumables and deny_enchants."""
     names = (profile or {}).get('gear_restrictions')
     if not names:return POLICY
     names = [names] if isinstance(names, str) else names
@@ -148,8 +148,9 @@ def policy_for(profile):
     # restriction still refuses it.
     policy['allow'] = [i for i in policy['allow'] if i not in refused]
     policy['deny'] = sorted(set(policy['deny']) | refused)
-    consumables = {int(i) for each in names for i in json.loads((RESTRICTIONS / f'{each}.json').read_text()).get('deny_consumables', {})}
-    policy['deny_consumables'] = sorted(set(policy.get('deny_consumables') or []) | consumables)
+    for field in ('deny_consumables', 'deny_enchants'):
+        refused = {int(i) for each in names for i in json.loads((RESTRICTIONS / f'{each}.json').read_text()).get(field, {})}
+        policy[field] = sorted(set(policy.get(field) or []) | refused)
     POLICIES.mkdir(parents=True, exist_ok=True)
     path = POLICIES / f'{name}.json'
     path.write_text(json.dumps(policy, indent=1) + '\n')

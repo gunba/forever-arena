@@ -30,7 +30,7 @@
          },
          {
           "id": 16721,
-          "enchant": 7645
+          "enchant": 1891
          },
          {
           "id": 226830,
@@ -976,7 +976,8 @@
   },
   "changes": [
    "after promotion: Felstriker for Heartseeker (Arcanite Bar crafts refused); Flask of the Titans for Flask of Natural Precision (zone-bound)",
-   "after promotion: Blackstone Ring for Watcher's Signet of Ferocity (The Watchers' reputation cannot be earned)"
+   "after promotion: Blackstone Ring for Watcher's Signet of Ferocity (The Watchers' reputation cannot be earned)",
+   "after promotion:  (Enchant Chest - Living Stats has only a PTR scroll in Forever; Greater Stats scores the same)"
   ]
  },
  "history": [

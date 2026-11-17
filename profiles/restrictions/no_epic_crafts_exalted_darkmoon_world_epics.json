@@ -1139,5 +1139,10 @@
   "23195": "Mark of the Dawn: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date",
   "23196": "Greater Mark of the Dawn: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date",
   "284868": "Holy Hand Grenade of Alterac: the simulator leaves out its backfire"
+ },
+ "deny_enchants": {
+  "7603": "Enchant Shield - Law of Nature: only a PTR scroll, no formula, in Forever",
+  "7645": "Enchant Chest - Living Stats: only a PTR scroll, no formula, in Forever",
+  "7941": "Enchant 2H Weapon - Grand Arcanist: only a PTR scroll, no formula, in Forever"
  }
 }
