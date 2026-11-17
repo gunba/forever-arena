@@ -20,6 +20,8 @@ battleground faction's reputation rewards, and the items listed in UNKNOWN_SOURC
 
 no_ironfoe_persuader refuses Ironfoe and Persuader, two maces the restricted Fury builds leave out.
 
+no_adaptive refuses Adaptive Combat Assistant for damage dealers; tanks may wear it.
+
 unobtainable refuses only what cannot be had or does not work as simulated: the items in UNKNOWN_SOURCE,
 REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED, set pieces of no known source, and the rewards of REPORTED_CLOSED_FACTIONS and the Armaments of
 Battle quests, and the consumables in REFUSED_CONSUMABLES. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
@@ -71,8 +73,7 @@ WORLD_BOSS_LOOT = {17111: 'Blazefury Medallion', 18543: 'Ring of Entropy', 18665
 # Open-world epics that bind when equipped which the restricted builds may still wear.
 WORLD_EPICS_ALLOWED = {14552: 'Stockade Pauldrons'}
 # Items whose simulated value a damage dealer does not get in game.
-REFUSED = {272437: "Adaptive Combat Assistant: its shield pays out only when the wearer takes damage",
-           # docs/simulator-issues.md: the simulator overstates it.
+REFUSED = {# docs/simulator-issues.md: the simulator overstates it.
            280071: "Flamebreak Talisman: upstream gives its elemental-only Agility against any target"}
 # Consumables refused for the same reasons, or because the event that gives them is not in the game.
 REFUSED_CONSUMABLES = {284868: 'Holy Hand Grenade of Alterac: the simulator leaves out its backfire',
@@ -256,6 +257,12 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
             'deny_consumables': {str(k): v for k, v in sorted(REFUSED_CONSUMABLES.items())}}
 
 
+def no_adaptive(_):
+    return {'description': 'No Adaptive Combat Assistant',
+            'deny': {'272437': 'Adaptive Combat Assistant: left out of the damage dealers\' builds, its shield paying out only '
+                               'when the wearer takes damage'}}
+
+
 def no_ironfoe_persuader(_):
     return {'description': 'No Ironfoe or Persuader',
             'deny': {'11684': 'Ironfoe: left out of the restricted Fury builds', '22384': 'Persuader: left out of the restricted Fury builds'}}
@@ -263,7 +270,7 @@ def no_ironfoe_persuader(_):
 
 RESTRICTIONS = {'no_epic_crafts_pvp_exalted': no_epic_crafts_pvp_exalted,
                 'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics,
-                'no_ironfoe_persuader': no_ironfoe_persuader, 'unobtainable': unobtainable}
+                'no_ironfoe_persuader': no_ironfoe_persuader, 'no_adaptive': no_adaptive, 'unobtainable': unobtainable}
 
 
 def main():

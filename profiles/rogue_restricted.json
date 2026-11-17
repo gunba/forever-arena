@@ -958,7 +958,10 @@
   "tree_caps": [],
   "forbidden_actions": []
  },
- "gear_restrictions": "no_epic_crafts_exalted_darkmoon_world_epics",
+ "gear_restrictions": [
+  "no_epic_crafts_exalted_darkmoon_world_epics",
+  "no_adaptive"
+ ],
  "origin": {
   "source": "rogue_combat_backstab (upstream Combat BS preset), Undead, gear held to the no_epic_crafts_pvp_exalted restriction",
   "profile": "rogue_combat_backstab",

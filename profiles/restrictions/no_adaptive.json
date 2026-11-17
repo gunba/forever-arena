@@ -1,0 +1,6 @@
+{
+ "description": "No Adaptive Combat Assistant",
+ "deny": {
+  "272437": "Adaptive Combat Assistant: left out of the damage dealers' builds, its shield paying out only when the wearer takes damage"
+ }
+}

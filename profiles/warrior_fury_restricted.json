@@ -4143,7 +4143,8 @@
  },
  "gear_restrictions": [
   "no_epic_crafts_exalted_darkmoon_world_epics",
-  "no_ironfoe_persuader"
+  "no_ironfoe_persuader",
+  "no_adaptive"
  ],
  "origin": {
   "source": "warrior profile with its gear held to the no_epic_crafts_pvp_exalted restriction",

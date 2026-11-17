@@ -2937,7 +2937,10 @@
   "tree_caps": [],
   "forbidden_actions": []
  },
- "gear_restrictions": "no_epic_crafts_exalted_darkmoon_world_epics",
+ "gear_restrictions": [
+  "no_epic_crafts_exalted_darkmoon_world_epics",
+  "no_adaptive"
+ ],
  "origin": {
   "source": "warlock_demonology_fire (upstream Demonology Fire preset), Undead, gear held to the no_epic_crafts_exalted_darkmoon_world_epics restriction",
   "profile": "warlock_demonology_fire",

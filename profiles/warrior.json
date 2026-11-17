@@ -6292,6 +6292,7 @@
   }
  },
  "gear_restrictions": [
-  "unobtainable"
+  "unobtainable",
+  "no_adaptive"
  ]
 }
