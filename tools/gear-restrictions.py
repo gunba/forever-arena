@@ -74,8 +74,9 @@ WORLD_EPICS_ALLOWED = {14552: 'Stockade Pauldrons'}
 REFUSED = {272437: "Adaptive Combat Assistant: its shield pays out only when the wearer takes damage",
            # docs/simulator-issues.md: the simulator overstates it.
            280071: "Flamebreak Talisman: upstream gives its elemental-only Agility against any target"}
-# Consumables refused for the same reason.
-REFUSED_CONSUMABLES = {284868: 'Holy Hand Grenade of Alterac: the simulator leaves out its backfire'}
+# Consumables refused for the same reasons, or because the event that gives them is not in the game.
+REFUSED_CONSUMABLES = {284868: 'Holy Hand Grenade of Alterac: the simulator leaves out its backfire',
+                       23196: 'Greater Mark of the Dawn: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date'}
 ARCANITE_BAR = 12360
 # Forever's new recipes have spell ids above every classic one.
 FIRST_NEW_RECIPE = 1_000_000
