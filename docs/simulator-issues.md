@@ -129,3 +129,8 @@ fires; `upstream/tools/APL.md` lists the actions and values.
 - Flamebreak Talisman (280071) gives +33 Agility on use, and another +33 only near an elemental, but upstream
   (`NewSimpleStatActive` in `sim/common/forever/stat_bonus_cds_auto_gen.go`) applies both effects whatever the
   target, +66 against the arena's mechanical boss. Do not rely on it.
+- Some set bonuses are not simulated. Deathbone Guardian's 5-piece bonus (2% less chance to be dodged or parried)
+  is missing upstream; the engine adds it for warriors and protection paladins (`engine/setbonus.go`). Still
+  missing: Soulforge Armor's 4-piece Crusader's Wrath proc (up to 65 spell damage for 10 s on melee swings and
+  casts) and Battlegear of Heroism's 3- and 5-piece bonuses, for want of proc rates or a place in a boss fight, so
+  those sets score below what they give in game.

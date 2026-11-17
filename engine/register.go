@@ -28,7 +28,8 @@ import (
 // registerAll is upstream's sim.RegisterAll (sim/register_all.go), except that DPS warriors are built by a
 // factory that keeps them in combat while Bloodrage runs (bloodrageKeepsInCombat); rogues and DPS
 // warriors also give their auto attacks the weapons a pre-pull swap equips (prepullSwapsRefreshAutoAttacks),
-// and the two tanks, protection warriors and paladins, record their threat on each target (recordTargetThreat).
+// and the two tanks, protection warriors and paladins, record their threat on each target (recordTargetThreat);
+// warriors and protection paladins get Deathbone Guardian's 5-piece bonus upstream leaves out (deathboneExpertise).
 // Upstream
 // panics on a second factory for a spec, so the list is repeated here rather than amended;
 // tools/update-upstream.sh shows any change to upstream's list.
@@ -62,6 +63,7 @@ func registerAll() {
 		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
 			agent := protPaladin.NewProtectionPaladin(character, options)
 			recordTargetThreat(agent.GetCharacter())
+			deathboneExpertise(agent.GetCharacter())
 			return agent
 		},
 		func(player *proto.Player, spec interface{}) {
@@ -108,6 +110,7 @@ func registerAll() {
 			agent := DpsWarrior.NewDpsWarrior(character, options)
 			bloodrageKeepsInCombat(agent.GetCharacter())
 			prepullSwapsRefreshAutoAttacks(agent.GetCharacter())
+			deathboneExpertise(agent.GetCharacter())
 			return agent
 		},
 		func(player *proto.Player, spec interface{}) {
@@ -126,6 +129,7 @@ func registerAll() {
 			bloodrageKeepsInCombat(agent.GetCharacter())
 			prepullSwapsRefreshAutoAttacks(agent.GetCharacter())
 			recordTargetThreat(agent.GetCharacter())
+			deathboneExpertise(agent.GetCharacter())
 			return agent
 		},
 		func(player *proto.Player, spec interface{}) {
