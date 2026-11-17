@@ -4777,7 +4777,6 @@
   }
  },
  "gear_restrictions": [
-  "unobtainable",
-  "no_ironfoe_persuader"
+  "unobtainable"
  ]
 }
