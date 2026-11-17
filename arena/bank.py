@@ -17,9 +17,17 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-# Each length band reported to agents, in seconds.
-# Fight-length bands for the breakdown, in seconds: short fights get narrow bands, where openers decide them.
+# Fight-length bands for the breakdown, in seconds: short fights get narrow bands, where openers decide them. Past
+# the last, bands run on in 60-second steps.
 BANDS = (0, 10, 30, 60, 120, 180, 240, 300, 360, 420)
+
+
+def band(seconds):
+    """The start of the length band a fight of the given seconds falls in."""
+    seconds = max(seconds, 0)
+    if seconds < BANDS[-1]:
+        return max(b for b in BANDS if b <= seconds)
+    return BANDS[-1] + 60 * int((seconds - BANDS[-1]) // 60)
 CALIBRATION_SEED = 7000000000
 # What a fight can score (engine/bank.go): the label agents read and a description. Every score field keeps
 # its dps_ name whatever the metric.
@@ -288,8 +296,7 @@ def breakdown(candidate, baseline):
         if mine.get('starting_rage') is not None:
             rages.setdefault(mine['starting_rage'], []).extend(diff)
         for d, seconds in zip(diff, mine['durations']):
-            low = max(b for b in BANDS if b <= max(seconds, 0))
-            bands.setdefault(low, []).append(d)
+            bands.setdefault(band(seconds), []).append(d)
     rows = [{'targets': k, 'fights': len(g['diff']), 'dps': round(g['dps'] / len(g['diff']), 2),
              'gain': round(sum(g['diff']) / len(g['diff']), 2)} for k, g in sorted(targets.items())]
     upper = lambda low: next((b for b in BANDS if b > low), low + 60)
