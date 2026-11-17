@@ -21,7 +21,7 @@ battleground faction's reputation rewards, and the items listed in UNKNOWN_SOURC
 no_ironfoe_persuader refuses Ironfoe and Persuader, two maces the restricted Fury builds leave out.
 
 unobtainable refuses only what cannot be had or does not work as simulated: the items in UNKNOWN_SOURCE,
-REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED and the rewards of REPORTED_CLOSED_FACTIONS and the Armaments of
+REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED, set pieces of no known source, and the rewards of REPORTED_CLOSED_FACTIONS and the Armaments of
 Battle quests. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
 
 The restriction goes to profiles/restrictions/NAME.json; a profile names it, or a list of them, in gear_restrictions."""
@@ -200,6 +200,18 @@ def unobtainable(forevergear):
         quests = [s['quest'].get('name', '') for s in item.get('sources') or [] if 'quest' in s]
         if quests and all('Armaments of Battle' in q for q in quests):
             deny.setdefault(item['id'], f'{item["name"]}: Argent Dawn Armaments of Battle reward, reported not obtainable')
+    # Each Dungeon Set 2 comes twice in the item data, the second copy (Sorcerer's Gloves beside Sorcerer's Gauntlets)
+    # with no vendor, quest or drop in upstream's database or on Wowhead; so do a few other set pieces.
+    fg = forevergear_items(forevergear)
+    sets = {}
+    for item in json.loads(DB.read_text())['items']:
+        if item.get('setName'):
+            sets.setdefault(item['setName'], []).append(item)
+    for pieces in sets.values():
+        if any(item.get('sources') for item in pieces):
+            for item in pieces:
+                if not item.get('sources') and (item['id'] not in fg or 'na="nosource"' in fg[item['id']][0]):
+                    deny.setdefault(item['id'], f'{item["name"]}: set piece of no known source')
     deny.update(REFUSED)
     return {'description': 'Darkmoon Cards, items of no known source, world boss loot, The Watchers\' and the Armaments of Battle rewards, '
                            'items players report they cannot get, and items whose simulated value the wearer does not get',
