@@ -25,14 +25,14 @@ no_adaptive refuses Adaptive Combat Assistant for damage dealers; tanks may wear
 no_blacksmithing refuses every item only blacksmiths make, for builds that leave out costly crafts such as
 Enriched Thorium Helm.
 
-no_pvp refuses every item whose only sources are honor vendors and battleground factions' reputation, at any rank or
-standing.
+no_pvp refuses every item whose only sources are honor vendors, battleground factions' reputation and battleground
+quartermasters, at any rank or standing.
 
 no_arcanite_crafts refuses the crafts whose every recipe takes Arcanite Bar, for builds that otherwise allow crafts.
 
 unobtainable refuses only what cannot be had or does not work as simulated: the items in UNKNOWN_SOURCE,
-REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED, set pieces of no known source, and the rewards of REPORTED_CLOSED_FACTIONS and the Armaments of
-Battle quests, the consumables in REFUSED_CONSUMABLES and the enchants in REFUSED_ENCHANTS. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
+REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED, set pieces of no known source, and the rewards of REPORTED_CLOSED_FACTIONS, the Armaments of
+Battle quests and the Armaments of War quests (an Abyssal High Lord's kill), the consumables in REFUSED_CONSUMABLES and the enchants in REFUSED_ENCHANTS. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
 
 The restriction goes to profiles/restrictions/NAME.json; a profile names it, or a list of them, in gear_restrictions."""
 import argparse, concurrent.futures, importlib.util, json, re
@@ -97,6 +97,28 @@ BLACKSMITHING = 2  # upstream's profession id
 FIRST_NEW_RECIPE = 1_000_000
 # ForeverGear source kinds that are the open world: a mob's or a zone's drop outside an instance, or "world drop".
 WORLD = {'W', 'D', 'Z'}
+
+
+def battleground_rewards(items):
+    """{id: faction or vendor} of the items whose every source is PvP: honor gear, a battleground faction's reputation
+    reward, or an item sold by a battleground quartermaster (any vendor that sells a battleground faction's reputation
+    reward or a VENDOR_EXALTED item). Alterac Valley's and Warsong Gulch's quartermaster items carry no reputation
+    source in upstream's database, whatever standing they ask for."""
+    exalted = {name for rewards in VENDOR_EXALTED.values() for name in rewards}
+    def faction(source):
+        return 'rep' in source and source['rep'].get('repFactionId') in PVP_FACTIONS
+    quartermasters = {s['soldBy']['npcId']: s['soldBy'].get('npcName') for item in items
+                      if item['name'] in exalted or any(faction(s) for s in item.get('sources') or [])
+                      for s in item.get('sources') or [] if 'soldBy' in s}
+    out = {}
+    for item in items:
+        sources = item.get('sources') or []
+        if not sources or not all('pvp' in s or faction(s) or ('soldBy' in s and s['soldBy']['npcId'] in quartermasters) for s in sources):
+            continue
+        rep = next((PVP_FACTIONS[s['rep']['repFactionId']] for s in sources if faction(s)), None)
+        vendor = next((quartermasters[s['soldBy']['npcId']] for s in sources if 'soldBy' in s), None)
+        out[item['id']] = rep or (f'sold by {vendor}, a battleground quartermaster' if vendor else 'honor gear')
+    return out
 
 
 def forevergear_items(forevergear):
@@ -218,6 +240,10 @@ def unobtainable(forevergear):
         quests = [s['quest'].get('name', '') for s in item.get('sources') or [] if 'quest' in s]
         if quests and all('Armaments of Battle' in q for q in quests):
             deny.setdefault(item['id'], f'{item["name"]}: Argent Dawn Armaments of Battle reward, reported not obtainable')
+        # The Cenarion Circle's Armaments of War pay for killing an Abyssal High Lord, an outdoor raid boss; each
+        # class has its own quest.
+        if quests and all(q == 'Armaments of War' for q in quests):
+            deny.setdefault(item['id'], f'{item["name"]}: Armaments of War reward, for killing an Abyssal High Lord (world boss)')
     # Each Dungeon Set 2 comes twice in the item data, the second copy (Sorcerer's Gloves beside Sorcerer's Gauntlets)
     # with no vendor, quest or drop in upstream's database or on Wowhead; so do a few other set pieces.
     fg = forevergear_items(forevergear)
@@ -254,11 +280,14 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
         if re.search(r'\bq=4\b', record) and re.search(r'\bb=2\b', record) and not in_instance and kinds <= WORLD \
                 and item_id not in deny and item_id not in WORLD_EPICS_ALLOWED:
             deny[item_id] = f'{name}: epic world drop that binds when equipped'
-    # Battleground reputation rewards at any standing, as the tank asked; honor gear stays.
+    # Battleground reputation rewards at any standing, as the tank asked; honor gear below rank 14 stays.
     for item in json.loads(DB.read_text())['items']:
         factions = [s['rep'].get('repFactionId') for s in item.get('sources') or [] if 'rep' in s]
         if any(f in PVP_FACTIONS for f in factions):
             deny.setdefault(item['id'], f'{item["name"]}: {PVP_FACTIONS[next(f for f in factions if f in PVP_FACTIONS)]} reward')
+    for item_id, where in battleground_rewards(json.loads(DB.read_text())['items']).items():
+        if where != 'honor gear':
+            deny.setdefault(item_id, f'{names.get(item_id, item_id)}: battleground reputation reward, {where}')
     for item_id, (record, _) in forevergear_items(forevergear).items():
         rep = REP.search(record)
         if rep and int(rep[1]) in PVP_FACTIONS:
@@ -284,14 +313,8 @@ def no_blacksmithing(_):
 
 def no_pvp(forevergear):
     """Every item whose only sources are PvP: honor vendors and the battleground factions' reputation rewards."""
-    def pvp(source):
-        return 'pvp' in source or ('rep' in source and source['rep'].get('repFactionId') in PVP_FACTIONS)
-    deny = {}
-    for item in json.loads(DB.read_text())['items']:
-        sources = item.get('sources') or []
-        if sources and all(pvp(s) for s in sources):
-            deny[item['id']] = f'{item["name"]}: PvP reward'
     names = item_names()
+    deny = {item_id: f'{names[item_id]}: PvP reward ({where})' for item_id, where in battleground_rewards(json.loads(DB.read_text())['items']).items()}
     for item_id, (record, _) in forevergear_items(forevergear).items():
         rep = REP.search(record)
         if rep and int(rep[1]) in PVP_FACTIONS:
