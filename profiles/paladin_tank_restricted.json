@@ -97,8 +97,7 @@
          10307,
          10646,
          12460,
-         21151,
-         23196
+         21151
         ],
         "flaskId": 13510,
         "foodId": 21023,
@@ -737,7 +736,9 @@
     "judgementOfLight": true,
     "judgementOfTheCrusader": true,
     "judgementOfWisdom": true,
-    "sunderArmor": true
+    "sunderArmor": true,
+    "insectSwarm": true,
+    "demoralizingShout": true
    },
    "tanks": [
     {
@@ -853,7 +854,8 @@
    "offhand: replaced item 18168 (listed as unobtainable) with Intricately Runed Shield (18696)",
    "gear and enchants: refitted to 440 defense skill (Blacksmithing and Engineering) for the tank_eh bank: each slot takes the item and enchant with the most stamina, armor and spell power while the gear reaches the floor; weapons and libram unchanged",
    "after promotion: refit without Breastplate of the Chromatic Flight, Premier Centurion's Scaled Boots, Band of Resolution, Watcher's Signet of Vigilance and Talisman of Ascendance (reported not obtainable); Stockade Pauldrons allowed",
-   "after promotion: Tracker's Signet of Vigilance -> Band of the Steadfast Hero; Defiler's Talisman -> Behemoth Bones (battleground reputation rewards and The Watchers' rewards refused)"
+   "after promotion: Tracker's Signet of Vigilance -> Band of the Steadfast Hero; Defiler's Talisman -> Behemoth Bones (battleground reputation rewards and The Watchers' rewards refused)",
+   "after promotion: the raid's Insect Swarm and Demoralizing Shout debuffs back on (turning off the raid's damage-reducing debuffs to gain rage from damage taken is not allowed); Greater Mark of the Dawn (Scourge Invasion) removed; 1207.8 against 1255.7 on the r03 bank"
   ]
  },
  "history": [
