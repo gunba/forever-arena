@@ -64,7 +64,7 @@
          },
          {
           "id": 22335,
-          "enchant": 7941
+          "enchant": 7662
          },
          {},
          {
@@ -769,7 +769,8 @@
    "after promotion: Smokey's Lighter for Talisman of Ascendance (reported not obtainable)",
    "after promotion: Mindtear Band -> Channeler's Ring; Watcher's Signet of Brilliance -> Elemental Focus Band (world boss loot and The Watchers' rewards refused)",
    "after promotion: Elemental Focus Band -> Don Mauricio's Band of Domination (world boss and Abyssal Council loot, The Watchers' rewards refused)",
-   "after promotion: Sorcerer's Gloves -> Sorcerer's Gauntlets (Sorcerer's Gloves have no known source; Sorcerer's Gauntlets score the same)"
+   "after promotion: Sorcerer's Gloves -> Sorcerer's Gauntlets (Sorcerer's Gloves have no known source; Sorcerer's Gauntlets score the same)",
+   "after promotion:  (Grand Arcanist has only a PTR scroll in Forever; Spellblasting, -17.6)"
   ]
  },
  "history": [

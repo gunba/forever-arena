@@ -70,7 +70,7 @@
          },
          {
           "id": 12602,
-          "enchant": 7603
+          "enchant": 7663
          },
          {
           "id": 272435
@@ -967,7 +967,8 @@
    "after promotion: Tracker's Signet of Vigilance -> Band of the Steadfast Hero; Defiler's Talisman -> Behemoth Bones (battleground reputation rewards and The Watchers' rewards refused)",
    "after promotion: the raid's Insect Swarm and Demoralizing Shout debuffs back on (turning off the raid's damage-reducing debuffs to gain rage from damage taken is not allowed); Greater Mark of the Dawn (Scourge Invasion) removed; 1207.8 against 1255.7 on the r03 bank",
    "copied from paladin_tank_restricted after round 4, with items only blacksmiths make refused",
-   "gear: the blacksmith-made Enriched Thorium Helm, Warder's Wristguards and Warder's Gloves replaced (Soulforge Faceguard, Iron-Wrought Cuffs, Force Imbued Gauntlets), defense made back up to 440 with Ring of Awareness and Fingerbreaker Stamp; 1278.8 against 1288.3 for paladin_tank_restricted on round 4's bank"
+   "gear: the blacksmith-made Enriched Thorium Helm, Warder's Wristguards and Warder's Gloves replaced (Soulforge Faceguard, Iron-Wrought Cuffs, Force Imbued Gauntlets), defense made back up to 440 with Ring of Awareness and Fingerbreaker Stamp; 1278.8 against 1288.3 for paladin_tank_restricted on round 4's bank",
+   "after promotion:  (Law of Nature has only a PTR scroll in Forever; Excellent Stamina, -7.5)"
   ]
  },
  "history": [],
