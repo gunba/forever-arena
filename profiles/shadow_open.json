@@ -32,17 +32,15 @@
           "enchant": 8492
          },
          {
-          "id": 10248,
-          "randomSuffix": 12761,
+          "id": 19595,
           "enchant": 7665
          },
          {
-          "id": 18407,
+          "id": 14146,
           "enchant": 8492
          },
          {
-          "id": 10255,
-          "randomSuffix": 12761
+          "id": 18405
          },
          {
           "id": 10252,
@@ -55,7 +53,7 @@
           "enchant": 8492
          },
          {
-          "id": 22433
+          "id": 19325
          },
          {
           "id": 272406
@@ -67,7 +65,7 @@
           "id": 13968
          },
          {
-          "id": 18534,
+          "id": 20220,
           "enchant": 7662
          },
          {},
@@ -766,7 +764,8 @@
    "2026-10-31 rules update: back: replaced item 279269 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Chromatic Cloak (18509)",
    "copied from shadow (the upstream Shadow Testing preset) under the restricted gear rules, as an Undead (Horde)",
    "after promotion: Chromatic Cloak -> Arcanoweave Cloak; Belt of the Archmage -> Ban'thok Sash; Tracker's Signet of Brilliance -> Channeler's Ring; Verimonde's Last Resort -> Grove Subjugator's Blade; Lunar Wand -> Skul's Ghastly Touch (refit of the items the restricted rules refuse, on 2-5 minute single-target fights)",
-   "copied from shadow_restricted after its round 1, under the open rules (warrior profile's): every PvP and crafted item allowed, unobtainable items refused"
+   "copied from shadow_restricted after its round 1, under the open rules (warrior profile's): every PvP and crafted item allowed, unobtainable items refused",
+   "after promotion: Master's Bracers -> Dryad's Wrist Bindings; Felcloth Gloves -> Gloves of Spell Mastery; Master's Belt -> Belt of the Archmage; Don Mauricio's Band of Domination -> Don Julio's Band; Rod of the Ogre Magi -> Ironbark Staff (open-rules seed: best open item per slot on shadow_restricted-20261117-r01 single-target bank)"
   ]
  },
  "history": [],
