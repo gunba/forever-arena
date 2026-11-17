@@ -1,6 +1,6 @@
 {
  "key": "warrior_fury_restricted_long",
- "label": "Fury, 7-10 minute fights — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Fury, 7-10 minute fights \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassWarrior",
  "spec": "SpecDpsWarrior",
  "request": {
@@ -15,7 +15,7 @@
        "equipment": {
         "items": [
          {
-          "id": 20521,
+          "id": 12587,
           "enchant": 1506
          },
          {
@@ -96,6 +96,7 @@
         "flaskId": 13512,
         "foodId": 20452,
         "mhImbueId": 18262,
+        "offensivePotId": 250951,
         "ohImbueId": 3824,
         "resourcePotId": 13442
        },
@@ -111,7 +112,7 @@
          }
         }
        },
-       "talentsString": "30303213002-050530035121100231-2",
+       "talentsString": "30303213002-050530025122100231-2",
        "profession1": "Engineering",
        "profession2": "Blacksmithing",
        "rotation": {
@@ -1172,16 +1173,329 @@
                   }
                  },
                  {
-                  "cmp": {
-                   "lhs": {
-                    "currentRage": {}
-                   },
-                   "op": "OpGe",
-                   "rhs": {
-                    "const": {
-                     "val": "100"
+                  "or": {
+                   "vals": [
+                    {
+                     "and": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "numberTargets": {}
+                         },
+                         "op": "OpEq",
+                         "rhs": {
+                          "const": {
+                           "val": "1"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "currentRage": {}
+                         },
+                         "op": "OpGe",
+                         "rhs": {
+                          "const": {
+                           "val": "100"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    {
+                     "and": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "numberTargets": {}
+                         },
+                         "op": "OpEq",
+                         "rhs": {
+                          "const": {
+                           "val": "2"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "currentRage": {}
+                         },
+                         "op": "OpGe",
+                         "rhs": {
+                          "const": {
+                           "val": "60"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    {
+                     "and": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "numberTargets": {}
+                         },
+                         "op": "OpEq",
+                         "rhs": {
+                          "const": {
+                           "val": "3"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "currentRage": {}
+                         },
+                         "op": "OpGe",
+                         "rhs": {
+                          "const": {
+                           "val": "50"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    {
+                     "and": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "numberTargets": {}
+                         },
+                         "op": "OpEq",
+                         "rhs": {
+                          "const": {
+                           "val": "4"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "currentRage": {}
+                         },
+                         "op": "OpGe",
+                         "rhs": {
+                          "const": {
+                           "val": "50"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    {
+                     "and": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "numberTargets": {}
+                         },
+                         "op": "OpEq",
+                         "rhs": {
+                          "const": {
+                           "val": "5"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "currentRage": {}
+                         },
+                         "op": "OpGe",
+                         "rhs": {
+                          "const": {
+                           "val": "100"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    {
+                     "and": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "numberTargets": {}
+                         },
+                         "op": "OpEq",
+                         "rhs": {
+                          "const": {
+                           "val": "6"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "currentRage": {}
+                         },
+                         "op": "OpGe",
+                         "rhs": {
+                          "const": {
+                           "val": "100"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    {
+                     "and": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "numberTargets": {}
+                         },
+                         "op": "OpEq",
+                         "rhs": {
+                          "const": {
+                           "val": "7"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "currentRage": {}
+                         },
+                         "op": "OpGe",
+                         "rhs": {
+                          "const": {
+                           "val": "50"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    {
+                     "and": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "numberTargets": {}
+                         },
+                         "op": "OpEq",
+                         "rhs": {
+                          "const": {
+                           "val": "8"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "currentRage": {}
+                         },
+                         "op": "OpGe",
+                         "rhs": {
+                          "const": {
+                           "val": "70"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    {
+                     "and": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "numberTargets": {}
+                         },
+                         "op": "OpEq",
+                         "rhs": {
+                          "const": {
+                           "val": "9"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "currentRage": {}
+                         },
+                         "op": "OpGe",
+                         "rhs": {
+                          "const": {
+                           "val": "50"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    {
+                     "and": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "numberTargets": {}
+                         },
+                         "op": "OpEq",
+                         "rhs": {
+                          "const": {
+                           "val": "10"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "currentRage": {}
+                         },
+                         "op": "OpGe",
+                         "rhs": {
+                          "const": {
+                           "val": "40"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
                     }
-                   }
+                   ]
                   }
                  },
                  {
@@ -1548,49 +1862,90 @@
          },
          {
           "action": {
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionOffensivePotion"
+            }
+           },
            "condition": {
-            "or": {
+            "cmp": {
+             "lhs": {
+              "numberTargets": {}
+             },
+             "op": "OpGe",
+             "rhs": {
+              "const": {
+               "val": "9"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
              "vals": [
               {
-               "not": {
-                "val": {
-                 "or": {
-                  "vals": [
-                   {
-                    "selectedPotion": {
-                     "potionId": {
-                      "itemId": 5631
-                     }
-                    }
-                   },
-                   {
-                    "selectedPotion": {
-                     "potionId": {
-                      "itemId": 5633
-                     }
-                    }
-                   },
-                   {
-                    "selectedPotion": {
-                     "potionId": {
-                      "itemId": 13442
-                     }
+               "or": {
+                "vals": [
+                 {
+                  "not": {
+                   "val": {
+                    "or": {
+                     "vals": [
+                      {
+                       "selectedPotion": {
+                        "potionId": {
+                         "itemId": 5631
+                        }
+                       }
+                      },
+                      {
+                       "selectedPotion": {
+                        "potionId": {
+                         "itemId": 5633
+                        }
+                       }
+                      },
+                      {
+                       "selectedPotion": {
+                        "potionId": {
+                         "itemId": 13442
+                        }
+                       }
+                      }
+                     ]
                     }
                    }
-                  ]
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "30"
+                    }
+                   }
+                  }
                  }
-                }
+                ]
                }
               },
               {
                "cmp": {
-                "op": "OpLe",
                 "lhs": {
-                 "currentRage": {}
+                 "numberTargets": {}
                 },
+                "op": "OpLt",
                 "rhs": {
                  "const": {
-                  "val": "30"
+                  "val": "9"
                  }
                 }
                }
@@ -1601,6 +1956,39 @@
            "castSpell": {
             "spellId": {
              "otherId": "OtherActionResourcePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 18499
+            }
+           },
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Delay Check"
+               }
+              },
+              {
+               "cmp": {
+                "lhs": {
+                 "currentRage": {}
+                },
+                "op": "OpLe",
+                "rhs": {
+                 "const": {
+                  "val": "50"
+                 }
+                }
+               }
+              }
+             ]
             }
            }
           }
@@ -1642,7 +2030,7 @@
              "op": "OpLe",
              "rhs": {
               "const": {
-               "val": "58"
+               "val": "65"
               }
              }
             }
@@ -4057,7 +4445,7 @@
   },
   "encounter": {
    "apiVersion": 2,
-   "duration": 210.0,
+   "duration": 510.0,
    "durationVariation": 90.0,
    "executeProportion20": 0.2,
    "executeProportion35": 0.35,
@@ -4066,7 +4454,7 @@
      "id": 31146,
      "name": "Raid Target",
      "level": 63,
-     "mobType": "MobTypeMechanical",
+     "mobType": "MobTypeUnknown",
      "stats": [
       0,
       0,
@@ -4164,7 +4552,112 @@
    "copied from warrior_fury_restricted (its 2-5 minute build) for 7-10 minute fights"
   ]
  },
- "history": [],
+ "history": [
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/warrior_fury_restricted_long-20261118-r01",
+   "promoted_at": "2026-11-17T17:23:23+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1098.3053092910068,
+    "standard_error": 0.45767421679306836,
+    "fights": 5000,
+    "seed_start": 1854970349,
+    "warnings": [
+     "Nothing swaps back to the main set, so the swapped set stays on for the whole fight. Add an Item Swap: Main to the rotation."
+    ],
+    "prepull_damage_note": "",
+    "seconds": 5.289992988109589,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/warrior_fury_restricted_long-20261118-r01/evaluations/875d80cff838d36fe629709fdbe7c73c98662259c3cae06b885fb7912d9dee21/holdout-result.json",
+    "candidate_id": "875d80cff838d36fe629709fdbe7c73c98662259c3cae06b885fb7912d9dee21",
+    "score_before_penalty": 1098.3053092910068,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/warrior_fury_restricted_long-20261118-r01/evaluations/875d80cff838d36fe629709fdbe7c73c98662259c3cae06b885fb7912d9dee21/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 1707,
+       "dps": 1097.69,
+       "gain": 0.09
+      },
+      {
+       "targets": 2,
+       "fights": 854,
+       "dps": 1405.88,
+       "gain": 1.77
+      },
+      {
+       "targets": 3,
+       "fights": 569,
+       "dps": 1578.07,
+       "gain": 4.59
+      },
+      {
+       "targets": 4,
+       "fights": 427,
+       "dps": 1745.67,
+       "gain": 6.63
+      },
+      {
+       "targets": 5,
+       "fights": 341,
+       "dps": 1773.75,
+       "gain": 1.31
+      },
+      {
+       "targets": 6,
+       "fights": 284,
+       "dps": 1804.92,
+       "gain": 0.84
+      },
+      {
+       "targets": 7,
+       "fights": 244,
+       "dps": 1836.3,
+       "gain": 0.39
+      },
+      {
+       "targets": 8,
+       "fights": 213,
+       "dps": 1868.27,
+       "gain": 6.85
+      },
+      {
+       "targets": 9,
+       "fights": 190,
+       "dps": 1888.4,
+       "gain": 0.45
+      },
+      {
+       "targets": 10,
+       "fights": 171,
+       "dps": 1914.94,
+       "gain": 4.99
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "420-480",
+       "fights": 5000,
+       "gain": 2.06
+      }
+     ]
+    },
+    "paired_gain": 1.363619892298569,
+    "paired_standard_error": 0.35151037991304335,
+    "parse_dps": 1094.822631763277,
+    "parse_gain": 0.546061669688468,
+    "parse_standard_error": 0.34306980184330216,
+    "agent": "agent-10",
+    "familywise_lower_bound": 0.6746722074770125,
+    "familywise_upper_bound": 2.0525675771201253,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   }
+  }
+ ],
  "start_request": {
   "raid": {
    "parties": [
