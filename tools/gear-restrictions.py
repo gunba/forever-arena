@@ -22,6 +22,9 @@ no_ironfoe_persuader refuses Ironfoe and Persuader, two maces the restricted Fur
 
 no_adaptive refuses Adaptive Combat Assistant for damage dealers; tanks may wear it.
 
+no_blacksmithing refuses every item only blacksmiths make, for builds that leave out costly crafts such as
+Enriched Thorium Helm.
+
 unobtainable refuses only what cannot be had or does not work as simulated: the items in UNKNOWN_SOURCE,
 REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED, set pieces of no known source, and the rewards of REPORTED_CLOSED_FACTIONS and the Armaments of
 Battle quests, and the consumables in REFUSED_CONSUMABLES. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
@@ -80,6 +83,7 @@ REFUSED_CONSUMABLES = {284868: 'Holy Hand Grenade of Alterac: the simulator leav
                        **{i: f'{n}: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date'
                           for i, n in ((23194, 'Lesser Mark of the Dawn'), (23195, 'Mark of the Dawn'), (23196, 'Greater Mark of the Dawn'))}}
 ARCANITE_BAR = 12360
+BLACKSMITHING = 2  # upstream's profession id
 # Forever's new recipes have spell ids above every classic one.
 FIRST_NEW_RECIPE = 1_000_000
 # ForeverGear source kinds that are the open world: a mob's or a zone's drop outside an instance, or "world drop".
@@ -257,6 +261,16 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
             'deny_consumables': {str(k): v for k, v in sorted(REFUSED_CONSUMABLES.items())}}
 
 
+def no_blacksmithing(_):
+    """Every item whose only sources are Blacksmithing recipes (Enriched Thorium Helm, Warder's plate)."""
+    deny = {}
+    for item in json.loads(DB.read_text())['items']:
+        sources = item.get('sources') or []
+        if sources and all('crafted' in s and s['crafted'].get('profession') == BLACKSMITHING for s in sources):
+            deny[item['id']] = f'{item["name"]}: made only by blacksmiths'
+    return {'description': 'No items made only by blacksmiths', 'deny': {str(k): deny[k] for k in sorted(deny)}}
+
+
 def no_adaptive(_):
     return {'description': 'No Adaptive Combat Assistant',
             'deny': {'272437': 'Adaptive Combat Assistant: left out of the damage dealers\' builds, its shield paying out only '
@@ -270,7 +284,8 @@ def no_ironfoe_persuader(_):
 
 RESTRICTIONS = {'no_epic_crafts_pvp_exalted': no_epic_crafts_pvp_exalted,
                 'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics,
-                'no_ironfoe_persuader': no_ironfoe_persuader, 'no_adaptive': no_adaptive, 'unobtainable': unobtainable}
+                'no_ironfoe_persuader': no_ironfoe_persuader, 'no_adaptive': no_adaptive, 'no_blacksmithing': no_blacksmithing,
+                'unobtainable': unobtainable}
 
 
 def main():
