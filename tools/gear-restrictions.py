@@ -20,6 +20,10 @@ battleground faction's reputation rewards, and the items listed in UNKNOWN_SOURC
 
 no_ironfoe_persuader refuses Ironfoe and Persuader, two maces the restricted Fury builds leave out.
 
+unobtainable refuses only what cannot be had or does not work as simulated: the items in UNKNOWN_SOURCE,
+REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED and the rewards of REPORTED_CLOSED_FACTIONS and the Armaments of
+Battle quests. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
+
 The restriction goes to profiles/restrictions/NAME.json; a profile names it, or a list of them, in gear_restrictions."""
 import argparse, concurrent.futures, importlib.util, json, re
 from pathlib import Path
@@ -173,6 +177,32 @@ def no_epic_crafts_pvp_exalted(forevergear):
             'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
+def unobtainable(forevergear):
+    """Items the gear policy admits that cannot be had or do not work as simulated, whatever else a build allows."""
+    names = item_names()
+    deny = {}
+    for item_id, (record, _) in forevergear_items(forevergear).items():
+        rep = REP.search(record)
+        if rep and int(rep[1]) in REPORTED_CLOSED_FACTIONS:
+            deny[item_id] = f'{names.get(item_id, item_id)}: {rep[2]} reward; players report the reputation cannot be earned'
+    for item_id, name in UNKNOWN_SOURCE.items():
+        deny[item_id] = f'{name}: no known source'
+    for item_id, name in REPORTED_UNOBTAINABLE.items():
+        deny[item_id] = f'{name}: reported not obtainable'
+    for item_id, name in WORLD_BOSS_LOOT.items():
+        deny[item_id] = f'{name}: world boss loot'
+    # Players report Talisman of Ascendance not obtainable; the Argent Dawn's Armaments of Battle quests that give it
+    # pay out for Valor Tokens, so their other rewards go with it.
+    for item in json.loads(DB.read_text())['items']:
+        quests = [s['quest'].get('name', '') for s in item.get('sources') or [] if 'quest' in s]
+        if quests and all('Armaments of Battle' in q for q in quests):
+            deny.setdefault(item['id'], f'{item["name"]}: Argent Dawn Armaments of Battle reward, reported not obtainable')
+    deny.update(REFUSED)
+    return {'description': 'Items of no known source, world boss loot, The Watchers\' and the Armaments of Battle rewards, '
+                           'items players report they cannot get, and items whose simulated value the wearer does not get',
+            'deny': {str(k): deny[k] for k in sorted(deny)}}
+
+
 def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
     deny = {int(k): v for k, v in no_epic_crafts_pvp_exalted(forevergear)['deny'].items()}
     names = item_names()
@@ -184,19 +214,11 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
         rep = REP.search(record)
         if rep and rep[3] == 'Exalted':
             deny[item_id] = f'{name}: {rep[2]} reward at Exalted'
-        elif rep and int(rep[1]) in REPORTED_CLOSED_FACTIONS:
-            deny[item_id] = f'{name}: {rep[2]} reward; players report the reputation cannot be earned'
         kinds = {re.search(r'k="(\w)"', s)[1] for s in sources if 'inst=1' not in s and re.search(r'k="(\w)"', s)}
         in_instance = any('inst=1' in s for s in sources)
         if re.search(r'\bq=4\b', record) and re.search(r'\bb=2\b', record) and not in_instance and kinds <= WORLD \
                 and item_id not in deny and item_id not in WORLD_EPICS_ALLOWED:
             deny[item_id] = f'{name}: epic world drop that binds when equipped'
-    for item_id, name in UNKNOWN_SOURCE.items():
-        deny[item_id] = f'{name}: no known source'
-    for item_id, name in REPORTED_UNOBTAINABLE.items():
-        deny[item_id] = f'{name}: reported not obtainable'
-    for item_id, name in WORLD_BOSS_LOOT.items():
-        deny[item_id] = f'{name}: world boss loot'
     # Battleground reputation rewards at any standing, as the tank asked; honor gear stays.
     for item in json.loads(DB.read_text())['items']:
         factions = [s['rep'].get('repFactionId') for s in item.get('sources') or [] if 'rep' in s]
@@ -206,13 +228,7 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
         rep = REP.search(record)
         if rep and int(rep[1]) in PVP_FACTIONS:
             deny.setdefault(item_id, f'{names.get(item_id, item_id)}: {PVP_FACTIONS[int(rep[1])]} reward')
-    # Players report Talisman of Ascendance not obtainable; the Argent Dawn's Armaments of Battle quests that give it
-    # pay out for Valor Tokens, so their other rewards go with it.
-    for item in json.loads(DB.read_text())['items']:
-        quests = [s['quest'].get('name', '') for s in item.get('sources') or [] if 'quest' in s]
-        if quests and all('Armaments of Battle' in q for q in quests):
-            deny.setdefault(item['id'], f'{item["name"]}: Argent Dawn Armaments of Battle reward, reported not obtainable')
-    deny.update(REFUSED)
+    deny.update({int(k): v for k, v in unobtainable(forevergear)['deny'].items()})
     return {'description': 'No epic crafted items (but Forever\'s new recipes without Arcanite Bar), crafts whose recipes '
                            'take Arcanite Bar, Exalted rewards, '
                            'Darkmoon Cards, world-drop epics that bind when equipped, or items of no known source',
@@ -226,7 +242,7 @@ def no_ironfoe_persuader(_):
 
 RESTRICTIONS = {'no_epic_crafts_pvp_exalted': no_epic_crafts_pvp_exalted,
                 'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics,
-                'no_ironfoe_persuader': no_ironfoe_persuader}
+                'no_ironfoe_persuader': no_ironfoe_persuader, 'unobtainable': unobtainable}
 
 
 def main():
