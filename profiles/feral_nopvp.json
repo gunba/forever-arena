@@ -1,6 +1,6 @@
 {
  "key": "feral_nopvp",
- "label": "Feral (cat) — no PvP rewards, Darkmoon Cards, Arcanite Bar crafts or world boss loot",
+ "label": "Feral (cat) \u2014 no PvP rewards, Darkmoon Cards, Arcanite Bar crafts or world boss loot",
  "class": "ClassDruid",
  "spec": "SpecFeralCatDruid",
  "request": {
@@ -15,7 +15,7 @@
        "equipment": {
         "items": [
          {
-          "id": 8345,
+          "id": 226792,
           "enchant": 1508
          },
          {
@@ -23,7 +23,7 @@
           "enchant": 904
          },
          {
-          "id": 19058
+          "id": 16708
          },
          {
           "id": 13340,
@@ -34,11 +34,11 @@
           "enchant": 1891
          },
          {
-          "id": 18375,
+          "id": 16710,
           "enchant": 7656
          },
          {
-          "id": 867,
+          "id": 19049,
           "enchant": 2563
          },
          {
@@ -49,11 +49,11 @@
           "enchant": 1508
          },
          {
-          "id": 12553,
+          "id": 16711,
           "enchant": 1887
          },
          {
-          "id": 18500
+          "id": 22255
          },
          {
           "id": 272408
@@ -65,12 +65,12 @@
           "id": 13965
          },
          {
-          "id": 18420,
+          "id": 250619,
           "enchant": 1900
          },
          {},
          {
-          "id": 272427
+          "id": 22397
          }
         ]
        },
@@ -97,7 +97,7 @@
         ],
         "flaskId": 13510,
         "foodId": 250072,
-        "mhImbueId": 12643,
+        "mhImbueId": 12404,
         "offensivePotId": 250953,
         "potions": [
          13442,
@@ -139,7 +139,7 @@
        },
        "talentsString": "050022-53200032023012125001-055",
        "profession1": "Engineering",
-       "profession2": "Enchanting",
+       "profession2": "Blacksmithing",
        "rotation": {
         "type": "TypeAPL",
         "prepullActions": [
@@ -163,7 +163,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "45s"
+                  "val": "40s"
                  }
                 }
                }
@@ -185,28 +185,29 @@
           "action": {
            "castSpell": {
             "spellId": {
-             "spellId": 9821
+             "spellId": 9913
             }
            }
           },
           "doAtValue": {
            "const": {
-            "val": "-0.01s"
+            "val": "-21s"
            }
           }
          },
          {
           "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 1259686,
-             "tag": 1
+           "move": {
+            "rangeFromTarget": {
+             "const": {
+              "val": "5"
+             }
             }
            }
           },
           "doAtValue": {
            "const": {
-            "val": "-3s"
+            "val": "-17s"
            }
           }
          }
@@ -226,84 +227,55 @@
           }
          },
          {
-          "notes": "Run into melee with Dash",
           "action": {
            "condition": {
-            "cmp": {
-             "op": "OpGt",
-             "lhs": {
-              "unitDistance": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "5"
-              }
-             }
-            }
-           },
-           "move": {
-            "rangeFromTarget": {
-             "const": {
-              "val": "5"
-             }
-            }
-           }
-          }
-         },
-         {
-          "notes": "Finish closing to melee before damage abilities",
-          "action": {
-           "condition": {
-            "cmp": {
-             "op": "OpGt",
-             "lhs": {
-              "unitDistance": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "5"
-              }
-             }
-            }
-           },
-           "waitUntil": {
-            "condition": {
-             "not": {
-              "val": {
-               "cmp": {
-                "op": "OpGt",
-                "lhs": {
-                 "unitDistance": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "5"
-                 }
+            "and": {
+             "vals": [
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 9913
                 }
                }
-              }
-             }
-            }
-           }
-          }
-         },
-         {
-          "notes": "Outside Cat Form: return after utility casts",
-          "action": {
-           "condition": {
-            "not": {
-             "val": {
-              "auraIsActive": {
-               "auraId": {
-                "spellId": 768
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGt",
+                   "lhs": {
+                    "remainingTime": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "3s"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpEq",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "1"
+                    }
+                   }
+                  }
+                 }
+                ]
                }
               }
-             }
+             ]
             }
            },
            "castSpell": {
             "spellId": {
-             "spellId": 768
+             "spellId": 9867
             }
            }
           }
@@ -330,24 +302,6 @@
           }
          },
          {
-          "notes": "Use the selected mana potion when it fits and the remaining fight needs mana",
-          "action": {
-           "condition": {
-            "variableRef": {
-             "name": "Mana potion fits and is needed"
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "otherId": "OtherActionResourcePotion"
-            },
-            "target": {
-             "type": "Self"
-            }
-           }
-          }
-         },
-         {
           "notes": "With Predatory Discipline, pool for Bite while Rip has time left; use the smaller pool at five combo points",
           "action": {
            "condition": {
@@ -363,6 +317,20 @@
           }
          },
          {
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Tea is selected and energy is low"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 7676
+            }
+           }
+          }
+         },
+         {
           "notes": "Shifting Power is ready at or below its energy ceiling",
           "action": {
            "condition": {
@@ -373,20 +341,6 @@
            "castSpell": {
             "spellId": {
              "spellId": 1322605
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "variableRef": {
-             "name": "Tea is selected and energy is low"
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "itemId": 7676
             }
            }
           }
@@ -583,16 +537,54 @@
                }
               },
               {
-               "cmp": {
-                "op": "OpLe",
-                "lhs": {
-                 "currentComboPoints": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "1"
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "currentComboPoints": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "1"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "numberTargets": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "5"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpLe",
+                      "lhs": {
+                       "currentComboPoints": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "2"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
                  }
-                }
+                ]
                }
               }
              ]
@@ -736,21 +728,6 @@
             }
            }
           }
-         },
-         {
-          "notes": "Innervate when mana is low and enough fight time remains",
-          "action": {
-           "condition": {
-            "variableRef": {
-             "name": "Innervate can restore needed mana"
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 29166
-            }
-           }
-          }
          }
         ],
         "valueVariables": [
@@ -782,7 +759,7 @@
           "name": "Shifting Power energy ceiling",
           "value": {
            "const": {
-            "val": "45"
+            "val": "52"
            }
           }
          },
@@ -790,7 +767,7 @@
           "name": "Tea energy ceiling",
           "value": {
            "const": {
-            "val": "25"
+            "val": "33"
            }
           }
          },
@@ -886,7 +863,7 @@
           "name": "Bite energy target",
           "value": {
            "const": {
-            "val": "55"
+            "val": "80"
            }
           }
          },
@@ -894,7 +871,7 @@
           "name": "Bite energy target with Clearcasting",
           "value": {
            "const": {
-            "val": "60"
+            "val": "65"
            }
           }
          },
@@ -962,8 +939,7 @@
                },
                "auraId": {
                 "spellId": 9904
-               },
-               "includeReactionTime": true
+               }
               }
              },
              {
@@ -974,7 +950,7 @@
                },
                "rhs": {
                 "const": {
-                 "val": "6s"
+                 "val": "4s"
                 }
                }
               }
@@ -1062,8 +1038,7 @@
                },
                "auraId": {
                 "spellId": 9896
-               },
-               "includeReactionTime": true
+               }
               }
              },
              {
@@ -2435,7 +2410,7 @@
      "id": 31146,
      "name": "Raid Target",
      "level": 63,
-     "mobType": "MobTypeMechanical",
+     "mobType": "MobTypeUnknown",
      "stats": [
       0,
       0,
@@ -2525,7 +2500,7 @@
   "talents_preset": "defaults",
   "imported_at": "2026-11-14T11:02:49+00:00",
   "changes": [
-   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "shoulder: replaced item 271955 (Theramore Pauldrons (271955) belongs to the other faction) with Darkspear Pauldrons (272105)",
    "hands: enchant 2564 is not obtainable on hands; replaced with Enchant Gloves - Superior Strength (2563)",
    "copied from feral (its feral-20261114-r01 winner, Sky Elf) under rules refusing PvP rewards, Darkmoon Cards, Arcanite Bar crafts and world boss loot",
@@ -2533,7 +2508,140 @@
    "after promotion: Forest Stalker's Bracers -> Bracers of the Eclipse; Dunestalker's Boots -> Swiftwalker Boots; Don Julio's Band -> Tarnished Elven Ring; The Unstoppable Force -> Bonecrusher (refit on corrected PvP rules: quartermaster items and Armaments of War rewards refused)"
   ]
  },
- "history": [],
+ "history": [
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/feral_nopvp-20261118-r02",
+   "promoted_at": "2026-11-17T18:49:11+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1196.0093050106561,
+    "standard_error": 4.661588882254473,
+    "fights": 5000,
+    "seed_start": 1171543094,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 0.6113455810118467,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/feral_nopvp-20261118-r02/evaluations/d9c6b13ac38229be6001ecc94a03928b4b8b2f3350cc497b28884cbc0b8e45d0/holdout-result.json",
+    "candidate_id": "d9c6b13ac38229be6001ecc94a03928b4b8b2f3350cc497b28884cbc0b8e45d0",
+    "score_before_penalty": 1196.0093050106561,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/feral_nopvp-20261118-r02/evaluations/d9c6b13ac38229be6001ecc94a03928b4b8b2f3350cc497b28884cbc0b8e45d0/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 1707,
+       "dps": 1189.51,
+       "gain": 86.62
+      },
+      {
+       "targets": 2,
+       "fights": 854,
+       "dps": 1259.43,
+       "gain": 108.09
+      },
+      {
+       "targets": 3,
+       "fights": 569,
+       "dps": 1299.8,
+       "gain": 97.61
+      },
+      {
+       "targets": 4,
+       "fights": 427,
+       "dps": 1318.29,
+       "gain": 81.27
+      },
+      {
+       "targets": 5,
+       "fights": 341,
+       "dps": 1421.87,
+       "gain": 146.98
+      },
+      {
+       "targets": 6,
+       "fights": 284,
+       "dps": 1398.51,
+       "gain": 95.95
+      },
+      {
+       "targets": 7,
+       "fights": 244,
+       "dps": 1413.5,
+       "gain": 91.19
+      },
+      {
+       "targets": 8,
+       "fights": 213,
+       "dps": 1476.64,
+       "gain": 106.48
+      },
+      {
+       "targets": 9,
+       "fights": 190,
+       "dps": 1519.04,
+       "gain": 118.33
+      },
+      {
+       "targets": 10,
+       "fights": 171,
+       "dps": 1501.37,
+       "gain": 100.63
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 171,
+       "gain": 965.43
+      },
+      {
+       "seconds": "10-30",
+       "fights": 330,
+       "gain": 180.85
+      },
+      {
+       "seconds": "30-60",
+       "fights": 505,
+       "gain": 84.83
+      },
+      {
+       "seconds": "60-120",
+       "fights": 1032,
+       "gain": 66.67
+      },
+      {
+       "seconds": "120-180",
+       "fights": 1017,
+       "gain": 55.27
+      },
+      {
+       "seconds": "180-240",
+       "fights": 960,
+       "gain": 52.71
+      },
+      {
+       "seconds": "240-300",
+       "fights": 985,
+       "gain": 49.93
+      }
+     ]
+    },
+    "paired_gain": 90.75185054898598,
+    "paired_standard_error": 3.429663072814114,
+    "parse_dps": 1084.860426345653,
+    "parse_gain": 39.95557945996582,
+    "parse_standard_error": 0.28563196786241624,
+    "agent": "agent-06",
+    "familywise_lower_bound": 84.02983444716335,
+    "familywise_upper_bound": 97.47386665080862,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   }
+  }
+ ],
  "start_request": {
   "raid": {
    "parties": [
