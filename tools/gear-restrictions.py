@@ -25,6 +25,11 @@ no_adaptive refuses Adaptive Combat Assistant for damage dealers; tanks may wear
 no_blacksmithing refuses every item only blacksmiths make, for builds that leave out costly crafts such as
 Enriched Thorium Helm.
 
+no_pvp refuses every item whose only sources are honor vendors and battleground factions' reputation, at any rank or
+standing.
+
+no_arcanite_crafts refuses the crafts whose every recipe takes Arcanite Bar, for builds that otherwise allow crafts.
+
 unobtainable refuses only what cannot be had or does not work as simulated: the items in UNKNOWN_SOURCE,
 REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED, set pieces of no known source, and the rewards of REPORTED_CLOSED_FACTIONS and the Armaments of
 Battle quests, the consumables in REFUSED_CONSUMABLES and the enchants in REFUSED_ENCHANTS. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
@@ -277,6 +282,28 @@ def no_blacksmithing(_):
     return {'description': 'No items made only by blacksmiths', 'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
+def no_pvp(forevergear):
+    """Every item whose only sources are PvP: honor vendors and the battleground factions' reputation rewards."""
+    def pvp(source):
+        return 'pvp' in source or ('rep' in source and source['rep'].get('repFactionId') in PVP_FACTIONS)
+    deny = {}
+    for item in json.loads(DB.read_text())['items']:
+        sources = item.get('sources') or []
+        if sources and all(pvp(s) for s in sources):
+            deny[item['id']] = f'{item["name"]}: PvP reward'
+    names = item_names()
+    for item_id, (record, _) in forevergear_items(forevergear).items():
+        rep = REP.search(record)
+        if rep and int(rep[1]) in PVP_FACTIONS:
+            deny.setdefault(item_id, f'{names.get(item_id, item_id)}: {PVP_FACTIONS[int(rep[1])]} reward')
+    return {'description': 'No PvP rewards (honor gear and battleground reputation rewards)', 'deny': {str(k): deny[k] for k in sorted(deny)}}
+
+
+def no_arcanite_crafts(_):
+    deny = {k: f'{v}: its recipe takes Arcanite Bar' for k, v in arcanite_crafts(json.loads(DB.read_text())['items']).items()}
+    return {'description': 'No crafts whose recipes take Arcanite Bar', 'deny': {str(k): deny[k] for k in sorted(deny)}}
+
+
 def no_adaptive(_):
     return {'description': 'No Adaptive Combat Assistant',
             'deny': {'272437': 'Adaptive Combat Assistant: left out of the damage dealers\' builds, its shield paying out only '
@@ -291,7 +318,7 @@ def no_ironfoe_persuader(_):
 RESTRICTIONS = {'no_epic_crafts_pvp_exalted': no_epic_crafts_pvp_exalted,
                 'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics,
                 'no_ironfoe_persuader': no_ironfoe_persuader, 'no_adaptive': no_adaptive, 'no_blacksmithing': no_blacksmithing,
-                'unobtainable': unobtainable}
+                'no_pvp': no_pvp, 'no_arcanite_crafts': no_arcanite_crafts, 'unobtainable': unobtainable}
 
 
 def main():
