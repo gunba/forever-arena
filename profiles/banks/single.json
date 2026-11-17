@@ -1,0 +1,16 @@
+{
+ "targets": {
+  "1": 1
+ },
+ "duration": {
+  "min": 120,
+  "max": 300
+ },
+ "unused_entry_penalty_pct": 0.5,
+ "screen_fights": 20,
+ "parse": {
+  "seconds": 300,
+  "fights": 1000,
+  "tolerance_dps": 0
+ }
+}
