@@ -15,7 +15,7 @@
        "equipment": {
         "items": [
          {
-          "id": 250597,
+          "id": 226989,
           "enchant": 1503
          },
          {
@@ -31,42 +31,42 @@
          },
          {
           "id": 226992,
-          "enchant": 8719
+          "enchant": 1892
          },
          {
-          "id": 250583,
+          "id": 226985,
           "enchant": 8214
          },
          {
-          "id": 250553,
-          "enchant": 8719
+          "id": 14622,
+          "enchant": 7646
          },
          {
-          "id": 272405
+          "id": 14620
          },
          {
           "id": 22328,
-          "enchant": 8719
+          "enchant": 1503
          },
          {
           "id": 226991,
-          "enchant": 8719
+          "enchant": 929
+         },
+         {
+          "id": 272409
          },
          {
           "id": 22331
          },
          {
-          "id": 280015
-         },
-         {
           "id": 272440
          },
          {
-          "id": 1490
+          "id": 276743
          },
          {
           "id": 22332,
-          "enchant": 2504
+          "enchant": 8217
          },
          {
           "id": 12602,
@@ -101,7 +101,7 @@
         ],
         "flaskId": 13510,
         "foodId": 21023,
-        "mhImbueId": 3829,
+        "mhImbueId": 20750,
         "offensivePotId": 250937,
         "resourcePotId": 13444
        },
@@ -126,7 +126,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-20s"
+            "val": "-45s"
            }
           }
          },
@@ -144,7 +144,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-12.9s"
+            "val": "-18.35s"
            }
           }
          },
@@ -155,14 +155,14 @@
              "type": "Self"
             },
             "spellId": {
-             "spellId": 10329,
-             "rank": 8
+             "spellId": 10328,
+             "rank": 7
             }
            }
           },
           "doAtValue": {
            "const": {
-            "val": "-9.7s"
+            "val": "-15.80s"
            }
           }
          },
@@ -173,14 +173,68 @@
              "type": "Self"
             },
             "spellId": {
-             "spellId": 10329,
-             "rank": 8
+             "spellId": 10328,
+             "rank": 7
             }
            }
           },
           "doAtValue": {
            "const": {
-            "val": "-6.5s"
+            "val": "-13.25s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-10.70s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-8.15s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-5.60s"
            }
           }
          },
@@ -240,7 +294,7 @@
              },
              "rhs": {
               "const": {
-               "val": "70%"
+               "val": "95%"
               }
              }
             }
@@ -272,118 +326,188 @@
              }
             }
            },
-           "sequence": {
-            "name": "five",
-            "actions": [
-             {
-              "changeTarget": {
-               "newTarget": {
-                "type": "Target",
-                "index": 4
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 20924,
-                "rank": 5
-               }
-              }
-             },
-             {
-              "changeTarget": {
-               "newTarget": {
-                "type": "Target",
-                "index": 1
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 20924,
-                "rank": 5
-               }
-              }
-             },
-             {
-              "changeTarget": {
-               "newTarget": {
-                "type": "Target",
-                "index": 4
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 20924,
-                "rank": 5
-               }
-              }
-             },
-             {
-              "changeTarget": {
-               "newTarget": {
-                "type": "Target",
-                "index": 3
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 20924,
-                "rank": 5
-               }
-              }
-             },
-             {
-              "changeTarget": {
-               "newTarget": {
-                "type": "Target",
-                "index": 2
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 20924,
-                "rank": 5
-               }
-              }
-             },
-             {
-              "changeTarget": {
-               "newTarget": {
-                "type": "Target",
-                "index": 0
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 20924,
-                "rank": 5
-               }
+           "schedule": {
+            "schedule": "0.0s, 9.8s, 19.6s, 29.4s, 39.2s, 49.0s, 58.8s, 68.6s, 78.4s, 88.2s, 98.0s, 107.8s, 117.6s, 127.4s, 137.2s, 147.0s, 156.8s, 166.6s, 176.4s, 186.2s, 196.0s, 205.8s, 215.6s, 225.4s, 235.2s, 245.0s, 254.8s, 264.6s, 274.4s, 284.2s, 294.0s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 4
               }
              }
-            ]
+            }
            }
           }
          },
          {
           "action": {
            "condition": {
-            "sequenceIsComplete": {
-             "sequenceName": "five"
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
             }
            },
-           "resetSequence": {
-            "sequenceName": "five"
+           "schedule": {
+            "schedule": "1.5s, 11.3s, 21.1s, 30.9s, 40.7s, 50.5s, 60.3s, 70.1s, 79.9s, 89.7s, 99.5s, 109.3s, 119.1s, 128.9s, 138.7s, 148.5s, 158.3s, 168.1s, 177.9s, 187.7s, 197.5s, 207.3s, 217.1s, 226.9s, 236.7s, 246.5s, 256.3s, 266.1s, 275.9s, 285.7s, 295.5s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 2
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "3.2s, 13.0s, 22.8s, 32.6s, 42.4s, 52.2s, 62.0s, 71.8s, 81.6s, 91.4s, 101.2s, 111.0s, 120.8s, 130.6s, 140.4s, 150.2s, 160.0s, 169.8s, 179.6s, 189.4s, 199.2s, 209.0s, 218.8s, 228.6s, 238.4s, 248.2s, 258.0s, 267.8s, 277.6s, 287.4s, 297.2s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 4
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "4.7s, 14.5s, 24.3s, 34.1s, 43.9s, 53.7s, 63.5s, 73.3s, 83.1s, 92.9s, 102.7s, 112.5s, 122.3s, 132.1s, 141.9s, 151.7s, 161.5s, 171.3s, 181.1s, 190.9s, 200.7s, 210.5s, 220.3s, 230.1s, 239.9s, 249.7s, 259.5s, 269.3s, 279.1s, 288.9s, 298.7s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 1
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "6.4s, 16.2s, 26.0s, 35.8s, 45.6s, 55.4s, 65.2s, 75.0s, 84.8s, 94.6s, 104.4s, 114.2s, 124.0s, 133.8s, 143.6s, 153.4s, 163.2s, 173.0s, 182.8s, 192.6s, 202.4s, 212.2s, 222.0s, 231.8s, 241.6s, 251.4s, 261.2s, 271.0s, 280.8s, 290.6s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 3
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "8.1s, 17.9s, 27.7s, 37.5s, 47.3s, 57.1s, 66.9s, 76.7s, 86.5s, 96.3s, 106.1s, 115.9s, 125.7s, 135.5s, 145.3s, 155.1s, 164.9s, 174.7s, 184.5s, 194.3s, 204.1s, 213.9s, 223.7s, 233.5s, 243.3s, 253.1s, 262.9s, 272.7s, 282.5s, 292.3s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 0
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20271
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20924,
+             "rank": 5
+            }
+           },
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
            }
           }
          },
@@ -403,7 +527,61 @@
             }
            },
            "schedule": {
-            "schedule": "0s, 4.7s, 9.4s, 14.1s, 18.8s, 23.5s, 28.2s, 32.9s, 37.6s, 42.3s, 47s, 51.7s, 56.4s, 61.1s, 65.8s, 70.5s, 75.2s, 79.9s, 84.6s, 89.3s, 94s, 98.7s, 103.4s, 108.1s, 112.8s, 117.5s, 122.2s, 126.9s, 131.6s, 136.3s, 141s, 145.7s, 150.4s, 155.1s, 159.8s, 164.5s, 169.2s, 173.9s, 178.6s, 183.3s, 188s, 192.7s, 197.4s, 202.1s, 206.8s, 211.5s, 216.2s, 220.9s, 225.6s, 230.3s, 235s, 239.7s, 244.4s, 249.1s, 253.8s, 258.5s, 263.2s, 267.9s, 272.6s, 277.3s, 282s, 286.7s, 291.4s, 296.1s",
+            "schedule": "0.0s, 4.8s, 9.6s, 14.4s, 19.2s, 24.0s, 28.8s, 33.6s, 38.4s, 43.2s, 48.0s, 52.8s, 57.6s, 62.4s, 67.2s, 72.0s, 76.8s, 81.6s, 86.4s, 91.2s, 96.0s, 100.8s, 105.6s, 110.4s, 115.2s, 120.0s, 124.8s, 129.6s, 134.4s, 139.2s, 144.0s, 148.8s, 153.6s, 158.4s, 163.2s, 168.0s, 172.8s, 177.6s, 182.4s, 187.2s, 192.0s, 196.8s, 201.6s, 206.4s, 211.2s, 216.0s, 220.8s, 225.6s, 230.4s, 235.2s, 240.0s, 244.8s, 249.6s, 254.4s, 259.2s, 264.0s, 268.8s, 273.6s, 278.4s, 283.2s, 288.0s, 292.8s, 297.6s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "NextTarget"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "3"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "2.10s, 10.50s, 18.90s, 27.30s, 35.70s, 44.10s, 52.50s, 60.90s, 69.30s, 77.70s, 86.10s, 94.50s, 102.90s, 111.30s, 119.70s, 128.10s, 136.50s, 144.90s, 153.30s, 161.70s, 170.10s, 178.50s, 186.90s, 195.30s, 203.70s, 212.10s, 220.50s, 228.90s, 237.30s, 245.70s, 254.10s, 262.50s, 270.90s, 279.30s, 287.70s, 296.10s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "NextTarget"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "4"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "5.20s, 10.40s, 15.60s, 20.80s, 26.00s, 31.20s, 36.40s, 41.60s, 46.80s, 52.00s, 57.20s, 62.40s, 67.60s, 72.80s, 78.00s, 83.20s, 88.40s, 93.60s, 98.80s, 104.00s, 109.20s, 114.40s, 119.60s, 124.80s, 130.00s, 135.20s, 140.40s, 145.60s, 150.80s, 156.00s, 161.20s, 166.40s, 171.60s, 176.80s, 182.00s, 187.20s, 192.40s, 197.60s, 202.80s, 208.00s, 213.20s, 218.40s, 223.60s, 228.80s, 234.00s, 239.20s, 244.40s, 249.60s, 254.80s, 260.00s, 265.20s, 270.40s, 275.60s, 280.80s, 286.00s, 291.20s, 296.40s",
             "innerAction": {
              "changeTarget": {
               "newTarget": {
@@ -484,63 +662,45 @@
          },
          {
           "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310994
+            },
+            "target": {
+             "type": "Target",
+             "index": 4
+            }
+           },
            "condition": {
             "and": {
              "vals": [
               {
-               "and": {
-                "vals": [
-                 {
-                  "cmp": {
-                   "op": "OpGt",
-                   "lhs": {
-                    "numberTargets": {}
-                   },
-                   "rhs": {
-                    "const": {
-                     "val": "1"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "op": "OpLe",
-                   "lhs": {
-                    "numberTargets": {}
-                   },
-                   "rhs": {
-                    "const": {
-                     "val": "3"
-                    }
-                   }
-                  }
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
                  }
-                ]
+                }
                }
               },
               {
                "cmp": {
-                "op": "OpGt",
+                "op": "OpLt",
                 "lhs": {
-                 "autoTimeToNext": {
-                  "autoType": "MainHandAuto"
-                 }
+                 "currentTime": {}
                 },
                 "rhs": {
                  "const": {
-                  "val": "825ms"
+                  "val": "300s"
                  }
                 }
                }
               }
              ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 24239,
-             "rank": 3
             }
            }
           }
@@ -560,25 +720,6 @@
             "spellId": {
              "spellId": 1239570,
              "rank": 4
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 20271
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 10333,
-             "rank": 8
             }
            }
           }
@@ -625,6 +766,16 @@
          },
          {
           "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 10333,
+             "rank": 8
+            }
+           }
+          }
+         },
+         {
+          "action": {
            "condition": {
             "and": {
              "vals": [
@@ -651,7 +802,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "825ms"
+                  "val": "0ms"
                  }
                 }
                }
@@ -693,7 +844,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "500"
+                  "val": "800"
                  }
                 }
                }
@@ -715,6 +866,69 @@
             "spellId": {
              "spellId": 20924,
              "rank": 5
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGt",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "1"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "3"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "autoTimeToNext": {
+                  "autoType": "MainHandAuto"
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0ms"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 24239,
+             "rank": 3
             }
            }
           }
@@ -948,7 +1162,10 @@
   ],
   "forbidden_actions": []
  },
- "gear_restrictions": "no_epic_crafts_exalted_darkmoon_world_epics",
+ "gear_restrictions": [
+  "no_epic_crafts_exalted_darkmoon_world_epics",
+  "no_enriched_thorium"
+ ],
  "origin": {
   "source": "paladin_tank (upstream Protection preset), Undead, gear held to the no_epic_crafts_exalted_darkmoon_world_epics restriction",
   "profile": "paladin_tank",
@@ -963,7 +1180,8 @@
    "after promotion: refit without Breastplate of the Chromatic Flight, Premier Centurion's Scaled Boots, Band of Resolution, Watcher's Signet of Vigilance and Talisman of Ascendance (reported not obtainable); Stockade Pauldrons allowed",
    "after promotion: Tracker's Signet of Vigilance -> Band of the Steadfast Hero; Defiler's Talisman -> Behemoth Bones (battleground reputation rewards and The Watchers' rewards refused)",
    "after promotion: the raid's Insect Swarm and Demoralizing Shout debuffs back on (turning off the raid's damage-reducing debuffs to gain rage from damage taken is not allowed); Greater Mark of the Dawn (Scourge Invasion) removed; 1207.8 against 1255.7 on the r03 bank",
-   "after promotion:  (Law of Nature has only a PTR scroll in Forever; Excellent Stamina, -7.2)"
+   "after promotion:  (Law of Nature has only a PTR scroll in Forever; Excellent Stamina, -7.2)",
+   "18 Nov: started again from paladin_tank_restricted_nobs round 3 winner (Soulforge hotfix, no raid enchants), the old build wearing Wild Leather Armor Kits and Enchant Weapon - Spell Power; Enriched Thorium crafts refused (no_enriched_thorium)"
   ]
  },
  "history": [
