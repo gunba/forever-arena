@@ -484,12 +484,19 @@ def challenge_prompt_plan(build,count,baseline,seed_text,families=None):
     return prompt_styles.plan(build,count,baseline,prompt_styles.read_history(PROMPT_HISTORY),seed_text,families)
 
 
+# Longest evaluator output line the reader takes whole. A candidate result carries its gear and rotation changes, which
+# can pass asyncio's 64 KiB default; a longer line ended the reader, the evaluator's output pipe filled and every
+# score request stalled.
+EVALUATOR_LINE_LIMIT=1<<26
+
+
 async def read_evaluator(process,path,ready):
     with path.open('w') as stream:
         async for raw in process.stdout:
             line=raw.decode(errors='replace');stream.write(line);stream.flush()
             try:row=json.loads(line)
             except ValueError:continue
+            if not isinstance(row,dict):continue
             if row.get('kind')=='evaluator_ready' and not ready.done():ready.set_result(row)
             if row.get('kind') in ('failed','candidate_failed'):
                 print(json.dumps({'event':row.get('kind'),'message':row.get('error')}),flush=True)
@@ -859,7 +866,7 @@ async def campaign(args):
     control=CACHE/(root.name+'-control.json');ready=asyncio.get_running_loop().create_future()
     process=await asyncio.create_subprocess_exec(sys.executable,'-u',str(root/'source/arena.py'),'serve','--run',str(root),
         '--control-file',str(control),stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.STDOUT,
-        start_new_session=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1',
+        limit=EVALUATOR_LINE_LIMIT,start_new_session=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1',
             'GOMAXPROCS':str(threads),'GOMEMLIMIT':'16GiB'})
     reader=asyncio.create_task(read_evaluator(process,root/'evaluator.log',ready));tasks=[]
     try:
