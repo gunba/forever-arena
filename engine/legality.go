@@ -301,6 +301,14 @@ func CheckRequest(request *proto.RaidSimRequest, policy Policy) []string {
 		}
 		if swapped {
 			problems = append(problems, uniqueProblems(worn, "while swapped: ")...)
+			// Upstream unequips the off hand when a swap brings in a two-hander and lists no off hand, but wields
+			// both when the swap set lists one.
+			mainHand, offHand := proto.ItemSlot_ItemSlotMainHand, proto.ItemSlot_ItemSlotOffHand
+			if worn[mainHand] != nil && int(offHand) < len(swap) && swap[offHand] != nil && swap[offHand].Id != 0 {
+				if item := core.GetItemByID(worn[mainHand].Id); item != nil && item.HandType == proto.HandType_HandTypeTwoHand {
+					problems = append(problems, "while swapped: a two-handed main hand leaves the off hand empty; list no off hand in the swap set")
+				}
+			}
 			problems = append(problems, SwapProblems(player)...)
 		}
 	}
