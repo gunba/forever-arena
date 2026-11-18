@@ -58,6 +58,10 @@ def compare(before,after,names):
             changes.append({'where':f'consumables/{key}','before':label(old),'after':label(new)})
     _walk(before['buffs'],after['buffs'],'buffs',changes)
     _walk(before['options'],after['options'],'options',changes)
+    old_waits,new_waits=({stable(w['spell']):w for w in side.get('waits') or []} for side in (before,after))
+    for key in sorted(old_waits.keys()|new_waits.keys()):
+        if old_waits.get(key)!=new_waits.get(key):
+            changes.append({'where':f'waits/{key}','before':old_waits.get(key),'after':new_waits.get(key)})
     _walk(before['rotation'],after['rotation'],'APL',changes)
     return changes
 

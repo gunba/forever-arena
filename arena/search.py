@@ -177,6 +177,14 @@ Each score uses {args.fights} complete fights of the official WoWSims Forever si
 `candidate.json` holds the whole build. Any field you leave out keeps the starting value:
 
 - `rotation`: the native APL (`type: TypeAPL`).
+- `waits`: how long the GCD waits for a spell. Every cast entry otherwise waits the engine's fixed spell queue window: an
+  entry whose spell comes off cooldown within 0.4 s counts as castable, so the GCD idles for it rather than going down the
+  list. A wait `{{"spell": {{"spellId": 1680}}, "seconds": 0.8}}` sets that spell's own: its top-level cast entries cast only
+  when it is ready within the wait, and while an entry's condition holds and its spell is that close, later entries that
+  start the GCD or a cast are held (Heroic Strike, Cleave, Bloodrage, potions and other off-GCD entries still go). `0`
+  never waits, `0.4` is the default, longer pools the GCD for the spell. `"value"` instead of `"seconds"` takes an APL
+  value read as seconds, for a wait that depends on targets, resources or time left. Waits are written into the rotation
+  as standard conditions, so the build plays the same in the web sim; `./sim validate` checks them.
 - `talents`: the talent string ('a-b-c', one digit per talent; `talents.json` lists the trees).{theme_rule}
 - `race` ('RaceOrc', ...) and `professions` (up to two names). Racials and profession bonuses are modelled.
 - `equipment`: 17 slots (0 head, 1 neck, 2 shoulder, 3 back, 4 chest, 5 wrist, 6 hands, 7 waist, 8 legs, 9 feet, 10-11 rings,
@@ -237,7 +245,7 @@ def bank_section(args):
 
 
 # How a task names each candidate field when a search fixes some of them.
-FIELD_TEXT={'rotation':'the APL (`rotation`)','talents':'talents','race':'race','professions':'professions',
+FIELD_TEXT={'rotation':'the APL (`rotation`)','waits':'spell waits (`waits`)','talents':'talents','race':'race','professions':'professions',
     'equipment':'gear and enchants','itemSwap':'item swaps','consumables':'consumables',
     'buffs':'raid buffs, party buffs, individual buffs and debuffs','party':'party','options':'class options'}
 
@@ -711,7 +719,7 @@ async def campaign(args):
     if args.bank and parent_rules.get('bank'):raise ValueError('A continued round keeps its lineage\'s bank; drop --bank')
     # Fixing everything but the APL is a choice made per round, never carried over.
     args.rotation_only=bool(args.rotation_only)
-    args.locked_fields=[field for field in candidates.FIELDS if field!='rotation'] if args.rotation_only else []
+    args.locked_fields=[field for field in candidates.FIELDS if field not in ('rotation','waits')] if args.rotation_only else []
     if args.lock:
         if args.rotation_only:raise ValueError('--rotation-only already fixes everything but the APL; drop --lock')
         asked=[field.strip() for field in args.lock.split(',') if field.strip()]
@@ -764,6 +772,7 @@ async def campaign(args):
                 # The starting build starts clean: entries that change nothing on the calibration bank are removed, which
                 # leaves every calibration fight as it was.
                 candidate['rotation']=banks.without(candidate['rotation'],[entry['ref'] for entry in unused])
+                candidate['waits']=candidates.prune_waits(candidate)
                 request=candidates.apply(request,candidate)
                 print(json.dumps({'event':'start_cleaned','run':str(root),'bank':'calibration','removed':[entry['path'] for entry in unused]}),flush=True)
             print(json.dumps({'event':'bank_calibrated','run':str(root),'reference_dps':args.bank['reference_dps'],
@@ -795,6 +804,7 @@ async def campaign(args):
         unused=found.get('unused') or []
         if unused:
             candidate['rotation']=banks.without(candidate['rotation'],[entry['ref'] for entry in unused])
+            candidate['waits']=candidates.prune_waits(candidate)
             request=candidates.apply(request,candidate)
             atomic_json(root/'base-request.json',request);atomic_json(root/'baseline-candidate.json',candidate)
             print(json.dumps({'event':'start_cleaned','run':str(root),'bank':'search','removed':[entry['path'] for entry in unused]}),flush=True)
@@ -969,7 +979,15 @@ async def campaign(args):
             prompt_records=collect_prompt_results(root)
         except Exception as error:
             prompt_records={'error':f'{type(error).__name__}: {error}'}
+        # The winner's waits, and its request with them written into the rotation as the web sim and SecretProbe read it.
+        waits,compiled=[],None
+        if (root/'winner-candidate.json').exists() and (root/'winner-request.json').exists():
+            waits=decode((root/'winner-candidate.json').read_text()).get('waits') or []
+            compiled=root/'winner-request.compiled.json'
+            if subprocess.run([str(root/'engine/arena-sim'),'compile','--request',str(root/'winner-request.json'),'--output',str(compiled)],
+                    capture_output=True,text=True).returncode:compiled=None
         print(json.dumps({'event':'search_complete','run':str(root),'dashboard':url,'complete':summary['complete'],
+            'waits':waits,'winner_compiled_request':str(compiled) if compiled else None,
             'prompt_results':prompt_records,
             'baseline_holdout_dps':summary['baseline']['mean_dps'],'goal_achieved':summary['goal_achieved'],
             'plateau':summary.get('plateau'),'statistical_plateau':summary.get('statistical_plateau'),

@@ -3,6 +3,9 @@
 A candidate is a JSON object with any of these fields; a missing field keeps the starting build's value:
 
     rotation     the native APL (`type: TypeAPL`)
+    waits        how long the GCD waits for a spell instead of the engine's 0.4 s queue window, each
+                 {spell: ActionID, seconds} or {spell, value: APLValue}; the engine writes them into the rotation as
+                 standard conditions (engine/waits.go), so builds play the same in the web sim
     talents      talent string ('5-005355251152205-5')
     race         'RaceOrc', ...
     professions  two profession names, e.g. ['Engineering', 'Blacksmithing']
@@ -19,9 +22,13 @@ The encounter, the raid's size, distance, reaction time and simulation options a
 import copy
 import json
 
-FIELDS = ('rotation', 'talents', 'race', 'professions', 'equipment', 'itemSwap', 'consumables', 'buffs', 'party', 'options')
+FIELDS = ('rotation', 'waits', 'talents', 'race', 'professions', 'equipment', 'itemSwap', 'consumables', 'buffs', 'party',
+          'options')
 # Values of fields a candidate from an older run may not have.
-DEFAULTS = {'itemSwap': []}
+DEFAULTS = {'itemSwap': [], 'waits': []}
+# The request's top-level field the engine reads the waits from (engine/waits.go).
+WAITS_KEY = 'arenaWaits'
+ACTION_KEYS = ('spellId', 'itemId', 'otherId')
 METADATA = ('label', 'hypothesis')
 SLOTS = 17
 PROFESSIONS = ('Alchemy', 'Blacksmithing', 'Enchanting', 'Engineering', 'Herbalism', 'Leatherworking', 'Mining', 'Skinning',
@@ -58,6 +65,7 @@ def from_request(request, party):
     allowed = OPTION_FIELDS.get(player['class'], ())
     return {
         'rotation': player['rotation'],
+        'waits': normalize_waits(request.get(WAITS_KEY, [])),
         'talents': player.get('talentsString', ''),
         'race': player['race'],
         'professions': [p for p in (player.get('profession1'), player.get('profession2')) if p and p != 'ProfessionUnknown'],
@@ -84,6 +92,38 @@ def normalize_equipment(items):
             raise ValueError('equipment ids, enchants and random suffixes are non-negative integers')
         out.append({k: v for k, v in slot.items() if v} if slot.get('id') else {})
     return out
+
+
+def normalize_waits(waits):
+    """Waits as {spell, seconds} or {spell, value}, one per spell. A spell is an ActionID: one of spellId, itemId or
+    otherId, and a tag when the wait is for one tagged variant."""
+    if not isinstance(waits, list):raise ValueError('waits must be a list of {spell, seconds} or {spell, value}')
+    out, seen = [], set()
+    for wait in waits:
+        if not isinstance(wait, dict) or set(wait) - {'spell', 'seconds', 'value'} or not isinstance(wait.get('spell'), dict):
+            raise ValueError('each wait is {"spell": {"spellId": ..}, "seconds": ..} or {"spell": .., "value": {APL value}}')
+        spell = wait['spell']
+        if set(spell) - set(ACTION_KEYS) - {'tag'} or sum(key in spell for key in ACTION_KEYS) != 1:
+            raise ValueError('a wait\'s spell names one of spellId, itemId or otherId, and optionally a tag')
+        if ('seconds' in wait) == ('value' in wait):raise ValueError('give each wait seconds or a value, not both')
+        if 'seconds' in wait:
+            seconds = wait['seconds']
+            if type(seconds) not in (int, float) or not 0 <= seconds <= 30:raise ValueError('wait seconds must be 0-30')
+        elif not isinstance(wait['value'], dict):
+            raise ValueError('a wait\'s value is an APL value object, read as seconds')
+        key = json.dumps(spell, sort_keys=True)
+        if key in seen:raise ValueError(f'two waits for {key}')
+        seen.add(key);out.append({k: wait[k] for k in ('spell', 'seconds', 'value') if k in wait})
+    return out
+
+
+def prune_waits(candidate):
+    """The candidate's waits whose spell still has a top-level cast entry in its rotation, for after entries are removed."""
+    def same(entry, spell):
+        return all(entry.get(key) == spell.get(key) for key in ACTION_KEYS) and ('tag' not in spell or entry.get('tag') == spell['tag'])
+    entries = [item['action']['castSpell']['spellId'] for item in candidate['rotation'].get('priorityList', [])
+               if not item.get('hide') and 'castSpell' in item.get('action', {}) and 'spellId' in item['action']['castSpell']]
+    return [wait for wait in candidate.get('waits') or [] if any(same(entry, wait['spell']) for entry in entries)]
 
 
 def normalize_swap(items):
@@ -127,6 +167,8 @@ def apply(base, candidate):
     """Return the base request with the candidate's choices written in."""
     request = copy.deepcopy(base);raid = request['raid'];party = raid['parties'][0];player = party['players'][0]
     player['rotation'] = candidate['rotation']
+    if candidate.get('waits'):request[WAITS_KEY] = candidate['waits']
+    else:request.pop(WAITS_KEY, None)
     player['talentsString'] = candidate['talents']
     player['race'] = candidate['race']
     professions = list(candidate['professions']) + ['ProfessionUnknown'] * 2
@@ -159,6 +201,7 @@ def merge(baseline, candidate):
     if len(set(professions)) != len(professions):raise ValueError('the two professions must differ')
     result['equipment'] = normalize_equipment(result['equipment'])
     result['itemSwap'] = normalize_swap(result['itemSwap'])
+    result['waits'] = normalize_waits(result['waits'])
     result['consumables'] = normalize_consumables(result['consumables'])
     if 'buffs' in candidate:
         # A partial buffs object changes only the sections it names.

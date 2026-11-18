@@ -21,7 +21,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fail("usage: arena-sim sim|bank|check|stats|catalog|export [flags]")
+		fail("usage: arena-sim sim|bank|check|stats|catalog|export|compile [flags]")
 	}
 	registerAll()
 	switch os.Args[1] {
@@ -37,6 +37,8 @@ func main() {
 		runCatalog(os.Args[2:])
 	case "export":
 		runExport(os.Args[2:])
+	case "compile":
+		runCompile(os.Args[2:])
 	default:
 		fail("unknown command " + os.Args[1])
 	}
@@ -47,16 +49,45 @@ func fail(message string) {
 	os.Exit(2)
 }
 
+// readRequest reads a RaidSimRequest, with the arena's waits (WaitsKey) compiled into its rotation, and returns
+// it with its JSON as compiled.
 func readRequest(path string) (*proto.RaidSimRequest, []byte) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		fail(err.Error())
 	}
+	data, waits := splitWaits(data)
 	request := &proto.RaidSimRequest{}
 	if err := protojson.Unmarshal(data, request); err != nil {
 		fail("request: " + err.Error())
 	}
+	if len(waits) == 0 {
+		return request, data
+	}
+	if err := CompileWaits(request, waits); err != nil {
+		fail(err.Error())
+	}
+	if data, err = protojson.Marshal(request); err != nil {
+		fail(err.Error())
+	}
 	return request, data
+}
+
+// runCompile writes the request with its waits compiled into the rotation: a standard RaidSimRequest, as
+// the web sim and SecretProbe's exporter read it.
+func runCompile(args []string) {
+	flags := flag.NewFlagSet("compile", flag.ExitOnError)
+	requestPath := flags.String("request", "", "RaidSimRequest JSON file, with or without waits")
+	outputPath := flags.String("output", "-", "compiled RaidSimRequest JSON file")
+	flags.Parse(args)
+	_, data := readRequest(*requestPath)
+	if *outputPath == "-" {
+		os.Stdout.Write(append(data, '\n'))
+		return
+	}
+	if err := os.WriteFile(*outputPath, data, 0o644); err != nil {
+		fail(err.Error())
+	}
 }
 
 func readPolicy(path string) Policy {
