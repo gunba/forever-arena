@@ -312,6 +312,7 @@ func CheckRequest(request *proto.RaidSimRequest, policy Policy) []string {
 			problems = append(problems, SwapProblems(player)...)
 		}
 	}
+	problems = append(problems, LateProwlProblems(player.GetRotation())...)
 	problems = append(problems, consumableProblems(player, spec, policy)...)
 	problems = append(problems, shoutSetProblems(player, legal)...)
 	return append(problems, UncastableProblems(request)...)

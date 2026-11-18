@@ -196,6 +196,42 @@ func swapDuringBloodrage(rotation *proto.APLRotation) (time.Duration, bool) {
 	return 0, false
 }
 
+// prowlIDs are Prowl's ranks.
+var prowlIDs = map[int32]bool{5215: true, 6783: true, 9913: true}
+
+// LateProwlProblems refuses a pre-pull Prowl cast later than one second before the pull. Upstream pauses melee while
+// Prowl is up and resumes it when an opener breaks Prowl, but a Prowl cast in the last second leaves a cat's first
+// swings earlier the later it comes, up to about one extra auto attack a fight, which the game does not give: scores
+// are equal for Prowl at -21 s and -1 s and rise from there to -0.01 s (feral_nopvp round 4). Times that are not
+// constants are skipped.
+func LateProwlProblems(rotation *proto.APLRotation) []string {
+	var casts func(action *proto.APLAction) bool
+	casts = func(action *proto.APLAction) bool {
+		if action == nil {
+			return false
+		}
+		if prowlIDs[action.GetCastSpell().GetSpellId().GetSpellId()] {
+			return true
+		}
+		for _, child := range append(action.GetSequence().GetActions(), action.GetStrictSequence().GetActions()...) {
+			if casts(child) {
+				return true
+			}
+		}
+		return false
+	}
+	for _, item := range rotation.GetPrepullActions() {
+		if item.GetHide() || !casts(item.GetAction()) {
+			continue
+		}
+		if at, ok := constDuration(item.GetDoAtValue()); ok && at > -time.Second {
+			return []string{fmt.Sprintf("pre-pull Prowl at %v: cast it at least 1s before the pull; later, the simulator "+
+				"lets the first auto attacks land early", at)}
+		}
+	}
+	return nil
+}
+
 // constDuration reads a constant APL value as a duration: a Go duration ("-1.5s") or a number of seconds.
 func constDuration(value *proto.APLValue) (time.Duration, bool) {
 	text := strings.TrimSpace(value.GetConst().GetVal())

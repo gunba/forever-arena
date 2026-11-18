@@ -17,6 +17,10 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   falls back to such spells so that values can read them, and the cast then fires them directly. Heroic Strike's own
   strike ({11567}, tag 0) cast outright skips the next-swing queue (tag 1) and adds an attack the game never makes.
   The legality check refuses casts of spells the simulator does not mark castable, as the web sim's menus do.
+- A pre-pull Prowl cast in the last second before the pull lets a cat's first auto attacks land early: the score
+  rises from -1 s (equal to -21 s) to -0.01 s, by up to about 10 DPS, worth up to one extra auto attack a fight.
+  The legality check refuses a pre-pull Prowl later than -1 s (`LateProwlProblems`, `engine/rotation.go`).
+  Reported by agent-02 of feral_nopvp-20261118-r04.
 - A pre-pull action's condition is read when the action's time comes, and the action is skipped if it is false
   (upstream since 540b98cbfa); for example `currentRage` there is the fight's starting rage plus what earlier
   pre-pull actions gave.
