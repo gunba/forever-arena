@@ -1,6 +1,6 @@
 {
  "key": "paladin_tank_restricted_nobs",
- "label": "Protection Paladin, no blacksmith-made items — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Protection Paladin, no blacksmith-made items \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassPaladin",
  "spec": "SpecProtectionPaladin",
  "request": {
@@ -26,27 +26,31 @@
           "id": 14552
          },
          {
-          "id": 18495,
+          "id": 272415,
           "enchant": 1889
          },
          {
-          "id": 226992
+          "id": 226992,
+          "enchant": 1892
          },
          {
           "id": 226985,
           "enchant": 8214
          },
          {
-          "id": 13072
+          "id": 14622,
+          "enchant": 7646
          },
          {
-          "id": 11703
+          "id": 14620
          },
          {
-          "id": 22328
+          "id": 22328,
+          "enchant": 1503
          },
          {
-          "id": 226991
+          "id": 226991,
+          "enchant": 929
          },
          {
           "id": 272409
@@ -123,6 +127,42 @@
           "doAtValue": {
            "const": {
             "val": "-45s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-18.35s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-15.80s"
            }
           }
          },
@@ -254,7 +294,7 @@
              },
              "rhs": {
               "const": {
-               "val": "65%"
+               "val": "95%"
               }
              }
             }
@@ -320,7 +360,7 @@
              "changeTarget": {
               "newTarget": {
                "type": "Target",
-               "index": 1
+               "index": 2
               }
              }
             }
@@ -376,7 +416,7 @@
              "changeTarget": {
               "newTarget": {
                "type": "Target",
-               "index": 3
+               "index": 1
               }
              }
             }
@@ -404,7 +444,7 @@
              "changeTarget": {
               "newTarget": {
                "type": "Target",
-               "index": 2
+               "index": 3
               }
              }
             }
@@ -514,7 +554,7 @@
             }
            },
            "schedule": {
-            "schedule": "8.0s, 16.0s, 24.0s, 32.0s, 40.0s, 48.0s, 56.0s, 64.0s, 72.0s, 80.0s, 88.0s, 96.0s, 104.0s, 112.0s, 120.0s, 128.0s, 136.0s, 144.0s, 152.0s, 160.0s, 168.0s, 176.0s, 184.0s, 192.0s, 200.0s, 208.0s, 216.0s, 224.0s, 232.0s, 240.0s, 248.0s, 256.0s, 264.0s, 272.0s, 280.0s, 288.0s, 296.0s",
+            "schedule": "2.10s, 10.50s, 18.90s, 27.30s, 35.70s, 44.10s, 52.50s, 60.90s, 69.30s, 77.70s, 86.10s, 94.50s, 102.90s, 111.30s, 119.70s, 128.10s, 136.50s, 144.90s, 153.30s, 161.70s, 170.10s, 178.50s, 186.90s, 195.30s, 203.70s, 212.10s, 220.50s, 228.90s, 237.30s, 245.70s, 254.10s, 262.50s, 270.90s, 279.30s, 287.70s, 296.10s",
             "innerAction": {
              "changeTarget": {
               "newTarget": {
@@ -541,7 +581,7 @@
             }
            },
            "schedule": {
-            "schedule": "4.4s, 8.8s, 13.2s, 17.6s, 22.0s, 26.4s, 30.8s, 35.2s, 39.6s, 44.0s, 48.4s, 52.8s, 57.2s, 61.6s, 66.0s, 70.4s, 74.8s, 79.2s, 83.6s, 88.0s, 92.4s, 96.8s, 101.2s, 105.6s, 110.0s, 114.4s, 118.8s, 123.2s, 127.6s, 132.0s, 136.4s, 140.8s, 145.2s, 149.6s, 154.0s, 158.4s, 162.8s, 167.2s, 171.6s, 176.0s, 180.4s, 184.8s, 189.2s, 193.6s, 198.0s, 202.4s, 206.8s, 211.2s, 215.6s, 220.0s, 224.4s, 228.8s, 233.2s, 237.6s, 242.0s, 246.4s, 250.8s, 255.2s, 259.6s, 264.0s, 268.4s, 272.8s, 277.2s, 281.6s, 286.0s, 290.4s, 294.8s, 299.2s",
+            "schedule": "5.20s, 10.40s, 15.60s, 20.80s, 26.00s, 31.20s, 36.40s, 41.60s, 46.80s, 52.00s, 57.20s, 62.40s, 67.60s, 72.80s, 78.00s, 83.20s, 88.40s, 93.60s, 98.80s, 104.00s, 109.20s, 114.40s, 119.60s, 124.80s, 130.00s, 135.20s, 140.40s, 145.60s, 150.80s, 156.00s, 161.20s, 166.40s, 171.60s, 176.80s, 182.00s, 187.20s, 192.40s, 197.60s, 202.80s, 208.00s, 213.20s, 218.40s, 223.60s, 228.80s, 234.00s, 239.20s, 244.40s, 249.60s, 254.80s, 260.00s, 265.20s, 270.40s, 275.60s, 280.80s, 286.00s, 291.20s, 296.40s",
             "innerAction": {
              "changeTarget": {
               "newTarget": {
@@ -617,69 +657,6 @@
            },
            "resetSequence": {
             "sequenceName": "cycle"
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "and": {
-                "vals": [
-                 {
-                  "cmp": {
-                   "op": "OpGt",
-                   "lhs": {
-                    "numberTargets": {}
-                   },
-                   "rhs": {
-                    "const": {
-                     "val": "1"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "op": "OpLe",
-                   "lhs": {
-                    "numberTargets": {}
-                   },
-                   "rhs": {
-                    "const": {
-                     "val": "3"
-                    }
-                   }
-                  }
-                 }
-                ]
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGt",
-                "lhs": {
-                 "autoTimeToNext": {
-                  "autoType": "MainHandAuto"
-                 }
-                },
-                "rhs": {
-                 "const": {
-                  "val": "0ms"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 24239,
-             "rank": 3
-            }
            }
           }
          },
@@ -889,6 +866,69 @@
             "spellId": {
              "spellId": 20924,
              "rank": 5
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGt",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "1"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "3"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "autoTimeToNext": {
+                  "autoType": "MainHandAuto"
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0ms"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 24239,
+             "rank": 3
             }
            }
           }
@@ -1345,6 +1385,108 @@
     "agent": "agent-06",
     "familywise_lower_bound": 20.12122092667688,
     "familywise_upper_bound": 24.716552162892643,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   }
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/paladin_tank_restricted_nobs-20261118-r03",
+   "promoted_at": "2026-11-18T07:43:36+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1336.2608108240381,
+    "standard_error": 3.1834575767375983,
+    "fights": 5000,
+    "seed_start": 1064344641,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 2.35504547203891,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/paladin_tank_restricted_nobs-20261118-r03/evaluations/80ccec5f6190260c192b5690efdb217c63dd7de83bfea04df31b5885aafca2fa/holdout-result.json",
+    "candidate_id": "80ccec5f6190260c192b5690efdb217c63dd7de83bfea04df31b5885aafca2fa",
+    "score_before_penalty": 1336.2608108240381,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/paladin_tank_restricted_nobs-20261118-r03/evaluations/80ccec5f6190260c192b5690efdb217c63dd7de83bfea04df31b5885aafca2fa/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 2500,
+       "dps": 1392.05,
+       "gain": 71.65
+      },
+      {
+       "targets": 2,
+       "fights": 625,
+       "dps": 830.08,
+       "gain": 46.05
+      },
+      {
+       "targets": 3,
+       "fights": 625,
+       "dps": 612.74,
+       "gain": 33.27
+      },
+      {
+       "targets": 4,
+       "fights": 625,
+       "dps": 502.36,
+       "gain": 29.4
+      },
+      {
+       "targets": 5,
+       "fights": 625,
+       "dps": 413.27,
+       "gain": 21.5
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 150,
+       "gain": 79.98
+      },
+      {
+       "seconds": "10-30",
+       "fights": 343,
+       "gain": 60.2
+      },
+      {
+       "seconds": "30-60",
+       "fights": 522,
+       "gain": 49.42
+      },
+      {
+       "seconds": "60-120",
+       "fights": 1004,
+       "gain": 51.28
+      },
+      {
+       "seconds": "120-180",
+       "fights": 972,
+       "gain": 51.74
+      },
+      {
+       "seconds": "180-240",
+       "fights": 997,
+       "gain": 49.28
+      },
+      {
+       "seconds": "240-300",
+       "fights": 1012,
+       "gain": 50.55
+      }
+     ]
+    },
+    "paired_gain": 71.10431211781331,
+    "paired_standard_error": 1.0332799747199848,
+    "parse_dps": 1322.1213011118266,
+    "parse_gain": 69.22111274475601,
+    "parse_standard_error": 0.37458989631313333,
+    "agent": "agent-09",
+    "familywise_lower_bound": 69.07912058141568,
+    "familywise_upper_bound": 73.12950365421094,
     "confirmed_improvement": true,
     "confirmation_alpha": 0.05,
     "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
