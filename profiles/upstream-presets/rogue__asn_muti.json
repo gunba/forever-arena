@@ -15,25 +15,26 @@
   "equipment": {
    "items": [
     {
-     "id": 11735,
+     "id": 226829,
      "enchant": 1508
     },
     {
-     "id": 22150
+     "id": 15411,
+     "enchant": 904
     },
     {
-     "id": 272105
+     "id": 15058
     },
     {
-     "id": 21187,
+     "id": 272414,
      "enchant": 7667
     },
     {
-     "id": 13944,
-     "enchant": 7645
+     "id": 226825,
+     "enchant": 1891
     },
     {
-     "id": 22204,
+     "id": 226830,
      "enchant": 7656
     },
     {
@@ -44,35 +45,35 @@
      "id": 272395
     },
     {
-     "id": 15062,
+     "id": 15057,
      "enchant": 1508
     },
     {
-     "id": 18506,
-     "enchant": 911
+     "id": 226831,
+     "enchant": 8737
     },
     {
      "id": 19325
     },
     {
-     "id": 21189
+     "id": 272408
     },
     {
-     "id": 272437
+     "id": 11815
     },
     {
-     "id": 19120
+     "id": 22321
     },
     {
-     "id": 19324,
+     "id": 12590,
      "enchant": 1900
     },
     {
-     "id": 19166,
-     "enchant": 2564
+     "id": 18392,
+     "enchant": 1900
     },
     {
-     "id": 22347
+     "id": 18323
     }
    ]
   },
@@ -1310,56 +1311,22 @@
                 }
                },
                {
-                "spellIsKnown": {
-                 "spellId": {
-                  "spellId": 1241584,
-                  "rank": 3
-                 }
-                }
-               }
-              ]
-             }
-            },
-            {
-             "and": {
-              "vals": [
-               {
-                "cmp": {
-                 "op": "OpGe",
-                 "lhs": {
-                  "currentComboPoints": {}
-                 },
-                 "rhs": {
-                  "const": {
-                   "val": "4"
-                  }
-                 }
-                }
-               },
-               {
-                "cmp": {
-                 "op": "OpLe",
-                 "lhs": {
-                  "auraRemainingTime": {
-                   "auraId": {
-                    "spellId": 6774
+                "or": {
+                 "vals": [
+                  {
+                   "spellIsKnown": {
+                    "spellId": {
+                     "spellId": 1241584,
+                     "rank": 3
+                    }
+                   }
+                  },
+                  {
+                   "variableRef": {
+                    "name": "Use Backstab"
                    }
                   }
-                 },
-                 "rhs": {
-                  "const": {
-                   "val": "6s"
-                  }
-                 }
-                }
-               },
-               {
-                "not": {
-                 "val": {
-                  "variableRef": {
-                   "name": "SnD Fall Imminent"
-                  }
-                 }
+                 ]
                 }
                }
               ]
@@ -1411,6 +1378,41 @@
              }
             }
            }
+          }
+         },
+         {
+          "or": {
+           "vals": [
+            {
+             "not": {
+              "val": {
+               "talentIsKnown": {
+                "talentId": {
+                 "spellId": 14171,
+                 "rank": 1
+                }
+               }
+              }
+             }
+            },
+            {
+             "cmp": {
+              "op": "OpGe",
+              "lhs": {
+               "dotRemainingTime": {
+                "spellId": {
+                 "spellId": 11275
+                }
+               }
+              },
+              "rhs": {
+               "const": {
+                "val": "3s"
+               }
+              }
+             }
+            }
+           ]
           }
          }
         ]
@@ -1868,6 +1870,11 @@
                 }
                }
               }
+             }
+            },
+            {
+             "variableRef": {
+              "name": "In Danger of Energy Capping"
              }
             }
            ]

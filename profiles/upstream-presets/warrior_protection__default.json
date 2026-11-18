@@ -16,7 +16,7 @@
    "items": [
     {
      "id": 12640,
-     "enchant": 2543
+     "enchant": 1506
     },
     {
      "id": 275736
@@ -41,14 +41,14 @@
     {
      "id": 9410,
      "randomSuffix": 13103,
-     "enchant": 8206
+     "enchant": 8207
     },
     {
      "id": 250572
     },
     {
      "id": 22385,
-     "enchant": 2543
+     "enchant": 1506
     },
     {
      "id": 287033,
@@ -1532,7 +1532,7 @@
   "reactionTimeMs": 100,
   "inFrontOfTarget": true,
   "healingModel": {
-   "hps": 750,
+   "hps": 770,
    "cadenceSeconds": 0.3,
    "cadenceVariation": 0.64,
    "absorbFrac": 0.015,

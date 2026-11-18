@@ -141,6 +141,6 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   fight.
 - Upstream's item data can lag the live game's hotfixes. The engine applies the ones listed in
   `engine/hotfixes.json` to its own item data, so searches and checks use the live stats, but an exported link
-  shows upstream's stats on the web sim until upstream has the change. Listed: the 18 November Soulforge tank
-  pieces (Faceguard, Sabatons, Wristguards, Waistguard, Pauldrons, Legguards, Handguards), which lost their
-  Strength and gained Intellect and spell power.
+  shows upstream's stats on the web sim until upstream has the change. The list is empty: upstream's items
+  update of 18 November (1.60.1.70959) carries the one hotfix it held, the Soulforge tank pieces' change from
+  Strength to Intellect and spell power.
