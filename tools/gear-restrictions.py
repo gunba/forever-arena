@@ -30,7 +30,8 @@ quartermasters, at any rank or standing.
 
 no_arcanite_crafts refuses the crafts whose every recipe takes Arcanite Bar, for builds that otherwise allow crafts.
 
-unobtainable refuses only what cannot be had or does not work as simulated: the items in UNKNOWN_SOURCE,
+unobtainable refuses only what cannot be had or does not work as simulated: the Darkmoon Faire's rewards (its cards,
+ticket rewards and vendor gear), the items in UNKNOWN_SOURCE,
 REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED, set pieces of no known source, and the rewards of REPORTED_CLOSED_FACTIONS, the Armaments of
 Battle quests and the Armaments of War quests (an Abyssal High Lord's kill), the consumables in REFUSED_CONSUMABLES, the enchants in REFUSED_ENCHANTS and REPORTED_UNOBTAINABLE_ENCHANTS, and enchants whose formula drops only in a raid that is not open. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
 
@@ -88,6 +89,8 @@ REFUSED = {# docs/simulator-issues.md: the simulator overstates it.
 REFUSED_ENCHANTS = {7603: 'Enchant Shield - Law of Nature', 7645: 'Enchant Chest - Living Stats',
                     7941: 'Enchant 2H Weapon - Grand Arcanist'}
 # Consumables refused for the same reasons, or because the event that gives them is not in the game.
+# The Darkmoon Faire's vendors of gear.
+DARKMOON_VENDORS = {'Lhara'}
 # Enchants players report they cannot get yet.
 REPORTED_UNOBTAINABLE_ENCHANTS = {8719: 'Wild Leather Armor Kit: its pattern comes from a raid, players report; the raids open on 9 December'}
 REFUSED_CONSUMABLES = {284868: 'Holy Hand Grenade of Alterac: the simulator leaves out its backfire',
@@ -264,6 +267,12 @@ def unobtainable(forevergear):
     for item in json.loads(DB.read_text())['items']:
         if item['name'].startswith('Darkmoon Card:'):
             deny[item['id']] = f'{item["name"]}: Darkmoon Card, reported not obtainable'
+        # The Darkmoon Faire's other rewards: its ticket quests and Lhara's wares (Amulet of the Darkmoon,
+        # Darkmoon Ring), which players report they cannot get either.
+        sources = item.get('sources') or []
+        if sources and all(re.search(r'\bTickets - ', s['quest'].get('name', '')) if 'quest' in s else
+                           s['soldBy'].get('npcName') in DARKMOON_VENDORS if 'soldBy' in s else False for s in sources):
+            deny.setdefault(item['id'], f'{item["name"]}: Darkmoon Faire reward, reported not obtainable')
     for item_id, name in UNKNOWN_SOURCE.items():
         deny[item_id] = f'{name}: no known source'
     for item_id, name in REPORTED_UNOBTAINABLE.items():
