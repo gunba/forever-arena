@@ -1,6 +1,6 @@
 {
  "key": "warrior_fury_open",
- "label": "Fury, 1-10 minute fights — every obtainable item (PvP, crafts, Exalted and world-drop gear); no unobtainable items or Darkmoon Cards",
+ "label": "Warrior DPS, any talents (from the open Fury build), 1-10 minute fights — every obtainable item; no unobtainable items or Darkmoon Cards",
  "class": "ClassWarrior",
  "spec": "SpecDpsWarrior",
  "request": {
@@ -4129,14 +4129,7 @@
  "identity": {
   "anchor_talents": "30303213002-150531025021100231-2",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 1,
-    "points": 21,
-    "anchor": 32,
-    "fixed": true
-   }
-  ],
+  "tree_floors": [],
   "tree_caps": [],
   "forbidden_actions": []
  },
@@ -4151,7 +4144,8 @@
    "upstream 88967b1fcb drops the item; slot 9: 21995 -> Battleboots of Heroism (226857)",
    "upstream 88967b1fcb drops the item; consumables: Bogling Root dropped (does not stack with Elixir of Minor Force)",
    "2026-11-16: open rules (epic crafts, PvP rewards, Persuader; no unobtainable items or Darkmoon Cards): the restricted Fury build upgraded slot by slot, 1207.5 against its 1139.9 on the 2-5 minute bank",
-   "copied from warrior (the open-rules Fury build) with the Fury talent floor, for 1-10 minute fights"
+   "copied from warrior (the open-rules Fury build) with the Fury talent floor, for 1-10 minute fights",
+   "talents left fully open (no tree floors), as asked: any spec, protection included, scored on damage"
   ]
  },
  "history": [],
