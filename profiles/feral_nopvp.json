@@ -1,6 +1,6 @@
 {
  "key": "feral_nopvp",
- "label": "Feral (cat) — no PvP rewards, Darkmoon Cards, Arcanite Bar crafts or world boss loot",
+ "label": "Feral (cat) \u2014 no PvP rewards, Darkmoon Cards, Arcanite Bar crafts or world boss loot",
  "class": "ClassDruid",
  "spec": "SpecFeralCatDruid",
  "request": {
@@ -34,7 +34,7 @@
           "enchant": 1891
          },
          {
-          "id": 16710,
+          "id": 270124,
           "enchant": 7656
          },
          {
@@ -49,11 +49,11 @@
           "enchant": 1508
          },
          {
-          "id": 16711,
+          "id": 12553,
           "enchant": 1887
          },
          {
-          "id": 22255
+          "id": 260219
          },
          {
           "id": 272408
@@ -70,7 +70,7 @@
          },
          {},
          {
-          "id": 22397
+          "id": 220606
          }
         ]
        },
@@ -163,7 +163,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "40s"
+                  "val": "43s"
                  }
                 }
                }
@@ -183,20 +183,6 @@
          },
          {
           "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 9913
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-21s"
-           }
-          }
-         },
-         {
-          "action": {
            "move": {
             "rangeFromTarget": {
              "const": {
@@ -210,9 +196,120 @@
             "val": "-17s"
            }
           }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 768
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "3"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "10s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 13442
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.5s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 9913
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1s"
+           }
+          }
          }
         ],
         "priorityList": [
+         {
+          "notes": "Bite near fight end when Rip is no longer worthwhile",
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Fight-end Bite is worthwhile"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 22829
+            }
+           }
+          }
+         },
+         {
+          "notes": "With Predatory Discipline, pool for Bite while Rip has time left; use the smaller pool at five combo points",
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Midfight Bite is worthwhile"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 22829
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Tea is selected and energy is low"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 7676
+            }
+           }
+          }
+         },
          {
           "notes": "After MCP haste expires, re-equip the main weapon",
           "action": {
@@ -249,20 +346,20 @@
                    },
                    "rhs": {
                     "const": {
-                     "val": "3s"
+                     "val": "2s"
                     }
                    }
                   }
                  },
                  {
                   "cmp": {
-                   "op": "OpEq",
+                   "op": "OpLe",
                    "lhs": {
                     "numberTargets": {}
                    },
                    "rhs": {
                     "const": {
-                     "val": "1"
+                     "val": "2"
                     }
                    }
                   }
@@ -281,6 +378,12 @@
           }
          },
          {
+          "notes": "Use other available cooldowns",
+          "action": {
+           "autocastOtherCooldowns": {}
+          }
+         },
+         {
           "notes": "Bite in the final window with enough combo points",
           "action": {
            "condition": {
@@ -291,56 +394,6 @@
            "castSpell": {
             "spellId": {
              "spellId": 22829
-            }
-           }
-          }
-         },
-         {
-          "notes": "Use other available cooldowns",
-          "action": {
-           "autocastOtherCooldowns": {}
-          }
-         },
-         {
-          "notes": "With Predatory Discipline, pool for Bite while Rip has time left; use the smaller pool at five combo points",
-          "action": {
-           "condition": {
-            "variableRef": {
-             "name": "Midfight Bite is worthwhile"
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 22829
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "variableRef": {
-             "name": "Tea is selected and energy is low"
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "itemId": 7676
-            }
-           }
-          }
-         },
-         {
-          "notes": "Shifting Power is ready at or below its energy ceiling",
-          "action": {
-           "condition": {
-            "variableRef": {
-             "name": "Shifting Power ready"
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 1322605
             }
            }
           }
@@ -374,13 +427,13 @@
               },
               {
                "cmp": {
-                "op": "OpEq",
+                "op": "OpLt",
                 "lhs": {
                  "numberTargets": {}
                 },
                 "rhs": {
                  "const": {
-                  "val": "1"
+                  "val": "3"
                  }
                 }
                }
@@ -431,7 +484,7 @@
                    },
                    "rhs": {
                     "const": {
-                     "val": "2"
+                     "val": "3"
                     }
                    }
                   }
@@ -463,44 +516,16 @@
           }
          },
          {
-          "notes": "Refresh Rake after reacting to its expiry, if enough fight time remains",
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "auraIsActive": {
-                "auraId": {
-                 "spellId": 768
-                }
-               }
-              },
-              {
-               "variableRef": {
-                "name": "Rake due"
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 9904
-            }
-           }
-          }
-         },
-         {
-          "notes": "Bite near fight end when Rip is no longer worthwhile",
+          "notes": "Shifting Power is ready at or below its energy ceiling",
           "action": {
            "condition": {
             "variableRef": {
-             "name": "Fight-end Bite is worthwhile"
+             "name": "Shifting Power ready"
             }
            },
            "castSpell": {
             "spellId": {
-             "spellId": 22829
+             "spellId": 1322605
             }
            }
           }
@@ -563,7 +588,7 @@
                       },
                       "rhs": {
                        "const": {
-                        "val": "5"
+                        "val": "11"
                        }
                       }
                      }
@@ -677,6 +702,34 @@
           }
          },
          {
+          "notes": "Refresh Rake after reacting to its expiry, if enough fight time remains",
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 768
+                }
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Rake due"
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 9904
+            }
+           }
+          }
+         },
+         {
           "notes": "Build combo points when affordable unless pooling for Bite",
           "action": {
            "condition": {
@@ -743,7 +796,7 @@
           "name": "Preferred Rip CP with zero or two Blood Frenzy points",
           "value": {
            "const": {
-            "val": "4"
+            "val": "3"
            }
           }
          },
@@ -759,7 +812,7 @@
           "name": "Shifting Power energy ceiling",
           "value": {
            "const": {
-            "val": "52"
+            "val": "54"
            }
           }
          },
@@ -767,7 +820,7 @@
           "name": "Tea energy ceiling",
           "value": {
            "const": {
-            "val": "33"
+            "val": "30"
            }
           }
          },
@@ -847,7 +900,7 @@
           "name": "Midfight Bite minimum Rip remaining",
           "value": {
            "const": {
-            "val": "2s"
+            "val": "3s"
            }
           }
          },
@@ -863,7 +916,7 @@
           "name": "Bite energy target",
           "value": {
            "const": {
-            "val": "80"
+            "val": "60"
            }
           }
          },
@@ -871,7 +924,7 @@
           "name": "Bite energy target with Clearcasting",
           "value": {
            "const": {
-            "val": "65"
+            "val": "60"
            }
           }
          },
@@ -879,7 +932,7 @@
           "name": "Five-point Bite energy target",
           "value": {
            "const": {
-            "val": "70"
+            "val": "60"
            }
           }
          },
@@ -887,7 +940,7 @@
           "name": "Five-point Bite energy target with Clearcasting",
           "value": {
            "const": {
-            "val": "50"
+            "val": "20"
            }
           }
          },
@@ -2500,7 +2553,7 @@
   "talents_preset": "defaults",
   "imported_at": "2026-11-14T11:02:49+00:00",
   "changes": [
-   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "shoulder: replaced item 271955 (Theramore Pauldrons (271955) belongs to the other faction) with Darkspear Pauldrons (272105)",
    "hands: enchant 2564 is not obtainable on hands; replaced with Enchant Gloves - Superior Strength (2563)",
    "copied from feral (its feral-20261114-r01 winner, Sky Elf) under rules refusing PvP rewards, Darkmoon Cards, Arcanite Bar crafts and world boss loot",
@@ -2642,6 +2695,141 @@
     "confirmation_alpha": 0.05,
     "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
    }
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/feral_nopvp-20261118-r04",
+   "promoted_at": "2026-11-18T08:15:53+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1221.9518776163675,
+    "standard_error": 5.169813266400869,
+    "fights": 5000,
+    "seed_start": 1766066310,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 0.7192509758751839,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/feral_nopvp-20261118-r04/evaluations/1a644069758f684f8604f3425ae2cfef0e428288bf0b9583cb8c056131ae17c7/holdout-result.json",
+    "candidate_id": "1a644069758f684f8604f3425ae2cfef0e428288bf0b9583cb8c056131ae17c7",
+    "score_before_penalty": 1221.9518776163675,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/feral_nopvp-20261118-r04/evaluations/1a644069758f684f8604f3425ae2cfef0e428288bf0b9583cb8c056131ae17c7/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 1707,
+       "dps": 1240.25,
+       "gain": 25.55
+      },
+      {
+       "targets": 2,
+       "fights": 854,
+       "dps": 1271.81,
+       "gain": 22.52
+      },
+      {
+       "targets": 3,
+       "fights": 569,
+       "dps": 1313.3,
+       "gain": 18.3
+      },
+      {
+       "targets": 4,
+       "fights": 427,
+       "dps": 1371.12,
+       "gain": 11.43
+      },
+      {
+       "targets": 5,
+       "fights": 341,
+       "dps": 1401.7,
+       "gain": 14.78
+      },
+      {
+       "targets": 6,
+       "fights": 284,
+       "dps": 1443.22,
+       "gain": 5.85
+      },
+      {
+       "targets": 7,
+       "fights": 244,
+       "dps": 1446.3,
+       "gain": -1.95
+      },
+      {
+       "targets": 8,
+       "fights": 213,
+       "dps": 1521.71,
+       "gain": -16.85
+      },
+      {
+       "targets": 9,
+       "fights": 190,
+       "dps": 1552.29,
+       "gain": -0.99
+      },
+      {
+       "targets": 10,
+       "fights": 171,
+       "dps": 1586.16,
+       "gain": -0.13
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 171,
+       "gain": 82.75
+      },
+      {
+       "seconds": "10-30",
+       "fights": 355,
+       "gain": 33.17
+      },
+      {
+       "seconds": "30-60",
+       "fights": 498,
+       "gain": 18.0
+      },
+      {
+       "seconds": "60-120",
+       "fights": 1003,
+       "gain": 13.13
+      },
+      {
+       "seconds": "120-180",
+       "fights": 980,
+       "gain": 11.65
+      },
+      {
+       "seconds": "180-240",
+       "fights": 972,
+       "gain": 11.45
+      },
+      {
+       "seconds": "240-300",
+       "fights": 1021,
+       "gain": 9.75
+      }
+     ]
+    },
+    "paired_gain": 15.664052664754122,
+    "paired_standard_error": 0.9226934981033378,
+    "parse_dps": 1122.3105872331178,
+    "parse_gain": 22.843017385747714,
+    "parse_standard_error": 0.2909808297373797,
+    "agent": "agent-02",
+    "familywise_lower_bound": 13.855606639702303,
+    "familywise_upper_bound": 17.47249868980594,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   },
+   "replaced_winner": true,
+   "candidate_id": "fdf3ebf47f79fa9513d5c784bc7e4223a1ffafab5d0646802b9b4ba193eb3f90",
+   "note": "The arena's winner (1a644069758f, 1221.95) casts Prowl 0.01 s before the pull, which the simulator rewards with early auto attacks (refused since 9a3822f). Replaced by agent-02's best build with Prowl at -1 s: 1217.14 on the round's 5000 holdout fights (seed 1766066310) against 1206.29 for the starting build; the next five clean candidates scored the same within 0.03."
   }
  ],
  "start_request": {
