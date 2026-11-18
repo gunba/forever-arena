@@ -1,6 +1,6 @@
 {
  "key": "feral_nopvp",
- "label": "Feral (cat) \u2014 no PvP rewards, Darkmoon Cards, Arcanite Bar crafts or world boss loot",
+ "label": "Feral (cat) — no PvP rewards, Darkmoon Cards, Arcanite Bar crafts or world boss loot",
  "class": "ClassDruid",
  "spec": "SpecFeralCatDruid",
  "request": {
@@ -23,7 +23,7 @@
           "enchant": 904
          },
          {
-          "id": 16708
+          "id": 15058
          },
          {
           "id": 13340,
@@ -38,14 +38,14 @@
           "enchant": 7656
          },
          {
-          "id": 19049,
+          "id": 21278,
           "enchant": 2563
          },
          {
           "id": 272396
          },
          {
-          "id": 15065,
+          "id": 15057,
           "enchant": 1508
          },
          {
@@ -2500,12 +2500,13 @@
   "talents_preset": "defaults",
   "imported_at": "2026-11-14T11:02:49+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "shoulder: replaced item 271955 (Theramore Pauldrons (271955) belongs to the other faction) with Darkspear Pauldrons (272105)",
    "hands: enchant 2564 is not obtainable on hands; replaced with Enchant Gloves - Superior Strength (2563)",
    "copied from feral (its feral-20261114-r01 winner, Sky Elf) under rules refusing PvP rewards, Darkmoon Cards, Arcanite Bar crafts and world boss loot",
    "after promotion: Darkspear Pauldrons -> Golden Mantle of the Dawn; Raider Gloves -> Gloves of Holy Might; Band of the Better Half -> Cutthroat's Signet (refused items refit on feral-20261114-r01 bank, flask Titans for Natural Aggression)",
-   "after promotion: Forest Stalker's Bracers -> Bracers of the Eclipse; Dunestalker's Boots -> Swiftwalker Boots; Don Julio's Band -> Tarnished Elven Ring; The Unstoppable Force -> Bonecrusher (refit on corrected PvP rules: quartermaster items and Armaments of War rewards refused)"
+   "after promotion: Forest Stalker's Bracers -> Bracers of the Eclipse; Dunestalker's Boots -> Swiftwalker Boots; Don Julio's Band -> Tarnished Elven Ring; The Unstoppable Force -> Bonecrusher (refit on corrected PvP rules: quartermaster items and Armaments of War rewards refused)",
+   "after promotion: Shadowcraft Spaulders -> Stormshroud Shoulders; Timbermaw Brawlers -> Stormshroud Gloves; Warbear Woolies -> Stormshroud Pants (Stormshroud Armor 3-piece (4% on melee hits for 30 energy): +18.4 DPS on 8000 fresh fights of round 2's bank, 1195.0 to 1213.3)"
   ]
  },
  "history": [
