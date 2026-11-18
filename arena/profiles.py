@@ -7,7 +7,8 @@ gear policy and the raid's buff budget, and then change only when an arena winne
 
     profiles.py import [--only KEY]   import or re-import upstream presets (see tools/presets/export.sh)
     profiles.py list                  list profiles
-    profiles.py promote RUN           write a finished run's confirmed winner into its profile
+    profiles.py promote RUN [--candidate ID --note TEXT]
+                                      write a finished run's confirmed winner (or a chosen legal candidate) into its profile
     profiles.py check [--fights N]    check every profile is legal and simulates; report DPS and the change since the last check
     profiles.py drift DIR [--accept]  compare freshly exported upstream presets with the ones the profiles came from
 
@@ -435,7 +436,10 @@ def keys():
     return sorted(path.stem for path in PROFILES.glob('*.json') if path.name != 'gear-policy.json')
 
 
-def promote(run):
+def promote(run, chosen=None, note=None):
+    """Write a finished run's winner into its profile. chosen, a candidate id or its prefix, promotes that candidate
+    instead, for a winner the legality check refuses after the round (note says why and how the replacement scored);
+    it must be legal under the profile's policy now."""
     run = Path(run).resolve()
     summary = json.loads((run / 'summary.json').read_text())
     manifest = json.loads((run / 'manifest.json').read_text())
@@ -444,12 +448,24 @@ def promote(run):
     profile = load(manifest['build'])
     winner = json.loads((run / 'winner-request.json').read_text())
     candidate = json.loads((run / 'winner-candidate.json').read_text())
+    if chosen:
+        if not note:raise SystemExit('Say why the winner is replaced and how the replacement scored (--note)')
+        paths = sorted((run / 'evaluations').glob(chosen + '*/candidate.json'))
+        if len(paths) != 1:raise SystemExit(f'{len(paths)} candidates match {chosen}')
+        start = json.loads((run / 'baseline-candidate.json').read_text())
+        candidate = candidates.merge(start, json.loads(paths[0].read_text()))
+        winner = candidates.apply(json.loads((run / 'base-request.json').read_text()), candidate)
+        problems = legality(winner, policy_for(profile))
+        if problems:raise SystemExit('The chosen candidate is not legal: ' + '; '.join(problems))
+        chosen = paths[0].parent.name
     # The lineage's first build, which a later round falls back on in slots the gear policy no longer admits.
     profile.setdefault('start_request', profile['request'])
     profile['request'] = {k: v for k, v in winner.items() if k != 'simOptions'}
     if candidate.get('party') is not None:profile['raid']['party'] = candidate['party']
-    profile['history'].append({'run': str(run), 'promoted_at': utc_now(), 'confirmed_gain': summary.get('confirmed_gain'),
-                               'winner': summary.get('winner')})
+    entry = {'run': str(run), 'promoted_at': utc_now(), 'confirmed_gain': summary.get('confirmed_gain'),
+             'winner': summary.get('winner')}
+    if chosen:entry.update(confirmed_gain=None, replaced_winner=True, candidate_id=chosen, note=note)
+    profile['history'].append(entry)
     (PROFILES / f'{manifest["build"]}.json').write_text(json.dumps(profile, indent=1) + '\n')
     print(f'promoted {run.name} into {manifest["build"]}')
 
@@ -561,6 +577,8 @@ def main():
     imp = sub.add_parser('import');imp.add_argument('--only', action='append')
     sub.add_parser('list')
     pro = sub.add_parser('promote');pro.add_argument('run')
+    pro.add_argument('--candidate', help='promote this candidate (id or prefix) instead of a winner refused after the round')
+    pro.add_argument('--note', help='with --candidate: why, and how the replacement scored')
     chk = sub.add_parser('check');chk.add_argument('--fights', type=int, default=1000)
     dri = sub.add_parser('drift');dri.add_argument('directory');dri.add_argument('--accept', action='store_true')
     args = parser.parse_args()
@@ -570,7 +588,7 @@ def main():
     elif args.command == 'list':
         for key in keys():
             p = load(key);print(f'{key:32} {p["label"]:40} {p["request"]["raid"]["parties"][0]["players"][0]["talentsString"]}')
-    else:promote(args.run)
+    else:promote(args.run, args.candidate, args.note)
 
 
 if __name__ == '__main__':
