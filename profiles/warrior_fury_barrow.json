@@ -446,14 +446,356 @@
                "and": {
                 "vals": [
                  {
+                  "or": {
+                   "vals": [
+                    {
+                     "and": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "op": "OpEq",
+                         "lhs": {
+                          "numberTargets": {}
+                         },
+                         "rhs": {
+                          "const": {
+                           "val": "3"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "or": {
+                         "vals": [
+                          {
+                           "and": {
+                            "vals": [
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "numberTargets": {}
+                               },
+                               "op": "OpGe",
+                               "rhs": {
+                                "const": {
+                                 "val": "4"
+                                }
+                               }
+                              }
+                             },
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "currentRage": {}
+                               },
+                               "op": "OpLt",
+                               "rhs": {
+                                "const": {
+                                 "val": "32"
+                                }
+                               }
+                              }
+                             },
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "autoTimeToNext": {
+                                 "autoType": "MainHandAuto"
+                                }
+                               },
+                               "op": "OpLe",
+                               "rhs": {
+                                "const": {
+                                 "val": "1.0s"
+                                }
+                               }
+                              }
+                             }
+                            ]
+                           }
+                          },
+                          {
+                           "and": {
+                            "vals": [
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "numberTargets": {}
+                               },
+                               "op": "OpGe",
+                               "rhs": {
+                                "const": {
+                                 "val": "3"
+                                }
+                               }
+                              }
+                             },
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "currentRage": {}
+                               },
+                               "op": "OpLt",
+                               "rhs": {
+                                "const": {
+                                 "val": "46"
+                                }
+                               }
+                              }
+                             },
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "autoTimeToNext": {
+                                 "autoType": "MainHandAuto"
+                                }
+                               },
+                               "op": "OpLe",
+                               "rhs": {
+                                "const": {
+                                 "val": "0.7s"
+                                }
+                               }
+                              }
+                             },
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "spellTimeToReady": {
+                                 "spellId": {
+                                  "spellId": 1680,
+                                  "tag": 14
+                                 }
+                                }
+                               },
+                               "op": "OpLe",
+                               "rhs": {
+                                "math": {
+                                 "lhs": {
+                                  "autoTimeToNext": {
+                                   "autoType": "MainHandAuto"
+                                  }
+                                 },
+                                 "op": "OpAdd",
+                                 "rhs": {
+                                  "const": {
+                                   "val": "1.2s"
+                                  }
+                                 }
+                                }
+                               }
+                              }
+                             }
+                            ]
+                           }
+                          }
+                         ]
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    {
+                     "and": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "op": "OpNe",
+                         "lhs": {
+                          "numberTargets": {}
+                         },
+                         "rhs": {
+                          "const": {
+                           "val": "3"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "or": {
+                         "vals": [
+                          {
+                           "and": {
+                            "vals": [
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "numberTargets": {}
+                               },
+                               "op": "OpGe",
+                               "rhs": {
+                                "const": {
+                                 "val": "4"
+                                }
+                               }
+                              }
+                             },
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "currentRage": {}
+                               },
+                               "op": "OpLt",
+                               "rhs": {
+                                "const": {
+                                 "val": "28"
+                                }
+                               }
+                              }
+                             },
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "autoTimeToNext": {
+                                 "autoType": "MainHandAuto"
+                                }
+                               },
+                               "op": "OpLe",
+                               "rhs": {
+                                "const": {
+                                 "val": "1.0s"
+                                }
+                               }
+                              }
+                             }
+                            ]
+                           }
+                          },
+                          {
+                           "and": {
+                            "vals": [
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "numberTargets": {}
+                               },
+                               "op": "OpGe",
+                               "rhs": {
+                                "const": {
+                                 "val": "3"
+                                }
+                               }
+                              }
+                             },
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "currentRage": {}
+                               },
+                               "op": "OpLt",
+                               "rhs": {
+                                "const": {
+                                 "val": "42"
+                                }
+                               }
+                              }
+                             },
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "autoTimeToNext": {
+                                 "autoType": "MainHandAuto"
+                                }
+                               },
+                               "op": "OpLe",
+                               "rhs": {
+                                "const": {
+                                 "val": "0.7s"
+                                }
+                               }
+                              }
+                             },
+                             {
+                              "cmp": {
+                               "lhs": {
+                                "spellTimeToReady": {
+                                 "spellId": {
+                                  "spellId": 1680,
+                                  "tag": 14
+                                 }
+                                }
+                               },
+                               "op": "OpLe",
+                               "rhs": {
+                                "math": {
+                                 "lhs": {
+                                  "autoTimeToNext": {
+                                   "autoType": "MainHandAuto"
+                                  }
+                                 },
+                                 "op": "OpAdd",
+                                 "rhs": {
+                                  "const": {
+                                   "val": "1.2s"
+                                  }
+                                 }
+                                }
+                               }
+                              }
+                             }
+                            ]
+                           }
+                          }
+                         ]
+                        }
+                       }
+                      ]
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "not": {
+                   "val": {
+                    "and": {
+                     "vals": [
+                      {
+                       "cmp": {
+                        "lhs": {
+                         "remainingTime": {}
+                        },
+                        "op": "OpLe",
+                        "rhs": {
+                         "const": {
+                          "val": "2.4s"
+                         }
+                        }
+                       }
+                      },
+                      {
+                       "cmp": {
+                        "lhs": {
+                         "autoTimeToNext": {
+                          "autoType": "MainHandAuto"
+                         }
+                        },
+                        "op": "OpLe",
+                        "rhs": {
+                         "remainingTime": {}
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "and": {
+                "vals": [
+                 {
                   "cmp": {
                    "lhs": {
                     "numberTargets": {}
                    },
-                   "op": "OpGe",
+                   "op": "OpEq",
                    "rhs": {
                     "const": {
-                     "val": "4"
+                     "val": "2"
                     }
                    }
                   }
@@ -481,54 +823,7 @@
                    "op": "OpLe",
                    "rhs": {
                     "const": {
-                     "val": "1.0s"
-                    }
-                   }
-                  }
-                 }
-                ]
-               }
-              },
-              {
-               "and": {
-                "vals": [
-                 {
-                  "cmp": {
-                   "lhs": {
-                    "numberTargets": {}
-                   },
-                   "op": "OpGe",
-                   "rhs": {
-                    "const": {
-                     "val": "3"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "lhs": {
-                    "currentRage": {}
-                   },
-                   "op": "OpLt",
-                   "rhs": {
-                    "const": {
-                     "val": "42"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "lhs": {
-                    "autoTimeToNext": {
-                     "autoType": "MainHandAuto"
-                    }
-                   },
-                   "op": "OpLe",
-                   "rhs": {
-                    "const": {
-                     "val": "0.7s"
+                     "val": "0.65s"
                     }
                    }
                   }
@@ -546,15 +841,15 @@
                    "op": "OpLe",
                    "rhs": {
                     "math": {
+                     "op": "OpAdd",
                      "lhs": {
                       "autoTimeToNext": {
                        "autoType": "MainHandAuto"
                       }
                      },
-                     "op": "OpAdd",
                      "rhs": {
                       "const": {
-                       "val": "1.2s"
+                       "val": "0.9s"
                       }
                      }
                     }
@@ -575,48 +870,35 @@
             "or": {
              "vals": [
               {
-               "and": {
+               "or": {
                 "vals": [
                  {
-                  "cmp": {
-                   "lhs": {
-                    "numberTargets": {}
-                   },
-                   "op": "OpEq",
-                   "rhs": {
-                    "const": {
-                     "val": "1"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "not": {
-                   "val": {
-                    "isExecutePhase": {
-                     "threshold": "E20"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "or": {
+                  "and": {
                    "vals": [
                     {
                      "cmp": {
                       "lhs": {
-                       "currentRage": {}
+                       "numberTargets": {}
                       },
-                      "op": "OpGe",
+                      "op": "OpEq",
                       "rhs": {
                        "const": {
-                        "val": "52"
+                        "val": "1"
                        }
                       }
                      }
                     },
                     {
-                     "and": {
+                     "not": {
+                      "val": {
+                       "isExecutePhase": {
+                        "threshold": "E20"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "or": {
                       "vals": [
                        {
                         "cmp": {
@@ -626,42 +908,190 @@
                          "op": "OpGe",
                          "rhs": {
                           "const": {
-                           "val": "44"
+                           "val": "52"
                           }
                          }
                         }
                        },
                        {
-                        "cmp": {
-                         "lhs": {
-                          "autoTimeToNext": {
-                           "autoType": "MainHandAuto"
+                        "and": {
+                         "vals": [
+                          {
+                           "cmp": {
+                            "lhs": {
+                             "currentRage": {}
+                            },
+                            "op": "OpGe",
+                            "rhs": {
+                             "const": {
+                              "val": "44"
+                             }
+                            }
+                           }
+                          },
+                          {
+                           "cmp": {
+                            "lhs": {
+                             "autoTimeToNext": {
+                              "autoType": "MainHandAuto"
+                             }
+                            },
+                            "op": "OpGe",
+                            "rhs": {
+                             "const": {
+                              "val": "1.2s"
+                             }
+                            }
+                           }
+                          },
+                          {
+                           "cmp": {
+                            "lhs": {
+                             "autoTimeToNext": {
+                              "autoType": "OffHandAuto"
+                             }
+                            },
+                            "op": "OpLe",
+                            "rhs": {
+                             "const": {
+                              "val": "0.6s"
+                             }
+                            }
+                           }
                           }
-                         },
-                         "op": "OpGe",
-                         "rhs": {
-                          "const": {
-                           "val": "1.2s"
-                          }
-                         }
-                        }
-                       },
-                       {
-                        "cmp": {
-                         "lhs": {
-                          "autoTimeToNext": {
-                           "autoType": "OffHandAuto"
-                          }
-                         },
-                         "op": "OpLe",
-                         "rhs": {
-                          "const": {
-                           "val": "0.6s"
-                          }
-                         }
+                         ]
                         }
                        }
                       ]
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "lhs": {
+                       "numberTargets": {}
+                      },
+                      "op": "OpEq",
+                      "rhs": {
+                       "const": {
+                        "val": "1"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "not": {
+                      "val": {
+                       "isExecutePhase": {
+                        "threshold": "E20"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "auraIsActive": {
+                      "auraId": {
+                       "spellId": 1719
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "lhs": {
+                       "currentRage": {}
+                      },
+                      "op": "OpGe",
+                      "rhs": {
+                       "const": {
+                        "val": "35"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "lhs": {
+                       "numberTargets": {}
+                      },
+                      "op": "OpEq",
+                      "rhs": {
+                       "const": {
+                        "val": "1"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "not": {
+                      "val": {
+                       "isExecutePhase": {
+                        "threshold": "E20"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "auraIsActive": {
+                      "auraId": {
+                       "spellId": 1329555
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "lhs": {
+                       "currentRage": {}
+                      },
+                      "op": "OpGe",
+                      "rhs": {
+                       "max": {
+                        "vals": [
+                         {
+                          "const": {
+                           "val": "38"
+                          }
+                         },
+                         {
+                          "math": {
+                           "lhs": {
+                            "const": {
+                             "val": "52"
+                            }
+                           },
+                           "op": "OpSub",
+                           "rhs": {
+                            "math": {
+                             "lhs": {
+                              "const": {
+                               "val": "6"
+                              }
+                             },
+                             "op": "OpMul",
+                             "rhs": {
+                              "auraNumStacks": {
+                               "auraId": {
+                                "spellId": 1329555
+                               }
+                              }
+                             }
+                            }
+                           }
+                          }
+                         }
+                        ]
+                       }
+                      }
                      }
                     }
                    ]
@@ -687,113 +1117,35 @@
                   }
                  },
                  {
-                  "not": {
-                   "val": {
-                    "isExecutePhase": {
-                     "threshold": "E20"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "auraIsActive": {
-                   "auraId": {
-                    "spellId": 1719
-                   }
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "lhs": {
-                    "currentRage": {}
-                   },
-                   "op": "OpGe",
-                   "rhs": {
-                    "const": {
-                     "val": "35"
-                    }
-                   }
-                  }
-                 }
-                ]
-               }
-              },
-              {
-               "and": {
-                "vals": [
-                 {
-                  "cmp": {
-                   "lhs": {
-                    "numberTargets": {}
-                   },
-                   "op": "OpEq",
-                   "rhs": {
-                    "const": {
-                     "val": "1"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "not": {
-                   "val": {
-                    "isExecutePhase": {
-                     "threshold": "E20"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "auraIsActive": {
-                   "auraId": {
-                    "spellId": 1329555
-                   }
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "lhs": {
-                    "currentRage": {}
-                   },
-                   "op": "OpGe",
-                   "rhs": {
-                    "max": {
-                     "vals": [
-                      {
-                       "const": {
-                        "val": "38"
-                       }
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "lhs": {
+                       "remainingTime": {}
                       },
-                      {
-                       "math": {
-                        "lhs": {
-                         "const": {
-                          "val": "52"
-                         }
-                        },
-                        "op": "OpSub",
-                        "rhs": {
-                         "math": {
-                          "lhs": {
-                           "const": {
-                            "val": "6"
-                           }
-                          },
-                          "op": "OpMul",
-                          "rhs": {
-                           "auraNumStacks": {
-                            "auraId": {
-                             "spellId": 1329555
-                            }
-                           }
-                          }
-                         }
-                        }
+                      "op": "OpLe",
+                      "rhs": {
+                       "const": {
+                        "val": "2.4s"
                        }
                       }
-                     ]
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "lhs": {
+                       "autoTimeToNext": {
+                        "autoType": "MainHandAuto"
+                       }
+                      },
+                      "op": "OpLe",
+                      "rhs": {
+                       "remainingTime": {}
+                      }
+                     }
                     }
-                   }
+                   ]
                   }
                  }
                 ]
@@ -806,15 +1158,6 @@
             "spellId": {
              "spellId": 11567,
              "tag": 1
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "itemId": 1703
             }
            }
           }
@@ -888,7 +1231,7 @@
              "op": "OpGe",
              "rhs": {
               "const": {
-               "val": "6"
+               "val": "4"
               }
              }
             }
@@ -927,7 +1270,7 @@
             "and": {
              "vals": [
               {
-               "and": {
+               "or": {
                 "vals": [
                  {
                   "or": {
@@ -937,65 +1280,298 @@
                       "vals": [
                        {
                         "cmp": {
+                         "op": "OpEq",
                          "lhs": {
                           "numberTargets": {}
                          },
-                         "op": "OpEq",
                          "rhs": {
                           "const": {
-                           "val": "2"
+                           "val": "3"
                           }
                          }
                         }
                        },
                        {
-                        "or": {
+                        "and": {
                          "vals": [
-                          {
-                           "cmp": {
-                            "lhs": {
-                             "currentRage": {}
-                            },
-                            "op": "OpGe",
-                            "rhs": {
-                             "const": {
-                              "val": "26"
-                             }
-                            }
-                           }
-                          },
                           {
                            "and": {
                             "vals": [
                              {
-                              "cmp": {
-                               "lhs": {
-                                "currentRage": {}
-                               },
-                               "op": "OpGe",
-                               "rhs": {
-                                "const": {
-                                 "val": "21"
+                              "or": {
+                               "vals": [
+                                {
+                                 "and": {
+                                  "vals": [
+                                   {
+                                    "cmp": {
+                                     "lhs": {
+                                      "numberTargets": {}
+                                     },
+                                     "op": "OpEq",
+                                     "rhs": {
+                                      "const": {
+                                       "val": "2"
+                                      }
+                                     }
+                                    }
+                                   },
+                                   {
+                                    "or": {
+                                     "vals": [
+                                      {
+                                       "cmp": {
+                                        "lhs": {
+                                         "currentRage": {}
+                                        },
+                                        "op": "OpGe",
+                                        "rhs": {
+                                         "const": {
+                                          "val": "26"
+                                         }
+                                        }
+                                       }
+                                      },
+                                      {
+                                       "and": {
+                                        "vals": [
+                                         {
+                                          "cmp": {
+                                           "lhs": {
+                                            "currentRage": {}
+                                           },
+                                           "op": "OpGe",
+                                           "rhs": {
+                                            "const": {
+                                             "val": "21"
+                                            }
+                                           }
+                                          }
+                                         },
+                                         {
+                                          "cmp": {
+                                           "lhs": {
+                                            "autoTimeToNext": {
+                                             "autoType": "OffHandAuto"
+                                            }
+                                           },
+                                           "op": "OpLt",
+                                           "rhs": {
+                                            "autoTimeToNext": {
+                                             "autoType": "MainHandAuto"
+                                            }
+                                           }
+                                          }
+                                         }
+                                        ]
+                                       }
+                                      }
+                                     ]
+                                    }
+                                   }
+                                  ]
+                                 }
+                                },
+                                {
+                                 "and": {
+                                  "vals": [
+                                   {
+                                    "cmp": {
+                                     "lhs": {
+                                      "numberTargets": {}
+                                     },
+                                     "op": "OpGe",
+                                     "rhs": {
+                                      "const": {
+                                       "val": "3"
+                                      }
+                                     }
+                                    }
+                                   },
+                                   {
+                                    "and": {
+                                     "vals": [
+                                      {
+                                       "cmp": {
+                                        "lhs": {
+                                         "currentRage": {}
+                                        },
+                                        "op": "OpGe",
+                                        "rhs": {
+                                         "const": {
+                                          "val": "36"
+                                         }
+                                        }
+                                       }
+                                      },
+                                      {
+                                       "or": {
+                                        "vals": [
+                                         {
+                                          "cmp": {
+                                           "lhs": {
+                                            "currentRage": {}
+                                           },
+                                           "op": "OpGe",
+                                           "rhs": {
+                                            "const": {
+                                             "val": "49"
+                                            }
+                                           }
+                                          }
+                                         },
+                                         {
+                                          "cmp": {
+                                           "lhs": {
+                                            "spellTimeToReady": {
+                                             "spellId": {
+                                              "spellId": 1680,
+                                              "tag": 14
+                                             }
+                                            }
+                                           },
+                                           "op": "OpGe",
+                                           "rhs": {
+                                            "math": {
+                                             "lhs": {
+                                              "autoTimeToNext": {
+                                               "autoType": "MainHandAuto"
+                                              }
+                                             },
+                                             "op": "OpAdd",
+                                             "rhs": {
+                                              "const": {
+                                               "val": "1s"
+                                              }
+                                             }
+                                            }
+                                           }
+                                          }
+                                         }
+                                        ]
+                                       }
+                                      }
+                                     ]
+                                    }
+                                   }
+                                  ]
+                                 }
                                 }
-                               }
+                               ]
                               }
                              },
                              {
-                              "cmp": {
-                               "lhs": {
-                                "autoTimeToNext": {
-                                 "autoType": "OffHandAuto"
+                              "or": {
+                               "vals": [
+                                {
+                                 "cmp": {
+                                  "lhs": {
+                                   "numberTargets": {}
+                                  },
+                                  "op": "OpLe",
+                                  "rhs": {
+                                   "const": {
+                                    "val": "3"
+                                   }
+                                  }
+                                 }
+                                },
+                                {
+                                 "cmp": {
+                                  "lhs": {
+                                   "currentRage": {}
+                                  },
+                                  "op": "OpGe",
+                                  "rhs": {
+                                   "const": {
+                                    "val": "37"
+                                   }
+                                  }
+                                 }
                                 }
-                               },
-                               "op": "OpLt",
-                               "rhs": {
-                                "autoTimeToNext": {
-                                 "autoType": "MainHandAuto"
-                                }
-                               }
+                               ]
                               }
                              }
                             ]
+                           }
+                          },
+                          {
+                           "not": {
+                            "val": {
+                             "and": {
+                              "vals": [
+                               {
+                                "cmp": {
+                                 "lhs": {
+                                  "numberTargets": {}
+                                 },
+                                 "op": "OpGe",
+                                 "rhs": {
+                                  "const": {
+                                   "val": "3"
+                                  }
+                                 }
+                                }
+                               },
+                               {
+                                "cmp": {
+                                 "lhs": {
+                                  "currentRage": {}
+                                 },
+                                 "op": "OpLt",
+                                 "rhs": {
+                                  "const": {
+                                   "val": "46"
+                                  }
+                                 }
+                                }
+                               },
+                               {
+                                "cmp": {
+                                 "lhs": {
+                                  "autoTimeToNext": {
+                                   "autoType": "MainHandAuto"
+                                  }
+                                 },
+                                 "op": "OpLe",
+                                 "rhs": {
+                                  "const": {
+                                   "val": "0.7s"
+                                  }
+                                 }
+                                }
+                               },
+                               {
+                                "cmp": {
+                                 "lhs": {
+                                  "spellTimeToReady": {
+                                   "spellId": {
+                                    "spellId": 1680,
+                                    "tag": 14
+                                   }
+                                  }
+                                 },
+                                 "op": "OpLe",
+                                 "rhs": {
+                                  "math": {
+                                   "lhs": {
+                                    "autoTimeToNext": {
+                                     "autoType": "MainHandAuto"
+                                    }
+                                   },
+                                   "op": "OpAdd",
+                                   "rhs": {
+                                    "const": {
+                                     "val": "1.2s"
+                                    }
+                                   }
+                                  }
+                                 }
+                                }
+                               }
+                              ]
+                             }
+                            }
                            }
                           }
                          ]
@@ -1009,10 +1585,10 @@
                       "vals": [
                        {
                         "cmp": {
+                         "op": "OpNe",
                          "lhs": {
                           "numberTargets": {}
                          },
-                         "op": "OpGe",
                          "rhs": {
                           "const": {
                            "val": "3"
@@ -1024,63 +1600,283 @@
                         "and": {
                          "vals": [
                           {
-                           "cmp": {
-                            "lhs": {
-                             "currentRage": {}
-                            },
-                            "op": "OpGe",
-                            "rhs": {
-                             "const": {
-                              "val": "32"
-                             }
-                            }
-                           }
-                          },
-                          {
-                           "or": {
+                           "and": {
                             "vals": [
                              {
-                              "cmp": {
-                               "lhs": {
-                                "currentRage": {}
-                               },
-                               "op": "OpGe",
-                               "rhs": {
-                                "const": {
-                                 "val": "45"
+                              "or": {
+                               "vals": [
+                                {
+                                 "and": {
+                                  "vals": [
+                                   {
+                                    "cmp": {
+                                     "lhs": {
+                                      "numberTargets": {}
+                                     },
+                                     "op": "OpEq",
+                                     "rhs": {
+                                      "const": {
+                                       "val": "2"
+                                      }
+                                     }
+                                    }
+                                   },
+                                   {
+                                    "or": {
+                                     "vals": [
+                                      {
+                                       "cmp": {
+                                        "lhs": {
+                                         "currentRage": {}
+                                        },
+                                        "op": "OpGe",
+                                        "rhs": {
+                                         "const": {
+                                          "val": "26"
+                                         }
+                                        }
+                                       }
+                                      },
+                                      {
+                                       "and": {
+                                        "vals": [
+                                         {
+                                          "cmp": {
+                                           "lhs": {
+                                            "currentRage": {}
+                                           },
+                                           "op": "OpGe",
+                                           "rhs": {
+                                            "const": {
+                                             "val": "21"
+                                            }
+                                           }
+                                          }
+                                         },
+                                         {
+                                          "cmp": {
+                                           "lhs": {
+                                            "autoTimeToNext": {
+                                             "autoType": "OffHandAuto"
+                                            }
+                                           },
+                                           "op": "OpLt",
+                                           "rhs": {
+                                            "autoTimeToNext": {
+                                             "autoType": "MainHandAuto"
+                                            }
+                                           }
+                                          }
+                                         }
+                                        ]
+                                       }
+                                      }
+                                     ]
+                                    }
+                                   }
+                                  ]
+                                 }
+                                },
+                                {
+                                 "and": {
+                                  "vals": [
+                                   {
+                                    "cmp": {
+                                     "lhs": {
+                                      "numberTargets": {}
+                                     },
+                                     "op": "OpGe",
+                                     "rhs": {
+                                      "const": {
+                                       "val": "3"
+                                      }
+                                     }
+                                    }
+                                   },
+                                   {
+                                    "and": {
+                                     "vals": [
+                                      {
+                                       "cmp": {
+                                        "lhs": {
+                                         "currentRage": {}
+                                        },
+                                        "op": "OpGe",
+                                        "rhs": {
+                                         "const": {
+                                          "val": "32"
+                                         }
+                                        }
+                                       }
+                                      },
+                                      {
+                                       "or": {
+                                        "vals": [
+                                         {
+                                          "cmp": {
+                                           "lhs": {
+                                            "currentRage": {}
+                                           },
+                                           "op": "OpGe",
+                                           "rhs": {
+                                            "const": {
+                                             "val": "45"
+                                            }
+                                           }
+                                          }
+                                         },
+                                         {
+                                          "cmp": {
+                                           "lhs": {
+                                            "spellTimeToReady": {
+                                             "spellId": {
+                                              "spellId": 1680,
+                                              "tag": 14
+                                             }
+                                            }
+                                           },
+                                           "op": "OpGe",
+                                           "rhs": {
+                                            "math": {
+                                             "lhs": {
+                                              "autoTimeToNext": {
+                                               "autoType": "MainHandAuto"
+                                              }
+                                             },
+                                             "op": "OpAdd",
+                                             "rhs": {
+                                              "const": {
+                                               "val": "1s"
+                                              }
+                                             }
+                                            }
+                                           }
+                                          }
+                                         }
+                                        ]
+                                       }
+                                      }
+                                     ]
+                                    }
+                                   }
+                                  ]
+                                 }
                                 }
-                               }
+                               ]
                               }
                              },
                              {
-                              "cmp": {
-                               "lhs": {
-                                "spellTimeToReady": {
-                                 "spellId": {
-                                  "spellId": 1680,
-                                  "tag": 14
+                              "or": {
+                               "vals": [
+                                {
+                                 "cmp": {
+                                  "lhs": {
+                                   "numberTargets": {}
+                                  },
+                                  "op": "OpLe",
+                                  "rhs": {
+                                   "const": {
+                                    "val": "3"
+                                   }
+                                  }
+                                 }
+                                },
+                                {
+                                 "cmp": {
+                                  "lhs": {
+                                   "currentRage": {}
+                                  },
+                                  "op": "OpGe",
+                                  "rhs": {
+                                   "const": {
+                                    "val": "33"
+                                   }
+                                  }
+                                 }
+                                }
+                               ]
+                              }
+                             }
+                            ]
+                           }
+                          },
+                          {
+                           "not": {
+                            "val": {
+                             "and": {
+                              "vals": [
+                               {
+                                "cmp": {
+                                 "lhs": {
+                                  "numberTargets": {}
+                                 },
+                                 "op": "OpGe",
+                                 "rhs": {
+                                  "const": {
+                                   "val": "3"
+                                  }
                                  }
                                 }
                                },
-                               "op": "OpGe",
-                               "rhs": {
-                                "math": {
+                               {
+                                "cmp": {
+                                 "lhs": {
+                                  "currentRage": {}
+                                 },
+                                 "op": "OpLt",
+                                 "rhs": {
+                                  "const": {
+                                   "val": "42"
+                                  }
+                                 }
+                                }
+                               },
+                               {
+                                "cmp": {
                                  "lhs": {
                                   "autoTimeToNext": {
                                    "autoType": "MainHandAuto"
                                   }
                                  },
-                                 "op": "OpAdd",
+                                 "op": "OpLe",
                                  "rhs": {
                                   "const": {
-                                   "val": "1s"
+                                   "val": "0.7s"
+                                  }
+                                 }
+                                }
+                               },
+                               {
+                                "cmp": {
+                                 "lhs": {
+                                  "spellTimeToReady": {
+                                   "spellId": {
+                                    "spellId": 1680,
+                                    "tag": 14
+                                   }
+                                  }
+                                 },
+                                 "op": "OpLe",
+                                 "rhs": {
+                                  "math": {
+                                   "lhs": {
+                                    "autoTimeToNext": {
+                                     "autoType": "MainHandAuto"
+                                    }
+                                   },
+                                   "op": "OpAdd",
+                                   "rhs": {
+                                    "const": {
+                                     "val": "1.2s"
+                                    }
+                                   }
                                   }
                                  }
                                 }
                                }
-                              }
+                              ]
                              }
-                            ]
+                            }
                            }
                           }
                          ]
@@ -1093,32 +1889,51 @@
                   }
                  },
                  {
-                  "or": {
+                  "and": {
                    "vals": [
                     {
                      "cmp": {
                       "lhs": {
                        "numberTargets": {}
                       },
-                      "op": "OpLe",
+                      "op": "OpGe",
                       "rhs": {
                        "const": {
-                        "val": "3"
+                        "val": "2"
                        }
                       }
                      }
                     },
                     {
-                     "cmp": {
-                      "lhs": {
-                       "currentRage": {}
-                      },
-                      "op": "OpGe",
-                      "rhs": {
-                       "const": {
-                        "val": "33"
+                     "and": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "remainingTime": {}
+                         },
+                         "op": "OpLe",
+                         "rhs": {
+                          "const": {
+                           "val": "2.4s"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "autoTimeToNext": {
+                           "autoType": "MainHandAuto"
+                          }
+                         },
+                         "op": "OpLe",
+                         "rhs": {
+                          "remainingTime": {}
+                         }
+                        }
                        }
-                      }
+                      ]
                      }
                     }
                    ]
@@ -1137,10 +1952,10 @@
                      "lhs": {
                       "numberTargets": {}
                      },
-                     "op": "OpGe",
+                     "op": "OpEq",
                      "rhs": {
                       "const": {
-                       "val": "3"
+                       "val": "2"
                       }
                      }
                     }
@@ -1153,7 +1968,7 @@
                      "op": "OpLt",
                      "rhs": {
                       "const": {
-                       "val": "42"
+                       "val": "28"
                       }
                      }
                     }
@@ -1168,7 +1983,7 @@
                      "op": "OpLe",
                      "rhs": {
                       "const": {
-                       "val": "0.7s"
+                       "val": "0.65s"
                       }
                      }
                     }
@@ -1186,15 +2001,15 @@
                      "op": "OpLe",
                      "rhs": {
                       "math": {
+                       "op": "OpAdd",
                        "lhs": {
                         "autoTimeToNext": {
                          "autoType": "MainHandAuto"
                         }
                        },
-                       "op": "OpAdd",
                        "rhs": {
                         "const": {
-                         "val": "1.2s"
+                         "val": "0.9s"
                         }
                        }
                       }
@@ -1335,6 +2150,203 @@
            "castSpell": {
             "spellId": {
              "spellId": 2457
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 23894
+            }
+           },
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "or": {
+                "vals": [
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "or": {
+                      "vals": [
+                       {
+                        "not": {
+                         "val": {
+                          "isExecutePhase": {
+                           "threshold": "E20"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "and": {
+                         "vals": [
+                          {
+                           "isExecutePhase": {
+                            "threshold": "E20"
+                           }
+                          },
+                          {
+                           "cmp": {
+                            "lhs": {
+                             "currentRage": {}
+                            },
+                            "op": "OpGe",
+                            "rhs": {
+                             "const": {
+                              "val": "70"
+                             }
+                            }
+                           }
+                          },
+                          {
+                           "cmp": {
+                            "lhs": {
+                             "remainingTime": {}
+                            },
+                            "op": "OpGt",
+                            "rhs": {
+                             "const": {
+                              "val": "2s"
+                             }
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    {
+                     "or": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "numberTargets": {}
+                         },
+                         "op": "OpLt",
+                         "rhs": {
+                          "const": {
+                           "val": "3"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "lhs": {
+                          "spellTimeToReady": {
+                           "spellId": {
+                            "spellId": 1680,
+                            "tag": 14
+                           }
+                          }
+                         },
+                         "op": "OpGe",
+                         "rhs": {
+                          "const": {
+                           "val": "1.5s"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "lhs": {
+                       "numberTargets": {}
+                      },
+                      "op": "OpGe",
+                      "rhs": {
+                       "const": {
+                        "val": "5"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "isExecutePhase": {
+                      "threshold": "E20"
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "lhs": {
+                       "remainingTime": {}
+                      },
+                      "op": "OpGe",
+                      "rhs": {
+                       "const": {
+                        "val": "14s"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "lhs": {
+                       "currentRage": {}
+                      },
+                      "op": "OpGe",
+                      "rhs": {
+                       "const": {
+                        "val": "35"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "lhs": {
+                       "spellTimeToReady": {
+                        "spellId": {
+                         "spellId": 1680,
+                         "tag": 14
+                        }
+                       }
+                      },
+                      "op": "OpGe",
+                      "rhs": {
+                       "const": {
+                        "val": "2s"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "cmp": {
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "op": "OpEq",
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              }
+             ]
             }
            }
           }
@@ -1693,44 +2705,142 @@
           "action": {
            "castSpell": {
             "spellId": {
-             "spellId": 23894
+             "spellId": 1329555
             }
            },
            "condition": {
-            "or": {
+            "and": {
              "vals": [
               {
                "and": {
                 "vals": [
                  {
-                  "or": {
+                  "cmp": {
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "op": "OpEq",
+                   "rhs": {
+                    "const": {
+                     "val": "2"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "op": "OpLe",
+                   "rhs": {
+                    "const": {
+                     "val": "47"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "cmp": {
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "op": "OpGe",
+                "rhs": {
+                 "const": {
+                  "val": "6.0s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 23894
+            }
+           },
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "or": {
+                "vals": [
+                 {
+                  "and": {
                    "vals": [
                     {
-                     "not": {
-                      "val": {
-                       "isExecutePhase": {
-                        "threshold": "E20"
-                       }
-                      }
-                     }
-                    },
-                    {
-                     "and": {
+                     "or": {
                       "vals": [
                        {
-                        "isExecutePhase": {
-                         "threshold": "E20"
+                        "not": {
+                         "val": {
+                          "isExecutePhase": {
+                           "threshold": "E20"
+                          }
+                         }
                         }
                        },
                        {
+                        "and": {
+                         "vals": [
+                          {
+                           "isExecutePhase": {
+                            "threshold": "E20"
+                           }
+                          },
+                          {
+                           "cmp": {
+                            "lhs": {
+                             "currentRage": {}
+                            },
+                            "op": "OpGe",
+                            "rhs": {
+                             "const": {
+                              "val": "70"
+                             }
+                            }
+                           }
+                          },
+                          {
+                           "cmp": {
+                            "lhs": {
+                             "remainingTime": {}
+                            },
+                            "op": "OpGt",
+                            "rhs": {
+                             "const": {
+                              "val": "2s"
+                             }
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    {
+                     "or": {
+                      "vals": [
+                       {
                         "cmp": {
                          "lhs": {
-                          "currentRage": {}
+                          "numberTargets": {}
                          },
-                         "op": "OpGe",
+                         "op": "OpLt",
                          "rhs": {
                           "const": {
-                           "val": "100"
+                           "val": "3"
                           }
                          }
                         }
@@ -1738,12 +2848,17 @@
                        {
                         "cmp": {
                          "lhs": {
-                          "remainingTime": {}
+                          "spellTimeToReady": {
+                           "spellId": {
+                            "spellId": 1680,
+                            "tag": 14
+                           }
+                          }
                          },
-                         "op": "OpGt",
+                         "op": "OpGe",
                          "rhs": {
                           "const": {
-                           "val": "2s"
+                           "val": "1.5s"
                           }
                          }
                         }
@@ -1755,17 +2870,48 @@
                   }
                  },
                  {
-                  "or": {
+                  "and": {
                    "vals": [
                     {
                      "cmp": {
                       "lhs": {
                        "numberTargets": {}
                       },
-                      "op": "OpLt",
+                      "op": "OpGe",
                       "rhs": {
                        "const": {
-                        "val": "3"
+                        "val": "5"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "isExecutePhase": {
+                      "threshold": "E20"
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "lhs": {
+                       "remainingTime": {}
+                      },
+                      "op": "OpGe",
+                      "rhs": {
+                       "const": {
+                        "val": "14s"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "lhs": {
+                       "currentRage": {}
+                      },
+                      "op": "OpGe",
+                      "rhs": {
+                       "const": {
+                        "val": "35"
                        }
                       }
                      }
@@ -1783,7 +2929,7 @@
                       "op": "OpGe",
                       "rhs": {
                        "const": {
-                        "val": "1.5s"
+                        "val": "2s"
                        }
                       }
                      }
@@ -1795,71 +2941,16 @@
                }
               },
               {
-               "and": {
-                "vals": [
-                 {
-                  "cmp": {
-                   "lhs": {
-                    "numberTargets": {}
-                   },
-                   "op": "OpGe",
-                   "rhs": {
-                    "const": {
-                     "val": "5"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "isExecutePhase": {
-                   "threshold": "E20"
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "lhs": {
-                    "remainingTime": {}
-                   },
-                   "op": "OpGe",
-                   "rhs": {
-                    "const": {
-                     "val": "14s"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "lhs": {
-                    "currentRage": {}
-                   },
-                   "op": "OpGe",
-                   "rhs": {
-                    "const": {
-                     "val": "35"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "lhs": {
-                    "spellTimeToReady": {
-                     "spellId": {
-                      "spellId": 1680,
-                      "tag": 14
-                     }
-                    }
-                   },
-                   "op": "OpGe",
-                   "rhs": {
-                    "const": {
-                     "val": "2s"
-                    }
-                   }
-                  }
+               "cmp": {
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "op": "OpGt",
+                "rhs": {
+                 "const": {
+                  "val": "1"
                  }
-                ]
+                }
                }
               }
              ]
@@ -1904,7 +2995,7 @@
              "op": "OpLt",
              "rhs": {
               "const": {
-               "val": "6"
+               "val": "4"
               }
              }
             }
@@ -1970,21 +3061,101 @@
             "and": {
              "vals": [
               {
-               "cmp": {
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "op": "OpLt",
-                "rhs": {
-                 "const": {
-                  "val": "3"
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "op": "OpLt",
+                   "rhs": {
+                    "const": {
+                     "val": "3"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "Battle Stance: Wanted"
+                  }
                  }
-                }
+                ]
                }
               },
               {
-               "variableRef": {
-                "name": "Battle Stance: Wanted"
+               "not": {
+                "val": {
+                 "and": {
+                  "vals": [
+                   {
+                    "cmp": {
+                     "lhs": {
+                      "numberTargets": {}
+                     },
+                     "op": "OpEq",
+                     "rhs": {
+                      "const": {
+                       "val": "1"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "lhs": {
+                      "currentRage": {}
+                     },
+                     "op": "OpGt",
+                     "rhs": {
+                      "const": {
+                       "val": "25"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "lhs": {
+                      "autoTimeToNext": {
+                       "autoType": "MainHandAuto"
+                      }
+                     },
+                     "op": "OpGt",
+                     "rhs": {
+                      "const": {
+                       "val": "0.01s"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "lhs": {
+                      "autoTimeToNext": {
+                       "autoType": "MainHandAuto"
+                      }
+                     },
+                     "op": "OpLe",
+                     "rhs": {
+                      "const": {
+                       "val": "0.8s"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "auraIsActive": {
+                     "auraId": {
+                      "spellId": 11567,
+                      "tag": 1
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
                }
               }
              ]
@@ -2000,46 +3171,95 @@
          {
           "action": {
            "condition": {
-            "or": {
+            "and": {
              "vals": [
               {
-               "and": {
+               "or": {
                 "vals": [
                  {
-                  "auraIsActive": {
-                   "auraId": {
-                    "spellId": 2457
-                   }
-                  }
-                 },
-                 {
-                  "not": {
-                   "val": {
-                    "variableRef": {
-                     "name": "Battle Stance: Wanted"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "or": {
+                  "and": {
                    "vals": [
                     {
-                     "cmp": {
-                      "op": "OpLe",
-                      "lhs": {
-                       "currentRage": {}
-                      },
-                      "rhs": {
-                       "const": {
-                        "val": "30"
+                     "auraIsActive": {
+                      "auraId": {
+                       "spellId": 2457
+                      }
+                     }
+                    },
+                    {
+                     "not": {
+                      "val": {
+                       "variableRef": {
+                        "name": "Battle Stance: Wanted"
                        }
                       }
                      }
                     },
                     {
+                     "or": {
+                      "vals": [
+                       {
+                        "cmp": {
+                         "op": "OpLe",
+                         "lhs": {
+                          "currentRage": {}
+                         },
+                         "rhs": {
+                          "const": {
+                           "val": "30"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "op": "OpLe",
+                         "lhs": {
+                          "spellTimeToReady": {
+                           "spellId": {
+                            "spellId": 1680,
+                            "tag": 14
+                           }
+                          }
+                         },
+                         "rhs": {
+                          "const": {
+                           "val": "0ms"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
                      "cmp": {
-                      "op": "OpLe",
+                      "lhs": {
+                       "numberTargets": {}
+                      },
+                      "op": "OpGe",
+                      "rhs": {
+                       "const": {
+                        "val": "3"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "auraIsActive": {
+                      "auraId": {
+                       "spellId": 2457
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
                       "lhs": {
                        "spellTimeToReady": {
                         "spellId": {
@@ -2048,9 +3268,23 @@
                         }
                        }
                       },
+                      "op": "OpLe",
                       "rhs": {
                        "const": {
-                        "val": "0ms"
+                        "val": "1.6s"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "lhs": {
+                       "currentRage": {}
+                      },
+                      "op": "OpGe",
+                      "rhs": {
+                       "const": {
+                        "val": "22"
                        }
                       }
                      }
@@ -2062,60 +3296,77 @@
                }
               },
               {
-               "and": {
-                "vals": [
-                 {
-                  "cmp": {
-                   "lhs": {
-                    "numberTargets": {}
-                   },
-                   "op": "OpGe",
-                   "rhs": {
-                    "const": {
-                     "val": "3"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "auraIsActive": {
-                   "auraId": {
-                    "spellId": 2457
-                   }
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "lhs": {
-                    "spellTimeToReady": {
-                     "spellId": {
-                      "spellId": 1680,
-                      "tag": 14
+               "not": {
+                "val": {
+                 "and": {
+                  "vals": [
+                   {
+                    "cmp": {
+                     "lhs": {
+                      "numberTargets": {}
+                     },
+                     "op": "OpEq",
+                     "rhs": {
+                      "const": {
+                       "val": "2"
+                      }
                      }
                     }
                    },
-                   "op": "OpLe",
-                   "rhs": {
-                    "const": {
-                     "val": "0.75s"
+                   {
+                    "cmp": {
+                     "lhs": {
+                      "currentRage": {}
+                     },
+                     "op": "OpGt",
+                     "rhs": {
+                      "const": {
+                       "val": "25"
+                      }
+                     }
                     }
-                   }
-                  }
-                 },
-                 {
-                  "cmp": {
-                   "lhs": {
-                    "currentRage": {}
                    },
-                   "op": "OpGe",
-                   "rhs": {
-                    "const": {
-                     "val": "22"
+                   {
+                    "cmp": {
+                     "lhs": {
+                      "autoTimeToNext": {
+                       "autoType": "MainHandAuto"
+                      }
+                     },
+                     "op": "OpGt",
+                     "rhs": {
+                      "const": {
+                       "val": "0.01s"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "lhs": {
+                      "autoTimeToNext": {
+                       "autoType": "MainHandAuto"
+                      }
+                     },
+                     "op": "OpLe",
+                     "rhs": {
+                      "const": {
+                       "val": "0.8s"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "auraIsActive": {
+                     "auraId": {
+                      "spellId": 20569,
+                      "tag": 1
+                     }
                     }
                    }
-                  }
+                  ]
                  }
-                ]
+                }
                }
               }
              ]
@@ -2139,27 +3390,46 @@
             "and": {
              "vals": [
               {
-               "cmp": {
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "op": "OpGe",
-                "rhs": {
-                 "const": {
-                  "val": "3"
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "op": "OpGe",
+                   "rhs": {
+                    "const": {
+                     "val": "3"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "op": "OpLe",
+                   "rhs": {
+                    "const": {
+                     "val": "36"
+                    }
+                   }
+                  }
                  }
-                }
+                ]
                }
               },
               {
                "cmp": {
                 "lhs": {
-                 "currentRage": {}
+                 "remainingTime": {}
                 },
-                "op": "OpLe",
+                "op": "OpGe",
                 "rhs": {
                  "const": {
-                  "val": "36"
+                  "val": "6.0s"
                  }
                 }
                }
@@ -2778,16 +4048,54 @@
             }
            },
            "condition": {
-            "cmp": {
-             "lhs": {
-              "currentRage": {}
-             },
-             "op": "OpLe",
-             "rhs": {
-              "const": {
-               "val": "58"
+            "and": {
+             "vals": [
+              {
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "op": "OpLe",
+                   "rhs": {
+                    "const": {
+                     "val": "58"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "op": "OpNe",
+                   "rhs": {
+                    "const": {
+                     "val": "2"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "cmp": {
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "op": "OpGe",
+                "rhs": {
+                 "const": {
+                  "val": "6.0s"
+                 }
+                }
+               }
               }
-             }
+             ]
             }
            }
           }
@@ -3004,16 +4312,73 @@
               "or": {
                "vals": [
                 {
-                 "cmp": {
-                  "op": "OpLe",
-                  "lhs": {
-                   "currentRage": {}
-                  },
-                  "rhs": {
-                   "const": {
-                    "val": "34"
+                 "or": {
+                  "vals": [
+                   {
+                    "and": {
+                     "vals": [
+                      {
+                       "cmp": {
+                        "lhs": {
+                         "numberTargets": {}
+                        },
+                        "op": "OpEq",
+                        "rhs": {
+                         "const": {
+                          "val": "1"
+                         }
+                        }
+                       }
+                      },
+                      {
+                       "cmp": {
+                        "lhs": {
+                         "currentRage": {}
+                        },
+                        "op": "OpLe",
+                        "rhs": {
+                         "const": {
+                          "val": "44"
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "and": {
+                     "vals": [
+                      {
+                       "cmp": {
+                        "lhs": {
+                         "numberTargets": {}
+                        },
+                        "op": "OpGt",
+                        "rhs": {
+                         "const": {
+                          "val": "1"
+                         }
+                        }
+                       }
+                      },
+                      {
+                       "cmp": {
+                        "lhs": {
+                         "currentRage": {}
+                        },
+                        "op": "OpLe",
+                        "rhs": {
+                         "const": {
+                          "val": "34"
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
                    }
-                  }
+                  ]
                  }
                 },
                 {
@@ -6030,24 +7395,43 @@
        }
       },
       "rhs": {
-       "min": {
+       "max": {
         "vals": [
          {
           "const": {
-           "val": "1.0"
+           "val": "0"
           }
          },
          {
-          "math": {
-           "op": "OpSub",
-           "lhs": {
-            "numberTargets": {}
-           },
-           "rhs": {
-            "const": {
-             "val": "1.0"
+          "min": {
+           "vals": [
+            {
+             "math": {
+              "op": "OpSub",
+              "lhs": {
+               "numberTargets": {}
+              },
+              "rhs": {
+               "const": {
+                "val": "1"
+               }
+              }
+             }
+            },
+            {
+             "math": {
+              "op": "OpSub",
+              "lhs": {
+               "const": {
+                "val": "3"
+               }
+              },
+              "rhs": {
+               "numberTargets": {}
+              }
+             }
             }
-           }
+           ]
           }
          }
         ]
@@ -6079,7 +7463,8 @@
   "created": "2026-11-18",
   "changes": [
    "encounter area types ['AreaTypeCavernous']: area-gated item bonuses apply; the natural flasks (which upstream always applies) allowed",
-   "after promotion: rotation and waits from warrior_fury_open round 4 (new sim ab0f00e4fc): 1118.4 vs 1113.4 on two sets of 10,000 paired fights"
+   "after promotion: rotation and waits from warrior_fury_open round 4 (new sim ab0f00e4fc): 1118.4 vs 1113.4 on two sets of 10,000 paired fights",
+   "after promotion: rotation and waits from warrior_fury_hyjal round 2: 1120.2 vs 1118.4 on two sets of 10,000 paired fights"
   ]
  },
  "history": [
