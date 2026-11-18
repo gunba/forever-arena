@@ -138,11 +138,16 @@ def engine(*args, check=False):
 def policy_for(profile):
     """The gear policy file a profile's builds are held to: the arena's, with the items its gear_restrictions (a
     restriction's name or a list of them) refuse added to deny and taken out of allow, and the consumables and enchants they
-    refuse added to deny_consumables and deny_enchants."""
-    names = (profile or {}).get('gear_restrictions')
-    if not names:return POLICY
+    refuse added to deny_consumables and deny_enchants.
+
+    A profile's allow_consumables takes those consumables out of deny_consumables: the Flasks of Natural Accuracy,
+    Aggression, Precision and Swiftness for builds whose fights are in Mount Hyjal, Hyjal Summit or the Barrow Deeps,
+    the only places they give their bonus."""
+    names = (profile or {}).get('gear_restrictions') or []
     names = [names] if isinstance(names, str) else names
-    name = '+'.join(names)
+    allowed = sorted({int(i) for i in (profile or {}).get('allow_consumables') or []})
+    if not names and not allowed:return POLICY
+    name = '+'.join(names + [f'allow_{i}' for i in allowed])
     policy = json.loads(POLICY.read_text())
     refused = {int(i) for each in names for i in json.loads((RESTRICTIONS / f'{each}.json').read_text())['deny']}
     # allow admits an item past the policy's other rules (a world boss's drop above the item level cap); a
@@ -152,6 +157,7 @@ def policy_for(profile):
     for field in ('deny_consumables', 'deny_enchants'):
         refused = {int(i) for each in names for i in json.loads((RESTRICTIONS / f'{each}.json').read_text()).get(field, {})}
         policy[field] = sorted(set(policy.get(field) or []) | refused)
+    policy['deny_consumables'] = [i for i in policy.get('deny_consumables') or [] if i not in allowed]
     POLICIES.mkdir(parents=True, exist_ok=True)
     path = POLICIES / f'{name}.json'
     path.write_text(json.dumps(policy, indent=1) + '\n')
