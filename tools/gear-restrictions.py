@@ -30,6 +30,9 @@ quartermasters, at any rank or standing.
 
 no_arcanite_crafts refuses the crafts whose every recipe takes Arcanite Bar, for builds that otherwise allow crafts.
 
+no_enriched_thorium refuses the Enriched Thorium Helm, Breastplate and Leggings, for Blacksmithing builds that leave out
+their Legionite and Azerothium Bars.
+
 unobtainable refuses only what cannot be had or does not work as simulated: the Darkmoon Faire's rewards (its cards,
 ticket rewards and vendor gear), the items in UNKNOWN_SOURCE,
 REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED, set pieces of no known source, and the rewards of REPORTED_CLOSED_FACTIONS, the Armaments of
@@ -383,7 +386,16 @@ def no_ironfoe_persuader(_):
             'deny': {'11684': 'Ironfoe: left out of the restricted Fury builds', '22384': 'Persuader: left out of the restricted Fury builds'}}
 
 
-RESTRICTIONS = {'no_epic_crafts_pvp_exalted': no_epic_crafts_pvp_exalted,
+def no_enriched_thorium(_):
+    """The Enriched Thorium Helm, Breastplate and Leggings, whose recipes take Legionite and Azerothium Bars (the helm
+    sells for 800 gold or more), for builds that allow Blacksmithing otherwise."""
+    deny = {item['id']: f'{item["name"]}: Enriched Thorium craft, refused for its cost'
+            for item in json.loads(DB.read_text())['items'] if item['name'].startswith('Enriched Thorium ')}
+    return {'description': 'No Enriched Thorium crafts', 'deny': {str(k): deny[k] for k in sorted(deny)}}
+
+
+RESTRICTIONS = {'no_enriched_thorium': no_enriched_thorium,
+                'no_epic_crafts_pvp_exalted': no_epic_crafts_pvp_exalted,
                 'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics,
                 'no_ironfoe_persuader': no_ironfoe_persuader, 'no_adaptive': no_adaptive, 'no_blacksmithing': no_blacksmithing,
                 'no_pvp': no_pvp, 'no_arcanite_crafts': no_arcanite_crafts, 'unobtainable': unobtainable}

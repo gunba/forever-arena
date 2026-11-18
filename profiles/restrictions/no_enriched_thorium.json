@@ -1,0 +1,8 @@
+{
+ "description": "No Enriched Thorium crafts",
+ "deny": {
+  "250595": "Enriched Thorium Breastplate: Enriched Thorium craft, refused for its cost",
+  "250596": "Enriched Thorium Leggings: Enriched Thorium craft, refused for its cost",
+  "250597": "Enriched Thorium Helm: Enriched Thorium craft, refused for its cost"
+ }
+}
