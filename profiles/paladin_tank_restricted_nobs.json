@@ -1,6 +1,6 @@
 {
  "key": "paladin_tank_restricted_nobs",
- "label": "Protection Paladin, no blacksmith-made items \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Protection Paladin, no blacksmith-made items — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassPaladin",
  "spec": "SpecProtectionPaladin",
  "request": {
@@ -26,37 +26,33 @@
           "id": 14552
          },
          {
-          "id": 272415,
+          "id": 18495,
           "enchant": 1889
          },
          {
-          "id": 226992,
-          "enchant": 8719
+          "id": 226992
          },
          {
           "id": 226985,
           "enchant": 8214
          },
          {
-          "id": 18383,
-          "enchant": 8719
+          "id": 13072
          },
          {
-          "id": 272405
+          "id": 11703
          },
          {
-          "id": 22328,
-          "enchant": 8719
+          "id": 22328
          },
          {
-          "id": 226991,
-          "enchant": 8719
+          "id": 226991
          },
          {
           "id": 272409
          },
          {
-          "id": 11669
+          "id": 22331
          },
          {
           "id": 272440
@@ -66,7 +62,7 @@
          },
          {
           "id": 22332,
-          "enchant": 2504
+          "enchant": 8217
          },
          {
           "id": 12602,
@@ -1146,7 +1142,8 @@
    "after promotion: the raid's Insect Swarm and Demoralizing Shout debuffs back on (turning off the raid's damage-reducing debuffs to gain rage from damage taken is not allowed); Greater Mark of the Dawn (Scourge Invasion) removed; 1207.8 against 1255.7 on the r03 bank",
    "copied from paladin_tank_restricted after round 4, with items only blacksmiths make refused",
    "gear: the blacksmith-made Enriched Thorium Helm, Warder's Wristguards and Warder's Gloves replaced (Soulforge Faceguard, Iron-Wrought Cuffs, Force Imbued Gauntlets), defense made back up to 440 with Ring of Awareness and Fingerbreaker Stamp; 1278.8 against 1288.3 for paladin_tank_restricted on round 4's bank",
-   "after promotion:  (Law of Nature has only a PTR scroll in Forever; Excellent Stamina, -7.5)"
+   "after promotion:  (Law of Nature has only a PTR scroll in Forever; Excellent Stamina, -7.5)",
+   "after promotion: Stalwart Cloak -> Redoubt Cloak; Force Imbued Gauntlets -> Stonegrip Gauntlets; Redeemer's Waistcord -> Stonewall Girdle; Naglering -> Band of the Steadfast Hero (legal start after the Soulforge hotfix and the refusal of Wild Leather Armor Kit and Enchant Weapon - Spell Power: the least costly changes back to 440 defense, Enchant Weapon - Revelation)"
   ]
  },
  "history": [
