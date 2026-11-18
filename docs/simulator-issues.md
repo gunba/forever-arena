@@ -135,3 +135,8 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   swings and casts, a rate fitted to logs and not yet validated (upstream EV-0144). Still missing: Battlegear of
   Heroism's 3- and 5-piece bonuses (health over time, a disarm removed when struck), which have no place in a boss
   fight.
+- Upstream's item data can lag the live game's hotfixes. The engine applies the ones listed in
+  `engine/hotfixes.json` to its own item data, so searches and checks use the live stats, but an exported link
+  shows upstream's stats on the web sim until upstream has the change. Listed: the 18 November Soulforge tank
+  pieces (Faceguard, Sabatons, Wristguards, Waistguard, Pauldrons, Legguards, Handguards), which lost their
+  Strength and gained Intellect and spell power.

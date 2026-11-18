@@ -32,7 +32,7 @@ no_arcanite_crafts refuses the crafts whose every recipe takes Arcanite Bar, for
 
 unobtainable refuses only what cannot be had or does not work as simulated: the items in UNKNOWN_SOURCE,
 REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED, set pieces of no known source, and the rewards of REPORTED_CLOSED_FACTIONS, the Armaments of
-Battle quests and the Armaments of War quests (an Abyssal High Lord's kill), the consumables in REFUSED_CONSUMABLES and the enchants in REFUSED_ENCHANTS. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
+Battle quests and the Armaments of War quests (an Abyssal High Lord's kill), the consumables in REFUSED_CONSUMABLES, the enchants in REFUSED_ENCHANTS and REPORTED_UNOBTAINABLE_ENCHANTS, and enchants whose formula drops only in a raid that is not open. The other restrictions include it; builds that allow epic crafts and PvP rewards take it alone.
 
 The restriction goes to profiles/restrictions/NAME.json; a profile names it, or a list of them, in gear_restrictions."""
 import argparse, concurrent.futures, importlib.util, json, re
@@ -88,6 +88,8 @@ REFUSED = {# docs/simulator-issues.md: the simulator overstates it.
 REFUSED_ENCHANTS = {7603: 'Enchant Shield - Law of Nature', 7645: 'Enchant Chest - Living Stats',
                     7941: 'Enchant 2H Weapon - Grand Arcanist'}
 # Consumables refused for the same reasons, or because the event that gives them is not in the game.
+# Enchants players report they cannot get yet.
+REPORTED_UNOBTAINABLE_ENCHANTS = {8719: 'Wild Leather Armor Kit: its pattern comes from a raid, players report; the raids open on 9 December'}
 REFUSED_CONSUMABLES = {284868: 'Holy Hand Grenade of Alterac: the simulator leaves out its backfire',
                        **{i: f'{n}: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date'
                           for i, n in ((23194, 'Lesser Mark of the Dawn'), (23195, 'Mark of the Dawn'), (23196, 'Greater Mark of the Dawn'))}}
@@ -141,11 +143,8 @@ def recipe_reagents(spells):
     """{recipe spell: the item ids it takes}, from Wowhead's Forever recipe tooltips, read once per run."""
     missing = sorted(set(spells) - set(REAGENTS))
     if missing:
-        spec = importlib.util.spec_from_file_location('crafter_policy', ROOT / 'tools/crafter-policy.py')
-        crafter_policy = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(crafter_policy)
         with concurrent.futures.ThreadPoolExecutor(8) as pool:
-            REAGENTS.update(zip(missing, pool.map(crafter_policy.reagents, missing)))
+            REAGENTS.update(zip(missing, pool.map(crafter_policy().reagents, missing)))
     unread = [spell for spell in spells if REAGENTS[spell] is None]
     if unread:
         raise SystemExit(f'could not read {len(unread)} recipe tooltips, such as {unread[:5]}; nothing written')
@@ -153,6 +152,18 @@ def recipe_reagents(spells):
 
 
 REAGENTS = {}
+
+
+def crafter_policy():
+    """tools/crafter-policy.py as a module: its recipe reader and its CLOSED raid materials."""
+    if 'module' not in CRAFTER_POLICY:
+        spec = importlib.util.spec_from_file_location('crafter_policy', ROOT / 'tools/crafter-policy.py')
+        CRAFTER_POLICY['module'] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(CRAFTER_POLICY['module'])
+    return CRAFTER_POLICY['module']
+
+
+CRAFTER_POLICY = {}
 
 
 def recipes(item):
@@ -177,6 +188,31 @@ def arcanite_crafts(items):
     taken = recipe_reagents({spell for ids in chosen.values() for spell in ids})
     names = {item['id']: item['name'] for item in items}
     return {item: names[item] for item, ids in chosen.items() if all(ARCANITE_BAR in taken[spell] for spell in ids)}
+
+
+def refused_enchants():
+    """Enchant ids to the reasons they are refused: REFUSED_ENCHANTS, REPORTED_UNOBTAINABLE_ENCHANTS, every enchant
+    whose formula drops only in raids the gear policy excludes (Enchant Weapon - Spell Power, Molten Core), and every
+    crafted one each recipe of which needs a material only a closed raid gives (Core Armor Kit, Core Leather)."""
+    raids = set(json.loads((ROOT / 'profiles/gear-policy.json').read_text()).get('excluded_zones', []))
+    db = json.loads(DB.read_text())
+    zones = {zone['id']: zone['name'] for zone in db.get('zones', [])}
+    out = {k: f'{v}: only a PTR scroll, no formula, in Forever' for k, v in REFUSED_ENCHANTS.items()}
+    out.update(REPORTED_UNOBTAINABLE_ENCHANTS)
+    for enchant in db['enchants']:
+        drops = [s['drop'].get('zoneId') for s in enchant.get('sources') or [] if 'drop' in s]
+        if drops and len(drops) == len(enchant['sources']) and all(zone in raids for zone in drops):
+            where = ', '.join(sorted({zones.get(zone, str(zone)) for zone in drops}))
+            out.setdefault(enchant['effectId'], f'{enchant["name"]}: its formula drops only in {where}, which is not open')
+    crafted = {enchant['effectId']: (enchant['name'], recipes(enchant)) for enchant in db['enchants']
+               if enchant.get('sources') and all('crafted' in s for s in enchant['sources']) and all(recipes(enchant))}
+    taken = recipe_reagents({spell for _, ids in crafted.values() for spell in ids})
+    closed = crafter_policy().CLOSED
+    for effect, (name, ids) in crafted.items():
+        needs = [sorted(closed[m] for m in taken[spell] if m in closed) for spell in ids]
+        if all(needs):
+            out.setdefault(effect, f'{name}: its recipe needs {", ".join(needs[0])}')
+    return out
 
 
 def no_epic_crafts_pvp_exalted(forevergear):
@@ -261,7 +297,7 @@ def unobtainable(forevergear):
                            'items players report they cannot get, and items and consumables whose simulated value the wearer does not get',
             'deny': {str(k): deny[k] for k in sorted(deny)},
             'deny_consumables': {str(k): v for k, v in sorted(REFUSED_CONSUMABLES.items())},
-            'deny_enchants': {str(k): f'{v}: only a PTR scroll, no formula, in Forever' for k, v in sorted(REFUSED_ENCHANTS.items())}}
+            'deny_enchants': {str(k): v for k, v in sorted(refused_enchants().items())}}
 
 
 def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
@@ -298,7 +334,7 @@ def no_epic_crafts_exalted_darkmoon_world_epics(forevergear):
                            'Darkmoon Cards, world-drop epics that bind when equipped, or items of no known source',
             'deny': {str(k): deny[k] for k in sorted(deny)},
             'deny_consumables': {str(k): v for k, v in sorted(REFUSED_CONSUMABLES.items())},
-            'deny_enchants': {str(k): f'{v}: only a PTR scroll, no formula, in Forever' for k, v in sorted(REFUSED_ENCHANTS.items())}}
+            'deny_enchants': {str(k): v for k, v in sorted(refused_enchants().items())}}
 
 
 def no_blacksmithing(_):
