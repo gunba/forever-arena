@@ -34,7 +34,7 @@
           "enchant": 8719
          },
          {
-          "id": 287023,
+          "id": 226985,
           "enchant": 8214
          },
          {
@@ -56,7 +56,7 @@
           "id": 272409
          },
          {
-          "id": 280015
+          "id": 11669
          },
          {
           "id": 272440
@@ -137,14 +137,14 @@
              "type": "Self"
             },
             "spellId": {
-             "spellId": 1042,
-             "rank": 5
+             "spellId": 10328,
+             "rank": 7
             }
            }
           },
           "doAtValue": {
            "const": {
-            "val": "-16.1s"
+            "val": "-13.25s"
            }
           }
          },
@@ -162,7 +162,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-12.9s"
+            "val": "-10.70s"
            }
           }
          },
@@ -173,14 +173,14 @@
              "type": "Self"
             },
             "spellId": {
-             "spellId": 10329,
-             "rank": 8
+             "spellId": 10328,
+             "rank": 7
             }
            }
           },
           "doAtValue": {
            "const": {
-            "val": "-9.7s"
+            "val": "-8.15s"
            }
           }
          },
@@ -191,14 +191,14 @@
              "type": "Self"
             },
             "spellId": {
-             "spellId": 10329,
-             "rank": 8
+             "spellId": 10328,
+             "rank": 7
             }
            }
           },
           "doAtValue": {
            "const": {
-            "val": "-6.5s"
+            "val": "-5.60s"
            }
           }
          },
@@ -258,7 +258,7 @@
              },
              "rhs": {
               "const": {
-               "val": "70%"
+               "val": "65%"
               }
              }
             }
@@ -447,6 +447,15 @@
           "action": {
            "castSpell": {
             "spellId": {
+             "spellId": 20271
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
              "spellId": 20924,
              "rank": 5
             }
@@ -509,7 +518,7 @@
             }
            },
            "schedule": {
-            "schedule": "5.2s, 10.4s, 15.6s, 20.8s, 26.0s, 31.2s, 36.4s, 41.6s, 46.8s, 52.0s, 57.2s, 62.4s, 67.6s, 72.8s, 78.0s, 83.2s, 88.4s, 93.6s, 98.8s, 104.0s, 109.2s, 114.4s, 119.6s, 124.8s, 130.0s, 135.2s, 140.4s, 145.6s, 150.8s, 156.0s, 161.2s, 166.4s, 171.6s, 176.8s, 182.0s, 187.2s, 192.4s, 197.6s, 202.8s, 208.0s, 213.2s, 218.4s, 223.6s, 228.8s, 234.0s, 239.2s, 244.4s, 249.6s, 254.8s, 260.0s, 265.2s, 270.4s, 275.6s, 280.8s, 286.0s, 291.2s, 296.4s",
+            "schedule": "8.0s, 16.0s, 24.0s, 32.0s, 40.0s, 48.0s, 56.0s, 64.0s, 72.0s, 80.0s, 88.0s, 96.0s, 104.0s, 112.0s, 120.0s, 128.0s, 136.0s, 144.0s, 152.0s, 160.0s, 168.0s, 176.0s, 184.0s, 192.0s, 200.0s, 208.0s, 216.0s, 224.0s, 232.0s, 240.0s, 248.0s, 256.0s, 264.0s, 272.0s, 280.0s, 288.0s, 296.0s",
             "innerAction": {
              "changeTarget": {
               "newTarget": {
@@ -536,7 +545,7 @@
             }
            },
            "schedule": {
-            "schedule": "4.2s, 8.4s, 12.6s, 16.8s, 21.0s, 25.2s, 29.4s, 33.6s, 37.8s, 42.0s, 46.2s, 50.4s, 54.6s, 58.8s, 63.0s, 67.2s, 71.4s, 75.6s, 79.8s, 84.0s, 88.2s, 92.4s, 96.6s, 100.8s, 105.0s, 109.2s, 113.4s, 117.6s, 121.8s, 126.0s, 130.2s, 134.4s, 138.6s, 142.8s, 147.0s, 151.2s, 155.4s, 159.6s, 163.8s, 168.0s, 172.2s, 176.4s, 180.6s, 184.8s, 189.0s, 193.2s, 197.4s, 201.6s, 205.8s, 210.0s, 214.2s, 218.4s, 222.6s, 226.8s, 231.0s, 235.2s, 239.4s, 243.6s, 247.8s, 252.0s, 256.2s, 260.4s, 264.6s, 268.8s, 273.0s, 277.2s, 281.4s, 285.6s, 289.8s, 294.0s, 298.2s",
+            "schedule": "4.4s, 8.8s, 13.2s, 17.6s, 22.0s, 26.4s, 30.8s, 35.2s, 39.6s, 44.0s, 48.4s, 52.8s, 57.2s, 61.6s, 66.0s, 70.4s, 74.8s, 79.2s, 83.6s, 88.0s, 92.4s, 96.8s, 101.2s, 105.6s, 110.0s, 114.4s, 118.8s, 123.2s, 127.6s, 132.0s, 136.4s, 140.8s, 145.2s, 149.6s, 154.0s, 158.4s, 162.8s, 167.2s, 171.6s, 176.0s, 180.4s, 184.8s, 189.2s, 193.6s, 198.0s, 202.4s, 206.8s, 211.2s, 215.6s, 220.0s, 224.4s, 228.8s, 233.2s, 237.6s, 242.0s, 246.4s, 250.8s, 255.2s, 259.6s, 264.0s, 268.4s, 272.8s, 277.2s, 281.6s, 286.0s, 290.4s, 294.8s, 299.2s",
             "innerAction": {
              "changeTarget": {
               "newTarget": {
@@ -744,15 +753,6 @@
          },
          {
           "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 20271
-            }
-           }
-          }
-         },
-         {
-          "action": {
            "condition": {
             "and": {
              "vals": [
@@ -871,7 +871,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "500"
+                  "val": "800"
                  }
                 }
                }
@@ -1249,6 +1249,108 @@
     "winner_stage": true,
     "familywise_lower_bound": 8.472764821421807,
     "scope": "One-sided 95% lower bound; the winner's stage build beat the confirmed winner on the same fights"
+   }
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/paladin_tank_restricted_nobs-20261118-r02",
+   "promoted_at": "2026-11-18T06:13:38+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1295.3891736099579,
+    "standard_error": 3.179901278704185,
+    "fights": 5000,
+    "seed_start": 1072764919,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 2.3209808878600597,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/paladin_tank_restricted_nobs-20261118-r02/evaluations/c8d9a8df1789a7cec1b302c088ced2970bb158c07adc63dc73b8d6ccbf85c2b3/holdout-result.json",
+    "candidate_id": "c8d9a8df1789a7cec1b302c088ced2970bb158c07adc63dc73b8d6ccbf85c2b3",
+    "score_before_penalty": 1295.3891736099579,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/paladin_tank_restricted_nobs-20261118-r02/evaluations/c8d9a8df1789a7cec1b302c088ced2970bb158c07adc63dc73b8d6ccbf85c2b3/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 2500,
+       "dps": 1349.83,
+       "gain": 17.84
+      },
+      {
+       "targets": 2,
+       "fights": 625,
+       "dps": 801.57,
+       "gain": 21.16
+      },
+      {
+       "targets": 3,
+       "fights": 625,
+       "dps": 597.05,
+       "gain": 11.54
+      },
+      {
+       "targets": 4,
+       "fights": 625,
+       "dps": 490.61,
+       "gain": 11.23
+      },
+      {
+       "targets": 5,
+       "fights": 625,
+       "dps": 403.68,
+       "gain": 7.32
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 144,
+       "gain": 53.62
+      },
+      {
+       "seconds": "10-30",
+       "fights": 309,
+       "gain": 21.13
+      },
+      {
+       "seconds": "30-60",
+       "fights": 495,
+       "gain": 15.57
+      },
+      {
+       "seconds": "60-120",
+       "fights": 1032,
+       "gain": 14.04
+      },
+      {
+       "seconds": "120-180",
+       "fights": 1042,
+       "gain": 13.82
+      },
+      {
+       "seconds": "180-240",
+       "fights": 959,
+       "gain": 12.76
+      },
+      {
+       "seconds": "240-300",
+       "fights": 1019,
+       "gain": 13.32
+      }
+     ]
+    },
+    "paired_gain": 22.418886544784762,
+    "paired_standard_error": 1.1722999178717446,
+    "parse_dps": 1277.7107721465868,
+    "parse_gain": 19.388846024400827,
+    "parse_standard_error": 0.38186268507678955,
+    "agent": "agent-06",
+    "familywise_lower_bound": 20.12122092667688,
+    "familywise_upper_bound": 24.716552162892643,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
    }
   }
  ],
