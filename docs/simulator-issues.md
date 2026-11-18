@@ -139,6 +139,14 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   swings and casts, a rate fitted to logs and not yet validated (upstream EV-0144). Still missing: Battlegear of
   Heroism's 3- and 5-piece bonuses (health over time, a disarm removed when struck), which have no place in a boss
   fight.
+- A weapon proc's chance per hit is fixed from the main hand's swing speed when its proc manager is built (at
+  the start and on each weapon swap, `newDynamicWeaponProcManager` in `sim/core/procs.go`), and a druid's form
+  change (`SetMH` in `sim/druid/forms.go`) does not rebuild it. The same weapon then procs at the cat paw's rate
+  (1.0 s) or the bear paw's (2.5 s) depending on whether it was equipped before or after shifting: Flame Wrath's
+  fire ring gave about 420 DPS on 10 targets when carried from cat into bear and about 830 when equipped in bear.
+  A build must price each form's procs on that form's paw (equip the weapon in the form that fights with it) and
+  must not carry a bear-priced chance into cat, which would give 2.5 times the cat rate. Reported by agent-03 and
+  agent-04 of feral_nopvp-20261119-r05.
 - Upstream's item data can lag the live game's hotfixes. The engine applies the ones listed in
   `engine/hotfixes.json` to its own item data, so searches and checks use the live stats, but an exported link
   shows upstream's stats on the web sim until upstream has the change. The list is empty: upstream's items
