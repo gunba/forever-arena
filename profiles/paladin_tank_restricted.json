@@ -1,6 +1,6 @@
 {
  "key": "paladin_tank_restricted",
- "label": "Protection Paladin — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Protection Paladin \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassPaladin",
  "spec": "SpecProtectionPaladin",
  "request": {
@@ -38,11 +38,11 @@
           "enchant": 8214
          },
          {
-          "id": 14622,
+          "id": 250553,
           "enchant": 7646
          },
          {
-          "id": 14620
+          "id": 250573
          },
          {
           "id": 22328,
@@ -127,6 +127,24 @@
           "doAtValue": {
            "const": {
             "val": "-45s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-20.9s"
            }
           }
          },
@@ -294,7 +312,7 @@
              },
              "rhs": {
               "const": {
-               "val": "95%"
+               "val": "85%"
               }
              }
             }
@@ -360,7 +378,7 @@
              "changeTarget": {
               "newTarget": {
                "type": "Target",
-               "index": 2
+               "index": 1
               }
              }
             }
@@ -416,7 +434,7 @@
              "changeTarget": {
               "newTarget": {
                "type": "Target",
-               "index": 1
+               "index": 2
               }
              }
             }
@@ -483,6 +501,100 @@
           "action": {
            "castSpell": {
             "spellId": {
+             "spellId": 1310994
+            },
+            "target": {
+             "type": "Target",
+             "index": 4
+            }
+           },
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "currentTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "300s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "2"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310994
+            },
+            "target": {
+             "type": "Target",
+             "index": 0
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1239570,
+             "rank": 4
+            }
+           },
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "1"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
              "spellId": 20271
             }
            }
@@ -527,7 +639,7 @@
             }
            },
            "schedule": {
-            "schedule": "0.0s, 4.8s, 9.6s, 14.4s, 19.2s, 24.0s, 28.8s, 33.6s, 38.4s, 43.2s, 48.0s, 52.8s, 57.6s, 62.4s, 67.2s, 72.0s, 76.8s, 81.6s, 86.4s, 91.2s, 96.0s, 100.8s, 105.6s, 110.4s, 115.2s, 120.0s, 124.8s, 129.6s, 134.4s, 139.2s, 144.0s, 148.8s, 153.6s, 158.4s, 163.2s, 168.0s, 172.8s, 177.6s, 182.4s, 187.2s, 192.0s, 196.8s, 201.6s, 206.4s, 211.2s, 216.0s, 220.8s, 225.6s, 230.4s, 235.2s, 240.0s, 244.8s, 249.6s, 254.4s, 259.2s, 264.0s, 268.8s, 273.6s, 278.4s, 283.2s, 288.0s, 292.8s, 297.6s",
+            "schedule": "0.00s, 7.00s, 14.00s, 21.00s, 28.00s, 35.00s, 42.00s, 49.00s, 56.00s, 63.00s, 70.00s, 77.00s, 84.00s, 91.00s, 98.00s, 105.00s, 112.00s, 119.00s, 126.00s, 133.00s, 140.00s, 147.00s, 154.00s, 161.00s, 168.00s, 175.00s, 182.00s, 189.00s, 196.00s, 203.00s, 210.00s, 217.00s, 224.00s, 231.00s, 238.00s, 245.00s, 252.00s, 259.00s, 266.00s, 273.00s, 280.00s, 287.00s, 294.00s",
             "innerAction": {
              "changeTarget": {
               "newTarget": {
@@ -554,7 +666,7 @@
             }
            },
            "schedule": {
-            "schedule": "2.10s, 10.50s, 18.90s, 27.30s, 35.70s, 44.10s, 52.50s, 60.90s, 69.30s, 77.70s, 86.10s, 94.50s, 102.90s, 111.30s, 119.70s, 128.10s, 136.50s, 144.90s, 153.30s, 161.70s, 170.10s, 178.50s, 186.90s, 195.30s, 203.70s, 212.10s, 220.50s, 228.90s, 237.30s, 245.70s, 254.10s, 262.50s, 270.90s, 279.30s, 287.70s, 296.10s",
+            "schedule": "5.00s, 13.40s, 21.80s, 30.20s, 38.60s, 47.00s, 55.40s, 63.80s, 72.20s, 80.60s, 89.00s, 97.40s, 105.80s, 114.20s, 122.60s, 131.00s, 139.40s, 147.80s, 156.20s, 164.60s, 173.00s, 181.40s, 189.80s, 198.20s, 206.60s, 215.00s, 223.40s, 231.80s, 240.20s, 248.60s, 257.00s, 265.40s, 273.80s, 282.20s, 290.60s, 299.00s",
             "innerAction": {
              "changeTarget": {
               "newTarget": {
@@ -581,7 +693,7 @@
             }
            },
            "schedule": {
-            "schedule": "5.20s, 10.40s, 15.60s, 20.80s, 26.00s, 31.20s, 36.40s, 41.60s, 46.80s, 52.00s, 57.20s, 62.40s, 67.60s, 72.80s, 78.00s, 83.20s, 88.40s, 93.60s, 98.80s, 104.00s, 109.20s, 114.40s, 119.60s, 124.80s, 130.00s, 135.20s, 140.40s, 145.60s, 150.80s, 156.00s, 161.20s, 166.40s, 171.60s, 176.80s, 182.00s, 187.20s, 192.40s, 197.60s, 202.80s, 208.00s, 213.20s, 218.40s, 223.60s, 228.80s, 234.00s, 239.20s, 244.40s, 249.60s, 254.80s, 260.00s, 265.20s, 270.40s, 275.60s, 280.80s, 286.00s, 291.20s, 296.40s",
+            "schedule": "3.40s, 8.60s, 13.80s, 19.00s, 24.20s, 29.40s, 34.60s, 39.80s, 45.00s, 50.20s, 55.40s, 60.60s, 65.80s, 71.00s, 76.20s, 81.40s, 86.60s, 91.80s, 97.00s, 102.20s, 107.40s, 112.60s, 117.80s, 123.00s, 128.20s, 133.40s, 138.60s, 143.80s, 149.00s, 154.20s, 159.40s, 164.60s, 169.80s, 175.00s, 180.20s, 185.40s, 190.60s, 195.80s, 201.00s, 206.20s, 211.40s, 216.60s, 221.80s, 227.00s, 232.20s, 237.40s, 242.60s, 247.80s, 253.00s, 258.20s, 263.40s, 268.60s, 273.80s, 279.00s, 284.20s, 289.40s, 294.60s, 299.80s",
             "innerAction": {
              "changeTarget": {
               "newTarget": {
@@ -664,60 +776,6 @@
           "action": {
            "castSpell": {
             "spellId": {
-             "spellId": 1310994
-            },
-            "target": {
-             "type": "Target",
-             "index": 4
-            }
-           },
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "cmp": {
-                "op": "OpEq",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "5"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpLt",
-                "lhs": {
-                 "currentTime": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "300s"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 1310994
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
              "spellId": 1239570,
              "rank": 4
             }
@@ -770,6 +828,15 @@
             "spellId": {
              "spellId": 10333,
              "rank": 8
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310994
             }
            }
           }
@@ -844,7 +911,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "800"
+                  "val": "650"
                  }
                 }
                }
@@ -1390,6 +1457,108 @@
     "winner_stage": true,
     "familywise_lower_bound": 32.039656686997205,
     "scope": "One-sided 95% lower bound; the winner's stage build beat the confirmed winner on the same fights"
+   }
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/paladin_tank_restricted-20261118-r01",
+   "promoted_at": "2026-11-18T09:03:13+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1316.3806547807537,
+    "standard_error": 3.599606227311314,
+    "fights": 5000,
+    "seed_start": 1970550948,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 1.486734151141718,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/paladin_tank_restricted-20261118-r01/evaluations/e70825413f40cd020e92f59d672f532792b3bde1e8035da9c1c41216d16fe8e6/holdout-result.json",
+    "candidate_id": "e70825413f40cd020e92f59d672f532792b3bde1e8035da9c1c41216d16fe8e6",
+    "score_before_penalty": 1316.3806547807537,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/paladin_tank_restricted-20261118-r01/evaluations/e70825413f40cd020e92f59d672f532792b3bde1e8035da9c1c41216d16fe8e6/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 2500,
+       "dps": 1376.58,
+       "gain": 16.37
+      },
+      {
+       "targets": 2,
+       "fights": 625,
+       "dps": 810.98,
+       "gain": 9.93
+      },
+      {
+       "targets": 3,
+       "fights": 625,
+       "dps": 603.15,
+       "gain": 10.51
+      },
+      {
+       "targets": 4,
+       "fights": 625,
+       "dps": 494.56,
+       "gain": 8.21
+      },
+      {
+       "targets": 5,
+       "fights": 625,
+       "dps": 403.49,
+       "gain": 5.2
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 175,
+       "gain": 51.27
+      },
+      {
+       "seconds": "10-30",
+       "fights": 340,
+       "gain": 10.37
+      },
+      {
+       "seconds": "30-60",
+       "fights": 455,
+       "gain": 8.54
+      },
+      {
+       "seconds": "60-120",
+       "fights": 986,
+       "gain": 10.9
+      },
+      {
+       "seconds": "120-180",
+       "fights": 1035,
+       "gain": 13.57
+      },
+      {
+       "seconds": "180-240",
+       "fights": 1025,
+       "gain": 11.42
+      },
+      {
+       "seconds": "240-300",
+       "fights": 984,
+       "gain": 9.35
+      }
+     ]
+    },
+    "paired_gain": 17.46892721265631,
+    "paired_standard_error": 1.4987825286471104,
+    "parse_dps": 1293.003588858301,
+    "parse_gain": 10.370027377899193,
+    "parse_standard_error": 0.3161310004289971,
+    "agent": "agent-09",
+    "familywise_lower_bound": 14.531367435850104,
+    "familywise_upper_bound": 20.40648698946252,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
    }
   }
  ],
