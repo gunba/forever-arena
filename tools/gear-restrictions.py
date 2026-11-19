@@ -86,7 +86,7 @@ WORLD_BOSS_LOOT = {17111: 'Blazefury Medallion', 18543: 'Ring of Entropy', 18665
                    # Silithus's summoned Abyssal Council lords, outdoor bosses that come with Ahn'Qiraj.
                    20682: 'Elemental Focus Band', 20685: 'Wavefront Necklace'}
 # Open-world epics that bind when equipped which the restricted builds may still wear.
-WORLD_EPICS_ALLOWED = {14552: 'Stockade Pauldrons'}
+WORLD_EPICS_ALLOWED = {14552: 'Stockade Pauldrons', 871: 'Flurry Axe'}
 # Items whose simulated value a damage dealer does not get in game.
 REFUSED = {# docs/simulator-issues.md: the simulator overstates it.
            280071: "Flamebreak Talisman: upstream gives its elemental-only Agility against any target"}
