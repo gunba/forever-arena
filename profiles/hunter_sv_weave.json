@@ -23,7 +23,7 @@
           "enchant": 904
          },
          {
-          "id": 18686
+          "id": 16708
          },
          {
           "id": 13340,
@@ -34,7 +34,7 @@
           "enchant": 1891
          },
          {
-          "id": 226885,
+          "id": 18375,
           "enchant": 7656
          },
          {
@@ -169,7 +169,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "7"
+                  "val": "6"
                  }
                 }
                }
@@ -355,7 +355,7 @@
                    },
                    "rhs": {
                     "const": {
-                     "val": "7"
+                     "val": "6"
                     }
                    }
                   }
@@ -450,7 +450,7 @@
                   },
                   "rhs": {
                    "const": {
-                    "val": "7"
+                    "val": "6"
                    }
                   }
                  }
@@ -546,7 +546,7 @@
                   },
                   "rhs": {
                    "const": {
-                    "val": "7"
+                    "val": "6"
                    }
                   }
                  }
@@ -1545,6 +1545,19 @@
                 "name": "Shoot spot"
                }
               }
+             },
+             "condition": {
+              "cmp": {
+               "op": "OpLt",
+               "lhs": {
+                "numberTargets": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "6"
+                }
+               }
+              }
              }
             }
            },
@@ -1619,7 +1632,7 @@
           "name": "Time to weave",
           "value": {
            "const": {
-            "val": "300ms"
+            "val": "400ms"
            }
           }
          },
@@ -2180,7 +2193,7 @@
     "spell": {
      "spellId": 14317
     },
-    "seconds": 1.2
+    "seconds": 0
    },
    {
     "spell": {
@@ -2235,7 +2248,7 @@
   "talents_preset": "SV Weave",
   "imported_at": "2026-10-29T09:14:56+00:00",
   "changes": [
-   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
    "neck: replaced item 19620 (listed as unobtainable) with Amulet of the Darkmoon (19491)",
    "19 Nov: open rules (unobtainable, no_adaptive); Flask of Natural Aggression (Hyjal/Barrow only) -> Flask of Supreme Power; Ring of the Unliving (world boss loot) refitted",
    "19 Nov: Ring of the Unliving -> Cutthroat's Signet (best legal ring, 1842.6 on 6,000 fights); fights in Hyjal Summit (area types forest/grassland and mountainous) with the Natural flasks and Darkmoon Faire rewards allowed; Flask of Natural Aggression back",
@@ -2515,6 +2528,138 @@
     "winner_stage": true,
     "familywise_lower_bound": 62.91154063878954,
     "scope": "One-sided 95% lower bound; the winner's stage build beat the confirmed winner on the same fights"
+   }
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/hunter_sv_weave-20261119-r03",
+   "promoted_at": "2026-11-19T13:19:10+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1334.1551309667982,
+    "standard_error": 2.990607810729355,
+    "fights": 5000,
+    "seed_start": 1274825075,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 1.6587711670435965,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/hunter_sv_weave-20261119-r03/evaluations/0e26a2ee66b0ac101e9f7267281c78e85e35d82a90613d6fc69c1ef474781d17/holdout-result.json",
+    "candidate_id": "0e26a2ee66b0ac101e9f7267281c78e85e35d82a90613d6fc69c1ef474781d17",
+    "score_before_penalty": 1334.1551309667982,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/hunter_sv_weave-20261119-r03/evaluations/0e26a2ee66b0ac101e9f7267281c78e85e35d82a90613d6fc69c1ef474781d17/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 1707,
+       "dps": 1326.27,
+       "gain": 4.5
+      },
+      {
+       "targets": 2,
+       "fights": 854,
+       "dps": 1629.6,
+       "gain": 6.58
+      },
+      {
+       "targets": 3,
+       "fights": 569,
+       "dps": 1955.9,
+       "gain": 8.11
+      },
+      {
+       "targets": 4,
+       "fights": 427,
+       "dps": 2243.7,
+       "gain": -1.65
+      },
+      {
+       "targets": 5,
+       "fights": 341,
+       "dps": 2615.45,
+       "gain": -3.46
+      },
+      {
+       "targets": 6,
+       "fights": 284,
+       "dps": 3078.9,
+       "gain": 60.94
+      },
+      {
+       "targets": 7,
+       "fights": 244,
+       "dps": 3546.31,
+       "gain": 187.04
+      },
+      {
+       "targets": 8,
+       "fights": 213,
+       "dps": 4019.14,
+       "gain": 141.39
+      },
+      {
+       "targets": 9,
+       "fights": 190,
+       "dps": 4497.83,
+       "gain": 149.14
+      },
+      {
+       "targets": 10,
+       "fights": 171,
+       "dps": 4943.86,
+       "gain": 157.73
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 148,
+       "gain": 86.24
+      },
+      {
+       "seconds": "10-30",
+       "fights": 300,
+       "gain": 41.19
+      },
+      {
+       "seconds": "30-60",
+       "fights": 484,
+       "gain": 26.89
+      },
+      {
+       "seconds": "60-120",
+       "fights": 1034,
+       "gain": 25.15
+      },
+      {
+       "seconds": "120-180",
+       "fights": 1007,
+       "gain": 32.23
+      },
+      {
+       "seconds": "180-240",
+       "fights": 1034,
+       "gain": 34.27
+      },
+      {
+       "seconds": "240-300",
+       "fights": 993,
+       "gain": 32.6
+      }
+     ]
+    },
+    "paired_gain": 13.227956273594685,
+    "paired_standard_error": 0.4732728334232053,
+    "parse_dps": 1266.404283434751,
+    "parse_gain": 10.65711841471817,
+    "parse_standard_error": 0.27386072502278885,
+    "agent": "agent-05",
+    "familywise_lower_bound": 12.300358565223979,
+    "familywise_upper_bound": 14.155553981965392,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
    }
   }
  ],
