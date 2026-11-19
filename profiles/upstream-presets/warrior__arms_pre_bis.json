@@ -166,6 +166,20 @@
     },
     {
      "action": {
+      "castSpell": {
+       "spellId": {
+        "spellId": 1329555
+       }
+      }
+     },
+     "doAtValue": {
+      "const": {
+       "val": "-1s"
+      }
+     }
+    },
+    {
+     "action": {
       "groupReference": {
        "groupName": "Pre-pull: Move"
       }
@@ -1210,6 +1224,49 @@
       "castSpell": {
        "spellId": {
         "spellId": 2687
+       }
+      }
+     }
+    },
+    {
+     "action": {
+      "condition": {
+       "and": {
+        "vals": [
+         {
+          "cmp": {
+           "op": "OpLe",
+           "lhs": {
+            "autoTimeToNext": {
+             "autoType": "MainHandAuto"
+            }
+           },
+           "rhs": {
+            "const": {
+             "val": "1s"
+            }
+           }
+          }
+         },
+         {
+          "cmp": {
+           "op": "OpLt",
+           "lhs": {
+            "currentRage": {}
+           },
+           "rhs": {
+            "const": {
+             "val": "50"
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "spellId": 1329555
        }
       }
      }

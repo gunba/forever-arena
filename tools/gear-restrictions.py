@@ -33,6 +33,9 @@ no_arcanite_crafts refuses the crafts whose every recipe takes Arcanite Bar, for
 no_enriched_thorium refuses the Enriched Thorium Helm, Breastplate and Leggings, for Blacksmithing builds that leave out
 their Legionite and Azerothium Bars.
 
+darkmoon lists the Darkmoon Faire's rewards alone, which unobtainable also refuses; a profile names it in
+allow_restrictions to admit them.
+
 unobtainable refuses only what cannot be had or does not work as simulated: the Darkmoon Faire's rewards (its cards,
 ticket rewards and vendor gear), the items in UNKNOWN_SOURCE,
 REPORTED_UNOBTAINABLE, WORLD_BOSS_LOOT and REFUSED, set pieces of no known source, and the rewards of REPORTED_CLOSED_FACTIONS, the Armaments of
@@ -259,6 +262,27 @@ def no_epic_crafts_pvp_exalted(forevergear):
             'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
+def darkmoon_rewards():
+    """The Darkmoon Faire's rewards: its cards, its ticket quests' rewards and Lhara's wares (Amulet of the Darkmoon,
+    Darkmoon Ring)."""
+    deny = {}
+    for item in json.loads(DB.read_text())['items']:
+        if item['name'].startswith('Darkmoon Card:'):
+            deny[item['id']] = f'{item["name"]}: Darkmoon Card, reported not obtainable'
+        sources = item.get('sources') or []
+        if sources and all(re.search(r'\bTickets - ', s['quest'].get('name', '')) if 'quest' in s else
+                           s['soldBy'].get('npcName') in DARKMOON_VENDORS if 'soldBy' in s else False for s in sources):
+            deny.setdefault(item['id'], f'{item["name"]}: Darkmoon Faire reward, reported not obtainable')
+    return deny
+
+
+def darkmoon(_):
+    """The Darkmoon Faire's rewards alone, which unobtainable also refuses. A profile lists darkmoon in
+    allow_restrictions to admit them past unobtainable."""
+    deny = darkmoon_rewards()
+    return {'description': 'Darkmoon Faire rewards', 'deny': {str(k): deny[k] for k in sorted(deny)}}
+
+
 def unobtainable(forevergear):
     """Items the gear policy admits that cannot be had or do not work as simulated, whatever else a build allows."""
     names = item_names()
@@ -267,15 +291,7 @@ def unobtainable(forevergear):
         rep = REP.search(record)
         if rep and int(rep[1]) in REPORTED_CLOSED_FACTIONS:
             deny[item_id] = f'{names.get(item_id, item_id)}: {rep[2]} reward; players report the reputation cannot be earned'
-    for item in json.loads(DB.read_text())['items']:
-        if item['name'].startswith('Darkmoon Card:'):
-            deny[item['id']] = f'{item["name"]}: Darkmoon Card, reported not obtainable'
-        # The Darkmoon Faire's other rewards: its ticket quests and Lhara's wares (Amulet of the Darkmoon,
-        # Darkmoon Ring), which players report they cannot get either.
-        sources = item.get('sources') or []
-        if sources and all(re.search(r'\bTickets - ', s['quest'].get('name', '')) if 'quest' in s else
-                           s['soldBy'].get('npcName') in DARKMOON_VENDORS if 'soldBy' in s else False for s in sources):
-            deny.setdefault(item['id'], f'{item["name"]}: Darkmoon Faire reward, reported not obtainable')
+    deny.update(darkmoon_rewards())
     for item_id, name in UNKNOWN_SOURCE.items():
         deny[item_id] = f'{name}: no known source'
     for item_id, name in REPORTED_UNOBTAINABLE.items():
@@ -394,7 +410,7 @@ def no_enriched_thorium(_):
     return {'description': 'No Enriched Thorium crafts', 'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
-RESTRICTIONS = {'no_enriched_thorium': no_enriched_thorium,
+RESTRICTIONS = {'no_enriched_thorium': no_enriched_thorium, 'darkmoon': darkmoon,
                 'no_epic_crafts_pvp_exalted': no_epic_crafts_pvp_exalted,
                 'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics,
                 'no_ironfoe_persuader': no_ironfoe_persuader, 'no_adaptive': no_adaptive, 'no_blacksmithing': no_blacksmithing,

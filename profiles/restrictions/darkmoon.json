@@ -1,0 +1,13 @@
+{
+ "description": "Darkmoon Faire rewards",
+ "deny": {
+  "19287": "Darkmoon Card: Heroism: Darkmoon Card, reported not obtainable",
+  "19288": "Darkmoon Card: Blue Dragon: Darkmoon Card, reported not obtainable",
+  "19289": "Darkmoon Card: Maelstrom: Darkmoon Card, reported not obtainable",
+  "19290": "Darkmoon Card: Twisting Nether: Darkmoon Card, reported not obtainable",
+  "19302": "Darkmoon Ring: Darkmoon Faire reward, reported not obtainable",
+  "19303": "Darkmoon Necklace: Darkmoon Faire reward, reported not obtainable",
+  "19426": "Orb of the Darkmoon: Darkmoon Faire reward, reported not obtainable",
+  "19491": "Amulet of the Darkmoon: Darkmoon Faire reward, reported not obtainable"
+ }
+}
