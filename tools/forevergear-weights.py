@@ -3,6 +3,7 @@
 
 Each profile is an arena run's confirmed winner (or a request standing in for it), scored on the run's own fight bank
 (its target counts, lengths, starting rages and calibrated scales) as in the arena, with the same fights for every probe.
+Item swap sets and swap actions are removed first, so every probe measures one set of gear worn in every fight.
 
 - Flat weights: the score change per point of a stat added as WoWSims adds its stat-weight probes (Player.bonus_stats),
   over the change per point of Strength. Hit and expertise are probed upward only.
@@ -244,9 +245,25 @@ def spec_of(cls, talents):
     return TREES[cls][points.index(max(points))]
 
 
+def one_set(request):
+    """The request with its item swap set and swap actions removed.
+
+    ForeverGear values each item as worn in every fight. A swap set (such as a pack set put on before the pull) would
+    replace the probed items in some fights: the weapon model's probe weapon would count only where the main set is
+    worn, while the flat weapon-DPS probe adds to whatever weapon is in the hand."""
+    request = copy.deepcopy(request)
+    player = player_of(request)
+    player.pop('itemSwap', None)
+    rotation = player.get('rotation') or {}
+    for key in ('prepullActions', 'priorityList'):
+        if key in rotation:
+            rotation[key] = [a for a in rotation[key] if 'itemSwap' not in (a.get('action') or {})]
+    return request
+
+
 def measure(key, run, tank, fights, threads, request_path=None):
     rules = json.loads((run / 'rules.json').read_text())
-    request = json.loads((request_path or run / 'winner-request.json').read_text())
+    request = one_set(json.loads((request_path or run / 'winner-request.json').read_text()))
     bank = rules['bank']
     spec = banks.scenarios(bank, SEED, fights, ablate=False)
     survival = None
