@@ -378,31 +378,6 @@
          },
          {
           "action": {
-           "itemSwap": {
-            "swapSet": "Swap1"
-           },
-           "condition": {
-            "cmp": {
-             "lhs": {
-              "numberTargets": {}
-             },
-             "op": "OpGe",
-             "rhs": {
-              "const": {
-               "val": "3"
-              }
-             }
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-9.89s"
-           }
-          }
-         },
-         {
-          "action": {
            "castSpell": {
             "spellId": {
              "spellId": 1329555
@@ -7241,47 +7216,6 @@
         "greaterBlessingOfKings": true,
         "greaterBlessingOfMight": 1
        },
-       "itemSwap": {
-        "items": [
-         {
-          "id": 12640,
-          "enchant": 1506
-         },
-         {},
-         {},
-         {},
-         {},
-         {
-          "id": 12936,
-          "enchant": 1885
-         },
-         {},
-         {
-          "id": 20204
-         },
-         {},
-         {
-          "id": 287033,
-          "enchant": 1887
-         },
-         {},
-         {
-          "id": 260219
-         },
-         {},
-         {
-          "id": 19120
-         },
-         {
-          "id": 11809,
-          "enchant": 1900
-         },
-         {},
-         {
-          "id": 280020
-         }
-        ]
-       },
        "enableItemSwap": true
       }
      ],
@@ -7467,7 +7401,8 @@
   "changes": [
    "encounter area types ['AreaTypeForestGrassland', 'AreaTypeMountainous']: area-gated item bonuses apply; the natural flasks (which upstream always applies) allowed",
    "after promotion: rotation and waits from warrior_fury_open round 4 (new sim ab0f00e4fc): 1119.5 vs 1115.6 on two sets of 10,000 paired fights",
-   "19 Nov: Darkmoon Faire rewards allowed (allow_restrictions darkmoon)"
+   "19 Nov: Darkmoon Faire rewards allowed (allow_restrictions darkmoon)",
+   "after promotion: the Flame Wrath pack set and its pre-pull swap dropped on upstream 21189d4945 (Flame Wrath 1.9 procs a minute): 1044.8 without against 1032.9 with it, and 1043.6 keeping the pack set without its weapons (10,000 paired fights)"
   ]
  },
  "history": [
