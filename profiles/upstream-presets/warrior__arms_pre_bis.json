@@ -76,7 +76,7 @@
   },
   "consumables": {
    "foodId": 20452,
-   "explosiveId": 260817,
+   "explosiveId": 260814,
    "mhImbueId": 12404,
    "extraIds": [
     10646
@@ -1463,6 +1463,15 @@
         "castSpell": {
          "spellId": {
           "itemId": 11566
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "itemId": 260814
          }
         }
        }

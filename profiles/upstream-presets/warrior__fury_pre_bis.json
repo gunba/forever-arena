@@ -78,7 +78,7 @@
   },
   "consumables": {
    "foodId": 20452,
-   "explosiveId": 260817,
+   "explosiveId": 260814,
    "mhImbueId": 12643,
    "ohImbueId": 12404,
    "extraIds": [
@@ -716,6 +716,19 @@
           "variableRef": {
            "name": "Battle Stance: Swap Ready"
           }
+         },
+         {
+          "cmp": {
+           "op": "OpLe",
+           "lhs": {
+            "currentRage": {}
+           },
+           "rhs": {
+            "const": {
+             "val": "40"
+            }
+           }
+          }
          }
         ]
        }
@@ -1277,6 +1290,15 @@
        "action": {
         "castSpell": {
          "spellId": {
+          "itemId": 260814
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
           "itemId": 18588
          }
         }
@@ -1785,6 +1807,19 @@
             "cmp": {
              "op": "OpLe",
              "lhs": {
+              "currentRage": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "40"
+              }
+             }
+            }
+           },
+           {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
               "spellTimeToReady": {
                "spellId": {
                 "spellId": 11585
@@ -1944,19 +1979,6 @@
           "rhs": {
            "const": {
             "val": "5"
-           }
-          }
-         }
-        },
-        {
-         "cmp": {
-          "op": "OpLe",
-          "lhs": {
-           "currentRage": {}
-          },
-          "rhs": {
-           "const": {
-            "val": "73"
            }
           }
          }
