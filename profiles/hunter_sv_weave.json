@@ -1,6 +1,6 @@
 {
  "key": "hunter_sv_weave",
- "label": "Hunter in Hyjal Summit (forest/grassland and mountainous areas), every obtainable item: all crafts, PvP and reputation rewards, Darkmoon Faire rewards and the Natural flasks; no world boss loot or items of no known source",
+ "label": "Hunter in Hyjal Summit, every obtainable item but the battleground factions' Exalted rewards: all crafts, other PvP and reputation rewards, Darkmoon Faire rewards and the Natural flasks; no world boss loot or items of no known source",
  "class": "ClassHunter",
  "spec": "SpecHunter",
  "request": {
@@ -23,7 +23,7 @@
           "enchant": 904
          },
          {
-          "id": 272106
+          "id": 18686
          },
          {
           "id": 13340,
@@ -34,18 +34,18 @@
           "enchant": 1891
          },
          {
-          "id": 19587,
+          "id": 226885,
           "enchant": 7656
          },
          {
-          "id": 272099,
-          "enchant": 931
+          "id": 18349,
+          "enchant": 8206
          },
          {
           "id": 272397
          },
          {
-          "id": 22673,
+          "id": 18736,
           "enchant": 1508
          },
          {
@@ -53,7 +53,7 @@
           "enchant": 1887
          },
          {
-          "id": 19325
+          "id": 13098
          },
          {
           "id": 272408
@@ -2235,10 +2235,11 @@
   "talents_preset": "SV Weave",
   "imported_at": "2026-10-29T09:14:56+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "neck: replaced item 19620 (listed as unobtainable) with Amulet of the Darkmoon (19491)",
    "19 Nov: open rules (unobtainable, no_adaptive); Flask of Natural Aggression (Hyjal/Barrow only) -> Flask of Supreme Power; Ring of the Unliving (world boss loot) refitted",
-   "19 Nov: Ring of the Unliving -> Cutthroat's Signet (best legal ring, 1842.6 on 6,000 fights); fights in Hyjal Summit (area types forest/grassland and mountainous) with the Natural flasks and Darkmoon Faire rewards allowed; Flask of Natural Aggression back"
+   "19 Nov: Ring of the Unliving -> Cutthroat's Signet (best legal ring, 1842.6 on 6,000 fights); fights in Hyjal Summit (area types forest/grassland and mountainous) with the Natural flasks and Darkmoon Faire rewards allowed; Flask of Natural Aggression back",
+   "19 Nov: no battleground factions' Exalted rewards (no_pvp_exalted): Darkspear Epaulets -> Bone Golem Shoulders; Forest Stalker's Bracers -> Beastmaster's Bindings; Raider Gloves -> Gauntlets of Accuracy; Outrider's Chain Leggings -> Plaguehound Leggings; Don Julio's Band -> Painweaver Band (the restricted hunter's pieces, as a legal start)"
   ]
  },
  "history": [
@@ -4165,7 +4166,8 @@
  },
  "gear_restrictions": [
   "unobtainable",
-  "no_adaptive"
+  "no_adaptive",
+  "no_pvp_exalted"
  ],
  "allow_consumables": [
   274273,

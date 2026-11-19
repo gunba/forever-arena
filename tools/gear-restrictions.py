@@ -224,6 +224,38 @@ def refused_enchants():
     return out
 
 
+def pvp_exalted_rewards(forevergear, items):
+    """{id: reason} of the battleground factions' Exalted rewards: VENDOR_EXALTED, and the items ForeverGear or
+    upstream's database list as a PVP_FACTIONS reward at Exalted."""
+    names = item_names()
+    deny = {}
+    by_name = {}
+    for item in items:
+        by_name.setdefault(item['name'], []).append(item['id'])
+    for place, rewards in VENDOR_EXALTED.items():
+        for name in rewards:
+            if name not in by_name:
+                raise SystemExit(f'{name} is not in upstream\'s database')
+            for item_id in by_name[name]:
+                deny[item_id] = f'{name}: {place} reward at Exalted'
+    for item_id, (record, _) in forevergear_items(forevergear).items():
+        rep = REP.search(record)
+        if rep and rep[3] == 'Exalted' and int(rep[1]) in PVP_FACTIONS:
+            deny[item_id] = f'{names.get(item_id, item_id)}: {PVP_FACTIONS[int(rep[1])]} reward at Exalted'
+    for item in items:
+        for s in item.get('sources') or []:
+            if 'rep' in s and s['rep'].get('repLevel') == 8 and s['rep'].get('repFactionId') in PVP_FACTIONS:
+                deny.setdefault(item['id'], f'{item["name"]}: {PVP_FACTIONS[s["rep"]["repFactionId"]]} reward at Exalted')
+    return deny
+
+
+def no_pvp_exalted(forevergear):
+    """The battleground factions' Exalted rewards alone (Alterac Valley, Warsong Gulch, Arathi Basin and the Darkspear
+    Islands)."""
+    deny = pvp_exalted_rewards(forevergear, json.loads(DB.read_text())['items'])
+    return {'description': 'No battleground factions\' Exalted rewards', 'deny': {str(k): deny[k] for k in sorted(deny)}}
+
+
 def no_epic_crafts_pvp_exalted(forevergear):
     items = json.loads(DB.read_text())['items']
     names = item_names()
@@ -234,23 +266,8 @@ def no_epic_crafts_pvp_exalted(forevergear):
             deny[item['id']] = f'{item["name"]}: epic crafted item'
     for item_id, name in arcanite_crafts(items).items():
         deny.setdefault(item_id, f'{name}: its recipe takes Arcanite Bar')
-    by_name = {}
-    for item in items:
-        by_name.setdefault(item['name'], []).append(item['id'])
-    for place, rewards in VENDOR_EXALTED.items():
-        for name in rewards:
-            if name not in by_name:
-                raise SystemExit(f'{name} is not in upstream\'s database')
-            for item_id in by_name[name]:
-                deny[item_id] = f'{name}: {place} reward at Exalted'
-    reputation_rewards = set()
-    for item_id, (record, _) in forevergear_items(forevergear).items():
-        rep = REP.search(record)
-        if rep:
-            reputation_rewards.add(item_id)
-        if rep and rep[3] == 'Exalted' and int(rep[1]) in PVP_FACTIONS:
-            name = names.get(item_id, item_id)
-            deny[item_id] = f'{name}: {PVP_FACTIONS[int(rep[1])]} reward at Exalted'
+    deny.update(pvp_exalted_rewards(forevergear, items))
+    reputation_rewards = {item_id for item_id, (record, _) in forevergear_items(forevergear).items() if REP.search(record)}
     # Forever's epic honor gear needs rank 14, whatever rank the item itself names; reputation rewards stay.
     for item in items:
         sources = item.get('sources', [])
@@ -410,7 +427,7 @@ def no_enriched_thorium(_):
     return {'description': 'No Enriched Thorium crafts', 'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
-RESTRICTIONS = {'no_enriched_thorium': no_enriched_thorium, 'darkmoon': darkmoon,
+RESTRICTIONS = {'no_enriched_thorium': no_enriched_thorium, 'darkmoon': darkmoon, 'no_pvp_exalted': no_pvp_exalted,
                 'no_epic_crafts_pvp_exalted': no_epic_crafts_pvp_exalted,
                 'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics,
                 'no_ironfoe_persuader': no_ironfoe_persuader, 'no_adaptive': no_adaptive, 'no_blacksmithing': no_blacksmithing,
