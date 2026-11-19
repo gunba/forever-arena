@@ -1,6 +1,6 @@
 {
  "key": "warrior_fury_hyjal",
- "label": "Warrior DPS, any talents, fights in Hyjal Summit, taken to count as forest/grassland and mountainous like Mount Hyjal, Flasks of Natural Accuracy, Aggression, Precision and Swiftness allowed, 1-10 minute fights \u2014 every obtainable item; no unobtainable items or Darkmoon Cards",
+ "label": "Warrior DPS, any talents, fights in Hyjal Summit (forest/grassland and mountainous areas), every obtainable item including Darkmoon Faire rewards and the Flasks of Natural Accuracy, Aggression, Precision and Swiftness; no world boss loot or items of no known source; 1-10 minute fights",
  "class": "ClassWarrior",
  "spec": "SpecDpsWarrior",
  "request": {
@@ -7466,7 +7466,8 @@
   "created": "2026-11-18",
   "changes": [
    "encounter area types ['AreaTypeForestGrassland', 'AreaTypeMountainous']: area-gated item bonuses apply; the natural flasks (which upstream always applies) allowed",
-   "after promotion: rotation and waits from warrior_fury_open round 4 (new sim ab0f00e4fc): 1119.5 vs 1115.6 on two sets of 10,000 paired fights"
+   "after promotion: rotation and waits from warrior_fury_open round 4 (new sim ab0f00e4fc): 1119.5 vs 1115.6 on two sets of 10,000 paired fights",
+   "19 Nov: Darkmoon Faire rewards allowed (allow_restrictions darkmoon)"
   ]
  },
  "history": [
@@ -13422,5 +13423,8 @@
   274274,
   274275,
   274276
+ ],
+ "allow_restrictions": [
+  "darkmoon"
  ]
 }
