@@ -38,14 +38,14 @@
           "enchant": 7656
          },
          {
-          "id": 18349,
+          "id": 15063,
           "enchant": 8206
          },
          {
           "id": 272397
          },
          {
-          "id": 18736,
+          "id": 15062,
           "enchant": 1508
          },
          {
@@ -53,7 +53,7 @@
           "enchant": 1887
          },
          {
-          "id": 13098
+          "id": 260217
          },
          {
           "id": 272408
@@ -62,7 +62,7 @@
           "id": 19120
          },
          {
-          "id": 13965
+          "id": 22321
          },
          {
           "id": 12784,
@@ -115,7 +115,7 @@
          }
         }
        },
-       "talentsString": "-0053051010503-53020023023020213",
+       "talentsString": "-00530510105-530200230050121151",
        "profession1": "Engineering",
        "profession2": "Blacksmithing",
        "rotation": {
@@ -131,7 +131,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-18s"
+            "val": "-3.3s"
            }
           }
          },
@@ -243,64 +243,6 @@
          },
          {
           "action": {
-           "castSpell": {
-            "spellId": {
-             "otherId": "OtherActionOffensivePotion"
-            }
-           },
-           "condition": {
-            "not": {
-             "val": {
-              "and": {
-               "vals": [
-                {
-                 "cmp": {
-                  "op": "OpEq",
-                  "lhs": {
-                   "numberTargets": {}
-                  },
-                  "rhs": {
-                   "const": {
-                    "val": "1"
-                   }
-                  }
-                 }
-                },
-                {
-                 "cmp": {
-                  "op": "OpGe",
-                  "lhs": {
-                   "math": {
-                    "op": "OpAdd",
-                    "lhs": {
-                     "remainingTime": {}
-                    },
-                    "rhs": {
-                     "currentTime": {}
-                    }
-                   }
-                  },
-                  "rhs": {
-                   "const": {
-                    "val": "15s"
-                   }
-                  }
-                 }
-                }
-               ]
-              }
-             }
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-1000ms"
-           }
-          }
-         },
-         {
-          "action": {
            "condition": {
             "cmp": {
              "op": "OpEq",
@@ -323,305 +265,6 @@
           "doAtValue": {
            "const": {
             "val": "-1700ms"
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "2"
-                 }
-                }
-               }
-              },
-              {
-               "and": {
-                "vals": [
-                 {
-                  "cmp": {
-                   "op": "OpLt",
-                   "lhs": {
-                    "numberTargets": {}
-                   },
-                   "rhs": {
-                    "const": {
-                     "val": "6"
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "not": {
-                   "val": {
-                    "and": {
-                     "vals": [
-                      {
-                       "cmp": {
-                        "op": "OpGe",
-                        "lhs": {
-                         "numberTargets": {}
-                        },
-                        "rhs": {
-                         "const": {
-                          "val": "5"
-                         }
-                        }
-                       }
-                      },
-                      {
-                       "cmp": {
-                        "op": "OpLe",
-                        "lhs": {
-                         "numberTargets": {}
-                        },
-                        "rhs": {
-                         "const": {
-                          "val": "5"
-                         }
-                        }
-                       }
-                      },
-                      {
-                       "cmp": {
-                        "op": "OpLt",
-                        "lhs": {
-                         "math": {
-                          "op": "OpAdd",
-                          "lhs": {
-                           "remainingTime": {}
-                          },
-                          "rhs": {
-                           "currentTime": {}
-                          }
-                         }
-                        },
-                        "rhs": {
-                         "const": {
-                          "val": "5s"
-                         }
-                        }
-                       }
-                      }
-                     ]
-                    }
-                   }
-                  }
-                 }
-                ]
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 2643
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-400ms"
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "not": {
-             "val": {
-              "and": {
-               "vals": [
-                {
-                 "cmp": {
-                  "op": "OpLt",
-                  "lhs": {
-                   "numberTargets": {}
-                  },
-                  "rhs": {
-                   "const": {
-                    "val": "6"
-                   }
-                  }
-                 }
-                },
-                {
-                 "not": {
-                  "val": {
-                   "and": {
-                    "vals": [
-                     {
-                      "cmp": {
-                       "op": "OpGe",
-                       "lhs": {
-                        "numberTargets": {}
-                       },
-                       "rhs": {
-                        "const": {
-                         "val": "5"
-                        }
-                       }
-                      }
-                     },
-                     {
-                      "cmp": {
-                       "op": "OpLe",
-                       "lhs": {
-                        "numberTargets": {}
-                       },
-                       "rhs": {
-                        "const": {
-                         "val": "5"
-                        }
-                       }
-                      }
-                     },
-                     {
-                      "cmp": {
-                       "op": "OpLt",
-                       "lhs": {
-                        "math": {
-                         "op": "OpAdd",
-                         "lhs": {
-                          "remainingTime": {}
-                         },
-                         "rhs": {
-                          "currentTime": {}
-                         }
-                        }
-                       },
-                       "rhs": {
-                        "const": {
-                         "val": "5s"
-                        }
-                       }
-                      }
-                     }
-                    ]
-                   }
-                  }
-                 }
-                }
-               ]
-              }
-             }
-            }
-           },
-           "move": {
-            "rangeFromTarget": {
-             "const": {
-              "val": "4.99"
-             }
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-19s"
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "not": {
-             "val": {
-              "and": {
-               "vals": [
-                {
-                 "cmp": {
-                  "op": "OpLt",
-                  "lhs": {
-                   "numberTargets": {}
-                  },
-                  "rhs": {
-                   "const": {
-                    "val": "6"
-                   }
-                  }
-                 }
-                },
-                {
-                 "not": {
-                  "val": {
-                   "and": {
-                    "vals": [
-                     {
-                      "cmp": {
-                       "op": "OpGe",
-                       "lhs": {
-                        "numberTargets": {}
-                       },
-                       "rhs": {
-                        "const": {
-                         "val": "5"
-                        }
-                       }
-                      }
-                     },
-                     {
-                      "cmp": {
-                       "op": "OpLe",
-                       "lhs": {
-                        "numberTargets": {}
-                       },
-                       "rhs": {
-                        "const": {
-                         "val": "5"
-                        }
-                       }
-                      }
-                     },
-                     {
-                      "cmp": {
-                       "op": "OpLt",
-                       "lhs": {
-                        "math": {
-                         "op": "OpAdd",
-                         "lhs": {
-                          "remainingTime": {}
-                         },
-                         "rhs": {
-                          "currentTime": {}
-                         }
-                        }
-                       },
-                       "rhs": {
-                        "const": {
-                         "val": "5s"
-                        }
-                       }
-                      }
-                     }
-                    ]
-                   }
-                  }
-                 }
-                }
-               ]
-              }
-             }
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 14317
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-500ms"
            }
           }
          },
@@ -879,74 +522,6 @@
          },
          {
           "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "variableRef": {
-                "name": "Use Multi-Shot"
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "2"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpLe",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "7"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 2643
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "cmp": {
-             "op": "OpGe",
-             "lhs": {
-              "numberTargets": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "4"
-              }
-             }
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 14295
-            }
-           }
-          }
-         },
-         {
-          "action": {
            "castSpell": {
             "spellId": {
              "spellId": 1317257
@@ -995,6 +570,15 @@
            "castSpell": {
             "spellId": {
              "spellId": 14305
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 14271
             }
            }
           }
@@ -1648,7 +1232,7 @@
           "name": "Walk-in range",
           "value": {
            "const": {
-            "val": "4.99"
+            "val": "4.6"
            }
           }
          },
@@ -2119,8 +1703,8 @@
   },
   "encounter": {
    "apiVersion": 2,
-   "duration": 150.5,
-   "durationVariation": 149.5,
+   "duration": 210.0,
+   "durationVariation": 90.0,
    "executeProportion20": 0.2,
    "executeProportion35": 0.35,
    "targets": [
@@ -2187,19 +1771,19 @@
     "spell": {
      "spellId": 20904
     },
-    "seconds": 0.8
+    "seconds": 0.2
    },
    {
     "spell": {
      "spellId": 14317
     },
-    "seconds": 0
+    "seconds": 0.2
    },
    {
     "spell": {
      "spellId": 1317257
     },
-    "seconds": 0.6
+    "seconds": 0.7
    }
   ]
  },
@@ -2228,7 +1812,68 @@
    "20 Nov: talents open to any spec (no tree floors or caps; hunter_sv_weave held Marksmanship 17+, Survival 28+, Beast Mastery 3 or less)"
   ]
  },
- "history": [],
+ "history": [
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/hunter_hyjal_st-20261120-r01",
+   "promoted_at": "2026-11-20T05:45:36+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1353.276540099966,
+    "standard_error": 0.6670661601598469,
+    "fights": 5000,
+    "seed_start": 1390754966,
+    "warnings": [
+     "Encounter only has 1 targets. Using that for Max Dots instead of 10"
+    ],
+    "prepull_damage_note": "",
+    "seconds": 0.8910652389749885,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/hunter_hyjal_st-20261120-r01/evaluations/826f39a2096e51164d53d3b93ceee238d42a43fe57bb9e1bc970d39e11015e2c/holdout-result.json",
+    "candidate_id": "826f39a2096e51164d53d3b93ceee238d42a43fe57bb9e1bc970d39e11015e2c",
+    "score_before_penalty": 1353.276540099966,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/hunter_hyjal_st-20261120-r01/evaluations/826f39a2096e51164d53d3b93ceee238d42a43fe57bb9e1bc970d39e11015e2c/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 5000,
+       "dps": 1353.28,
+       "gain": 80.37
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "120-180",
+       "fights": 1639,
+       "gain": 83.0
+      },
+      {
+       "seconds": "180-240",
+       "fights": 1634,
+       "gain": 80.27
+      },
+      {
+       "seconds": "240-300",
+       "fights": 1727,
+       "gain": 77.97
+      }
+     ]
+    },
+    "paired_gain": 80.37147126311062,
+    "paired_standard_error": 0.5349281582334283,
+    "parse_dps": 1341.6763659451012,
+    "parse_gain": 75.74637479131398,
+    "parse_standard_error": 0.43055182752328747,
+    "agent": "agent-03",
+    "familywise_lower_bound": 79.32303133865676,
+    "familywise_upper_bound": 81.41991118756448,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   }
+  }
+ ],
  "start_request": {
   "raid": {
    "parties": [
