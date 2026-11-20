@@ -22,14 +22,14 @@
           "id": 15411
          },
          {
-          "id": 226826
+          "id": 15058
          },
          {
-          "id": 13340,
+          "id": 272414,
           "enchant": 7667
          },
          {
-          "id": 15056,
+          "id": 226825,
           "enchant": 1891
          },
          {
@@ -52,7 +52,7 @@
           "enchant": 1887
          },
          {
-          "id": 17713
+          "id": 18500
          },
          {
           "id": 272408
@@ -69,7 +69,7 @@
          },
          {
           "id": 18392,
-          "enchant": 2564
+          "enchant": 1900
          },
          {
           "id": 2100
@@ -93,7 +93,7 @@
          18641,
          247755
         ],
-        "flaskId": 274274,
+        "flaskId": 274275,
         "foodId": 13932,
         "mhImbueId": 12404,
         "mhWeaponImbueId": 8928,
@@ -136,7 +136,7 @@
           },
           "doAtValue": {
            "const": {
-            "val": "-1.5s"
+            "val": "-0.1s"
            }
           }
          }
@@ -147,50 +147,6 @@
            "castSpell": {
             "spellId": {
              "itemId": 10646
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "itemId": 18641
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "auraIsActive": {
-             "auraId": {
-              "spellId": 6774
-             },
-             "includeReactionTime": true
-            }
-           },
-           "autocastOtherCooldowns": {}
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "cmp": {
-             "op": "OpLe",
-             "lhs": {
-              "currentEnergy": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "75"
-              }
-             }
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "spellId": 1329549
             }
            }
           }
@@ -220,6 +176,19 @@
          {
           "action": {
            "condition": {
+            "auraIsActive": {
+             "auraId": {
+              "spellId": 6774
+             },
+             "includeReactionTime": true
+            }
+           },
+           "autocastOtherCooldowns": {}
+          }
+         },
+         {
+          "action": {
+           "condition": {
             "cmp": {
              "op": "OpLe",
              "lhs": {
@@ -227,7 +196,38 @@
              },
              "rhs": {
               "const": {
-               "val": "30"
+               "val": "65"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1329549
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "itemId": 18641
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "currentEnergy": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "10"
               }
              }
             }
@@ -286,23 +286,10 @@
          {
           "action": {
            "condition": {
-            "or": {
+            "and": {
              "vals": [
               {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "currentComboPoints": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "3"
-                 }
-                }
-               }
-              },
-              {
-               "and": {
+               "or": {
                 "vals": [
                  {
                   "cmp": {
@@ -312,7 +299,62 @@
                    },
                    "rhs": {
                     "const": {
-                     "val": "1"
+                     "val": "3"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "currentComboPoints": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "1"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpLe",
+                      "lhs": {
+                       "remainingTime": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "0.1s"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGt",
+                   "lhs": {
+                    "auraRemainingTime": {
+                     "auraId": {
+                      "spellId": 6774
+                     }
+                    }
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "2s"
                     }
                    }
                   }
@@ -325,7 +367,7 @@
                    },
                    "rhs": {
                     "const": {
-                     "val": "0.1s"
+                     "val": "15s"
                     }
                    }
                   }
@@ -579,6 +621,36 @@
               "variableRef": {
                "name": "Prio Slice and Dice"
               }
+             },
+             {
+              "and": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "auraIsActive": {
+                    "auraId": {
+                     "spellId": 6774
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGe",
+                  "lhs": {
+                   "currentComboPoints": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "1"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
              }
             ]
            }
@@ -630,7 +702,7 @@
             },
             "rhs": {
              "const": {
-              "val": "10s"
+              "val": "15s"
              }
             }
            }
@@ -853,7 +925,15 @@
     "AreaTypeForestGrassland",
     "AreaTypeMountainous"
    ]
-  }
+  },
+  "arenaWaits": [
+   {
+    "spell": {
+     "spellId": 1329549
+    },
+    "seconds": 0.6
+   }
+  ]
  },
  "raid": {
   "size": 20,
@@ -953,6 +1033,64 @@
     "Chest/Legs/Hands: Stormshroud Armor, Pants and Gloves (3-piece: 4% chance on a melee attack to restore 30 energy)",
     "Off hand: Distracting Dagger"
    ]
+  },
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/rogue_hyjal_st-20261120-r02",
+   "promoted_at": "2026-11-20T12:32:18+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 1031.0356378553793,
+    "standard_error": 0.7176368160397139,
+    "fights": 5000,
+    "seed_start": 1884877185,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 1.7951130233705044,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/rogue_hyjal_st-20261120-r02/evaluations/aa2184509253a8f0b8edb177fb442d28053e4e75c112f943c3b197dd2f94aaef/holdout-result.json",
+    "candidate_id": "aa2184509253a8f0b8edb177fb442d28053e4e75c112f943c3b197dd2f94aaef",
+    "score_before_penalty": 1031.0356378553793,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/rogue_hyjal_st-20261120-r02/evaluations/aa2184509253a8f0b8edb177fb442d28053e4e75c112f943c3b197dd2f94aaef/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 5000,
+       "dps": 1031.04,
+       "gain": 10.83
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "120-180",
+       "fights": 1628,
+       "gain": 12.17
+      },
+      {
+       "seconds": "180-240",
+       "fights": 1711,
+       "gain": 10.46
+      },
+      {
+       "seconds": "240-300",
+       "fights": 1661,
+       "gain": 9.88
+      }
+     ]
+    },
+    "paired_gain": 10.826086520572733,
+    "paired_standard_error": 0.43375023889981174,
+    "parse_dps": 1019.877721428846,
+    "parse_gain": 10.624387175839622,
+    "parse_standard_error": 0.3460258165063425,
+    "agent": "agent-09",
+    "familywise_lower_bound": 9.975951674043458,
+    "familywise_upper_bound": 11.67622136710201,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   }
   }
  ],
  "start_request": {
