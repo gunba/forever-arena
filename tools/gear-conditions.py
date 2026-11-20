@@ -25,7 +25,7 @@ removed, so one set of gear is worn throughout.
 
 Writes ~/.cache/forever-arena/gear-conditions/PROFILE/: neutral.request.json, conditions.json (each condition's
 swaps, its scores and per-target-count DPS) and rules.md."""
-import argparse, copy, json, os, sys
+import argparse, copy, json, os, shutil, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -34,6 +34,8 @@ sys.path.insert(0, str(ROOT / 'arena'))
 import bank as banks
 import profiles as PR
 
+# A copy of build/arena-sim made at the start: launching an arena round rebuilds that file, which would fail the
+# runs of a job already under way ("Text file busy") or switch it to another engine part way.
 BIN = ROOT / 'build/arena-sim'
 DB = ROOT / 'upstream/assets/database/db.json'
 OUT = Path.home() / '.cache/forever-arena/gear-conditions'
@@ -189,6 +191,8 @@ def main():
         start = one_set(start)
     out = OUT / (args.profile + ('_single' if args.single_target else ''))
     out.mkdir(parents=True, exist_ok=True)
+    global BIN
+    BIN = Path(shutil.copy2(BIN, out / 'arena-sim'))
     db = json.loads(DB.read_text())['items']
     on_use = {i['id'] for i in db if any('onUse' in e for e in i.get('itemEffects') or [])}
     catalog = PR.catalog_for(start, policy)
