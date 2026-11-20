@@ -15,9 +15,11 @@ as above. An item with an on-use effect gets an unconditional cast of it at the 
 rotation does not otherwise use it. Mountainous, Wasteland and Giant are not conditions here: no item names them.
 
 The fights are the run's bank (its target counts, lengths and scales); every score is the bank's scaled DPS, and the
-per-target-count DPS of each confirmed build is kept so the rules can say where a swap pays.
+per-target-count DPS of each confirmed build is kept so the rules can say where a swap pays. With --single-target
+the bank keeps its fight lengths but every fight has one target, and the build's swap set and swap actions are
+removed, so one set of gear is worn throughout.
 
-    tools/gear-conditions.py PROFILE RUN [--only CONDITION ...] [--skip-neutral]
+    tools/gear-conditions.py PROFILE RUN [--single-target] [--only CONDITION ...] [--skip-neutral]
       RUN is a run directory or its name under ~/.cache/forever-arena/runs; THREADS (4) and WORKERS (5) come from
       the environment.
 
@@ -69,6 +71,18 @@ def equipment(request):
 
 def rotation(request):
     return request['raid']['parties'][0]['players'][0]['rotation']
+
+
+def one_set(request):
+    """The request without its item swap set and the actions that swap to it or back."""
+    request = copy.deepcopy(request)
+    player = request['raid']['parties'][0]['players'][0]
+    player.pop('itemSwap', None)
+    player.pop('enableItemSwap', None)
+    for key in ('prepullActions', 'priorityList'):
+        if key in player['rotation']:
+            player['rotation'][key] = [a for a in player['rotation'][key] if 'itemSwap' not in (a.get('action') or {})]
+    return request
 
 
 class Scorer:
@@ -161,6 +175,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('profile')
     parser.add_argument('run')
+    parser.add_argument('--single-target', action='store_true', help='fights against one target, with one set of gear')
     parser.add_argument('--only', nargs='*', help='conditions to score, such as area:Snowy or family:Orc')
     parser.add_argument('--skip-neutral', action='store_true', help='start from the neutral build already written')
     args = parser.parse_args()
@@ -168,11 +183,15 @@ def main():
     bank = json.loads((run / 'rules.json').read_text())['bank']
     profile = PR.load(args.profile)
     policy = PR.policy_for(profile)
-    out = OUT / args.profile
+    start = profile['request']
+    if args.single_target:
+        bank = {**bank, 'targets': {'1': 1.0}}
+        start = one_set(start)
+    out = OUT / (args.profile + ('_single' if args.single_target else ''))
     out.mkdir(parents=True, exist_ok=True)
     db = json.loads(DB.read_text())['items']
     on_use = {i['id'] for i in db if any('onUse' in e for e in i.get('itemEffects') or [])}
-    catalog = PR.catalog_for(profile['request'], policy)
+    catalog = PR.catalog_for(start, policy)
     by_id = {i['id']: (slot, i) for slot, items in catalog['slots'].items() for i in items}
     every = conditions()
     neutral_scorer = Scorer(bank, every['none'])
@@ -181,7 +200,7 @@ def main():
         neutral = json.loads((out / 'neutral.request.json').read_text())
     else:
         print('neutral build', flush=True)
-        base = profile['request']
+        base = start
         jobs = [(slot, item) for slot, name in SLOTS.items() for item in catalog['slots'].get(name, [])
                 if not item.get('random_suffixes') and item.get('ilvl', 0) >= 55
                 and item.get('quality') in ('Rare', 'Epic', 'Legendary')
@@ -227,16 +246,29 @@ def main():
 
 
 def write_rules(out, results):
-    lines = ['| Condition | Swaps from the neutral build | DPS gain | 1 target | 5+ targets |', '|---|---|---|---|---|']
+    """rules.md: each condition's swaps from the neutral build with the gain on fresh fights (and, against more than
+    one target, at one target and averaged over five or more), then every item confirmed to gain under a condition
+    on its own, best first."""
+    counts = sorted({int(k) for r in results.values() for k in r['best']['by_targets']})
+    split = len(counts) > 1
+    head = '| Condition | Swaps from the neutral build | DPS gain |' + (' 1 target | 5+ targets |' if split else '')
+    lines = ['## Swaps', '', head, '|---|---|---|' + ('---|---|' if split else '')]
     for name, r in results.items():
         if not r['applied']:
             continue
-        n, b = r['neutral']['by_targets'], r['best']['by_targets']
-        many = [k for k in b if int(k) >= 5]
-        wide = sum(b[k] - n[k] for k in many) / len(many) if many else 0
+        n = {int(k): v for k, v in r['neutral']['by_targets'].items()}
+        b = {int(k): v for k, v in r['best']['by_targets'].items()}
         swaps = '; '.join(f"{a['slot_name']}: {a['item']}" for a in r['applied'])
-        one = b.get('1', b.get(1, 0)) - n.get('1', n.get(1, 0))
-        lines.append(f"| {name} | {swaps} | {r['best']['dps'] - r['neutral']['dps']:+.1f} | {one:+.1f} | {wide:+.1f} |")
+        row = f"| {name} | {swaps} | {r['best']['dps'] - r['neutral']['dps']:+.1f} |"
+        if split:
+            many = [k for k in b if k >= 5]
+            wide = sum(b[k] - n[k] for k in many) / len(many) if many else 0
+            row += f" {b.get(1, 0) - n.get(1, 0):+.1f} | {wide:+.1f} |"
+        lines.append(row)
+    lines += ['', '## Every item that gains under a condition', '', '| Condition | Slot | Item | Gain on 10,000 fights |',
+              '|---|---|---|---|']
+    rows = [(c['gain'], name, c['slot'], c['item']) for name, r in results.items() for c in r['confirmed']]
+    lines += [f'| {name} | {slot} | {item} | {gain:+.1f} |' for gain, name, slot, item in sorted(rows, reverse=True)]
     (out / 'rules.md').write_text('\n'.join(lines) + '\n')
 
 
