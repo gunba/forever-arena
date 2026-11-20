@@ -19,7 +19,7 @@
           "enchant": 1508
          },
          {
-          "id": 19491
+          "id": 15411
          },
          {
           "id": 226826
@@ -29,7 +29,7 @@
           "enchant": 7667
          },
          {
-          "id": 252483,
+          "id": 15056,
           "enchant": 1891
          },
          {
@@ -37,14 +37,14 @@
           "enchant": 7656
          },
          {
-          "id": 226828,
+          "id": 21278,
           "enchant": 8206
          },
          {
           "id": 272395
          },
          {
-          "id": 226827,
+          "id": 15057,
           "enchant": 1508
          },
          {
@@ -61,14 +61,14 @@
           "id": 22321
          },
          {
-          "id": 19120
+          "id": 19289
          },
          {
           "id": 12590,
           "enchant": 1900
          },
          {
-          "id": 12783,
+          "id": 18392,
           "enchant": 2564
          },
          {
@@ -942,6 +942,17 @@
     "confirmation_alpha": 0.05,
     "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
    }
+  },
+  {
+   "source": "tools/gear-search.py (single swaps and item-set combinations), 20 Nov",
+   "before": 931.6,
+   "after": 1014.3,
+   "changes": [
+    "Trinket 2: Darkmoon Card: Maelstrom",
+    "Neck: Mark of Fordring",
+    "Chest/Legs/Hands: Stormshroud Armor, Pants and Gloves (3-piece: 4% chance on a melee attack to restore 30 energy)",
+    "Off hand: Distracting Dagger"
+   ]
   }
  ],
  "start_request": {

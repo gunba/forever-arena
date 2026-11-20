@@ -12,7 +12,7 @@ on 10,000 fresh fights; set combinations on 1,000, 4,000 (the best three a set) 
       profile's). THREADS (4) and WORKERS (5) come from the environment.
 
 Writes the best request to --out (default ~/.cache/forever-arena/gear-search/PROFILE[_single].request.json) and the
-moves applied beside it (.json)."""
+moves applied beside it (the same name ending .moves.json)."""
 import argparse, json, shutil, sys
 from pathlib import Path
 
@@ -65,14 +65,15 @@ def main():
         start = G.one_set(start)
     out = Path(args.out) if args.out else OUT / f'{args.profile}{"_single" if args.single_target else ""}.request.json'
     out.parent.mkdir(parents=True, exist_ok=True)
-    G.ENGINE = Path(shutil.copy2(G.ENGINE, out.with_suffix('.arena-sim')))
+    stem = out.name.removesuffix('.json').removesuffix('.request')
+    G.ENGINE = Path(shutil.copy2(G.ENGINE, out.parent / f'{stem}.arena-sim'))
     scorer = G.Scorer(bank, areas=start['encounter'].get('areaTypes') or [])
     catalog = PR.catalog_for(start, policy)
     before = scorer.score(start, 10000, 8787000001)[0]
     build, history = search(scorer, start, policy, catalog)
     after = scorer.score(build, 10000, 8787000001)[0]
     out.write_text(json.dumps(build))
-    out.with_suffix('.json').write_text(json.dumps({'before': round(before, 2), 'after': round(after, 2), 'passes': history}, indent=1))
+    (out.parent / f'{stem}.moves.json').write_text(json.dumps({'before': round(before, 2), 'after': round(after, 2), 'passes': history}, indent=1))
     print(f'fresh fights: {before:.1f} -> {after:.1f}', flush=True)
 
 
