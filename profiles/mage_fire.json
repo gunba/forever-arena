@@ -657,25 +657,8 @@
  "identity": {
   "anchor_talents": "0502052001001-55500001230133031-003",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 13,
-    "anchor": 16
-   },
-   {
-    "tree": 1,
-    "points": 29,
-    "anchor": 32
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 2,
-    "points": 6,
-    "anchor": 3
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -690,7 +673,7 @@
   "talents_preset": "Fire",
   "imported_at": "2026-10-30T03:23:16+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "neck: replaced item 23057 (listed as unobtainable) with Medallion of the Dawn (22659)",
    "back: replaced item 21415 (listed as unobtainable) with Hide of the Wild (18510)",
    "trinket1: replaced item 18820 (listed as unobtainable) with Weakness Analyzer (272438)",

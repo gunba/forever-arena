@@ -460,25 +460,8 @@
  "identity": {
   "anchor_talents": "25300020135201351--0550005003",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 30,
-    "anchor": 33
-   },
-   {
-    "tree": 2,
-    "points": 15,
-    "anchor": 18
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 1,
-    "points": 3,
-    "anchor": 0
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -493,7 +476,7 @@
   "talents_preset": "Aff (Wrack)",
   "imported_at": "2026-10-29T09:16:01+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "spell 25311 -> 11672",
    "spell 25309 -> 11668",
    "spell 25307 -> 11661"

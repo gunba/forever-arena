@@ -2367,25 +2367,8 @@
  "identity": {
   "anchor_talents": "00532310101401-302303202015152-001",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 18,
-    "anchor": 21
-   },
-   {
-    "tree": 1,
-    "points": 26,
-    "anchor": 29
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 2,
-    "points": 4,
-    "anchor": 1
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -2400,7 +2383,7 @@
   "talents_preset": "Combat Muti",
   "imported_at": "2026-10-30T03:30:13+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "shoulder: replaced item 272105 (Darkspear Pauldrons (272105) belongs to the other faction) with Theramore Pauldrons (271955)",
    "back: replaced item 21187 (listed as unobtainable) with Shifting Cloak (18511)",
    "finger2: replaced item 21189 (listed as unobtainable) with Warden's Signet of Ferocity (275981)",

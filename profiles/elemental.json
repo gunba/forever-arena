@@ -665,25 +665,8 @@
  "identity": {
   "anchor_talents": "5500331023001351-053002001-053",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 29,
-    "anchor": 32
-   },
-   {
-    "tree": 1,
-    "points": 8,
-    "anchor": 11
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 2,
-    "points": 11,
-    "anchor": 8
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -698,7 +681,7 @@
   "talents_preset": "Testing",
   "imported_at": "2026-10-29T09:15:00+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "waist: replaced item 20047 (Highlander's Cloth Girdle (20047) belongs to the other faction) with Belt of the Archmage (18405)",
    "finger2: replaced item 19147 (listed as unobtainable) with Elemental Focus Band (20682)",
    "2026-10-31 rules update: back: replaced item 279270 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Battle Healer's Cloak (19526)",

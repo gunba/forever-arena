@@ -718,25 +718,8 @@
  "identity": {
   "anchor_talents": "00530320103--50052201251302051",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 14,
-    "anchor": 17
-   },
-   {
-    "tree": 2,
-    "points": 31,
-    "anchor": 34
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 1,
-    "points": 3,
-    "anchor": 0
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -751,7 +734,7 @@
   "talents_preset": "Shadow Testing",
   "imported_at": "2026-10-29T09:14:59+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "2026-10-31 rules update: back: replaced item 279269 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Chromatic Cloak (18509)"
   ]
  },

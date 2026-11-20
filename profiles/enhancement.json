@@ -838,25 +838,8 @@
  "identity": {
   "anchor_talents": "053303102-053030031005102251-03",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 14,
-    "anchor": 17
-   },
-   {
-    "tree": 1,
-    "points": 28,
-    "anchor": 31
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 2,
-    "points": 6,
-    "anchor": 3
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -871,7 +854,7 @@
   "talents_preset": "Testing",
   "imported_at": "2026-10-29T13:39:03+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "trinket2: replaced item 249469 (Frozen Heart of the Mountain (249469) binds to its crafter and needs Enchanting) with Rune of the Guard Captain (19120)",
    "2026-10-31 rules update: back: replaced item 279270 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Battle Healer's Cloak (19526)",
    "upstream 88967b1fcb drops the item; chest: 22102 -> 21183",

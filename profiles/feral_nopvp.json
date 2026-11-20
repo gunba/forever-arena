@@ -1,6 +1,6 @@
 {
  "key": "feral_nopvp",
- "label": "Feral (cat) \u2014 no PvP rewards, Darkmoon Cards, Arcanite Bar crafts or world boss loot",
+ "label": "Feral (cat) — no PvP rewards, Darkmoon Cards, Arcanite Bar crafts or world boss loot",
  "class": "ClassDruid",
  "spec": "SpecFeralCatDruid",
  "request": {
@@ -3788,14 +3788,7 @@
  "identity": {
   "anchor_talents": "050022-53200032123012124001-055",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 1,
-    "points": 21,
-    "anchor": 32,
-    "fixed": true
-   }
-  ],
+  "tree_floors": [],
   "tree_caps": [],
   "forbidden_actions": []
  },
@@ -3811,7 +3804,7 @@
   "talents_preset": "defaults",
   "imported_at": "2026-11-14T11:02:49+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "shoulder: replaced item 271955 (Theramore Pauldrons (271955) belongs to the other faction) with Darkspear Pauldrons (272105)",
    "hands: enchant 2564 is not obtainable on hands; replaced with Enchant Gloves - Superior Strength (2563)",
    "copied from feral (its feral-20261114-r01 winner, Sky Elf) under rules refusing PvP rewards, Darkmoon Cards, Arcanite Bar crafts and world boss loot",

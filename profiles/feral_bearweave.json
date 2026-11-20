@@ -1902,14 +1902,7 @@
  "identity": {
   "anchor_talents": "050022-35200032121131212051-052",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 1,
-    "points": 21,
-    "anchor": 35,
-    "fixed": true
-   }
-  ],
+  "tree_floors": [],
   "tree_caps": [],
   "forbidden_actions": []
  },

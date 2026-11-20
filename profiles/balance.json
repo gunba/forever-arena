@@ -1000,25 +1000,8 @@
  "identity": {
   "anchor_talents": "5232220115501351--505003",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 35,
-    "anchor": 38
-   },
-   {
-    "tree": 2,
-    "points": 10,
-    "anchor": 13
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 1,
-    "points": 3,
-    "anchor": 0
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -1033,7 +1016,7 @@
   "talents_preset": "defaults",
   "imported_at": "2026-10-29T09:14:56+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "trinket2: replaced item 272439 (Serenity Field (272439) shares a unique-equipped category with Weakness Analyzer (272438)) with Jewel of the Guard Captain (270225)"
   ]
  },

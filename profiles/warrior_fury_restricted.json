@@ -1,6 +1,6 @@
 {
  "key": "warrior_fury_restricted",
- "label": "Fury \u2014 no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
+ "label": "Fury — no epic crafts, Exalted rewards, Darkmoon Cards or world-drop epics",
  "class": "ClassWarrior",
  "spec": "SpecDpsWarrior",
  "request": {
@@ -5852,14 +5852,7 @@
  "identity": {
   "anchor_talents": "30303213002-150531025021100231-2",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 1,
-    "points": 21,
-    "anchor": 32,
-    "fixed": true
-   }
-  ],
+  "tree_floors": [],
   "tree_caps": [],
   "forbidden_actions": [],
   "weapon_style": "dual wield"

@@ -1495,25 +1495,8 @@
  "identity": {
   "anchor_talents": "050250002-501-05233011201301351",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 11,
-    "anchor": 14
-   },
-   {
-    "tree": 2,
-    "points": 28,
-    "anchor": 31
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 1,
-    "points": 9,
-    "anchor": 6
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -1528,7 +1511,7 @@
   "talents_preset": "Unsealed Wrath",
   "imported_at": "2026-11-15T09:08:17+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "back: replaced item 279269 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Chromatic Cloak (18509)",
    "wrist: replaced item 21184 (listed as unobtainable) with Berserker Bracers (19578)",
    "finger1: replaced item 21182 (listed as unobtainable) with Magni's Will (12548)"

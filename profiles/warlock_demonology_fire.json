@@ -2161,25 +2161,8 @@
  "identity": {
   "anchor_talents": "011-0305003201220301351-0050055003",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 1,
-    "points": 28,
-    "anchor": 31
-   },
-   {
-    "tree": 2,
-    "points": 15,
-    "anchor": 18
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 0,
-    "points": 5,
-    "anchor": 2
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -2194,7 +2177,7 @@
   "talents_preset": "Demo (Fire Brand)",
   "imported_at": "2026-10-29T09:16:01+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "spell 25309 -> 11668",
    "spell 25311 -> 11672"
   ]

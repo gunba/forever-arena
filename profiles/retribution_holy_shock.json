@@ -1588,25 +1588,8 @@
  "identity": {
   "anchor_talents": "550030032101012--052252300012303",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 20,
-    "anchor": 23
-   },
-   {
-    "tree": 2,
-    "points": 25,
-    "anchor": 28
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 1,
-    "points": 3,
-    "anchor": 0
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -1621,7 +1604,7 @@
   "talents_preset": "Holy Shock",
   "imported_at": "2026-10-29T09:14:59+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "2026-10-31 rules update: hands: Enchant Gloves - Healing Power (enchant 2617) is not obtainable; replaced with Enchant Gloves - Minor Haste (931)"
   ]
  },

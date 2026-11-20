@@ -1662,25 +1662,8 @@
  "identity": {
   "anchor_talents": "5320001505101251-0053250001-4",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 28,
-    "anchor": 31
-   },
-   {
-    "tree": 1,
-    "points": 13,
-    "anchor": 16
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 2,
-    "points": 7,
-    "anchor": 4
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -1695,7 +1678,7 @@
   "talents_preset": "BM Weave",
   "imported_at": "2026-10-29T09:14:57+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "neck: replaced item 19620 (listed as unobtainable) with Amulet of the Darkmoon (19491)"
   ]
  },

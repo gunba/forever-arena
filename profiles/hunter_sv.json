@@ -732,25 +732,8 @@
  "identity": {
   "anchor_talents": "1-00531500114-52225303000021005",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 1,
-    "points": 17,
-    "anchor": 20
-   },
-   {
-    "tree": 2,
-    "points": 27,
-    "anchor": 30
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 0,
-    "points": 4,
-    "anchor": 1
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": [
    {
     "name": "melee attacks (Raptor Strike, Mongoose Bite, Wing Clip, Strider Kick, Counterattack or white swings); this is a ranged build, and the weave builds are separate profiles",
@@ -792,7 +775,7 @@
   "talents_preset": "SV",
   "imported_at": "2026-10-29T09:14:57+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "neck: replaced item 19620 (listed as unobtainable) with Amulet of the Darkmoon (19491)",
    "2026-10-31 rules update: ranged: replaced item 279273 (its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps)) with Flawless Arcanite Rifle (16007)"
   ]

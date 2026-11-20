@@ -1628,25 +1628,8 @@
  "identity": {
   "anchor_talents": "-00530501114-550200030050220151",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 1,
-    "points": 17,
-    "anchor": 20
-   },
-   {
-    "tree": 2,
-    "points": 28,
-    "anchor": 31
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 0,
-    "points": 3,
-    "anchor": 0
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "gear_restrictions": [

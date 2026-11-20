@@ -908,14 +908,7 @@
  "identity": {
   "anchor_talents": "050250002-501-05233011201301351",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 2,
-    "points": 21,
-    "anchor": 31,
-    "fixed": true
-   }
-  ],
+  "tree_floors": [],
   "tree_caps": [],
   "forbidden_actions": []
  },

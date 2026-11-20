@@ -486,25 +486,8 @@
  "identity": {
   "anchor_talents": "525235031030001001-30515100002-3",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 28,
-    "anchor": 31
-   },
-   {
-    "tree": 1,
-    "points": 14,
-    "anchor": 17
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 2,
-    "points": 6,
-    "anchor": 3
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -519,7 +502,7 @@
   "talents_preset": "Smite Testing",
   "imported_at": "2026-10-29T12:55:29+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "finger2: replaced item 19523 (Lorekeeper's Ring (19523) belongs to the other faction) with Elemental Focus Band (20682)"
   ]
  },

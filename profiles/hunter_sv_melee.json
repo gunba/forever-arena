@@ -616,25 +616,8 @@
  "identity": {
   "anchor_talents": "53200005021-005003-5502000300500221",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 15,
-    "anchor": 18
-   },
-   {
-    "tree": 2,
-    "points": 22,
-    "anchor": 25
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 1,
-    "points": 11,
-    "anchor": 8
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -649,7 +632,7 @@
   "talents_preset": "SV Melee",
   "imported_at": "2026-10-29T09:14:57+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "neck: replaced item 19620 (listed as unobtainable) with Amulet of the Darkmoon (19491)"
   ]
  },

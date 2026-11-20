@@ -2367,25 +2367,8 @@
  "identity": {
   "anchor_talents": "0053031-3203-4320203300013211051",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 0,
-    "points": 9,
-    "anchor": 12
-   },
-   {
-    "tree": 2,
-    "points": 28,
-    "anchor": 31
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 1,
-    "points": 11,
-    "anchor": 8
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -2400,7 +2383,7 @@
   "talents_preset": "Subtlety BS",
   "imported_at": "2026-10-30T03:30:14+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "shoulder: replaced item 272105 (Darkspear Pauldrons (272105) belongs to the other faction) with Theramore Pauldrons (271955)",
    "back: replaced item 21187 (listed as unobtainable) with Shifting Cloak (18511)",
    "finger2: replaced item 21189 (listed as unobtainable) with Warden's Signet of Ferocity (275981)",

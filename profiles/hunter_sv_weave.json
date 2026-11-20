@@ -2215,25 +2215,8 @@
  "identity": {
   "anchor_talents": "-00530501114-550200030050220151",
   "tree_slack": 3,
-  "tree_floors": [
-   {
-    "tree": 1,
-    "points": 17,
-    "anchor": 20
-   },
-   {
-    "tree": 2,
-    "points": 28,
-    "anchor": 31
-   }
-  ],
-  "tree_caps": [
-   {
-    "tree": 0,
-    "points": 3,
-    "anchor": 0
-   }
-  ],
+  "tree_floors": [],
+  "tree_caps": [],
   "forbidden_actions": []
  },
  "origin": {
@@ -2248,7 +2231,7 @@
   "talents_preset": "SV Weave",
   "imported_at": "2026-10-29T09:14:56+00:00",
   "changes": [
-   "encounter: 180 s (\u00b15) preset fight replaced by the standard 300 s",
+   "encounter: 180 s (±5) preset fight replaced by the standard 300 s",
    "neck: replaced item 19620 (listed as unobtainable) with Amulet of the Darkmoon (19491)",
    "19 Nov: open rules (unobtainable, no_adaptive); Flask of Natural Aggression (Hyjal/Barrow only) -> Flask of Supreme Power; Ring of the Unliving (world boss loot) refitted",
    "19 Nov: Ring of the Unliving -> Cutthroat's Signet (best legal ring, 1842.6 on 6,000 fights); fights in Hyjal Summit (area types forest/grassland and mountainous) with the Natural flasks and Darkmoon Faire rewards allowed; Flask of Natural Aggression back",
