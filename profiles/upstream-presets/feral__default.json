@@ -2856,12 +2856,7 @@
     "parryHaste": true,
     "canCrush": true
    }
-  ],
-  "areaTypes": [
-   "AreaTypeForestGrassland",
-   "AreaTypeMountainous"
-  ],
-  "zoneId": 616
+  ]
  },
  "tanks": []
 }
