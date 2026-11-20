@@ -58,7 +58,7 @@
           "id": 272408
          },
          {
-          "id": 13965
+          "id": 22321
          },
          {
           "id": 19120
@@ -68,7 +68,7 @@
           "enchant": 1900
          },
          {
-          "id": 22384,
+          "id": 12783,
           "enchant": 2564
          },
          {
@@ -93,7 +93,7 @@
          18641,
          247755
         ],
-        "flaskId": 274275,
+        "flaskId": 274274,
         "foodId": 13932,
         "mhImbueId": 12404,
         "mhWeaponImbueId": 8928,
@@ -109,25 +109,10 @@
          "classOptions": {}
         }
        },
-       "talentsString": "005302002-3203130102012221551-005",
+       "talentsString": "00530320240251031-32031301020113",
        "rotation": {
         "type": "TypeAPL",
         "prepullActions": [
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 1787,
-             "rank": 4
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-4s"
-           }
-          }
-         },
          {
           "action": {
            "condition": {
@@ -154,85 +139,9 @@
             "val": "-1.5s"
            }
           }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 13877
-            }
-           }
-          },
-          "doAtValue": {
-           "const": {
-            "val": "-1s"
-           }
-          }
          }
         ],
         "priorityList": [
-         {
-          "action": {
-           "condition": {
-            "and": {
-             "vals": [
-              {
-               "or": {
-                "vals": [
-                 {
-                  "not": {
-                   "val": {
-                    "spellIsKnown": {
-                     "spellId": {
-                      "spellId": 13877
-                     }
-                    }
-                   }
-                  }
-                 },
-                 {
-                  "auraIsActive": {
-                   "auraId": {
-                    "spellId": 13877
-                   },
-                   "includeReactionTime": true
-                  }
-                 }
-                ]
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpGt",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "2"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "castSpell": {
-            "spellId": {
-             "otherId": "OtherActionOffensivePotion"
-            }
-           }
-          }
-         },
-         {
-          "action": {
-           "castSpell": {
-            "spellId": {
-             "spellId": 11269
-            }
-           }
-          }
-         },
          {
           "action": {
            "castSpell": {
@@ -274,7 +183,7 @@
              },
              "rhs": {
               "const": {
-               "val": "55"
+               "val": "75"
               }
              }
             }
@@ -318,7 +227,7 @@
              },
              "rhs": {
               "const": {
-               "val": "50"
+               "val": "30"
               }
              }
             }
@@ -387,7 +296,7 @@
                 },
                 "rhs": {
                  "const": {
-                  "val": "4"
+                  "val": "3"
                  }
                 }
                }
@@ -530,7 +439,7 @@
            },
            "castSpell": {
             "spellId": {
-             "spellId": 11281
+             "spellId": 1241584
             }
            }
           }
@@ -661,7 +570,7 @@
                },
                "rhs": {
                 "const": {
-                 "val": "1"
+                 "val": "3"
                 }
                }
               }
@@ -689,7 +598,7 @@
             },
             "rhs": {
              "const": {
-              "val": "0s"
+              "val": "2s"
              }
             }
            }
@@ -721,7 +630,7 @@
             },
             "rhs": {
              "const": {
-              "val": "5s"
+              "val": "10s"
              }
             }
            }
@@ -882,8 +791,8 @@
   },
   "encounter": {
    "apiVersion": 2,
-   "duration": 150.5,
-   "durationVariation": 149.5,
+   "duration": 210.0,
+   "durationVariation": 90.0,
    "executeProportion20": 0.2,
    "executeProportion35": 0.35,
    "targets": [
@@ -975,7 +884,66 @@
    "20 Nov: single-target fights (profiles/banks/single.json); rules as rogue_hyjal"
   ]
  },
- "history": [],
+ "history": [
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/rogue_hyjal_st-20261120-r01",
+   "promoted_at": "2026-11-20T04:09:50+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 930.7051279528976,
+    "standard_error": 0.5661994489331429,
+    "fights": 5000,
+    "seed_start": 1650494595,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 0.7117309919558465,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/rogue_hyjal_st-20261120-r01/evaluations/0a214132fba8ee940e9a3ebd93be7ab6d9fa81f5a2fc51e6e292829e85e593be/holdout-result.json",
+    "candidate_id": "0a214132fba8ee940e9a3ebd93be7ab6d9fa81f5a2fc51e6e292829e85e593be",
+    "score_before_penalty": 930.7051279528976,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/rogue_hyjal_st-20261120-r01/evaluations/0a214132fba8ee940e9a3ebd93be7ab6d9fa81f5a2fc51e6e292829e85e593be/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 5000,
+       "dps": 930.71,
+       "gain": 68.64
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "120-180",
+       "fights": 1664,
+       "gain": 62.68
+      },
+      {
+       "seconds": "180-240",
+       "fights": 1669,
+       "gain": 69.7
+      },
+      {
+       "seconds": "240-300",
+       "fights": 1667,
+       "gain": 73.54
+      }
+     ]
+    },
+    "paired_gain": 68.64268411380033,
+    "paired_standard_error": 0.48800746746329693,
+    "parse_dps": 919.5086890241996,
+    "parse_gain": 75.88042398149672,
+    "parse_standard_error": 0.38798190152833767,
+    "agent": "agent-04",
+    "familywise_lower_bound": 67.68620705338566,
+    "familywise_upper_bound": 69.599161174215,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   }
+  }
+ ],
  "start_request": {
   "raid": {
    "parties": [
