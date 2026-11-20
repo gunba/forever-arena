@@ -26,15 +26,15 @@
      "randomSuffix": 12727
     },
     {
-     "id": 13340,
+     "id": 272414,
      "enchant": 7667
     },
     {
-     "id": 252483,
+     "id": 252484,
      "enchant": 1891
     },
     {
-     "id": 13400,
+     "id": 12936,
      "enchant": 1885
     },
     {
@@ -45,7 +45,7 @@
      "id": 272403
     },
     {
-     "id": 22385,
+     "id": 12963,
      "enchant": 1506
     },
     {
@@ -53,19 +53,19 @@
      "enchant": 1887
     },
     {
-     "id": 272408
+     "id": 19325
     },
     {
      "id": 13098
     },
     {
+     "id": 22321
+    },
+    {
      "id": 11815
     },
     {
-     "id": 13965
-    },
-    {
-     "id": 12790,
+     "id": 647,
      "enchant": 1900
     },
     {},
@@ -417,6 +417,93 @@
           }
          },
          {
+          "auraIsInactive": {
+           "auraId": {
+            "spellId": 2458
+           }
+          }
+         },
+         {
+          "cmp": {
+           "op": "OpLe",
+           "lhs": {
+            "spellTimeToReady": {
+             "spellId": {
+              "spellId": 2458
+             }
+            }
+           },
+           "rhs": {
+            "const": {
+             "val": "0s"
+            }
+           }
+          }
+         },
+         {
+          "cmp": {
+           "op": "OpLe",
+           "lhs": {
+            "spellTimeToReady": {
+             "spellId": {
+              "spellId": 1719
+             }
+            }
+           },
+           "rhs": {
+            "const": {
+             "val": "0s"
+            }
+           }
+          }
+         },
+         {
+          "multipleCdUsages": {
+           "targetSpellId": {
+            "spellId": 1719
+           },
+           "offset": {
+            "const": {
+             "val": "0ms"
+            }
+           },
+           "alignCdEnd": true
+          }
+         }
+        ]
+       }
+      },
+      "strictSequence": {
+       "actions": [
+        {
+         "castSpell": {
+          "spellId": {
+           "spellId": 2458
+          }
+         }
+        },
+        {
+         "castSpell": {
+          "spellId": {
+           "spellId": 1719
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "action": {
+      "condition": {
+       "and": {
+        "vals": [
+         {
+          "variableRef": {
+           "name": "Recklessness: Used"
+          }
+         },
+         {
           "multipleCdUsages": {
            "targetSpellId": {
             "spellId": 1719
@@ -463,20 +550,6 @@
       "castSpell": {
        "spellId": {
         "spellId": 12723
-       }
-      }
-     }
-    },
-    {
-     "action": {
-      "condition": {
-       "actionGroupUsed": {
-        "name": "Stance Dance ON/OFF"
-       }
-      },
-      "castSpell": {
-       "spellId": {
-        "spellId": 21553
        }
       }
      }
@@ -607,6 +680,19 @@
           }
          },
          {
+          "cmp": {
+           "op": "OpLe",
+           "lhs": {
+            "currentRage": {}
+           },
+           "rhs": {
+            "const": {
+             "val": "40"
+            }
+           }
+          }
+         },
+         {
           "gcdIsReady": {}
          },
          {
@@ -643,15 +729,6 @@
     },
     {
      "action": {
-      "condition": {
-       "not": {
-        "val": {
-         "actionGroupUsed": {
-          "name": "Stance Dance ON/OFF"
-         }
-        }
-       }
-      },
       "castSpell": {
        "spellId": {
         "spellId": 21553
@@ -890,15 +967,6 @@
        "and": {
         "vals": [
          {
-          "not": {
-           "val": {
-            "actionGroupUsed": {
-             "name": "Stance Dance ON/OFF"
-            }
-           }
-          }
-         },
-         {
           "auraIsInactive": {
            "auraId": {
             "spellId": 2457
@@ -920,85 +988,6 @@
       "castSpell": {
        "spellId": {
         "spellId": 2457
-       }
-      }
-     }
-    },
-    {
-     "action": {
-      "condition": {
-       "and": {
-        "vals": [
-         {
-          "actionGroupUsed": {
-           "name": "Stance Dance ON/OFF"
-          }
-         },
-         {
-          "auraIsActive": {
-           "auraId": {
-            "spellId": 2457
-           }
-          }
-         },
-         {
-          "auraIsInactive": {
-           "auraId": {
-            "spellId": 1282733
-           }
-          }
-         },
-         {
-          "or": {
-           "vals": [
-            {
-             "isExecutePhase": {
-              "threshold": "E20"
-             }
-            },
-            {
-             "cmp": {
-              "op": "OpGt",
-              "lhs": {
-               "dotRemainingTime": {
-                "spellId": {
-                 "spellId": 11574
-                }
-               }
-              },
-              "rhs": {
-               "spellGcdHastedDuration": {
-                "spellId": {
-                 "spellId": 11574
-                }
-               }
-              }
-             }
-            }
-           ]
-          }
-         }
-        ]
-       }
-      },
-      "castSpell": {
-       "spellId": {
-        "spellId": 2458
-       }
-      }
-     }
-    },
-    {
-     "action": {
-      "condition": {
-       "actionGroupUsed": {
-        "name": "Stance Dance ON/OFF"
-       }
-      },
-      "castSpell": {
-       "spellId": {
-        "spellId": 1680,
-        "tag": 14
        }
       }
      }
@@ -1187,6 +1176,19 @@
           }
          },
          {
+          "cmp": {
+           "op": "OpGe",
+           "lhs": {
+            "numberTargets": {}
+           },
+           "rhs": {
+            "const": {
+             "val": "2"
+            }
+           }
+          }
+         },
+         {
           "auraIsInactive": {
            "auraId": {
             "spellId": 2458
@@ -1365,15 +1367,6 @@
      "actions": [
       {
        "action": {
-        "condition": {
-         "not": {
-          "val": {
-           "actionGroupUsed": {
-            "name": "Stance Dance ON/OFF"
-           }
-          }
-         }
-        },
         "castSpell": {
          "spellId": {
           "spellId": 2457
@@ -2010,31 +2003,16 @@
          "or": {
           "vals": [
            {
-            "and": {
-             "vals": [
-              {
-               "not": {
-                "val": {
-                 "actionGroupUsed": {
-                  "name": "Stance Dance ON/OFF"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpLt",
-                "lhs": {
-                 "numberTargets": {}
-                },
-                "rhs": {
-                 "const": {
-                  "val": "2"
-                 }
-                }
-               }
+            "cmp": {
+             "op": "OpLt",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "2"
               }
-             ]
+             }
             }
            },
            {
@@ -2115,31 +2093,16 @@
     {
      "name": "Whirlwind Weave",
      "value": {
-      "and": {
-       "vals": [
-        {
-         "not": {
-          "val": {
-           "actionGroupUsed": {
-            "name": "Stance Dance ON/OFF"
-           }
-          }
-         }
-        },
-        {
-         "cmp": {
-          "op": "OpGe",
-          "lhs": {
-           "numberTargets": {}
-          },
-          "rhs": {
-           "const": {
-            "val": "2"
-           }
-          }
-         }
+      "cmp": {
+       "op": "OpGe",
+       "lhs": {
+        "numberTargets": {}
+       },
+       "rhs": {
+        "const": {
+         "val": "2"
         }
-       ]
+       }
       }
      }
     },

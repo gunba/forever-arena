@@ -202,11 +202,6 @@
     },
     {
      "action": {
-      "condition": {
-       "variableRef": {
-        "name": "WF guard"
-       }
-      },
       "castSpell": {
        "spellId": {
         "spellId": 20271
@@ -284,30 +279,8 @@
     {
      "action": {
       "condition": {
-       "and": {
-        "vals": [
-         {
-          "variableRef": {
-           "name": "WF guard"
-          }
-         },
-         {
-          "not": {
-           "val": {
-            "spellIsReady": {
-             "spellId": {
-              "spellId": 20271
-             }
-            }
-           }
-          }
-         },
-         {
-          "variableRef": {
-           "name": "Judge realism protection"
-          }
-         }
-        ]
+       "variableRef": {
+        "name": "Judge realism protection"
        }
       },
       "castSpell": {
@@ -818,60 +791,16 @@
       {
        "action": {
         "condition": {
-         "and": {
-          "vals": [
-           {
-            "cmp": {
-             "op": "OpGt",
-             "lhs": {
-              "autoTimeToNext": {
-               "autoType": "MainHandAuto"
-              }
-             },
-             "rhs": {
-              "const": {
-               "val": "1.5s"
-              }
-             }
-            }
-           },
-           {
-            "cmp": {
-             "op": "OpGe",
-             "lhs": {
-              "currentManaPercent": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "10%"
-              }
-             }
-            }
-           },
-           {
-            "not": {
-             "val": {
-              "spellIsReady": {
-               "spellId": {
-                "spellId": 20271
-               }
-              }
-             }
-            }
-           },
-           {
-            "not": {
-             "val": {
-              "spellIsReady": {
-               "spellId": {
-                "spellId": 10333,
-                "rank": 8
-               }
-              }
-             }
-            }
+         "cmp": {
+          "op": "OpGe",
+          "lhs": {
+           "currentManaPercent": {}
+          },
+          "rhs": {
+           "const": {
+            "val": "10%"
            }
-          ]
+          }
          }
         },
         "castSpell": {
@@ -890,60 +819,16 @@
       {
        "action": {
         "condition": {
-         "and": {
-          "vals": [
-           {
-            "cmp": {
-             "op": "OpGt",
-             "lhs": {
-              "autoTimeToNext": {
-               "autoType": "MainHandAuto"
-              }
-             },
-             "rhs": {
-              "const": {
-               "val": "1.5s"
-              }
-             }
-            }
-           },
-           {
-            "cmp": {
-             "op": "OpGe",
-             "lhs": {
-              "currentManaPercent": {}
-             },
-             "rhs": {
-              "const": {
-               "val": "10%"
-              }
-             }
-            }
-           },
-           {
-            "not": {
-             "val": {
-              "spellIsReady": {
-               "spellId": {
-                "spellId": 20271
-               }
-              }
-             }
-            }
-           },
-           {
-            "not": {
-             "val": {
-              "spellIsReady": {
-               "spellId": {
-                "spellId": 10333,
-                "rank": 8
-               }
-              }
-             }
-            }
+         "cmp": {
+          "op": "OpGe",
+          "lhs": {
+           "currentManaPercent": {}
+          },
+          "rhs": {
+           "const": {
+            "val": "10%"
            }
-          ]
+          }
          }
         },
         "castSpell": {
@@ -983,6 +868,22 @@
      }
     },
     {
+     "name": "Max Seal of Command Stacks",
+     "value": {
+      "const": {
+       "val": "3"
+      }
+     }
+    },
+    {
+     "name": "Max Seal of Righteousness Stacks",
+     "value": {
+      "const": {
+       "val": "1"
+      }
+     }
+    },
+    {
      "name": "Delay Major CDs",
      "value": {
       "const": {
@@ -1003,45 +904,6 @@
      "value": {
       "const": {
        "val": "5"
-      }
-     }
-    },
-    {
-     "name": "WF guard",
-     "value": {
-      "and": {
-       "vals": [
-        {
-         "cmp": {
-          "op": "OpGe",
-          "lhs": {
-           "autoTimeSinceLast": {
-            "autoType": "MainHandAuto"
-           }
-          },
-          "rhs": {
-           "const": {
-            "val": "0.1s"
-           }
-          }
-         }
-        },
-        {
-         "cmp": {
-          "op": "OpGe",
-          "lhs": {
-           "autoTimeToNext": {
-            "autoType": "MainHandAuto"
-           }
-          },
-          "rhs": {
-           "const": {
-            "val": "0.1s"
-           }
-          }
-         }
-        }
-       ]
       }
      }
     },
@@ -1157,8 +1019,8 @@
                  }
                 },
                 "rhs": {
-                 "const": {
-                  "val": "1"
+                 "variableRef": {
+                  "name": "Max Seal of Righteousness Stacks"
                  }
                 }
                }
@@ -1329,7 +1191,7 @@
               },
               {
                "cmp": {
-                "op": "OpEq",
+                "op": "OpGe",
                 "lhs": {
                  "auraNumStacks": {
                   "auraId": {
@@ -1339,8 +1201,8 @@
                  }
                 },
                 "rhs": {
-                 "const": {
-                  "val": "3"
+                 "variableRef": {
+                  "name": "Max Seal of Command Stacks"
                  }
                 }
                }
