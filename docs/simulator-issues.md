@@ -76,6 +76,13 @@ fires; `upstream/tools/APL.md` lists the actions and values.
 - Berserker Rage doubles the rage from damage taken while it lasts (`berserkerRageDamageTakenRageMultiplier = 2.0`
   in `sim/warrior/berserker_rage.go`), a value upstream marks as untested in game: the game files give no amount.
   Reported by agent-02 of warrior_levelling_prot_2h-20261105-r01.
+- Mutilate's cast is itself a landed main-hand special hit (`registerMutilate`, `sim/rogue/talents_assassination.go`)
+  as well as triggering its two strikes, so each Mutilate rolls every main-hand proc twice: poisons, Crusader and
+  weapon procs. Upstream marks this unverified in the game (its TODO asks whether the cast procs main-hand poisons
+  itself). With the cast dealing no landed outcome of its own, the leading Mutilate builds of
+  rogue_hyjal_st-20261120-r01 scored about 31 DPS lower (924.6 to 893.6 on 5,000 single-target fights) and the
+  Combat build no differently. Until the game's behaviour is known, judge a Mutilate build's lead over other specs
+  without that 31. Reported by agent-04 and agent-05 of that round.
 
 ## Gear and buffs
 
