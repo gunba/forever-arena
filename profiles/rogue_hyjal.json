@@ -15,11 +15,11 @@
        "equipment": {
         "items": [
          {
-          "id": 13404,
+          "id": 226829,
           "enchant": 1508
          },
          {
-          "id": 15411
+          "id": 19491
          },
          {
           "id": 226826
@@ -29,7 +29,7 @@
           "enchant": 7667
          },
          {
-          "id": 16721,
+          "id": 252483,
           "enchant": 1891
          },
          {
@@ -44,7 +44,7 @@
           "id": 272395
          },
          {
-          "id": 18736,
+          "id": 226827,
           "enchant": 1508
          },
          {
@@ -61,14 +61,14 @@
           "id": 13965
          },
          {
-          "id": 280065
+          "id": 19120
          },
          {
           "id": 12590,
           "enchant": 1900
          },
          {
-          "id": 18392,
+          "id": 22384,
           "enchant": 2564
          },
          {
@@ -98,7 +98,7 @@
         "mhImbueId": 12404,
         "mhWeaponImbueId": 8928,
         "offensivePotId": 250953,
-        "ohImbueId": 12404,
+        "ohImbueId": 3824,
         "ohWeaponImbueId": 8985,
         "potions": [
          250943
@@ -891,7 +891,7 @@
      "id": 31146,
      "name": "Raid Target",
      "level": 63,
-     "mobType": "MobTypeMechanical",
+     "mobType": "MobTypeUnknown",
      "stats": [
       0,
       0,
@@ -975,7 +975,140 @@
    "19 Nov: the hunter's rules (unobtainable, no_adaptive, no_pvp_exalted; Darkmoon Faire rewards and the Natural flasks allowed; Hyjal area types forest/grassland and mountainous); Flask of the Titans (13510) -> Flask of Natural Precision"
   ]
  },
- "history": [],
+ "history": [
+  {
+   "run": "/home/jordan/.cache/forever-arena/runs/rogue_hyjal-20261119-r01",
+   "promoted_at": "2026-11-20T02:14:16+00:00",
+   "confirmed_gain": null,
+   "winner": {
+    "mean_dps": 955.5890776790965,
+    "standard_error": 5.883716479094614,
+    "fights": 5000,
+    "seed_start": 1123782992,
+    "warnings": [],
+    "prepull_damage_note": "",
+    "seconds": 0.5661165360361338,
+    "result_file": "/home/jordan/.cache/forever-arena/runs/rogue_hyjal-20261119-r01/evaluations/3c7fd244fc6499de146a779d74baf78db1496d4817f3e2dbd46feaf5493bb36a/holdout-result.json",
+    "candidate_id": "3c7fd244fc6499de146a779d74baf78db1496d4817f3e2dbd46feaf5493bb36a",
+    "score_before_penalty": 955.5890776790965,
+    "unused_entry_penalty_pct": 0.0,
+    "unused_entries": [],
+    "scenario_results": "/home/jordan/.cache/forever-arena/runs/rogue_hyjal-20261119-r01/evaluations/3c7fd244fc6499de146a779d74baf78db1496d4817f3e2dbd46feaf5493bb36a/holdout-scenarios",
+    "breakdown": {
+     "by_targets": [
+      {
+       "targets": 1,
+       "fights": 1707,
+       "dps": 954.33,
+       "gain": 35.63
+      },
+      {
+       "targets": 2,
+       "fights": 854,
+       "dps": 1304.65,
+       "gain": 46.42
+      },
+      {
+       "targets": 3,
+       "fights": 569,
+       "dps": 1281.7,
+       "gain": 44.84
+      },
+      {
+       "targets": 4,
+       "fights": 427,
+       "dps": 1355.83,
+       "gain": 47.08
+      },
+      {
+       "targets": 5,
+       "fights": 341,
+       "dps": 1336.92,
+       "gain": 44.03
+      },
+      {
+       "targets": 6,
+       "fights": 284,
+       "dps": 1384.35,
+       "gain": 48.41
+      },
+      {
+       "targets": 7,
+       "fights": 244,
+       "dps": 1489.49,
+       "gain": 53.1
+      },
+      {
+       "targets": 8,
+       "fights": 213,
+       "dps": 1399.54,
+       "gain": 50.7
+      },
+      {
+       "targets": 9,
+       "fights": 190,
+       "dps": 1386.92,
+       "gain": 39.79
+      },
+      {
+       "targets": 10,
+       "fights": 171,
+       "dps": 1463.43,
+       "gain": 45.42
+      }
+     ],
+     "by_length": [
+      {
+       "seconds": "0-10",
+       "fights": 142,
+       "gain": 130.07
+      },
+      {
+       "seconds": "10-30",
+       "fights": 352,
+       "gain": 96.64
+      },
+      {
+       "seconds": "30-60",
+       "fights": 492,
+       "gain": 49.98
+      },
+      {
+       "seconds": "60-120",
+       "fights": 1065,
+       "gain": 38.62
+      },
+      {
+       "seconds": "120-180",
+       "fights": 1047,
+       "gain": 33.95
+      },
+      {
+       "seconds": "180-240",
+       "fights": 970,
+       "gain": 31.56
+      },
+      {
+       "seconds": "240-300",
+       "fights": 932,
+       "gain": 31.71
+      }
+     ]
+    },
+    "paired_gain": 33.881714630180475,
+    "paired_standard_error": 0.8652664262493509,
+    "parse_dps": 842.7172100375893,
+    "parse_gain": 27.646333414888733,
+    "parse_standard_error": 0.2638201159141238,
+    "agent": "agent-01",
+    "familywise_lower_bound": 32.185823597700065,
+    "familywise_upper_bound": 35.577605662660886,
+    "confirmed_improvement": true,
+    "confirmation_alpha": 0.05,
+    "scope": "Approximate familywise 95% one-sided lower bound over 2 finalists"
+   }
+  }
+ ],
  "start_request": {
   "raid": {
    "parties": [
