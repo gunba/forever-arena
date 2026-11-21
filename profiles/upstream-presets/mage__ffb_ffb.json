@@ -491,7 +491,7 @@
  "partyBuffs": {
   "manaSpringTotem": "TristateEffectImproved",
   "manaTideTotems": 1,
-  "darkInspiration": 1
+  "darkInspiration": 5
  },
  "raidBuffs": {
   "arcaneIntellect": true,
@@ -515,7 +515,6 @@
     "id": 31146,
     "name": "Raid Target",
     "level": 63,
-    "mobType": "MobTypeMechanical",
     "stats": [
      0,
      0,
