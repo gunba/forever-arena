@@ -443,8 +443,11 @@ def describe(bank, fights):
                  'damage taken) and parse_standard_error.')
     if bank.get('starting_rage'):
         values = bank['starting_rage']
-        text += (f' The warrior starts each fight with {", ".join(f"{v:g}" for v in values[:-1])} or {values[-1]:g} rage, '
-                 'in equal shares of each target count\'s fights.')
+        if len(values) == 1:
+            text += f' The warrior starts each fight with {values[0]:g} rage.'
+        else:
+            text += (f' The warrior starts each fight with {", ".join(f"{v:g}" for v in values[:-1])} or {values[-1]:g} rage, '
+                     'in equal shares of each target count\'s fights.')
     if bank.get('unused_entry_penalty_pct'):
         text += (f' Every APL entry (a priority-list item, a pre-pull action, a group\'s item or a step of a sequence) whose '
                  'removal changes nothing in any fight of the bank, hidden entries included, costs '
