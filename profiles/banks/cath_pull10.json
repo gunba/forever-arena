@@ -1,0 +1,14 @@
+{
+ "targets": {
+  "10": 1
+ },
+ "duration": {
+  "min": 175,
+  "max": 185
+ },
+ "metric": "clear",
+ "rest_hps": 72,
+ "mob_type": "MobTypeHumanoid",
+ "unused_entry_penalty_pct": 0.5,
+ "screen_fights": 20
+}

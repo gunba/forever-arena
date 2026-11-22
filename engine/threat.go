@@ -56,8 +56,10 @@ func recordTargetThreat(character *core.Character) {
 	}))
 }
 
-// takeFights removes and returns the fights recorded for the given split seeds, in seed order.
+// takeFights removes and returns the fights recorded for the given split seeds, in seed order, and drops the
+// pulls recorded for them (a caller that scores pulls takes them first, with takeClears).
 func takeFights(seeds []int64) []fightRecord {
+	takeClears(seeds)
 	fightRecords.Lock()
 	defer fightRecords.Unlock()
 	fights := []fightRecord{}

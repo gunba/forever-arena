@@ -56,14 +56,18 @@ class Scorer:
     """Scores requests on a bank, under a condition: the encounter's area types and its targets' creature type and
     family."""
 
-    def __init__(self, bank, areas=(), mob_type='MobTypeUnknown', family='CreatureFamilyUnknown'):
+    def __init__(self, bank, areas=(), mob_type=None, family='CreatureFamilyUnknown'):
         self.bank, self.areas, self.mob_type, self.family = bank, list(areas), mob_type, family
 
     def encounter(self, request):
+        """The request on the bank's encounter, with the condition's creature type in place of the bank's when it
+        names one."""
         request = banks.bank_encounter(request, self.bank)
         request['encounter']['areaTypes'] = list(self.areas)
         target = request['encounter']['targets'][0]
-        target['mobType'], target['creatureFamily'] = self.mob_type, self.family
+        if self.mob_type:
+            target['mobType'] = self.mob_type
+        target['creatureFamily'] = self.family
         return request
 
     def score(self, request, fights, seed):

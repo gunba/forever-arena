@@ -48,8 +48,12 @@ type BankSpec struct {
 	// "dtps" (damage it takes per second), "exchange" (its damage per second over the damage it takes per
 	// second, times 1000, fight by fight: who wins a duel between two players of like health) or "pvp" (its
 	// damage per second times the seconds its health lasts at the damage it takes per second, fight by fight:
-	// the damage it deals before it would die, which counts health that exchange leaves out).
+	// the damage it deals before it would die, which counts health that exchange leaves out) or "clear" (a pull
+	// of farmed mobs, farm.go: the damage into their health over the time to clear them and rest back the damage
+	// taken, 0 for a pull that would kill the player; clearValues).
 	Metric string `json:"metric"`
+	// RestHPS is the health a second the player wins back between pulls (eating), for the clear metric.
+	RestHPS float64 `json:"rest_hps"`
 	// DefenseFloor, when above zero, is the defense skill every gear set the first player can wear must reach
 	// (tankSheets); a build below it is refused as not legal.
 	DefenseFloor float64 `json:"defense_floor"`
@@ -122,6 +126,10 @@ func runBank(args []string) {
 	}
 	switch spec.Metric {
 	case "", "dps", "tps", "dtps", "exchange", "pvp":
+	case "clear":
+		if spec.RestHPS <= 0 {
+			fail("the clear metric needs rest_hps, the health a second won back between pulls")
+		}
 	case "tps_min":
 		if player := request.GetRaid().GetParties()[0].GetPlayers()[0]; player.GetProtectionWarrior() == nil &&
 			player.GetProtectionPaladin() == nil {
@@ -142,7 +150,7 @@ func runBank(args []string) {
 	}
 	factor := 1.0
 	var sheets []tankSheet
-	if spec.DefenseFloor > 0 || spec.EffectiveHealth || spec.Metric == "pvp" {
+	if spec.DefenseFloor > 0 || spec.EffectiveHealth || spec.Metric == "pvp" || spec.Metric == "clear" {
 		var err error
 		if sheets, err = tankSheets(request); err != nil {
 			fail(err.Error())
@@ -172,6 +180,7 @@ func runBank(args []string) {
 	for i, s := range spec.Scenarios {
 		input := scenarioRequest(request, s, s.Seed, s.Fights)
 		result, seeds := runSplit(input, *threads)
+		pulls := takeClears(seeds)
 		records := takeFights(seeds)
 		if result.Error != nil {
 			writeJSON(*outputPath, map[string]any{"error": map[string]any{"message": result.Error.Message}})
@@ -185,6 +194,12 @@ func runBank(args []string) {
 			fail("a scenario recorded the wrong number of fights")
 		}
 		fights := scoreValues(result, spec.Metric, records)
+		if spec.Metric == "clear" {
+			if int32(len(pulls)) != s.Fights {
+				fail("a scenario's targets are not farmed mobs, or it recorded the wrong number of pulls")
+			}
+			fights = clearValues(result, pulls, fightDurations(s), leastHealth(sheets), spec.RestHPS)
+		}
 		if int32(len(fights)) != s.Fights {
 			fail("a scenario returned the wrong number of fights")
 		}
@@ -202,6 +217,9 @@ func runBank(args []string) {
 			"durations": fightDurations(s)}
 		if s.StartingRage != nil {
 			row["starting_rage"] = *s.StartingRage
+		}
+		if spec.Metric == "clear" {
+			row["pulls"] = pullSummary(result, pulls, fightDurations(s), leastHealth(sheets))
 		}
 		if *resultsDir != "" {
 			name := fmt.Sprintf("scenario-%02d-targets-%d.json", i+1, s.Targets)

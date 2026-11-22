@@ -41,6 +41,8 @@ METRICS = {
     'pvp': ('damage before death', 'damage dealt per second times the seconds your health lasts at the damage you take per '
             'second (health from the character sheet before combat), fight by fight: how much damage you deal before you '
             'would die, so health counts as much as damage dealt and damage avoided'),
+    'clear': ('clear rate', 'the damage that went into the mobs\' health, overkill left out, over the time to kill them all '
+              'and then eat back the damage you took; a pull that would have killed you scores 0'),
     # Read by runs from before WoWSims dropped fights that end on their targets' health (7b667d65ca); no new bank
     # can use it.
     'levelling': ('levelling DPS', 'mob health removed per second of play: the pull, the walk to it and eating back the '
@@ -64,7 +66,9 @@ def load_spec(path):
     low, high = float(spec['duration']['min']), float(spec['duration']['max'])
     if not shares or any(k < 1 or k > 20 or v <= 0 for k, v in shares.items()) or abs(sum(shares.values()) - 1) > 1e-9:
         raise ValueError('Bank target shares must be positive, for 1-20 targets, and sum to 1')
-    if 1 not in shares:
+    metric = spec.get('metric', 'dps')
+    # A clear bank's pulls set their own scale: every pull may have the same number of mobs.
+    if 1 not in shares and metric != 'clear':
         raise ValueError('A bank needs single-target fights: they set the scale')
     if not 0 < low < high:
         raise ValueError('Bank lengths need 0 < min < max')
@@ -74,11 +78,13 @@ def load_spec(path):
     rage = [float(v) for v in spec.get('starting_rage') or []]
     if any(not 0 <= v <= 100 for v in rage) or len(set(rage)) != len(rage):
         raise ValueError('Bank starting rages are distinct values from 0 to 100')
-    metric = spec.get('metric', 'dps')
     if metric == 'levelling':
         raise ValueError('A levelling bank needs fights that end on their targets\' health, which WoWSims dropped (7b667d65ca)')
     if metric not in METRICS or metric == 'dtps':
-        raise ValueError(f'A bank scores dps, tps, tps_min, exchange or pvp, not {metric}')
+        raise ValueError(f'A bank scores dps, tps, tps_min, exchange, pvp or clear, not {metric}')
+    rest = float(spec.get('rest_hps', 0))
+    if (metric == 'clear') != (rest > 0):
+        raise ValueError('A clear bank needs rest_hps, the health a second won back between pulls, and only a clear bank has it')
     opponents = spec.get('opponents') or []
     if opponents:
         names = [o.get('name') for o in opponents]
@@ -116,6 +122,7 @@ def load_spec(path):
             'unused_entry_penalty_pct': penalty, 'screen_fights': int(spec.get('screen_fights', 20)),
             **({'scale_reference': reference} if reference != 'own' else {}),
             **({'starting_rage': rage} if rage else {}),
+            **({'rest_hps': rest} if rest else {}),
             **({'opponents': [{'name': o['name'], 'share': float(o['share']), 'target': o['target'],
                                **({'about': o['about']} if o.get('about') else {})} for o in opponents]} if opponents else {}),
             **({'defense_floor': floor} if floor else {}),
@@ -187,7 +194,8 @@ def scenarios(bank, seed, count, ablate=True):
                                 **({'target': opponent['target']} if opponent else {})})
                     next_seed += n
     return {'scenarios': out, 'ablate': ablate, 'screen_fights': bank.get('screen_fights', 20), 'metric': bank.get('metric', 'dps'),
-            **({'levelling': bank['levelling']} if bank.get('levelling') else {}), **tank_fields(bank)}
+            **({'levelling': bank['levelling']} if bank.get('levelling') else {}),
+            **({'rest_hps': bank['rest_hps']} if bank.get('rest_hps') else {}), **tank_fields(bank)}
 
 
 def run(binary, request, spec, threads, policy=None, results=None, folder=None):
@@ -257,7 +265,7 @@ def calibrate(binary, request, bank, threads, fights=5000):
     reference = {k: value / n for k, (value, n) in totals.items()}
     # With opponents each one is scaled to their share-weighted average, so each weighs by its share of fights.
     base = (sum(o['share'] * reference[f"1/{o['name']}"] for o in bank['opponents']) if bank.get('opponents')
-            else reference['1'])
+            else reference[str(counts[0])])
     scales = {k: base / value for k, value in reference.items()}
     return {**bank, **tank, 'reference_dps': reference, 'scales': scales, 'calibration_seed': CALIBRATION_SEED,
             'calibration_fights': fights}, output
@@ -352,7 +360,7 @@ def describe(bank, fights):
     """The bank's rules in one paragraph, for tasks and READMEs."""
     shares = {int(k): v for k, v in bank['targets'].items()}
     multi = sorted(k for k in shares if k > 1)
-    parts = [f'{share_text(shares[1])} of fights have one target']
+    parts = [f'{share_text(shares[1])} of fights have one target'] if 1 in shares else []
     if multi:
         same = len({round(shares[k], 9) for k in multi}) == 1
         if same:
@@ -369,6 +377,18 @@ def describe(bank, fights):
                 f'a fixed {pace["travel_seconds"]:g} s walk to the next pull and eating back the damage you took at '
                 f'{pace["rest_hps"]:g} health per second. It counts relative to the starting build\'s average at its mob '
                 f'count, scaled to single-target {label}, so each mob count weighs by its share of fights.')
+    elif bank.get('metric') == 'clear':
+        kind = bank.get('mob_type', NEUTRAL_MOB_TYPE).removeprefix('MobType')
+        text = (f'Every score covers {fights:,} fights. Each fight is one pull of identical mobs ({kind}), all attacking you: '
+                f'{"; ".join(parts)}. '
+                'Each mob dies when it has taken its health in damage, and the pull is over when the last one dies. A fight scores '
+                f'its {label}: the damage that went into the mobs\' health (overkill left out) divided by the pull\'s time plus '
+                f'the time to eat back the damage you took, less your own healing, at {bank["rest_hps"]:g} health per second. A pull '
+                'whose damage taken '
+                'reaches your health (from the character sheet before combat) would have killed you and scores 0. Each pull lasts '
+                f'at most {bank["duration_min"]:g}–{bank["duration_max"]:g} seconds; one not cleared by then scores the damage '
+                'dealt so far over that time and the rest. Execute is never usable: the simulator\'s execute phase follows the '
+                'fight\'s length, not the mobs\' health.')
     else:
         kind = bank.get('mob_type', NEUTRAL_MOB_TYPE).removeprefix('MobType')
         kind = 'of no creature type, so bonuses against a creature type (Undead, Mechanical and the like) never apply'             if kind == 'Unknown' else f'of creature type {kind}'

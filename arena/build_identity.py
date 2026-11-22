@@ -40,20 +40,23 @@ def validate_talents(identity, talents, tree_names=TREE_NAMES_FALLBACK):
                              f"tree copies that build instead of improving this one (its lineage started with {cap['anchor']} there)")
 
 
-def _spell_ids(value):
+def _spell_ids(value, keys=('spellId', 'spell_id')):
     if isinstance(value, dict):
         for key, item in value.items():
-            if key in ('spellId', 'spell_id') and isinstance(item, int):yield item
-            else:yield from _spell_ids(item)
+            if key in keys and isinstance(item, int):yield item
+            else:yield from _spell_ids(item, keys)
     elif isinstance(value, list):
-        for item in value:yield from _spell_ids(item)
+        for item in value:yield from _spell_ids(item, keys)
 
 
 def validate_forbidden(identity, rotation):
-    """Reject a rotation that names an action the build may not use, before it is simulated."""
+    """Reject a rotation that names an action the build may not use, before it is simulated. A rule forbids
+    spells (spell_ids) and the use of items (item_ids)."""
     for rule in (identity or {}).get('forbidden_actions', []):
-        used = set(_spell_ids(rotation)) & set(rule['spell_ids'])
+        used = set(_spell_ids(rotation)) & set(rule.get('spell_ids', []))
         if used:raise ValueError(f"This build cannot use {rule['name']} (spell {min(used)})")
+        used = set(_spell_ids(rotation, ('itemId', 'item_id'))) & set(rule.get('item_ids', []))
+        if used:raise ValueError(f"This build cannot use {rule['name']} (item {min(used)})")
 
 
 def validate_actions(identity, result):
@@ -63,7 +66,8 @@ def validate_actions(identity, result):
     actions = players[0].get('actions', []) if players else []
     for rule in identity.get('forbidden_actions', []):
         casts = sum(target.get('casts', 0) for action in actions for target in action.get('targets', [])
-                    if action.get('id', {}).get('spellId') in rule['spell_ids']
+                    if action.get('id', {}).get('spellId') in rule.get('spell_ids', [])
+                    or action.get('id', {}).get('itemId') in rule.get('item_ids', [])
                     or (rule.get('white_melee') and action.get('id', {}).get('otherId') == 'OtherActionAttack'))
         if casts:raise ValueError(f"This build cannot use {rule['name']}")
 

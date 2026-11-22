@@ -24,9 +24,10 @@ import profiles as PR
 OUT = Path.home() / '.cache/forever-arena/gear-search'
 
 
-def search(scorer, start, policy, catalog, passes=4):
-    """The build after passes of single and set moves from start, and the moves applied in each pass."""
-    on_use = G.on_use_items()
+def search(scorer, start, policy, catalog, passes=4, refused_uses=()):
+    """The build after passes of single and set moves from start, and the moves applied in each pass. Items whose use
+    the build may not press (refused_uses) are still worn for what else they give."""
+    on_use = G.on_use_items() - set(refused_uses)
     build, history = start, []
     for number in range(1, passes + 1):
         applied = []
@@ -70,7 +71,8 @@ def main():
     scorer = G.Scorer(bank, areas=start['encounter'].get('areaTypes') or [])
     catalog = PR.catalog_for(start, policy)
     before = scorer.score(start, 10000, 8787000001)[0]
-    build, history = search(scorer, start, policy, catalog)
+    refused = [i for rule in (profile.get('identity') or {}).get('forbidden_actions', []) for i in rule.get('item_ids', [])]
+    build, history = search(scorer, start, policy, catalog, refused_uses=refused)
     after = scorer.score(build, 10000, 8787000001)[0]
     out.write_text(json.dumps(build))
     (out.parent / f'{stem}.moves.json').write_text(json.dumps({'before': round(before, 2), 'after': round(after, 2), 'passes': history}, indent=1))
