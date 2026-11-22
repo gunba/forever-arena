@@ -1,0 +1,321 @@
+{
+ "targets": {
+  "1": 1
+ },
+ "duration": {
+  "min": 30,
+  "max": 120
+ },
+ "metric": "pvp",
+ "unused_entry_penalty_pct": 0.5,
+ "screen_fights": 20,
+ "opponents": [
+  {
+   "name": "Melee",
+   "share": 0.5,
+   "about": "a geared two-handed warrior or rogue in melee range: 3.3-second swings of about 1,480-2,080 physical damage before armor, its abilities folded in; 3000 armor",
+   "target": {
+    "id": 31146,
+    "name": "Melee",
+    "level": 60,
+    "mobType": "MobTypeUnknown",
+    "stats": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1200,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     3000,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "minBaseDamage": 1200.0,
+    "damageSpread": 0.5,
+    "swingSpeed": 3.3,
+    "parryHaste": true,
+    "canCrush": false
+   }
+  },
+  {
+   "name": "Frost caster",
+   "share": 0.25,
+   "about": "a mage casting a 650-850 Frost spell every 2.5 seconds that can be resisted but not dodged, parried or blocked; 1200 armor",
+   "target": {
+    "id": 100000,
+    "name": "Frost caster",
+    "level": 60,
+    "mobType": "MobTypeHumanoid",
+    "stats": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1200,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "minBaseDamage": 1,
+    "damageSpread": 0,
+    "swingSpeed": 3.0,
+    "parryHaste": false,
+    "canCrush": false,
+    "tankIndex": 0,
+    "targetInputs": [
+     {
+      "label": "Has Extra Attacks",
+      "inputType": "Bool",
+      "boolValue": false
+     },
+     {
+      "label": "Extra attack count",
+      "inputType": "Number",
+      "numberValue": 1
+     },
+     {
+      "label": "Extra attack proc chance %",
+      "inputType": "Number",
+      "numberValue": 25
+     },
+     {
+      "label": "Extra attack cooldown",
+      "inputType": "Number",
+      "numberValue": 5
+     },
+     {
+      "label": "Has Cleave",
+      "inputType": "Bool",
+      "boolValue": false
+     },
+     {
+      "label": "Cleave cooldown",
+      "inputType": "Number",
+      "numberValue": 10
+     },
+     {
+      "label": "Cleave damage multiplier",
+      "inputType": "Number",
+      "numberValue": 50
+     },
+     {
+      "label": "Has Magic spell",
+      "inputType": "Bool",
+      "boolValue": true
+     },
+     {
+      "label": "Magic spell cast time",
+      "inputType": "Number",
+      "numberValue": 2
+     },
+     {
+      "label": "Magic spell cooldown",
+      "inputType": "Number",
+      "numberValue": 1
+     },
+     {
+      "label": "Magic spell min damage",
+      "inputType": "Number",
+      "numberValue": 650
+     },
+     {
+      "label": "Magic spell max damage",
+      "inputType": "Number",
+      "numberValue": 850
+     },
+     {
+      "label": "Magic Spell School",
+      "inputType": "Enum",
+      "enumValue": 2
+     }
+    ]
+   }
+  },
+  {
+   "name": "Shadow caster",
+   "share": 0.25,
+   "about": "a warlock or priest casting a 700-900 Shadow spell every 2.5 seconds that can be resisted but not dodged, parried or blocked; 1300 armor",
+   "target": {
+    "id": 100000,
+    "name": "Shadow caster",
+    "level": 60,
+    "mobType": "MobTypeHumanoid",
+    "stats": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1300,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "minBaseDamage": 1,
+    "damageSpread": 0,
+    "swingSpeed": 3.0,
+    "parryHaste": false,
+    "canCrush": false,
+    "tankIndex": 0,
+    "targetInputs": [
+     {
+      "label": "Has Extra Attacks",
+      "inputType": "Bool",
+      "boolValue": false
+     },
+     {
+      "label": "Extra attack count",
+      "inputType": "Number",
+      "numberValue": 1
+     },
+     {
+      "label": "Extra attack proc chance %",
+      "inputType": "Number",
+      "numberValue": 25
+     },
+     {
+      "label": "Extra attack cooldown",
+      "inputType": "Number",
+      "numberValue": 5
+     },
+     {
+      "label": "Has Cleave",
+      "inputType": "Bool",
+      "boolValue": false
+     },
+     {
+      "label": "Cleave cooldown",
+      "inputType": "Number",
+      "numberValue": 10
+     },
+     {
+      "label": "Cleave damage multiplier",
+      "inputType": "Number",
+      "numberValue": 50
+     },
+     {
+      "label": "Has Magic spell",
+      "inputType": "Bool",
+      "boolValue": true
+     },
+     {
+      "label": "Magic spell cast time",
+      "inputType": "Number",
+      "numberValue": 2
+     },
+     {
+      "label": "Magic spell cooldown",
+      "inputType": "Number",
+      "numberValue": 1
+     },
+     {
+      "label": "Magic spell min damage",
+      "inputType": "Number",
+      "numberValue": 700
+     },
+     {
+      "label": "Magic spell max damage",
+      "inputType": "Number",
+      "numberValue": 900
+     },
+     {
+      "label": "Magic Spell School",
+      "inputType": "Enum",
+      "enumValue": 5
+     }
+    ]
+   }
+  }
+ ]
+}

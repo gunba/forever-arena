@@ -46,6 +46,8 @@ type Policy struct {
 	// ClosedMaterials maps crafted items every recipe of which needs a material only closed content gives
 	// (Molten Core's Lava Core, Zul'Gurub's Bloodvine) to why. Upstream records recipes, not their materials.
 	ClosedMaterials map[string]string `json:"closed_materials"`
+	// RequireItems are items every build must wear, such as a PvP build's insignia trinket.
+	RequireItems []int32 `json:"require_items"`
 }
 
 // faction returns the item's faction restriction, from upstream's database or else the policy.
@@ -272,6 +274,15 @@ func CheckRequest(request *proto.RaidSimRequest, policy Policy) []string {
 		legal[index] = item
 	}
 	problems = append(problems, uniqueProblems(legal, "")...)
+	for _, id := range policy.RequireItems {
+		if !slices.ContainsFunc(items, func(item *proto.ItemSpec) bool { return item.GetId() == id }) {
+			name := fmt.Sprint(id)
+			if item := uiItems[id]; item != nil {
+				name = fmt.Sprintf("%s (%d)", item.Name, id)
+			}
+			problems = append(problems, fmt.Sprintf("this build must wear %s", name))
+		}
+	}
 	if len(items) > int(proto.ItemSlot_ItemSlotOffHand) {
 		mainHand, offHand := items[proto.ItemSlot_ItemSlotMainHand], items[proto.ItemSlot_ItemSlotOffHand]
 		if mainHand != nil && mainHand.Id != 0 && offHand != nil && offHand.Id != 0 {

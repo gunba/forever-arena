@@ -85,6 +85,15 @@ func tankProblems(sheets []tankSheet, floor float64) []string {
 	return problems
 }
 
+// leastHealth is the least health among the sets.
+func leastHealth(sheets []tankSheet) float64 {
+	least := math.Inf(1)
+	for _, sheet := range sheets {
+		least = math.Min(least, sheet.Health)
+	}
+	return least
+}
+
 // weakestHealth is the least effective health among the sets.
 func weakestHealth(sheets []tankSheet) float64 {
 	least := math.Inf(1)

@@ -29,6 +29,9 @@ type BankScenario struct {
 	Fights    int32   `json:"fights"`
 	Seed      int64   `json:"seed"`
 	Scale     float64 `json:"scale"`
+	// Target, when set, replaces the encounter's target in this scenario's fights (a Target in protojson): a
+	// bank that faces several opponents gives each its own scenarios.
+	Target json.RawMessage `json:"target,omitempty"`
 	// StartingRage, when set, is the warrior's rage when the fight begins in this scenario's fights.
 	StartingRage *float64 `json:"starting_rage,omitempty"`
 }
@@ -42,8 +45,10 @@ type BankSpec struct {
 	ScreenFights int32          `json:"screen_fights"`
 	// Metric is what a fight scores: "dps" (the default), "tps" (the first player's threat per second over all
 	// targets), "tps_min" (its threat per second on the least-threatened target, for a tank holding a pack) or
-	// "dtps" (damage it takes per second) or "exchange" (its damage per second over the damage it takes per
-	// second, times 1000, fight by fight: who wins a duel between two players of like health).
+	// "dtps" (damage it takes per second), "exchange" (its damage per second over the damage it takes per
+	// second, times 1000, fight by fight: who wins a duel between two players of like health) or "pvp" (its
+	// damage per second times the seconds its health lasts at the damage it takes per second, fight by fight:
+	// the damage it deals before it would die, which counts health that exchange leaves out).
 	Metric string `json:"metric"`
 	// DefenseFloor, when above zero, is the defense skill every gear set the first player can wear must reach
 	// (tankSheets); a build below it is refused as not legal.
@@ -98,6 +103,11 @@ func runBank(args []string) {
 	}
 	total := int32(0)
 	for _, s := range spec.Scenarios {
+		if len(s.Target) > 0 {
+			if err := protojson.Unmarshal(s.Target, &proto.Target{}); err != nil {
+				fail("a scenario's target: " + err.Error())
+			}
+		}
 		if s.Targets < 1 || s.Targets > 20 || s.Fights < 1 || s.Duration <= 0 || s.Variation < 0 || s.Variation >= s.Duration || s.Scale <= 0 {
 			fail(fmt.Sprintf("invalid scenario %+v", s))
 		}
@@ -111,7 +121,7 @@ func runBank(args []string) {
 		fail("a bank holds at most 100000 fights")
 	}
 	switch spec.Metric {
-	case "", "dps", "tps", "dtps", "exchange":
+	case "", "dps", "tps", "dtps", "exchange", "pvp":
 	case "tps_min":
 		if player := request.GetRaid().GetParties()[0].GetPlayers()[0]; player.GetProtectionWarrior() == nil &&
 			player.GetProtectionPaladin() == nil {
@@ -132,7 +142,7 @@ func runBank(args []string) {
 	}
 	factor := 1.0
 	var sheets []tankSheet
-	if spec.DefenseFloor > 0 || spec.EffectiveHealth {
+	if spec.DefenseFloor > 0 || spec.EffectiveHealth || spec.Metric == "pvp" {
 		var err error
 		if sheets, err = tankSheets(request); err != nil {
 			fail(err.Error())
@@ -143,6 +153,9 @@ func runBank(args []string) {
 		}
 		if spec.EffectiveHealth && spec.EffectiveHealthReference > 0 {
 			factor = weakestHealth(sheets) / spec.EffectiveHealthReference
+		}
+		if spec.Metric == "pvp" {
+			factor = leastHealth(sheets)
 		}
 	}
 	most := 0
@@ -184,7 +197,7 @@ func runBank(args []string) {
 			values = append(values, v*s.Scale)
 			sum += v
 		}
-		row := map[string]any{"metric": metricName(spec.Metric), "targets": s.Targets, "duration": s.Duration, "variation": s.Variation, "fights": s.Fights,
+		row := map[string]any{"opponent": opponentName(s), "metric": metricName(spec.Metric), "targets": s.Targets, "duration": s.Duration, "variation": s.Variation, "fights": s.Fights,
 			"seed": s.Seed, "scale": s.Scale, "mean_dps": sum / float64(len(fights)), "dps_values": fights,
 			"durations": fightDurations(s)}
 		if s.StartingRage != nil {
@@ -244,6 +257,11 @@ func runBank(args []string) {
 func scenarioRequest(request *proto.RaidSimRequest, s BankScenario, seed int64, fights int32) *proto.RaidSimRequest {
 	input := goproto.Clone(request).(*proto.RaidSimRequest)
 	target := input.Encounter.Targets[0]
+	if len(s.Target) > 0 {
+		// main checks every scenario's target before any runs.
+		target = &proto.Target{}
+		_ = protojson.Unmarshal(s.Target, target)
+	}
 	input.Encounter.Targets = make([]*proto.Target, s.Targets)
 	for i := range input.Encounter.Targets {
 		input.Encounter.Targets[i] = goproto.Clone(target).(*proto.Target)
@@ -255,6 +273,16 @@ func scenarioRequest(request *proto.RaidSimRequest, s BankScenario, seed int64, 
 	}
 	input.SimOptions = &proto.SimOptions{Iterations: fights, RandomSeed: seed, SaveAllValues: true, UseLabeledRands: true}
 	return input
+}
+
+// opponentName is the name of the scenario's own target, or "" when it fights the encounter's.
+func opponentName(s BankScenario) string {
+	if len(s.Target) == 0 {
+		return ""
+	}
+	target := &proto.Target{}
+	_ = protojson.Unmarshal(s.Target, target)
+	return target.GetName()
 }
 
 // fightDurations returns each fight's length in seconds as the simulator draws it with labeled random
@@ -327,12 +355,17 @@ func scoreValues(result *proto.RaidSimResult, metric string, records []fightReco
 		return player.GetThreat().GetAllValues()
 	case "dtps":
 		return player.GetDtps().GetAllValues()
-	case "exchange":
+	case "exchange", "pvp":
+		// pvp's values are multiplied by the player's health afterwards.
+		scale := 1000.0
+		if metric == "pvp" {
+			scale = 1
+		}
 		dps, dtps := result.GetRaidMetrics().GetDps().GetAllValues(), player.GetDtps().GetAllValues()
 		values := make([]float64, len(dps))
 		for i := range dps {
 			// A fight in which every hit was avoided would divide by zero; one damage a second stands in.
-			values[i] = 1000 * dps[i] / max(dtps[i], 1)
+			values[i] = scale * dps[i] / max(dtps[i], 1)
 		}
 		return values
 	case "tps_min":
