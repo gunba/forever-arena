@@ -13,12 +13,12 @@
   {
    "name": "Melee",
    "share": 0.5,
-   "about": "a geared two-handed warrior or rogue in melee range: 3.3-second swings of about 1,480-2,080 physical damage before armor, its abilities folded in, which you can dodge, parry and block (about 125 damage per second on the starting gear); 3000 armor",
+   "about": "a geared two-handed warrior or rogue in melee range: 3.3-second swings of about 1,480-2,080 physical damage before armor, its abilities folded in, which you can dodge, parry and block; it dodges 10% and parries 8% of your attacks, never blocks, and your swings never glance; 3000 armor",
    "target": {
-    "id": 31146,
+    "id": 100100,
     "name": "Melee",
     "level": 60,
-    "mobType": "MobTypeUnknown",
+    "mobType": "MobTypeHumanoid",
     "stats": [
      0.0,
      0.0,
@@ -64,15 +64,47 @@
     "damageSpread": 0.5,
     "swingSpeed": 3.3,
     "parryHaste": true,
-    "canCrush": false
+    "canCrush": false,
+    "targetInputs": [
+     {
+      "label": "Spell school",
+      "inputType": "Number",
+      "numberValue": 0
+     },
+     {
+      "label": "Spell min damage",
+      "inputType": "Number",
+      "numberValue": 0
+     },
+     {
+      "label": "Spell max damage",
+      "inputType": "Number",
+      "numberValue": 0
+     },
+     {
+      "label": "Seconds between spells",
+      "inputType": "Number",
+      "numberValue": 2.5
+     },
+     {
+      "label": "Dodge %",
+      "inputType": "Number",
+      "numberValue": 10
+     },
+     {
+      "label": "Parry %",
+      "inputType": "Number",
+      "numberValue": 8
+     }
+    ]
    }
   },
   {
    "name": "Frost caster",
    "share": 0.25,
-   "about": "a mage casting a 650-850 Frost spell back to back (about 200 damage per second on the starting gear), which Frost resistance reduces and which cannot be dodged, parried or blocked; 1200 armor",
+   "about": "a mage casting a 650-850 Frost spell every 3 seconds and never swinging: the spell misses 4% of the time and loses part of its damage to your Frost resistance as a player's spell does (an average of R / (R + 499) for resistance R), and cannot be dodged, parried or blocked; it dodges 4% of your attacks, cannot parry or block, and your swings never glance; 1200 armor",
    "target": {
-    "id": 100000,
+    "id": 100100,
     "name": "Frost caster",
     "level": 60,
     "mobType": "MobTypeHumanoid",
@@ -117,77 +149,39 @@
      0.0,
      0.0
     ],
-    "minBaseDamage": 1,
-    "damageSpread": 0,
-    "swingSpeed": 3.0,
     "parryHaste": false,
     "canCrush": false,
     "tankIndex": 0,
     "targetInputs": [
      {
-      "label": "Has Extra Attacks",
-      "inputType": "Bool",
-      "boolValue": false
-     },
-     {
-      "label": "Extra attack count",
+      "label": "Spell school",
       "inputType": "Number",
-      "numberValue": 1
+      "numberValue": 3
      },
      {
-      "label": "Extra attack proc chance %",
-      "inputType": "Number",
-      "numberValue": 25
-     },
-     {
-      "label": "Extra attack cooldown",
-      "inputType": "Number",
-      "numberValue": 5
-     },
-     {
-      "label": "Has Cleave",
-      "inputType": "Bool",
-      "boolValue": false
-     },
-     {
-      "label": "Cleave cooldown",
-      "inputType": "Number",
-      "numberValue": 10
-     },
-     {
-      "label": "Cleave damage multiplier",
-      "inputType": "Number",
-      "numberValue": 50
-     },
-     {
-      "label": "Has Magic spell",
-      "inputType": "Bool",
-      "boolValue": true
-     },
-     {
-      "label": "Magic spell cast time",
-      "inputType": "Number",
-      "numberValue": 2
-     },
-     {
-      "label": "Magic spell cooldown",
-      "inputType": "Number",
-      "numberValue": 1
-     },
-     {
-      "label": "Magic spell min damage",
+      "label": "Spell min damage",
       "inputType": "Number",
       "numberValue": 650
      },
      {
-      "label": "Magic spell max damage",
+      "label": "Spell max damage",
       "inputType": "Number",
       "numberValue": 850
      },
      {
-      "label": "Magic Spell School",
-      "inputType": "Enum",
-      "enumValue": 2
+      "label": "Seconds between spells",
+      "inputType": "Number",
+      "numberValue": 3
+     },
+     {
+      "label": "Dodge %",
+      "inputType": "Number",
+      "numberValue": 4
+     },
+     {
+      "label": "Parry %",
+      "inputType": "Number",
+      "numberValue": 0
      }
     ]
    }
@@ -195,9 +189,9 @@
   {
    "name": "Shadow caster",
    "share": 0.25,
-   "about": "a warlock or priest casting a 700-900 Shadow spell back to back (about 215 damage per second on the starting gear), which Shadow resistance reduces and which cannot be dodged, parried or blocked; 1300 armor",
+   "about": "a warlock or priest casting a 700-900 Shadow spell every 3 seconds and never swinging: the spell misses 4% of the time and loses part of its damage to your Shadow resistance as a player's spell does (an average of R / (R + 499) for resistance R), and cannot be dodged, parried or blocked; it dodges 4% of your attacks, cannot parry or block, and your swings never glance; 1300 armor",
    "target": {
-    "id": 100000,
+    "id": 100100,
     "name": "Shadow caster",
     "level": 60,
     "mobType": "MobTypeHumanoid",
@@ -242,77 +236,39 @@
      0.0,
      0.0
     ],
-    "minBaseDamage": 1,
-    "damageSpread": 0,
-    "swingSpeed": 3.0,
     "parryHaste": false,
     "canCrush": false,
     "tankIndex": 0,
     "targetInputs": [
      {
-      "label": "Has Extra Attacks",
-      "inputType": "Bool",
-      "boolValue": false
-     },
-     {
-      "label": "Extra attack count",
+      "label": "Spell school",
       "inputType": "Number",
-      "numberValue": 1
+      "numberValue": 6
      },
      {
-      "label": "Extra attack proc chance %",
-      "inputType": "Number",
-      "numberValue": 25
-     },
-     {
-      "label": "Extra attack cooldown",
-      "inputType": "Number",
-      "numberValue": 5
-     },
-     {
-      "label": "Has Cleave",
-      "inputType": "Bool",
-      "boolValue": false
-     },
-     {
-      "label": "Cleave cooldown",
-      "inputType": "Number",
-      "numberValue": 10
-     },
-     {
-      "label": "Cleave damage multiplier",
-      "inputType": "Number",
-      "numberValue": 50
-     },
-     {
-      "label": "Has Magic spell",
-      "inputType": "Bool",
-      "boolValue": true
-     },
-     {
-      "label": "Magic spell cast time",
-      "inputType": "Number",
-      "numberValue": 2
-     },
-     {
-      "label": "Magic spell cooldown",
-      "inputType": "Number",
-      "numberValue": 1
-     },
-     {
-      "label": "Magic spell min damage",
+      "label": "Spell min damage",
       "inputType": "Number",
       "numberValue": 700
      },
      {
-      "label": "Magic spell max damage",
+      "label": "Spell max damage",
       "inputType": "Number",
       "numberValue": 900
      },
      {
-      "label": "Magic Spell School",
-      "inputType": "Enum",
-      "enumValue": 5
+      "label": "Seconds between spells",
+      "inputType": "Number",
+      "numberValue": 3
+     },
+     {
+      "label": "Dodge %",
+      "inputType": "Number",
+      "numberValue": 4
+     },
+     {
+      "label": "Parry %",
+      "inputType": "Number",
+      "numberValue": 0
      }
     ]
    }
