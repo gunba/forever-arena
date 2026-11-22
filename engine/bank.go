@@ -49,8 +49,8 @@ type BankSpec struct {
 	// second, times 1000, fight by fight: who wins a duel between two players of like health) or "pvp" (its
 	// damage per second times the seconds its health lasts at the damage it takes per second, fight by fight:
 	// the damage it deals before it would die, which counts health that exchange leaves out) or "clear" (a pull
-	// of farmed mobs, farm.go: the damage into their health over the time to clear them and rest back the damage
-	// taken, 0 for a pull that would kill the player; clearValues).
+	// of farmed mobs, farm.go: the damage into their health over the time to clear them and eat back the health
+	// lost, 0 for a pull in which the player's health reaches 0; clearValues).
 	Metric string `json:"metric"`
 	// RestHPS is the health a second the player wins back between pulls (eating), for the clear metric.
 	RestHPS float64 `json:"rest_hps"`
@@ -198,7 +198,7 @@ func runBank(args []string) {
 			if int32(len(pulls)) != s.Fights {
 				fail("a scenario's targets are not farmed mobs, or it recorded the wrong number of pulls")
 			}
-			fights = clearValues(result, pulls, fightDurations(s), leastHealth(sheets), spec.RestHPS)
+			fights = clearValues(pulls, spec.RestHPS)
 		}
 		if int32(len(fights)) != s.Fights {
 			fail("a scenario returned the wrong number of fights")

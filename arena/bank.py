@@ -42,7 +42,7 @@ METRICS = {
             'second (health from the character sheet before combat), fight by fight: how much damage you deal before you '
             'would die, so health counts as much as damage dealt and damage avoided'),
     'clear': ('clear rate', 'the damage that went into the mobs\' health, overkill left out, over the time to kill them all '
-              'and then eat back the damage you took; a pull that would have killed you scores 0'),
+              'and then eat back the health you lost; a pull in which your health reaches 0 scores 0'),
     # Read by runs from before WoWSims dropped fights that end on their targets' health (7b667d65ca); no new bank
     # can use it.
     'levelling': ('levelling DPS', 'mob health removed per second of play: the pull, the walk to it and eating back the '
@@ -383,9 +383,10 @@ def describe(bank, fights):
                 f'{"; ".join(parts)}. '
                 'Each mob dies when it has taken its health in damage, and the pull is over when the last one dies. A fight scores '
                 f'its {label}: the damage that went into the mobs\' health (overkill left out) divided by the pull\'s time plus '
-                f'the time to eat back the damage you took, less your own healing, at {bank["rest_hps"]:g} health per second. A pull '
-                'whose damage taken '
-                'reaches your health (from the character sheet before combat) would have killed you and scores 0. Each pull lasts '
+                f'the time to eat back the health you lost at {bank["rest_hps"]:g} health per second. Your health starts each pull '
+                'full: damage taken and health costs (such as Reckless Swings\') come off it, and your own healing goes back on up '
+                'to full, so healing at full health is lost. A pull in which your health reaches 0 would have killed you and '
+                'scores 0. Each pull lasts '
                 f'at most {bank["duration_min"]:g}–{bank["duration_max"]:g} seconds; one not cleared by then scores the damage '
                 'dealt so far over that time and the rest. Execute is never usable: the simulator\'s execute phase follows the '
                 'fight\'s length, not the mobs\' health.')

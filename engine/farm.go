@@ -30,12 +30,16 @@ func init() {
 	})
 }
 
-// clearRecord is one pull: when it was cleared (or, if it was not, the fight's drawn length), and the damage
-// that went into the mobs' health, overkill left out.
+// clearRecord is one pull: when it was cleared (or, if it was not, the fight's drawn length), the damage that
+// went into the mobs' health, overkill left out, the health the player had lost by then and whether its health
+// reached 0 on the way. The player's health is upstream's health bar: damage taken comes off it, healing goes
+// back on up to the maximum (overhealing is lost), and health costs such as Reckless Swings' come off too.
 type clearRecord struct {
 	Seconds float64
 	Damage  float64
+	Lost    float64
 	Cleared bool
+	Died    bool
 }
 
 // clearRecords holds every pull's record, keyed and ordered as fightRecords are.
@@ -112,9 +116,11 @@ func recordPull(sim *core.Simulation, cleared bool) {
 			damage += min(mob.taken, mob.health)
 		}
 	}
+	player := sim.Raid.Parties[0].Players[0].GetCharacter()
+	record := clearRecord{Seconds: sim.CurrentTime.Seconds(), Damage: damage, Cleared: cleared,
+		Lost: player.MaxHealth() - player.CurrentHealth(), Died: player.Metrics.Died}
 	clearRecords.Lock()
-	clearRecords.bySeed[sim.Options.RandomSeed] = append(clearRecords.bySeed[sim.Options.RandomSeed],
-		clearRecord{Seconds: sim.CurrentTime.Seconds(), Damage: damage, Cleared: cleared})
+	clearRecords.bySeed[sim.Options.RandomSeed] = append(clearRecords.bySeed[sim.Options.RandomSeed], record)
 	clearRecords.Unlock()
 }
 
@@ -130,39 +136,26 @@ func takeClears(seeds []int64) []clearRecord {
 	return pulls
 }
 
-// pullTaken is each pull's damage taken net of the player's own healing and shielding (upstream's damage taken and
-// healing per second times the fight's drawn length, since nothing hits the player after the clear; a solo player's
-// healing all lands on itself, and overhealing is counted as healing), and the healing alone.
-func pullTaken(result *proto.RaidSimResult, lengths []float64) (taken, healed []float64) {
+// pullSummary is what a scenario's pulls averaged: the seconds to clear, the damage into the mobs' health, the
+// health lost by the clear, the damage taken and the healing (upstream's per-second values times the fight's drawn
+// length, since nothing hits the player after the clear; overhealing included), the share of pulls cleared within
+// the fight's length and the share in which the player's health reached 0.
+func pullSummary(result *proto.RaidSimResult, pulls []clearRecord, lengths []float64, health float64) map[string]float64 {
 	player := result.GetRaidMetrics().GetParties()[0].GetPlayers()[0]
 	dtps, hps := player.GetDtps().GetAllValues(), player.GetHps().GetAllValues()
-	taken, healed = make([]float64, len(lengths)), make([]float64, len(lengths))
-	for i := range lengths {
-		heal := 0.0
-		if i < len(hps) {
-			heal = hps[i]
-		}
-		taken[i] = max(0, dtps[i]-heal) * lengths[i]
-		healed[i] = heal * lengths[i]
-	}
-	return taken, healed
-}
-
-// pullSummary is what a scenario's pulls averaged: the seconds to clear, the damage into the mobs' health, the
-// damage taken net of healing, the healing, the share of pulls cleared within the fight's length and the share that
-// would have killed the player.
-func pullSummary(result *proto.RaidSimResult, pulls []clearRecord, lengths []float64, health float64) map[string]float64 {
-	taken, healed := pullTaken(result, lengths)
-	sum := map[string]float64{"seconds": 0, "damage": 0, "damage_taken": 0, "healing": 0, "cleared": 0, "deaths": 0}
+	sum := map[string]float64{"seconds": 0, "damage": 0, "health_lost": 0, "damage_taken": 0, "healing": 0, "cleared": 0, "deaths": 0}
 	for i, pull := range pulls {
 		sum["seconds"] += pull.Seconds
 		sum["damage"] += pull.Damage
-		sum["damage_taken"] += taken[i]
-		sum["healing"] += healed[i]
+		sum["health_lost"] += pull.Lost
+		sum["damage_taken"] += dtps[i] * lengths[i]
+		if i < len(hps) {
+			sum["healing"] += hps[i] * lengths[i]
+		}
 		if pull.Cleared {
 			sum["cleared"]++
 		}
-		if taken[i] >= health {
+		if pull.Died {
 			sum["deaths"]++
 		}
 	}
@@ -174,16 +167,14 @@ func pullSummary(result *proto.RaidSimResult, pulls []clearRecord, lengths []flo
 }
 
 // clearValues scores each pull as the damage that went into the mobs over the time it took to deal it and then
-// rest back the damage taken (net of the player's healing, pullTaken) at restHPS health a second; a pull whose
-// damage taken reaches health would have killed the player and scores 0.
-func clearValues(result *proto.RaidSimResult, pulls []clearRecord, lengths []float64, health, restHPS float64) []float64 {
-	taken, _ := pullTaken(result, lengths)
+// eat back the health lost at restHPS health a second; a pull in which the player's health reached 0 scores 0.
+func clearValues(pulls []clearRecord, restHPS float64) []float64 {
 	values := make([]float64, len(pulls))
 	for i, pull := range pulls {
-		if taken[i] >= health || pull.Seconds <= 0 {
+		if pull.Died || pull.Seconds <= 0 {
 			continue
 		}
-		values[i] = pull.Damage / (pull.Seconds + taken[i]/restHPS)
+		values[i] = pull.Damage / (pull.Seconds + pull.Lost/restHPS)
 	}
 	return values
 }
