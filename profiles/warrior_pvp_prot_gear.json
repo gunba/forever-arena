@@ -1,6 +1,6 @@
 {
  "key": "warrior_pvp_prot_gear",
- "label": "Protection/Arms PvP (17/3/31) gear: every obtainable item including rank-9 PvP rewards, with a PvP insignia, scored on damage dealt before death against melee and caster stand-ins",
+ "label": "Protection/Arms PvP (17/3/31) gear: every obtainable item with honor gear up to rank 9, with a PvP insignia, scored on damage dealt before death against melee and caster stand-ins",
  "class": "ClassWarrior",
  "spec": "SpecProtectionWarrior",
  "raid": {
@@ -47,14 +47,14 @@
   "profile": "warrior_pvp_prot",
   "made_at": "2026-11-22",
   "changes": [
-   "gear open: every obtainable item including rank-9 PvP rewards and Darkmoon Faire rewards; Greater Insignia of the Horde (274444) required, worn in trinket 2",
+   "gear open: every obtainable item, with honor gear up to PvP rank 9 (profiles/restrictions/pvp_rank_9.json) and Darkmoon Faire rewards; Greater Insignia of the Horde (274444) required, worn in trinket 2",
    "fights against three opponents (profiles/banks/pvp_mixed.json), scored on damage dealt before death (metric pvp)"
   ]
  },
  "history": [],
  "gear_restrictions": [
   "unobtainable",
-  "no_adaptive"
+  "pvp_rank_9"
  ],
  "request": {
   "raid": {

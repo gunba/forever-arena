@@ -30,6 +30,9 @@ quartermasters, at any rank or standing.
 
 no_arcanite_crafts refuses the crafts whose every recipe takes Arcanite Bar, for builds that otherwise allow crafts.
 
+pvp_rank_9 refuses honor gear that needs a PvP rank above 9 (Champion's and Lieutenant Commander's helms and
+shoulders, every epic), for builds whose player has reached rank 9.
+
 no_enriched_thorium refuses the Enriched Thorium Helm, Breastplate and Leggings, for Blacksmithing builds that leave out
 their Legionite and Azerothium Bars.
 
@@ -108,6 +111,10 @@ BLACKSMITHING = 2  # upstream's profession id
 FIRST_NEW_RECIPE = 1_000_000
 # ForeverGear source kinds that are the open world: a mob's or a zone's drop outside an instance, or "world drop".
 WORLD = {'W', 'D', 'Z'}
+# PvP ranks by their Alliance and Horde titles.
+TITLE_RANKS = {'Knight-Captain': 8, 'Legionnaire': 8, 'Knight-Champion': 9, 'Centurion': 9, 'Lieutenant Commander': 10,
+               'Champion': 10, 'Commander': 11, 'Lieutenant General': 11, 'Marshal': 12, 'General': 12,
+               'Field Marshal': 13, 'Warlord': 13, 'Grand Marshal': 14, 'High Warlord': 14}
 
 
 def battleground_rewards(items):
@@ -403,6 +410,26 @@ def no_pvp(forevergear):
     return {'description': 'No PvP rewards (honor gear and battleground reputation rewards)', 'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
+def pvp_rank_9(forevergear):
+    """Items that need a PvP rank above 9: classic honor gear whose ForeverGear record asks for a higher rank (pr, the
+    rank plus 4), and Forever's epic Premier gear named for a higher rank's title. A Premier epic is its blue piece
+    upgraded with a seal of that rank (wrist and waist at rank 8, feet at 9, hands at 10, legs and shoulders at 12,
+    chest and head at 13, weapons at 14; warcraftmaps.com "PvP Ranks and Honor in WoW Forever"); the blue Premier
+    pieces need no rank."""
+    names = item_names()
+    deny = {}
+    for item_id, (record, _) in forevergear_items(forevergear).items():
+        rank = re.search(r'\bpr=(\d+)', record)
+        if rank and int(rank[1]) - 4 > 9:
+            deny[item_id] = f'{names.get(item_id, item_id)}: needs PvP rank {int(rank[1]) - 4}'
+    for item in json.loads(DB.read_text())['items']:
+        title = re.match(r"Premier (.+?)'s ", item['name'])
+        rank = TITLE_RANKS.get(title[1]) if title else None
+        if rank and rank > 9 and item.get('quality') == 4:
+            deny.setdefault(item['id'], f'{item["name"]}: needs PvP rank {rank}')
+    return {'description': 'No honor gear above PvP rank 9', 'deny': {str(k): deny[k] for k in sorted(deny)}}
+
+
 def no_arcanite_crafts(_):
     deny = {k: f'{v}: its recipe takes Arcanite Bar' for k, v in arcanite_crafts(json.loads(DB.read_text())['items']).items()}
     return {'description': 'No crafts whose recipes take Arcanite Bar', 'deny': {str(k): deny[k] for k in sorted(deny)}}
@@ -431,7 +458,7 @@ RESTRICTIONS = {'no_enriched_thorium': no_enriched_thorium, 'darkmoon': darkmoon
                 'no_epic_crafts_pvp_exalted': no_epic_crafts_pvp_exalted,
                 'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics,
                 'no_ironfoe_persuader': no_ironfoe_persuader, 'no_adaptive': no_adaptive, 'no_blacksmithing': no_blacksmithing,
-                'no_pvp': no_pvp, 'no_arcanite_crafts': no_arcanite_crafts, 'unobtainable': unobtainable}
+                'no_pvp': no_pvp, 'no_arcanite_crafts': no_arcanite_crafts, 'pvp_rank_9': pvp_rank_9, 'unobtainable': unobtainable}
 
 
 def main():
