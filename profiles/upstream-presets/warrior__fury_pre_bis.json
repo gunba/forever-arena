@@ -4,7 +4,7 @@
  "spec": "SpecDpsWarrior",
  "build": "Pre-BiS",
  "group": "Fury",
- "rotationSource": "simple; generated",
+ "rotationSource": "simple; first APL preset Fury",
  "gearPreset": "Pre-BiS",
  "talentsPreset": "Fury",
  "rotationPreset": "Simple",
@@ -48,7 +48,7 @@
      "enchant": 2543
     },
     {
-     "id": 226857,
+     "id": 287033,
      "enchant": 1887
     },
     {
@@ -72,7 +72,7 @@
      "enchant": 1900
     },
     {
-     "id": 12651
+     "id": 19107
     }
    ]
   },
@@ -111,7 +111,6 @@
   "profession2": "Blacksmithing",
   "rotation": {
    "type": "TypeAPL",
-   "simple": {},
    "prepullActions": [
     {
      "action": {

@@ -1027,6 +1027,11 @@
               }
              ]
             }
+           },
+           {
+            "variableRef": {
+             "name": "Twist has stopped"
+            }
            }
           ]
          }
@@ -1206,6 +1211,24 @@
                  }
                 }
                }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "auraIsInactive": {
+                   "auraId": {
+                    "spellId": 20920
+                   }
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "Judgement outlasts the swap"
+                  }
+                 }
+                ]
+               }
               }
              ]
             }
@@ -1249,6 +1272,100 @@
          }
         }
        }
+      }
+     }
+    },
+    {
+     "name": "Judgement outlasts the swap",
+     "value": {
+      "cmp": {
+       "op": "OpGe",
+       "lhs": {
+        "spellTimeToReady": {
+         "spellId": {
+          "spellId": 20271
+         }
+        }
+       },
+       "rhs": {
+        "math": {
+         "op": "OpAdd",
+         "lhs": {
+          "autoTimeToNext": {
+           "autoType": "MainHandAuto"
+          }
+         },
+         "rhs": {
+          "spellGcdHastedDuration": {
+           "spellId": {
+            "spellId": 20293,
+            "rank": 8
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "Twist has stopped",
+     "value": {
+      "and": {
+       "vals": [
+        {
+         "auraIsInactive": {
+          "auraId": {
+           "spellId": 20920
+          },
+          "includeReactionTime": true
+         }
+        },
+        {
+         "auraIsInactive": {
+          "auraId": {
+           "spellId": 20293
+          },
+          "includeReactionTime": true
+         }
+        },
+        {
+         "cmp": {
+          "op": "OpLt",
+          "lhs": {
+           "auraNumStacks": {
+            "auraId": {
+             "spellId": 1311703
+            },
+            "includeReactionTime": true
+           }
+          },
+          "rhs": {
+           "variableRef": {
+            "name": "Max Seal of Command Stacks"
+           }
+          }
+         }
+        },
+        {
+         "cmp": {
+          "op": "OpLt",
+          "lhs": {
+           "auraNumStacks": {
+            "auraId": {
+             "spellId": 1311704
+            },
+            "includeReactionTime": true
+           }
+          },
+          "rhs": {
+           "variableRef": {
+            "name": "Max Seal of Righteousness Stacks"
+           }
+          }
+         }
+        }
+       ]
       }
      }
     }
