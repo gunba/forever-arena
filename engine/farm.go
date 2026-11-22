@@ -13,7 +13,25 @@ import (
 // The simulation still runs to the length it drew, with nothing left to hit or to hit back, so the per-fight
 // values upstream reports (damage and damage taken per second) are over the drawn length, and Execute's phase
 // follows that length, not the mobs' health.
+//
+// A kill is credited (target.Die's kill roll, which stands for the game's check that the kill yields experience or
+// honor, as Victory Rush and other killing-blow effects need) only for a mob above the gray level of a
+// level-60 player: one of level 51 or below is gray and credits none.
 const farmMobID int32 = 100200
+
+// grayLevel is the highest level of a mob that gives a player of the given level no experience (classic's
+// formula).
+func grayLevel(level int32) int32 {
+	switch {
+	case level <= 5:
+		return 0
+	case level <= 39:
+		return level - 5 - level/10
+	case level <= 59:
+		return level - 1 - level/5
+	}
+	return level - 9
+}
 
 func init() {
 	core.AddPresetTarget(&core.PresetTarget{
@@ -49,15 +67,19 @@ var clearRecords = struct {
 }{bySeed: map[int64][]clearRecord{}}
 
 type farmMob struct {
-	target   *core.Target
-	health   float64
-	taken    float64
-	dying    bool
-	recorded bool // On the encounter's first target only: whether this fight's record is written.
+	target    *core.Target
+	health    float64
+	killShare float64
+	taken     float64
+	dying     bool
+	recorded  bool // On the encounter's first target only: whether this fight's record is written.
 }
 
 func (ai *farmMob) Initialize(target *core.Target, config *proto.Target) {
 	ai.target = target
+	if target.Level > grayLevel(core.CharacterLevel) {
+		ai.killShare = 1
+	}
 	ai.health = 4000
 	if inputs := config.GetTargetInputs(); len(inputs) > 0 && inputs[0].GetNumberValue() > 0 {
 		ai.health = inputs[0].GetNumberValue()
@@ -70,7 +92,7 @@ func (ai *farmMob) Initialize(target *core.Target, config *proto.Target) {
 		// The death waits for the hit to finish, so a spell striking several targets never loses one mid-strike.
 		ai.dying = true
 		sim.RunAfterCurrentEvent(func(sim *core.Simulation) {
-			ai.target.Die(sim, 1)
+			ai.target.Die(sim, ai.killShare)
 			if len(sim.Encounter.ActiveTargets) == 0 {
 				recordPull(sim, true)
 			}
