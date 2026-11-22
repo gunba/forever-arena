@@ -13,7 +13,7 @@
   {
    "name": "Melee",
    "share": 0.5,
-   "about": "a geared two-handed warrior or rogue in melee range: 3.3-second swings of about 1,480-2,080 physical damage before armor, its abilities folded in; 3000 armor",
+   "about": "a geared two-handed warrior or rogue in melee range: 3.3-second swings of about 1,480-2,080 physical damage before armor, its abilities folded in, which you can dodge, parry and block (about 125 damage per second on the starting gear); 3000 armor",
    "target": {
     "id": 31146,
     "name": "Melee",
@@ -70,7 +70,7 @@
   {
    "name": "Frost caster",
    "share": 0.25,
-   "about": "a mage casting a 650-850 Frost spell every 2.5 seconds that can be resisted but not dodged, parried or blocked; 1200 armor",
+   "about": "a mage casting a 650-850 Frost spell back to back (about 200 damage per second on the starting gear), which Frost resistance reduces and which cannot be dodged, parried or blocked; 1200 armor",
    "target": {
     "id": 100000,
     "name": "Frost caster",
@@ -195,7 +195,7 @@
   {
    "name": "Shadow caster",
    "share": 0.25,
-   "about": "a warlock or priest casting a 700-900 Shadow spell every 2.5 seconds that can be resisted but not dodged, parried or blocked; 1300 armor",
+   "about": "a warlock or priest casting a 700-900 Shadow spell back to back (about 215 damage per second on the starting gear), which Shadow resistance reduces and which cannot be dodged, parried or blocked; 1300 armor",
    "target": {
     "id": 100000,
     "name": "Shadow caster",
