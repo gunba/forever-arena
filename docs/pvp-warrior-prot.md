@@ -128,8 +128,8 @@ Thunder Clap); its movement speed; melee range.
   Object; Outrider's Bow.
 - The two on-use items are pressed by Jordan: Mark of the Dragon Lord lasts 30 minutes and is a pre-buff; Arena
   Grand Master's 20-second shield is worth about 13% of the score when pressed at the start of each fight, and
-  its 9-minute cooldown means most fights in a battleground go without it, when Defender's Grip Stabilizer (the
-  round's trinket) scores about the same.
+  it has a 9-minute cooldown; in a fight without it, Defender's Grip Stabilizer (the round's trinket) scores
+  about the same.
 - Stat values on this set, against 10 Stamina (100 health) = 1.00: 1% expertise 1.88, 10 defense 1.53, 10 block
   value 1.46, 1% parry 1.30, 1% dodge 1.29, 1% hit 1.24, 10 Agility 1.23, 1% crit 1.00, 100 armor 0.50,
   10 Strength 0.50, 20 attack power 0.50, 10 Frost resistance 0.47 (2.21% against the Frost caster alone, twice
