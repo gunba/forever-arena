@@ -110,3 +110,30 @@ These come first when they apply; otherwise the core plays. Each names the state
 State SecretProbe may not read today: whether the target is a player, its class and (for druids) its form; its
 cast or channel, spell and interruptibility; its buffs with dispel types; its debuffs (snares, roots, our Rend and
 Thunder Clap); its movement speed; melee range.
+
+## Gear (measured)
+
+- Profile `profiles/warrior_pvp_prot_gear.json` (every obtainable item, honor gear up to rank 9, Greater Insignia
+  of the Horde required), arena round `warrior_pvp_prot_gear-20261122-r02` and a set-aware gear search from its
+  winner (`~/.cache/forever-arena/gear-search/warrior_pvp_prot_gear.request.json`), forever-arena fd61e90,
+  upstream c868e4a31c. WoWSims link: https://tinyurl.com/29a4blfl
+- Score: damage dealt before death (DPS x character-sheet health / damage taken per second, per fight), 30-120 s
+  fights, half against a two-handed melee player, a quarter each against a Frost and a Shadow caster
+  (`profiles/banks/pvp_mixed.json`, opponent target 100100 in `engine/pvp.go`: spells roll hit and partial
+  resist; your attacks never glance and are never blocked). The original tank set scored 16,015; round 2's winner
+  20,783 (confirmed on 5,000 fights); the gear search's set 23,387 on fresh fights.
+- Set: Faceguard, Breastplate, Wristguards, Handguards, Legguards and Sabatons of Heroism; Amulet of the Darkmoon;
+  Defiler's Plate Spaulders; Shifting Cloak; Premier Legionnaire's Mortarplate Girdle; Mark of the Dragon Lord;
+  Don Julio's Band; Arena Grand Master; Greater Insignia of the Horde; Dragon's Call (Crusader); The Immovable
+  Object; Outrider's Bow.
+- The two on-use items are pressed by Jordan: Mark of the Dragon Lord lasts 30 minutes and is a pre-buff; Arena
+  Grand Master's 20-second shield is worth about 13% of the score when pressed at the start of each fight, and
+  its 9-minute cooldown means most fights in a battleground go without it, when Defender's Grip Stabilizer (the
+  round's trinket) scores about the same.
+- Stat values on this set, against 10 Stamina (100 health) = 1.00: 1% expertise 1.88, 10 defense 1.53, 10 block
+  value 1.46, 1% parry 1.30, 1% dodge 1.29, 1% hit 1.24, 10 Agility 1.23, 1% crit 1.00, 100 armor 0.50,
+  10 Strength 0.50, 20 attack power 0.50, 10 Frost resistance 0.47 (2.21% against the Frost caster alone, twice
+  10 Stamina's 1.13%), 10 Shadow resistance 0.45, 1% haste 0.30, 1% block 0.04. Avoidance, defense and armor
+  count only against melee; resistances only against their caster; Stamina, crit and hit against everyone.
+  Block value pays through Shield Slam's damage as well as blocked hits; block chance is worth nothing while
+  Shield Block covers the hits.
