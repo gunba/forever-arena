@@ -36,6 +36,8 @@ METRICS = {
     'tps': ('TPS', 'threat per second over all targets'),
     'tps_min': ('TPS', 'threat per second on the least-threatened target, which with one target is all its threat per second'),
     'dtps': ('DTPS', 'damage taken per second'),
+    'exchange': ('exchange', 'damage dealt per second over damage taken per second, times 1000, fight by fight: '
+                 'which of two players with like health dies first'),
     # Read by runs from before WoWSims dropped fights that end on their targets' health (7b667d65ca); no new bank
     # can use it.
     'levelling': ('levelling DPS', 'mob health removed per second of play: the pull, the walk to it and eating back the '
@@ -73,7 +75,7 @@ def load_spec(path):
     if metric == 'levelling':
         raise ValueError('A levelling bank needs fights that end on their targets\' health, which WoWSims dropped (7b667d65ca)')
     if metric not in METRICS or metric == 'dtps':
-        raise ValueError(f'A bank scores dps, tps or tps_min, not {metric}')
+        raise ValueError(f'A bank scores dps, tps, tps_min or exchange, not {metric}')
     reference = spec.get('scale_reference', 'own')
     if reference not in ('own', 'even_share') or (reference == 'even_share' and metric != 'tps_min'):
         raise ValueError('scale_reference is own, or even_share for the tps_min metric')

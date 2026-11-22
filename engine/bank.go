@@ -42,7 +42,8 @@ type BankSpec struct {
 	ScreenFights int32          `json:"screen_fights"`
 	// Metric is what a fight scores: "dps" (the default), "tps" (the first player's threat per second over all
 	// targets), "tps_min" (its threat per second on the least-threatened target, for a tank holding a pack) or
-	// "dtps" (damage it takes per second).
+	// "dtps" (damage it takes per second) or "exchange" (its damage per second over the damage it takes per
+	// second, times 1000, fight by fight: who wins a duel between two players of like health).
 	Metric string `json:"metric"`
 	// DefenseFloor, when above zero, is the defense skill every gear set the first player can wear must reach
 	// (tankSheets); a build below it is refused as not legal.
@@ -110,7 +111,7 @@ func runBank(args []string) {
 		fail("a bank holds at most 100000 fights")
 	}
 	switch spec.Metric {
-	case "", "dps", "tps", "dtps":
+	case "", "dps", "tps", "dtps", "exchange":
 	case "tps_min":
 		if player := request.GetRaid().GetParties()[0].GetPlayers()[0]; player.GetProtectionWarrior() == nil &&
 			player.GetProtectionPaladin() == nil {
@@ -326,6 +327,14 @@ func scoreValues(result *proto.RaidSimResult, metric string, records []fightReco
 		return player.GetThreat().GetAllValues()
 	case "dtps":
 		return player.GetDtps().GetAllValues()
+	case "exchange":
+		dps, dtps := result.GetRaidMetrics().GetDps().GetAllValues(), player.GetDtps().GetAllValues()
+		values := make([]float64, len(dps))
+		for i := range dps {
+			// A fight in which every hit was avoided would divide by zero; one damage a second stands in.
+			values[i] = 1000 * dps[i] / max(dtps[i], 1)
+		}
+		return values
 	case "tps_min":
 		values := make([]float64, len(records))
 		for i, record := range records {

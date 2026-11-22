@@ -1,0 +1,12 @@
+{
+ "targets": {
+  "1": 1
+ },
+ "duration": {
+  "min": 30,
+  "max": 120
+ },
+ "metric": "exchange",
+ "unused_entry_penalty_pct": 0.5,
+ "screen_fights": 20
+}
