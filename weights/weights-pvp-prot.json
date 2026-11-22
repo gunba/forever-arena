@@ -1,0 +1,533 @@
+{
+ "schema": 2,
+ "class": "WARRIOR",
+ "source": "WoWSims Forever c868e4a31c (official engine; forever-arena tools/forevergear-weights.py), 2026-11-22: arena winners on their own fight banks, 60000 fights per probe, the same fights for every probe. warrior_pvp_prot: warrior_pvp_prot_gear-20261122-r02 (warrior_pvp_prot_gear.request.json)",
+ "units": "Weights are per point as items show it, normalised so Strength = 1. *_pct = per 1%; armor per armor point; defense per Defense point; block_value per point; weapon_damage per \"+N Weapon Damage\"; *_weapon_dps per point of weapon DPS (feral: the paw takes the weapon's DPS whatever its speed); ap = \"+N Attack Power\"; feral_ap = \"+N Attack Power in Cat, Bear and Dire Bear forms\"; haste_pct per 1% attack speed; weapon_skill per point on all wielded melee weapons for the first 5 points, weapon_skill_after5 for the next 5.",
+ "tank_merge": "<tank>_lambda_X = % threat on the arena tank bank + X * % longer time to die (health / damage taken per second in its 300 s single-target fight); <tank>_threat is threat alone.",
+ "cap_note": "profiles.<p>.cap_models.<stat>: value per point of the character's total (base + gear), in the units items show. segments = [[up_to_total, value_per_point], ..., [null, value_per_point]], made non-increasing by pooling neighbouring intervals and floored at 0; measured_segments are the raw values between probe_points. base = the reference total less the reference items' own amount of the stat (enchants and set bonuses stay in base); base_parts splits it into talents, buffs (raid buffs and consumables), set_bonuses_and_enchants, class_and_race (race, class, stance) and, for crit, agility_crit_at_reference, each net of the Agility it brings. Crit: the white-hit crit cap (reference_crit_cap) rises one-for-one with hit and expertise, so the curve holds at the reference hit. weapon_skill: points above level x 5 on every melee weapon skill.",
+ "profiles": {
+  "warrior_pvp_prot": {
+   "str": 1.0,
+   "agi": 1.674,
+   "ap": 0.438,
+   "hit_pct": 16.786,
+   "crit_pct": 16.758,
+   "haste_pct": 7.882,
+   "expertise_pct": 31.949,
+   "weapon_damage": 2.968,
+   "mh_weapon_dps": 4.607,
+   "sta": 1.753,
+   "armor": 0.088,
+   "defense": 1.675,
+   "dodge_pct": 15.945,
+   "parry_pct": 16.316,
+   "block_pct": 0.723,
+   "block_value": 2.495,
+   "frost_resist": 0.819,
+   "shadow_resist": 0.801,
+   "weapon_skill": 2.983,
+   "weapon_skill_after5": 2.332,
+   "cap_models": {
+    "hit_pct": {
+     "segments": [
+      [
+       1,
+       15.455
+      ],
+      [
+       2,
+       15.455
+      ],
+      [
+       3,
+       15.455
+      ],
+      [
+       4,
+       15.455
+      ],
+      [
+       5,
+       15.455
+      ],
+      [
+       6,
+       0.0
+      ],
+      [
+       7,
+       0.0
+      ],
+      [
+       8,
+       0.0
+      ],
+      [
+       9,
+       0.0
+      ],
+      [
+       10,
+       0.0
+      ],
+      [
+       11,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "measured_segments": [
+      [
+       1,
+       14.084
+      ],
+      [
+       2,
+       14.063
+      ],
+      [
+       3,
+       17.858
+      ],
+      [
+       4,
+       15.094
+      ],
+      [
+       5,
+       16.178
+      ],
+      [
+       6,
+       0.0
+      ],
+      [
+       7,
+       0.0
+      ],
+      [
+       8,
+       0.0
+      ],
+      [
+       9,
+       0.0
+      ],
+      [
+       10,
+       0.0
+      ],
+      [
+       11,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "concave_as_measured": false,
+     "probe_points": [
+      0.0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "base": 0.0,
+     "reference_total": 2.7,
+     "base_parts": {
+      "talents": 0.0,
+      "buffs": 0.0,
+      "set_bonuses_and_enchants": 0.0,
+      "class_and_race": 0.0
+     }
+    },
+    "crit_pct": {
+     "segments": [
+      [
+       15,
+       17.207
+      ],
+      [
+       20,
+       17.207
+      ],
+      [
+       25,
+       17.207
+      ],
+      [
+       30,
+       17.207
+      ],
+      [
+       35,
+       17.207
+      ],
+      [
+       40,
+       17.207
+      ],
+      [
+       45,
+       17.207
+      ],
+      [
+       50,
+       17.207
+      ],
+      [
+       null,
+       17.207
+      ]
+     ],
+     "measured_segments": [
+      [
+       15,
+       16.833
+      ],
+      [
+       20,
+       17.191
+      ],
+      [
+       25,
+       16.35
+      ],
+      [
+       30,
+       17.168
+      ],
+      [
+       35,
+       17.888
+      ],
+      [
+       40,
+       16.976
+      ],
+      [
+       45,
+       17.313
+      ],
+      [
+       50,
+       16.749
+      ],
+      [
+       null,
+       17.802
+      ]
+     ],
+     "concave_as_measured": false,
+     "probe_points": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      60
+     ],
+     "base": 17.55,
+     "reference_total": 18.55,
+     "base_parts": {
+      "talents": 3.0,
+      "buffs": 4.0,
+      "set_bonuses_and_enchants": 0.0,
+      "agility_crit_at_reference": 10.55,
+      "class_and_race": 0.0
+     },
+     "agility_per_crit_pct": 20.0,
+     "agility_at_reference": 211,
+     "reference_crit_cap": 72.7,
+     "level_rule": "level 60 only"
+    },
+    "expertise_pct": {
+     "segments": [
+      [
+       1,
+       31.949
+      ],
+      [
+       2,
+       30.814
+      ],
+      [
+       3,
+       30.814
+      ],
+      [
+       4,
+       30.814
+      ],
+      [
+       5,
+       30.814
+      ],
+      [
+       6,
+       30.814
+      ],
+      [
+       7,
+       30.814
+      ],
+      [
+       8,
+       30.814
+      ],
+      [
+       10,
+       10.614
+      ],
+      [
+       12,
+       0.0
+      ],
+      [
+       15,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "measured_segments": [
+      [
+       1,
+       31.949
+      ],
+      [
+       2,
+       24.474
+      ],
+      [
+       3,
+       34.319
+      ],
+      [
+       4,
+       30.658
+      ],
+      [
+       5,
+       22.312
+      ],
+      [
+       6,
+       34.885
+      ],
+      [
+       7,
+       36.022
+      ],
+      [
+       8,
+       33.025
+      ],
+      [
+       10,
+       10.614
+      ],
+      [
+       12,
+       0.0
+      ],
+      [
+       15,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "concave_as_measured": false,
+     "probe_points": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      15,
+      20
+     ],
+     "base": 0.0,
+     "reference_total": 0,
+     "base_parts": {
+      "talents": 0.0,
+      "buffs": 0.0,
+      "set_bonuses_and_enchants": 0.0,
+      "class_and_race": 0.0
+     }
+    },
+    "weapon_skill": {
+     "segments": [
+      [
+       5,
+       2.983
+      ],
+      [
+       10,
+       2.647
+      ],
+      [
+       15,
+       2.647
+      ],
+      [
+       null,
+       2.527
+      ]
+     ],
+     "measured_segments": [
+      [
+       5,
+       2.983
+      ],
+      [
+       10,
+       2.332
+      ],
+      [
+       15,
+       2.961
+      ],
+      [
+       null,
+       2.527
+      ]
+     ],
+     "concave_as_measured": false,
+     "probe_points": [
+      0,
+      5,
+      10,
+      15,
+      20
+     ],
+     "base": 0,
+     "reference_total": 0
+    }
+   },
+   "meta": {
+    "class": "WARRIOR",
+    "spec": "protection",
+    "role": "pvp",
+    "label": "Protection PvP (damage before death)",
+    "weapons": "shield",
+    "weapon_model_key": "warrior_pvp_prot",
+    "main_stat": "str",
+    "race": "WindshaperSkyborne",
+    "run": "warrior_pvp_prot_gear-20261122-r02",
+    "request": "/home/jordan/.cache/forever-arena/gear-search/warrior_pvp_prot_gear.request.json",
+    "talents": "05303013002-03-055033120000201351",
+    "reference": {
+     "ap": 779,
+     "health": 8849,
+     "melee_hit_pct": 2.7,
+     "melee_crit_pct": 18.55
+    },
+    "score": "damage dealt before death (DPS x character-sheet health / damage taken per second, per fight)",
+    "magic_damage_share": 0.678
+   }
+  }
+ },
+ "weapon_model": {
+  "formula": "weapon_value = a * D + h_weapon_dps(s) * D + h_ap14(s) * AP / 14 + h_const(s) * AP / reference_ap. D = weapon DPS, s = speed, AP = current melee attack power, a = dps_weight_at_reference. Interpolate between listed speeds, clamp outside.",
+  "notes": [
+   "Look up a profile's model with meta.weapon_model_key.",
+   "Measured on probe copies of the reference weapon: its stats and skill, not its procs."
+  ],
+  "profiles": {
+   "warrior_pvp_prot": {
+    "mh": {
+     "reference_speed": 2.5,
+     "reference_weapon_dps": 41.4,
+     "reference_ap": 779,
+     "ap_kind": "melee",
+     "dps_weight_at_reference": 4.6182,
+     "dps_weight_by_ap": [
+      4.6182,
+      4.6182
+     ],
+     "speed_terms": {
+      "1.5": {
+       "h_weapon_dps": -0.2754,
+       "h_ap14": -0.1291,
+       "h_const": -13.18,
+       "at_reference_str": -31.8,
+       "multiplier_at_reference": 0.834
+      },
+      "1.8": {
+       "h_weapon_dps": -0.1867,
+       "h_ap14": -0.0935,
+       "h_const": -9.23,
+       "at_reference_str": -22.2,
+       "multiplier_at_reference": 0.884
+      },
+      "2.1": {
+       "h_weapon_dps": -0.1304,
+       "h_ap14": -0.0714,
+       "h_const": -11.55,
+       "at_reference_str": -20.9,
+       "multiplier_at_reference": 0.891
+      },
+      "2.4": {
+       "h_weapon_dps": -0.0248,
+       "h_ap14": -0.0012,
+       "h_const": -3.87,
+       "at_reference_str": -5.0,
+       "multiplier_at_reference": 0.974
+      },
+      "2.5": {
+       "h_weapon_dps": 0.0,
+       "h_ap14": 0.0,
+       "h_const": 0.0,
+       "at_reference_str": 0.0,
+       "multiplier_at_reference": 1.0
+      },
+      "2.7": {
+       "h_weapon_dps": 0.0451,
+       "h_ap14": 0.001,
+       "h_const": -5.77,
+       "at_reference_str": -3.8,
+       "multiplier_at_reference": 0.98
+      },
+      "3": {
+       "h_weapon_dps": 0.1507,
+       "h_ap14": 0.0466,
+       "h_const": -4.57,
+       "at_reference_str": 4.3,
+       "multiplier_at_reference": 1.022
+      }
+     },
+     "fit_max_residual": 0.0
+    }
+   }
+  }
+ }
+}

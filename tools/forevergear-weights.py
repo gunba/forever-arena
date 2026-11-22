@@ -24,11 +24,15 @@ finishers included.
 A tank profile scores threat on its run's bank (<key>_threat); <key>_lambda_X adds X times the relative change in time
 to die: health over damage taken per second in the bank's 300 s single-target guard fight.
 
+A PvP profile scores its run's bank as the arena does (metric pvp: damage dealt before death), with the tank's stats and
+the Frost and Shadow resistances the bank's casters meet, and cap models for hit, crit and expertise only. Its meta gives
+the share of damage taken that is magic: the casters' spells, over all damage taken in the bank's fights.
+
 The output is ForeverGear's weight export (schema 2): per point as items show it, *_pct per 1%, Strength = 1. It has
 no item or enchant effect values and no weapon models without Windfury Totem.
 
-usage: tools/forevergear-weights.py --out FILE [--fights N] [--threads N] [--request KEY=FILE] KEY=RUN[:tank] ...
-  RUN is a run directory or its name under ~/.cache/forever-arena/runs; :tank marks a tank profile; --request measures
+usage: tools/forevergear-weights.py --out FILE [--fights N] [--threads N] [--request KEY=FILE] KEY=RUN[:tank|:pvp] ...
+  RUN is a run directory or its name under ~/.cache/forever-arena/runs; :tank marks a tank profile, :pvp a PvP one; --request measures
   KEY on another request (such as the winner with an item replaced) instead of the run's winner-request.json."""
 import argparse, copy, datetime, hashlib, json, subprocess, sys
 from pathlib import Path
@@ -71,10 +75,11 @@ PROBES = {
     'armor': (27, None, 100, False, 1), 'defense': (DEFENSE, None, 5, False, 1), 'dodge_pct': (None, 4, 1, False, 1),
     'parry_pct': (None, 5, 1, False, 1), 'block_pct': (None, PS_BLOCK, 1, False, 1), 'block_value': (24, None, 10, False, 1),
     'feral_ap': (16, None, 20, False, 1), 'int': (3, None, 10, False, 1), 'spi': (13, None, 10, False, 1),
-    'mp5': (31, None, 5, False, 1),
+    'mp5': (31, None, 5, False, 1), 'frost_resist': (34, None, 10, False, 1), 'shadow_resist': (36, None, 10, False, 1),
 }
 DPS_STATS = ['str', 'agi', 'ap', 'hit_pct', 'crit_pct', 'haste_pct', 'expertise_pct', 'weapon_damage', 'mh_weapon_dps']
 TANK_STATS = DPS_STATS + ['sta', 'armor', 'defense', 'dodge_pct', 'parry_pct', 'block_pct', 'block_value']
+PVP_STATS = TANK_STATS + ['frost_resist', 'shadow_resist']
 # Powershifting spends mana, so the cat's mana stats count.
 FERAL_STATS = [s for s in DPS_STATS if s != 'weapon_damage'] + ['feral_ap', 'int', 'spi', 'mp5']
 
@@ -261,10 +266,24 @@ def one_set(request):
     return request
 
 
-def measure(key, run, tank, fights, threads, request_path=None):
+def magic_share(request, bank, threads):
+    """The share of damage taken in the bank's fights that comes from its opponents' spells: those of the arena's PvP
+    stand-in (engine/pvp.go) with a spell school and no melee swing."""
+    casters = {o['name'] for o in bank.get('opponents', []) if o['target'].get('id') == 100100
+               and not o['target'].get('swingSpeed') and (o['target'].get('targetInputs') or [{}])[0].get('numberValue', 0) > 0}
+    rows = banks.run(ENGINE, request, banks.scenarios({**bank, 'metric': 'dtps'}, SEED, 20000, ablate=False), threads)['scenarios']
+    taken = lambda names: sum(r['mean_dps'] * r['fights'] for r in rows if r.get('opponent') in names)
+    return round(taken(casters) / taken({r.get('opponent') for r in rows}), 3)
+
+
+def measure(key, run, kind, fights, threads, request_path=None):
+    tank, pvp = kind == 'tank', kind == 'pvp'
     rules = json.loads((run / 'rules.json').read_text())
     request = one_set(json.loads((request_path or run / 'winner-request.json').read_text()))
     bank = rules['bank']
+    if request_path:
+        # Another request, such as a gear search's, may carry its profile's encounter rather than the run's.
+        request = banks.bank_encounter(request, bank)
     spec = banks.scenarios(bank, SEED, fights, ablate=False)
     survival = None
     if tank:
@@ -280,7 +299,10 @@ def measure(key, run, tank, fights, threads, request_path=None):
     weapons = ('feral' if feral else '2h' if mh_item.get('handType') == TWO_HAND else
                'shield' if oh_item and oh_item.get('weaponType') == SHIELD else 'dw' if oh_item else '1h')
     slots = {'2h': ['2h'], 'shield': ['mh'], 'dw': ['mh', 'oh'], '1h': ['mh'], 'feral': []}[weapons]
-    stats = (FERAL_STATS if feral else TANK_STATS if tank else DPS_STATS) + (['oh_weapon_dps'] if weapons == 'dw' else [])
+    stats = (FERAL_STATS if feral else PVP_STATS if pvp else TANK_STATS if tank else DPS_STATS) + (
+        ['oh_weapon_dps'] if weapons == 'dw' else [])
+    # Under damage before death, defense and block gain more the less damage gets through (time to die is health over
+    # damage taken), which the non-increasing cap curves cannot show, so a PvP profile curves only hit, crit and expertise.
     caps = TANK_CAPS if tank else DPS_CAPS
 
     def values(req):
@@ -399,10 +421,11 @@ def measure(key, run, tank, fights, threads, request_path=None):
             models[name] = model
 
         player = player_of(request)
-        label = spec_name.title() if not tank else 'Protection Warrior, ' + (
-            {0: 'threat only', 0.5: 'threat + half survival', 1: 'threat + survival'}[lam])
+        label = (f'{spec_name.title()} PvP (damage before death)' if pvp else spec_name.title() if not tank else
+                 'Protection Warrior, ' + {0: 'threat only', 0.5: 'threat + half survival', 1: 'threat + survival'}[lam])
         weights['meta'] = {
-            'class': cls.removeprefix('Class').upper(), 'spec': spec_name, 'role': 'tank' if tank else 'dps',
+            'class': cls.removeprefix('Class').upper(), 'spec': spec_name,
+            'role': 'pvp' if pvp else 'tank' if tank else 'dps',
             'label': label, 'weapons': weapons, 'weapon_model_key': name if model else None, 'main_stat': 'str',
             'race': player['race'].removeprefix('Race'),
             'run': run.name, 'request': str(request_path) if request_path else 'winner-request.json',
@@ -411,7 +434,9 @@ def measure(key, run, tank, fights, threads, request_path=None):
                           'health': round(stage_value(ref['finalStats'], HEALTH, None)),
                           'melee_hit_pct': round(stage_value(ref['finalStats'], None, PS_HIT), 2),
                           'melee_crit_pct': round(stage_value(ref['finalStats'], None, PS_CRIT), 2)},
-            **({'lambda': lam} if lam else {})}
+            **({'lambda': lam} if lam else {}),
+            **({'score': 'damage dealt before death (DPS x character-sheet health / damage taken per second, per fight)',
+                'magic_damage_share': magic_share(request, bank, threads)} if pvp else {})}
         profiles[name] = weights
     return profiles, models
 
@@ -422,7 +447,7 @@ def main():
     parser.add_argument('--fights', type=int, default=20000)
     parser.add_argument('--threads', type=int, default=20)
     parser.add_argument('--request', action='append', default=[], help='KEY=FILE')
-    parser.add_argument('profiles', nargs='+', help='KEY=RUN[:tank]')
+    parser.add_argument('profiles', nargs='+', help='KEY=RUN[:tank|:pvp]')
     args = parser.parse_args()
     overrides = {k: Path(v).resolve() for k, v in (r.split('=', 1) for r in args.request)}
     profiles, models, sources = {}, {}, []
@@ -430,7 +455,7 @@ def main():
         key, rest = item.split('=', 1)
         name, _, kind = rest.partition(':')
         run = run_dir(name)
-        p, m = measure(key, run, kind == 'tank', args.fights, args.threads, overrides.get(key))
+        p, m = measure(key, run, kind, args.fights, args.threads, overrides.get(key))
         profiles.update(p)
         models.update(m)
         sources.append(f'{key}: {run.name}' + (f' ({overrides[key].name})' if key in overrides else ''))
