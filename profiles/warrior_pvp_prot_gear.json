@@ -106,7 +106,8 @@
  ],
  "gear_restrictions": [
   "unobtainable",
-  "pvp_rank_9"
+  "pvp_rank_9",
+  "no_pvp_exalted"
  ],
  "request": {
   "raid": {
@@ -4941,5 +4942,11 @@
  ],
  "require_items": [
   274444
- ]
+ ],
+ "deny_items": {
+  "19024": "Arena Grand Master: Jordan's choice for the PvP set, 22 Nov 2026",
+  "13143": "Mark of the Dragon Lord: Jordan's choice for the PvP set, 22 Nov 2026",
+  "10847": "Dragon's Call: Jordan's choice for the PvP set, 22 Nov 2026",
+  "19491": "Amulet of the Darkmoon: Jordan's choice for the PvP set, 22 Nov 2026"
+ }
 }
