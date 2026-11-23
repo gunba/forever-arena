@@ -49,7 +49,8 @@
   "changes": [
    "gear open: every obtainable item, with honor gear up to PvP rank 9 (profiles/restrictions/pvp_rank_9.json) and Darkmoon Faire rewards; Greater Insignia of the Horde (274444) required, worn in trinket 2",
    "fights against three opponents (profiles/banks/pvp_mixed.json), scored on damage dealt before death (metric pvp)",
-   "22 Nov: opponents moved onto the arena's PvP stand-in (engine/pvp.go), whose spells meet resistance; round 2 starts from round 1's best build on the new opponents (agent-04, stopped in sudden death: 20,928.9 against 16,015.4 for the start)"
+   "22 Nov: opponents moved onto the arena's PvP stand-in (engine/pvp.go), whose spells meet resistance; round 2 starts from round 1's best build on the new opponents (agent-04, stopped in sudden death: 20,928.9 against 16,015.4 for the start)",
+   "23 Nov: refused battleground Exalted rewards, Arena Grand Master, Mark of the Dragon Lord, Dragon's Call and Amulet of the Darkmoon (Jordan); gear search from the round-2 set with those slots emptied: 20,319 against 23,387 for the old set on the same 10,000 fights (-13%)"
   ]
  },
  "history": [
@@ -121,16 +122,16 @@
        "equipment": {
         "items": [
          {
-          "enchant": 1503,
-          "id": 226860
+          "id": 226869,
+          "enchant": 1503
          },
          {
-          "enchant": 904,
-          "id": 19491
+          "id": 275736,
+          "enchant": 904
          },
          {
-          "enchant": 2488,
-          "id": 20212
+          "id": 226867,
+          "enchant": 2488
          },
          {
           "enchant": 7667,
@@ -152,35 +153,34 @@
           "id": 272512
          },
          {
-          "enchant": 1503,
-          "id": 226868
+          "id": 226868,
+          "enchant": 1503
          },
          {
-          "enchant": 929,
-          "id": 226871
+          "id": 272510,
+          "enchant": 929
+         },
+         {
+          "id": 2246
          },
          {
           "id": 272408
          },
          {
-          "id": 19325
-         },
-         {
-          "id": 18466
+          "id": 272437
          },
          {
           "id": 274444
          },
          {
-          "enchant": 1900,
-          "id": 10847
+          "id": 11684,
+          "enchant": 1900
          },
          {
-          "enchant": 7663,
-          "id": 19321
+          "id": 18168
          },
          {
-          "id": 18738
+          "id": 280020
          }
         ]
        },
@@ -218,6 +218,42 @@
        "rotation": {
         "prepullActions": [],
         "priorityList": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "itemId": 18340
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "itemId": 272437
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "itemId": 14554
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "itemId": 274760
+            }
+           }
+          }
+         },
          {
           "action": {
            "castSpell": {
