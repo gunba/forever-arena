@@ -143,19 +143,25 @@ def policy_for(profile):
     A profile's allow_consumables takes those consumables out of deny_consumables: the Flasks of Natural Accuracy,
     Aggression, Precision and Swiftness for builds whose fights are in Mount Hyjal, Hyjal Summit or the Barrow Deeps,
     the only places they give their bonus. Its allow_restrictions names restrictions whose items its gear_restrictions
-    refuse no longer (darkmoon: the Darkmoon Faire's rewards, which unobtainable refuses). Its require_items are items
-    every build must wear (a PvP build's insignia)."""
+    refuse no longer (darkmoon: the Darkmoon Faire's rewards, which unobtainable refuses). Its deny_items (item id to
+    reason) are items refused for this profile alone, even past allow_restrictions. Its require_items are items
+    every build must wear (a PvP build's insignia), and its require_sets set bonuses every build must have (the
+    engine's SetRequirement: {"sets": [set ids], "pieces": n})."""
     names = (profile or {}).get('gear_restrictions') or []
     names = [names] if isinstance(names, str) else names
     allowed = sorted({int(i) for i in (profile or {}).get('allow_consumables') or []})
     admitted = list((profile or {}).get('allow_restrictions') or [])
     required = sorted({int(i) for i in (profile or {}).get('require_items') or []})
-    if not names and not allowed and not required:return POLICY
+    denied = sorted({int(i) for i in (profile or {}).get('deny_items') or {}})
+    sets = (profile or {}).get('require_sets') or []
+    if not names and not allowed and not required and not denied and not sets:return POLICY
     name = '+'.join(names + [f'allow_{each}' for each in admitted] + [f'allow_{i}' for i in allowed]
-                    + [f'require_{i}' for i in required])
+                    + [f'require_{i}' for i in required] + [f'deny_{i}' for i in denied]
+                    + [f'set_{"_".join(map(str, s["sets"]))}x{s["pieces"]}' for s in sets])
     policy = json.loads(POLICY.read_text())
     refused = {int(i) for each in names for i in json.loads((RESTRICTIONS / f'{each}.json').read_text())['deny']}
     refused -= {int(i) for each in admitted for i in json.loads((RESTRICTIONS / f'{each}.json').read_text())['deny']}
+    refused |= set(denied)
     # allow admits an item past the policy's other rules (a world boss's drop above the item level cap); a
     # restriction still refuses it.
     policy['allow'] = [i for i in policy['allow'] if i not in refused]
@@ -166,6 +172,8 @@ def policy_for(profile):
     policy['deny_consumables'] = [i for i in policy.get('deny_consumables') or [] if i not in allowed]
     if required:
         policy['require_items'] = required
+    if sets:
+        policy['require_sets'] = [{'sets': [int(i) for i in s['sets']], 'pieces': int(s['pieces'])} for s in sets]
     POLICIES.mkdir(parents=True, exist_ok=True)
     path = POLICIES / f'{name}.json'
     path.write_text(json.dumps(policy, indent=1) + '\n')

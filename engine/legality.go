@@ -48,6 +48,16 @@ type Policy struct {
 	ClosedMaterials map[string]string `json:"closed_materials"`
 	// RequireItems are items every build must wear, such as a PvP build's insignia trinket.
 	RequireItems []int32 `json:"require_items"`
+	// RequireSets are set bonuses every build must have, each met by enough pieces of any one of its sets.
+	RequireSets []SetRequirement `json:"require_sets"`
+}
+
+// SetRequirement asks for Pieces worn items of one of Sets (item set ids). Sets that grant the same bonus, such
+// as the Horde warrior's two honor sets with the shorter Intercept cooldown, are listed together; pieces of
+// different sets do not add up.
+type SetRequirement struct {
+	Sets   []int32 `json:"sets"`
+	Pieces int     `json:"pieces"`
 }
 
 // faction returns the item's faction restriction, from upstream's database or else the policy.
@@ -281,6 +291,27 @@ func CheckRequest(request *proto.RaidSimRequest, policy Policy) []string {
 				name = fmt.Sprintf("%s (%d)", item.Name, id)
 			}
 			problems = append(problems, fmt.Sprintf("this build must wear %s", name))
+		}
+	}
+	setPieces := map[int32]int{}
+	for _, item := range items {
+		if ui := uiItems[item.GetId()]; ui != nil && ui.SetId != 0 {
+			setPieces[ui.SetId]++
+		}
+	}
+	for _, need := range policy.RequireSets {
+		if !slices.ContainsFunc(need.Sets, func(set int32) bool { return setPieces[set] >= need.Pieces }) {
+			names := make([]string, len(need.Sets))
+			for i, set := range need.Sets {
+				names[i] = fmt.Sprint(set)
+				for _, ui := range uiItems {
+					if ui.SetId == set {
+						names[i] = ui.SetName
+						break
+					}
+				}
+			}
+			problems = append(problems, fmt.Sprintf("this build must wear %d pieces of %s", need.Pieces, strings.Join(names, " or ")))
 		}
 	}
 	if len(items) > int(proto.ItemSlot_ItemSlotOffHand) {

@@ -6,10 +6,12 @@ nothing (at most four passes). Rotation, talents, consumables and the swap set s
 Single swaps are screened on 400 paired fights, the near ones rescored on 3,000 and the best three a slot confirmed
 on 10,000 fresh fights; set combinations on 1,000, 4,000 (the best three a set) and 10,000.
 
-    tools/gear-search.py PROFILE RUN [--single-target] [--start REQUEST] [--out FILE]
+    tools/gear-search.py PROFILE RUN [--single-target] [--start REQUEST] [--require-set SETS:PIECES] [--out FILE]
       RUN is a run directory or its name under ~/.cache/forever-arena/runs. --single-target keeps the bank's fight
       lengths with one target a fight and removes the swap set. --start begins from another request (default: the
-      profile's). THREADS (4) and WORKERS (5) come from the environment.
+      profile's), which must already be legal. --require-set keeps a set bonus on every build: PIECES worn items of
+      one of the comma-separated item set ids, such as 281,537:4 for the Horde warrior honor sets' shorter Intercept
+      cooldown; it may be repeated. THREADS (4) and WORKERS (5) come from the environment.
 
 Writes the best request to --out (default ~/.cache/forever-arena/gear-search/PROFILE[_single].request.json) and the
 moves applied beside it (the same name ending .moves.json)."""
@@ -54,11 +56,16 @@ def main():
     parser.add_argument('run')
     parser.add_argument('--single-target', action='store_true')
     parser.add_argument('--start')
+    parser.add_argument('--require-set', action='append', default=[])
     parser.add_argument('--out')
     args = parser.parse_args()
     run = Path(args.run) if '/' in args.run else Path.home() / '.cache/forever-arena/runs' / args.run
     bank = json.loads((run / 'rules.json').read_text())['bank']
     profile = PR.load(args.profile)
+    if args.require_set:
+        sets = [{'sets': [int(i) for i in ids.split(',')], 'pieces': int(pieces)}
+                for ids, pieces in (each.split(':') for each in args.require_set)]
+        profile = {**profile, 'require_sets': (profile.get('require_sets') or []) + sets}
     policy = PR.policy_for(profile)
     start = json.loads(Path(args.start).read_text()) if args.start else profile['request']
     if args.single_target:
