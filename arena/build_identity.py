@@ -49,14 +49,42 @@ def _spell_ids(value, keys=('spellId', 'spell_id')):
         for item in value:yield from _spell_ids(item, keys)
 
 
+# Units a cast may name and still go where the game's own button sends it.
+OWN_TARGETS = {'CurrentTarget', 'Self', 'Unknown', ''}
+
+
+def _aimed_elsewhere(value):
+    """The first action in value that casts on a unit other than the current target or the player (castSpell with
+    such a target, or multidot), as its spell id, or None."""
+    if isinstance(value, dict):
+        cast = value.get('castSpell')
+        if isinstance(cast, dict) and (cast.get('target') or {}).get('type', '') not in OWN_TARGETS:
+            return (cast.get('spellId') or {}).get('spellId', 0)
+        if 'multidot' in value:
+            return ((value['multidot'] or {}).get('spellId') or {}).get('spellId', 0)
+        for item in value.values():
+            found = _aimed_elsewhere(item)
+            if found is not None:return found
+    elif isinstance(value, list):
+        for item in value:
+            found = _aimed_elsewhere(item)
+            if found is not None:return found
+    return None
+
+
 def validate_forbidden(identity, rotation):
     """Reject a rotation that names an action the build may not use, before it is simulated. A rule forbids
-    spells (spell_ids) and the use of items (item_ids)."""
+    spells (spell_ids, which also covers reading an aura of that id), the use of items (item_ids), and with
+    other_targets casts aimed at any unit but the current target or the player, which a player's button cannot do
+    (a change of target stays allowed)."""
     for rule in (identity or {}).get('forbidden_actions', []):
         used = set(_spell_ids(rotation)) & set(rule.get('spell_ids', []))
         if used:raise ValueError(f"This build cannot use {rule['name']} (spell {min(used)})")
         used = set(_spell_ids(rotation, ('itemId', 'item_id'))) & set(rule.get('item_ids', []))
         if used:raise ValueError(f"This build cannot use {rule['name']} (item {min(used)})")
+        if rule.get('other_targets'):
+            spell = _aimed_elsewhere(rotation)
+            if spell is not None:raise ValueError(f"This build cannot use {rule['name']} (spell {spell})")
 
 
 def validate_actions(identity, result):

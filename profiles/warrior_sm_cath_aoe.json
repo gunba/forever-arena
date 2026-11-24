@@ -263,13 +263,24 @@
      287026,
      287045
     ]
+   },
+   {
+    "name": "casts aimed at another target than your current one (change target instead: the game's buttons cast on your target, and its Whirlwind picks its own four)",
+    "other_targets": true
+   },
+   {
+    "name": "reads of Revenge's window (aura 5302), which the game shows only as Revenge being usable in Defensive Stance: read spellCanCast of Revenge instead",
+    "spell_ids": [
+     5302
+    ]
    }
   ]
  },
  "gear_restrictions": [
   "unobtainable",
   "pvp_rank_9",
-  "no_pvp_exalted"
+  "no_pvp_exalted",
+  "farm_consumables"
  ],
  "request": {
   "raid": {
@@ -287,8 +298,8 @@
           "enchant": 1506
          },
          {
-          "enchant": 856,
-          "id": 19491
+          "id": 277202,
+          "enchant": 856
          },
          {
           "id": 226867
@@ -298,12 +309,12 @@
           "enchant": 7667
          },
          {
-          "enchant": 8220,
-          "id": 252484
+          "id": 226872,
+          "enchant": 8220
          },
          {
-          "enchant": 8214,
-          "id": 226865
+          "id": 226863,
+          "enchant": 8214
          },
          {
           "enchant": 2563,
@@ -317,11 +328,11 @@
           "id": 226859
          },
          {
-          "enchant": 1887,
-          "id": 226857
+          "id": 272510,
+          "enchant": 1887
          },
          {
-          "id": 272409
+          "id": 2246
          },
          {
           "id": 19510
@@ -330,22 +341,33 @@
           "id": 22321
          },
          {
-          "id": 19287
+          "id": 11810
          },
          {
           "enchant": 1900,
           "id": 1728
          },
          {
-          "enchant": 1704,
-          "id": 18168
+          "id": 1168,
+          "enchant": 1704
          },
          {
           "id": 19107
          }
         ]
        },
-       "consumables": {},
+       "consumables": {
+        "elixirIds": [
+         9187,
+         6662
+        ],
+        "extraIds": [
+         4425,
+         4426
+        ],
+        "foodId": 13927,
+        "mhImbueId": 12404
+       },
        "protectionWarrior": {
         "options": {
          "classOptions": {
@@ -438,9 +460,9 @@
                      }
                     },
                     {
-                     "auraIsActive": {
-                      "auraId": {
-                       "spellId": 5302
+                     "spellCanCast": {
+                      "spellId": {
+                       "spellId": 11601
                       }
                      }
                     },
@@ -507,6 +529,32 @@
                }
               }
              ]
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 11551
+            }
+           },
+           "condition": {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "auraRemainingTime": {
+               "auraId": {
+                "spellId": 11551
+               }
+              }
+             },
+             "rhs": {
+              "const": {
+               "val": "3s"
+              }
+             }
             }
            }
           }
@@ -861,9 +909,9 @@
                              }
                             },
                             {
-                             "auraIsActive": {
-                              "auraId": {
-                               "spellId": 5302
+                             "spellCanCast": {
+                              "spellId": {
+                               "spellId": 11601
                               }
                              }
                             },
@@ -957,9 +1005,9 @@
                           }
                          },
                          {
-                          "auraIsActive": {
-                           "auraId": {
-                            "spellId": 5302
+                          "spellCanCast": {
+                           "spellId": {
+                            "spellId": 11601
                            }
                           }
                          },
@@ -1027,9 +1075,9 @@
                        }
                       },
                       {
-                       "auraIsActive": {
-                        "auraId": {
-                         "spellId": 5302
+                       "spellCanCast": {
+                        "spellId": {
+                         "spellId": 11601
                         }
                        }
                       },
@@ -1084,9 +1132,9 @@
                     }
                    },
                    {
-                    "auraIsActive": {
-                     "auraId": {
-                      "spellId": 5302
+                    "spellCanCast": {
+                     "spellId": {
+                      "spellId": 11601
                      }
                     }
                    },
@@ -1158,524 +1206,11 @@
          },
          {
           "action": {
-           "condition": {
-            "sequenceIsComplete": {
-             "sequenceName": "Rotate Whirlwind targets"
-            }
-           },
-           "resetSequence": {
-            "sequenceName": "Rotate Whirlwind targets"
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "cmp": {
-             "lhs": {
-              "numberTargets": {}
-             },
-             "op": "OpGe",
-             "rhs": {
-              "const": {
-               "val": "5"
-              }
-             }
-            }
-           },
-           "sequence": {
-            "actions": [
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 1680,
-                "tag": 14
-               },
-               "target": {
-                "index": 0,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "targetIsActive": {
-                "targetUnit": {
-                 "index": 0,
-                 "type": "Target"
-                }
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 1680,
-                "tag": 14
-               },
-               "target": {
-                "index": 4,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "targetIsActive": {
-                "targetUnit": {
-                 "index": 4,
-                 "type": "Target"
-                }
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 1680,
-                "tag": 14
-               },
-               "target": {
-                "index": 8,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "targetIsActive": {
-                "targetUnit": {
-                 "index": 8,
-                 "type": "Target"
-                }
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 1680,
-                "tag": 14
-               },
-               "target": {
-                "index": 2,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "targetIsActive": {
-                "targetUnit": {
-                 "index": 2,
-                 "type": "Target"
-                }
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 1680,
-                "tag": 14
-               },
-               "target": {
-                "index": 6,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "targetIsActive": {
-                "targetUnit": {
-                 "index": 6,
-                 "type": "Target"
-                }
-               }
-              }
-             }
-            ],
-            "name": "Rotate Whirlwind targets"
-           }
-          }
-         },
-         {
-          "action": {
            "castSpell": {
             "spellId": {
              "spellId": 1680,
              "tag": 14
             }
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "sequenceIsComplete": {
-             "sequenceName": "Alternate 11601 targets"
-            }
-           },
-           "resetSequence": {
-            "sequenceName": "Alternate 11601 targets"
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "cmp": {
-             "lhs": {
-              "numberTargets": {}
-             },
-             "op": "OpGe",
-             "rhs": {
-              "const": {
-               "val": "4"
-              }
-             }
-            }
-           },
-           "sequence": {
-            "actions": [
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 11601
-               },
-               "target": {
-                "index": 1,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "and": {
-                "vals": [
-                 {
-                  "and": {
-                   "vals": [
-                    {
-                     "auraIsActive": {
-                      "auraId": {
-                       "spellId": 71
-                      }
-                     }
-                    },
-                    {
-                     "cmp": {
-                      "lhs": {
-                       "spellTimeToReady": {
-                        "spellId": {
-                         "spellId": 1680,
-                         "tag": 14
-                        }
-                       }
-                      },
-                      "op": "OpGt",
-                      "rhs": {
-                       "const": {
-                        "val": "0.6s"
-                       }
-                      }
-                     }
-                    },
-                    {
-                     "cmp": {
-                      "lhs": {
-                       "gcdTimeToReady": {}
-                      },
-                      "op": "OpLe",
-                      "rhs": {
-                       "const": {
-                        "val": "0.23s"
-                       }
-                      }
-                     }
-                    }
-                   ]
-                  }
-                 },
-                 {
-                  "targetIsActive": {
-                   "targetUnit": {
-                    "index": 1,
-                    "type": "Target"
-                   }
-                  }
-                 }
-                ]
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 11601
-               },
-               "target": {
-                "index": 5,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "and": {
-                "vals": [
-                 {
-                  "and": {
-                   "vals": [
-                    {
-                     "auraIsActive": {
-                      "auraId": {
-                       "spellId": 71
-                      }
-                     }
-                    },
-                    {
-                     "cmp": {
-                      "lhs": {
-                       "spellTimeToReady": {
-                        "spellId": {
-                         "spellId": 1680,
-                         "tag": 14
-                        }
-                       }
-                      },
-                      "op": "OpGt",
-                      "rhs": {
-                       "const": {
-                        "val": "0.6s"
-                       }
-                      }
-                     }
-                    },
-                    {
-                     "cmp": {
-                      "lhs": {
-                       "gcdTimeToReady": {}
-                      },
-                      "op": "OpLe",
-                      "rhs": {
-                       "const": {
-                        "val": "0.23s"
-                       }
-                      }
-                     }
-                    }
-                   ]
-                  }
-                 },
-                 {
-                  "targetIsActive": {
-                   "targetUnit": {
-                    "index": 5,
-                    "type": "Target"
-                   }
-                  }
-                 }
-                ]
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 11601
-               },
-               "target": {
-                "index": 9,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "and": {
-                "vals": [
-                 {
-                  "and": {
-                   "vals": [
-                    {
-                     "auraIsActive": {
-                      "auraId": {
-                       "spellId": 71
-                      }
-                     }
-                    },
-                    {
-                     "cmp": {
-                      "lhs": {
-                       "spellTimeToReady": {
-                        "spellId": {
-                         "spellId": 1680,
-                         "tag": 14
-                        }
-                       }
-                      },
-                      "op": "OpGt",
-                      "rhs": {
-                       "const": {
-                        "val": "0.6s"
-                       }
-                      }
-                     }
-                    },
-                    {
-                     "cmp": {
-                      "lhs": {
-                       "gcdTimeToReady": {}
-                      },
-                      "op": "OpLe",
-                      "rhs": {
-                       "const": {
-                        "val": "0.23s"
-                       }
-                      }
-                     }
-                    }
-                   ]
-                  }
-                 },
-                 {
-                  "targetIsActive": {
-                   "targetUnit": {
-                    "index": 9,
-                    "type": "Target"
-                   }
-                  }
-                 }
-                ]
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 11601
-               },
-               "target": {
-                "index": 3,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "and": {
-                "vals": [
-                 {
-                  "and": {
-                   "vals": [
-                    {
-                     "auraIsActive": {
-                      "auraId": {
-                       "spellId": 71
-                      }
-                     }
-                    },
-                    {
-                     "cmp": {
-                      "lhs": {
-                       "spellTimeToReady": {
-                        "spellId": {
-                         "spellId": 1680,
-                         "tag": 14
-                        }
-                       }
-                      },
-                      "op": "OpGt",
-                      "rhs": {
-                       "const": {
-                        "val": "0.6s"
-                       }
-                      }
-                     }
-                    },
-                    {
-                     "cmp": {
-                      "lhs": {
-                       "gcdTimeToReady": {}
-                      },
-                      "op": "OpLe",
-                      "rhs": {
-                       "const": {
-                        "val": "0.23s"
-                       }
-                      }
-                     }
-                    }
-                   ]
-                  }
-                 },
-                 {
-                  "targetIsActive": {
-                   "targetUnit": {
-                    "index": 3,
-                    "type": "Target"
-                   }
-                  }
-                 }
-                ]
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 11601
-               },
-               "target": {
-                "index": 7,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "and": {
-                "vals": [
-                 {
-                  "and": {
-                   "vals": [
-                    {
-                     "auraIsActive": {
-                      "auraId": {
-                       "spellId": 71
-                      }
-                     }
-                    },
-                    {
-                     "cmp": {
-                      "lhs": {
-                       "spellTimeToReady": {
-                        "spellId": {
-                         "spellId": 1680,
-                         "tag": 14
-                        }
-                       }
-                      },
-                      "op": "OpGt",
-                      "rhs": {
-                       "const": {
-                        "val": "0.6s"
-                       }
-                      }
-                     }
-                    },
-                    {
-                     "cmp": {
-                      "lhs": {
-                       "gcdTimeToReady": {}
-                      },
-                      "op": "OpLe",
-                      "rhs": {
-                       "const": {
-                        "val": "0.23s"
-                       }
-                      }
-                     }
-                    }
-                   ]
-                  }
-                 },
-                 {
-                  "targetIsActive": {
-                   "targetUnit": {
-                    "index": 7,
-                    "type": "Target"
-                   }
-                  }
-                 }
-                ]
-               }
-              }
-             }
-            ],
-            "name": "Alternate 11601 targets"
            }
           }
          },
@@ -1903,9 +1438,9 @@
                            "and": {
                             "vals": [
                              {
-                              "auraIsActive": {
-                               "auraId": {
-                                "spellId": 5302
+                              "spellCanCast": {
+                               "spellId": {
+                                "spellId": 11601
                                }
                               }
                              },
@@ -1983,9 +1518,9 @@
                      }
                     },
                     {
-                     "auraIsActive": {
-                      "auraId": {
-                       "spellId": 5302
+                     "spellCanCast": {
+                      "spellId": {
+                       "spellId": 11601
                       }
                      }
                     },
@@ -2056,23 +1591,6 @@
                 "rhs": {
                  "const": {
                   "val": "2"
-                 }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "lhs": {
-                 "auraInternalCooldown": {
-                  "auraId": {
-                   "itemId": 18168
-                  }
-                 }
-                },
-                "op": "OpLe",
-                "rhs": {
-                 "const": {
-                  "val": "0.18s"
                  }
                 }
                }
@@ -2305,141 +1823,9 @@
          },
          {
           "action": {
-           "condition": {
-            "sequenceIsComplete": {
-             "sequenceName": "Alternating Bloodthirst targets"
-            }
-           },
-           "resetSequence": {
-            "sequenceName": "Alternating Bloodthirst targets"
-           }
-          }
-         },
-         {
-          "action": {
-           "condition": {
-            "cmp": {
-             "lhs": {
-              "numberTargets": {}
-             },
-             "op": "OpGe",
-             "rhs": {
-              "const": {
-               "val": "4"
-              }
-             }
-            }
-           },
-           "sequence": {
-            "actions": [
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 23894
-               },
-               "target": {
-                "index": 0,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "targetIsActive": {
-                "targetUnit": {
-                 "index": 0,
-                 "type": "Target"
-                }
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 23894
-               },
-               "target": {
-                "index": 6,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "targetIsActive": {
-                "targetUnit": {
-                 "index": 6,
-                 "type": "Target"
-                }
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 23894
-               },
-               "target": {
-                "index": 2,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "targetIsActive": {
-                "targetUnit": {
-                 "index": 2,
-                 "type": "Target"
-                }
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 23894
-               },
-               "target": {
-                "index": 8,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "targetIsActive": {
-                "targetUnit": {
-                 "index": 8,
-                 "type": "Target"
-                }
-               }
-              }
-             },
-             {
-              "castSpell": {
-               "spellId": {
-                "spellId": 23894
-               },
-               "target": {
-                "index": 4,
-                "type": "Target"
-               }
-              },
-              "condition": {
-               "targetIsActive": {
-                "targetUnit": {
-                 "index": 4,
-                 "type": "Target"
-                }
-               }
-              }
-             }
-            ],
-            "name": "Alternating Bloodthirst targets"
-           }
-          }
-         },
-         {
-          "action": {
            "castSpell": {
             "spellId": {
              "spellId": 23894
-            },
-            "target": {
-             "type": "NextTarget"
             }
            },
            "condition": {
@@ -2713,9 +2099,6 @@
    }
   ]
  },
- "allow_restrictions": [
-  "darkmoon"
- ],
  "start_request": {
   "raid": {
    "parties": [
@@ -5839,7 +5222,9 @@
    "solo: no buffs, debuffs or consumables, 0 starting rage",
    "encounter: 10 farmed mobs (engine/farm.go) averaged over the Cathedral trash roster",
    "cooldowns and item uses over a minute refused",
-   "22 Nov: round 1 stopped in its winner stage (its engine counted overhealing and credited kills of gray mobs, which Victory Rush needs); round 2 starts from its best build on the fixed engine (agent-04, 841.1 against 316.6 for the start)"
+   "22 Nov: round 1 stopped in its winner stage (its engine counted overhealing and credited kills of gray mobs, which Victory Rush needs); round 2 starts from its best build on the fixed engine (agent-04, 841.1 against 316.6 for the start)",
+   "24 Nov: Force Reactive Disk refused (unobtainable for every build) and Darkmoon Faire rewards no longer admitted; buffs are only the solo farmer\u2019s own and consumables only those costing 0.25 gold or less an hour of farming (restriction farm_consumables), Jordan: \"Solo self buffs and consumes that are so cheap they are free\"",
+   "24 Nov: round 3 starts from the gear search's refit of round 2's winner, made playable by SecretProbe after Gunba's port: no casts aimed at other targets' indexes, Revenge's window read only as Revenge castable, Battle Shout kept up in the fight (it ran out 2 minutes into a 3-minute pull; +28.1 in Gunba's port)"
   ]
  }
 }
