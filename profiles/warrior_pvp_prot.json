@@ -51,7 +51,8 @@
    "no raid buffs, debuffs, healer, explosives, potions or healthstone",
    "target: level-60 humanoid melee stand-in, 1200 attack power, 3000 armor, 1200-1800 damage every 3.3 s before armor (a geared two-handed warrior's white swings and abilities folded into one swing), no crushing blows; fights 30-120 s",
    "starting rotation written by hand for Defensive Stance with an Execute stance dance",
-   "22 Nov: Sunder Armor, Disarm and Concussion Blow refused (Jordan); round 2 starts from round 1's best build (agent-04, stopped in sudden death) with its Sunder Armor lines removed (2533.8 exchange against 2688.3 for the hand-written start with Sunder)"
+   "22 Nov: Sunder Armor, Disarm and Concussion Blow refused (Jordan); round 2 starts from round 1's best build (agent-04, stopped in sudden death) with its Sunder Armor lines removed (2533.8 exchange against 2688.3 for the hand-written start with Sunder)",
+   "24 Nov: party buffs left over from warrior_tank_restricted (Retribution and Devotion Aura, Blood Pact, Stoneskin Totem, Admiral's Hat, Dark Inspiration, Darkspear) removed: a duel has none"
   ]
  },
  "history": [
@@ -1742,16 +1743,7 @@
        "buffs": {}
       }
      ],
-     "buffs": {
-      "admiralsHat": true,
-      "bloodPact": true,
-      "darkInspiration": 5,
-      "darkspear": true,
-      "devotionAura": true,
-      "retributionAura": true,
-      "retributionAuraSpellPower": 450,
-      "stoneskinTotem": "TristateEffectImproved"
-     }
+     "buffs": {}
     }
    ],
    "buffs": {},
@@ -2290,16 +2282,7 @@
        "buffs": {}
       }
      ],
-     "buffs": {
-      "admiralsHat": true,
-      "bloodPact": true,
-      "darkInspiration": 5,
-      "darkspear": true,
-      "devotionAura": true,
-      "retributionAura": true,
-      "retributionAuraSpellPower": 450,
-      "stoneskinTotem": "TristateEffectImproved"
-     }
+     "buffs": {}
     }
    ],
    "buffs": {},

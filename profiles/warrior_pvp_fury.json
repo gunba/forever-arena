@@ -5081,16 +5081,7 @@
        "buffs": {}
       }
      ],
-     "buffs": {
-      "admiralsHat": true,
-      "bloodPact": true,
-      "darkInspiration": 5,
-      "darkspear": true,
-      "devotionAura": true,
-      "retributionAura": true,
-      "retributionAuraSpellPower": 450,
-      "stoneskinTotem": "TristateEffectImproved"
-     }
+     "buffs": {}
     }
    ],
    "buffs": {},
@@ -5171,7 +5162,15 @@
   "19024": "Arena Grand Master: Jordan's choice for the PvP set, 22 Nov 2026",
   "13143": "Mark of the Dragon Lord: Jordan's choice for the PvP set, 22 Nov 2026",
   "10847": "Dragon's Call: Jordan's choice for the PvP set, 22 Nov 2026",
-  "19491": "Amulet of the Darkmoon: Jordan's choice for the PvP set, 22 Nov 2026"
+  "19491": "Amulet of the Darkmoon: Jordan's choice for the PvP set, 22 Nov 2026",
+  "1728": "Teebu's Blazing Longsword: Jordan can't get it (24 Nov)",
+  "226860": "Crown of Heroism: needs the Valor helm or chest, which Jordan does not have (24 Nov)",
+  "226869": "Faceguard of Heroism: needs the Valor helm or chest, which Jordan does not have (24 Nov)",
+  "226862": "Breastplate of Heroism: needs the Valor helm or chest, which Jordan does not have (24 Nov)",
+  "226872": "Chestguard of Heroism: needs the Valor helm or chest, which Jordan does not have (24 Nov)",
+  "16730": "Breastplate of Valor: Jordan doesn't have it (24 Nov)",
+  "16731": "Helm of Valor: Jordan doesn't have it (24 Nov)",
+  "22384": "Persuader: Jordan doesn't have it (24 Nov)"
  },
  "origin": {
   "source": "warrior_pvp_prot_gear's gear rules, opponents, PvP set and consumables, with warrior_sm_cath_aoe's Crest of Retribution build's talents, rotation and stance options",
@@ -5184,7 +5183,9 @@
    "start: the PvP set with Crest of Retribution for its Force Reactive Disk and the Crest rotation (its Bloodrage and Rough Dynamite pre-pull dropped), to be fitted by tools/gear-search.py",
    "start fitted by tools/gear-search.py on pvp_mixed calibrated on the unfitted start: 8580.36 -> 9562.05 on 10,000 fresh fights",
    "24 Nov: round 1 winner (agent-01, Iceblade Hacker and Intricately Runed Shield, Defensive Stance home, 16,481.0 on the holdout); Reckless Swings' health cost is not in the pvp metric, so its build without them (16,002.8) is kept as an alternative",
-   "24 Nov: request refitted to Jordan's gear (no Valor helm or chest, so no Heroism head or chest): Lionheart Helm, Silithid Queen's Husk, Wristguards of Heroism, 15,481.0 on the holdout; the winner as found (16,481.0) and the owned build without Reckless Swings (15,054.5) in profiles/alternatives/"
+   "24 Nov: request refitted to Jordan's gear (no Valor helm or chest, so no Heroism head or chest): Lionheart Helm, Silithid Queen's Husk, Wristguards of Heroism, 15,481.0 on the holdout; the winner as found (16,481.0) and the owned build without Reckless Swings (15,054.5) in profiles/alternatives/",
+   "24 Nov: Jordan's gear: Teebu's Blazing Longsword, Persuader, Helm and Breastplate of Valor and the Heroism heads and chests they buy refused",
+   "24 Nov: party buffs left over from warrior_tank_restricted (Retribution and Devotion Aura, Blood Pact, Stoneskin Totem, Admiral's Hat, Dark Inspiration, Darkspear) removed: a duel has none"
   ]
  },
  "start_request": {
@@ -6833,16 +6834,7 @@
        "buffs": {}
       }
      ],
-     "buffs": {
-      "admiralsHat": true,
-      "bloodPact": true,
-      "darkInspiration": 5,
-      "darkspear": true,
-      "devotionAura": true,
-      "retributionAura": true,
-      "retributionAuraSpellPower": 450,
-      "stoneskinTotem": "TristateEffectImproved"
-     }
+     "buffs": {}
     }
    ],
    "buffs": {},

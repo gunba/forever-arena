@@ -5357,13 +5357,24 @@
    "encounter: 10 farmed mobs (engine/farm.go) averaged over the Cathedral trash roster",
    "cooldowns and item uses over a minute refused",
    "22 Nov: round 1 stopped in its winner stage (its engine counted overhealing and credited kills of gray mobs, which Victory Rush needs); round 2 starts from its best build on the fixed engine (agent-04, 841.1 against 316.6 for the start)",
-   "24 Nov: Force Reactive Disk refused (unobtainable for every build) and Darkmoon Faire rewards no longer admitted; buffs are only the solo farmer\u2019s own and consumables only those costing 0.25 gold or less an hour of farming (restriction farm_consumables), Jordan: \"Solo self buffs and consumes that are so cheap they are free\"",
+   "24 Nov: Force Reactive Disk refused (unobtainable for every build) and Darkmoon Faire rewards no longer admitted; buffs are only the solo farmer’s own and consumables only those costing 0.25 gold or less an hour of farming (restriction farm_consumables), Jordan: \"Solo self buffs and consumes that are so cheap they are free\"",
    "24 Nov: round 3 starts from the gear search's refit of round 2's winner, made playable by SecretProbe after Gunba's port: no casts aimed at other targets' indexes, Revenge's window read only as Revenge castable, Battle Shout kept up in the fight (it ran out 2 minutes into a 3-minute pull; +28.1 in Gunba's port)",
    "24 Nov: round 3 promoted by hand: its best build (agent-03, Persuader and Skullforge Reaver, 905.2) as the request; Jordan keeps the Ravager (901.5) and Crest of Retribution (853.3) builds as options, in profiles/alternatives/",
    "24 Nov: Jordan chose the Crest of Retribution build (agent-04, Teebu's Blazing Longsword and Crest, 853.3) as the request; the Persuader and Skullforge Reaver build (905.2) and the Ravager build (812.3 once Bladestorm stops auto attacks) stay in profiles/alternatives/",
    "24 Nov: upstream 1b6eca8168 counts a scroll with the elixirs at the strongest amount alone: the Crest build drops Elixir of Strength, Scroll of Agility III and Scroll of Protection IV, which no longer add anything, and scores 833.7 (853.3 before); no other legal consumable gains (tools: selftest refit, one swap at a time)",
    "24 Nov: consumables whose use has a cooldown over a minute (potions such as Healing Potion) refused with the items",
-   "24 Nov: request refitted to Jordan's gear (no Teebu's, Valor helm or chest, or Persuader): Sword of Zeal, Enchanted Thorium Helm, Demon Forged Breastplate, 793.0; the Teebu's build (833.7) and the owned Ravager, Skullforge Reaver and dual-wield refits in profiles/alternatives/"
+   "24 Nov: request refitted to Jordan's gear (no Teebu's, Valor helm or chest, or Persuader): Sword of Zeal, Enchanted Thorium Helm, Demon Forged Breastplate, 793.0; the Teebu's build (833.7) and the owned Ravager, Skullforge Reaver and dual-wield refits in profiles/alternatives/",
+   "24 Nov: Jordan's gear: Teebu's Blazing Longsword, Persuader, Helm and Breastplate of Valor and the Heroism heads and chests they buy refused"
   ]
+ },
+ "deny_items": {
+  "1728": "Teebu's Blazing Longsword: Jordan can't get it (24 Nov)",
+  "226860": "Crown of Heroism: needs the Valor helm or chest, which Jordan does not have (24 Nov)",
+  "226869": "Faceguard of Heroism: needs the Valor helm or chest, which Jordan does not have (24 Nov)",
+  "226862": "Breastplate of Heroism: needs the Valor helm or chest, which Jordan does not have (24 Nov)",
+  "226872": "Chestguard of Heroism: needs the Valor helm or chest, which Jordan does not have (24 Nov)",
+  "16730": "Breastplate of Valor: Jordan doesn't have it (24 Nov)",
+  "16731": "Helm of Valor: Jordan doesn't have it (24 Nov)",
+  "22384": "Persuader: Jordan doesn't have it (24 Nov)"
  }
 }

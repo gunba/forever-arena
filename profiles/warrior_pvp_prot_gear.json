@@ -50,7 +50,8 @@
    "gear open: every obtainable item, with honor gear up to PvP rank 9 (profiles/restrictions/pvp_rank_9.json) and Darkmoon Faire rewards; Greater Insignia of the Horde (274444) required, worn in trinket 2",
    "fights against three opponents (profiles/banks/pvp_mixed.json), scored on damage dealt before death (metric pvp)",
    "22 Nov: opponents moved onto the arena's PvP stand-in (engine/pvp.go), whose spells meet resistance; round 2 starts from round 1's best build on the new opponents (agent-04, stopped in sudden death: 20,928.9 against 16,015.4 for the start)",
-   "23 Nov: refused battleground Exalted rewards, Arena Grand Master, Mark of the Dragon Lord, Dragon's Call and Amulet of the Darkmoon (Jordan); gear search from the round-2 set with those slots emptied: 20,319 against 23,387 for the old set on the same 10,000 fights (-13%)"
+   "23 Nov: refused battleground Exalted rewards, Arena Grand Master, Mark of the Dragon Lord, Dragon's Call and Amulet of the Darkmoon (Jordan); gear search from the round-2 set with those slots emptied: 20,319 against 23,387 for the old set on the same 10,000 fights (-13%)",
+   "24 Nov: party buffs left over from warrior_tank_restricted (Retribution and Devotion Aura, Blood Pact, Stoneskin Totem, Admiral's Hat, Dark Inspiration, Darkspear) removed: a duel has none"
   ]
  },
  "history": [
@@ -3119,16 +3120,7 @@
        "buffs": {}
       }
      ],
-     "buffs": {
-      "admiralsHat": true,
-      "bloodPact": true,
-      "darkInspiration": 5,
-      "darkspear": true,
-      "devotionAura": true,
-      "retributionAura": true,
-      "retributionAuraSpellPower": 450,
-      "stoneskinTotem": "TristateEffectImproved"
-     }
+     "buffs": {}
     }
    ],
    "buffs": {},
@@ -4855,16 +4847,7 @@
        "buffs": {}
       }
      ],
-     "buffs": {
-      "admiralsHat": true,
-      "bloodPact": true,
-      "darkInspiration": 5,
-      "darkspear": true,
-      "devotionAura": true,
-      "retributionAura": true,
-      "retributionAuraSpellPower": 450,
-      "stoneskinTotem": "TristateEffectImproved"
-     }
+     "buffs": {}
     }
    ],
    "buffs": {},
