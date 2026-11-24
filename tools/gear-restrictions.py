@@ -456,7 +456,49 @@ def no_enriched_thorium(_):
     return {'description': 'No Enriched Thorium crafts', 'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
-RESTRICTIONS = {'no_enriched_thorium': no_enriched_thorium, 'darkmoon': darkmoon, 'no_pvp_exalted': no_pvp_exalted,
+# farm_consumables: what a solo farmer spends on a consumable per hour of farming, at most. Jordan, 24 Nov 2026, for
+# the Scarlet Monastery Cathedral farm: "consumes that are so cheap they are free"; 0.25 gold is about 0.3% of that
+# farm's 80 gold an hour.
+FARM_GOLD_PER_HOUR = 0.25
+FARM_SNAPSHOTS = Path.home() / '.cache/forever-gold/snapshots'
+FARM_MARKET = Path.home() / 'Desktop/Projects/forever-gold/gold'
+# Minutes a buff consumable lasts, by upstream's ConsumableType (flask, food, scroll, imbue, elixir), and the exceptions.
+FARM_BUFF_MINUTES = {2: 120, 3: 15, 4: 30, 6: 30, 11: 60}
+FARM_MINUTES = {12820: 20}  # Winterfall Firewater
+FARM_PULLS_PER_HOUR = 20
+
+
+def farm_consumables(_):
+    """Every consumable whose hourly cost on the gold arena's latest Horde auction snapshot passes FARM_GOLD_PER_HOUR:
+    a buff for each time it runs out, anything pressed (potions, explosives, devices) as often as its cooldown allows,
+    at most once a pull when it states none. One with no auction price is refused too, its cost being unknown."""
+    import sys
+    sys.path.insert(0, str(FARM_MARKET))
+    from market import Market
+    snapshot = sorted(p for p in FARM_SNAPSHOTS.iterdir() if p.is_dir())[-1]
+    market = Market(snapshot)
+    deny = {}
+    for c in json.loads(DB.read_text())['consumables']:
+        price = market.ah_price(c['id'])
+        if price is None:
+            deny[c['id']] = f'{c["name"]}: no auction price on the {snapshot.name} snapshot'
+            continue
+        kind = c.get('type', 0)
+        if kind in FARM_BUFF_MINUTES:
+            uses = 60 / FARM_MINUTES.get(c['id'], FARM_BUFF_MINUTES[kind])
+        else:
+            cooldowns = [max(e.get('onUse', {}).get('categoryCooldownMs', 0) or 0, e.get('onUse', {}).get('cooldownMs', 0) or 0)
+                         for e in c.get('itemEffects') or []]
+            cooldown = max(cooldowns, default=0)
+            uses = min(3_600_000 / cooldown, 60) if cooldown > 0 else FARM_PULLS_PER_HOUR
+        gold = price * uses / 10_000
+        if gold > FARM_GOLD_PER_HOUR:
+            deny[c['id']] = f'{c["name"]}: {gold:.2f} gold an hour of farming on the {snapshot.name} snapshot'
+    return {'description': f'Consumables over {FARM_GOLD_PER_HOUR} gold an hour of farming on the {snapshot.name} Horde auction snapshot',
+            'deny': {}, 'deny_consumables': {str(k): deny[k] for k in sorted(deny)}}
+
+
+RESTRICTIONS = {'farm_consumables': farm_consumables, 'no_enriched_thorium': no_enriched_thorium, 'darkmoon': darkmoon, 'no_pvp_exalted': no_pvp_exalted,
                 'no_epic_crafts_pvp_exalted': no_epic_crafts_pvp_exalted,
                 'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics,
                 'no_ironfoe_persuader': no_ironfoe_persuader, 'no_adaptive': no_adaptive, 'no_blacksmithing': no_blacksmithing,
