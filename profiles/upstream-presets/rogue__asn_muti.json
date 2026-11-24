@@ -82,11 +82,13 @@
    "conjuredId": 7676,
    "mhImbueId": 12643,
    "ohImbueId": 12404,
+   "extraIds": [
+    12460
+   ],
    "elixirIds": [
     13452,
     250335,
-    250350,
-    12460
+    250350
    ],
    "mhWeaponImbueId": 8928,
    "ohWeaponImbueId": 8985,
