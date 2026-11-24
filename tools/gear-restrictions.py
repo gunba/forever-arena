@@ -32,6 +32,9 @@ no_arcanite_crafts refuses the crafts whose every recipe takes Arcanite Bar, for
 
 no_warsong refuses Warsong Gulch's reputation rewards at any standing, for a player who has not started the reputation.
 
+premier_blue lists Forever's blue Premier honor pieces, which cost honor but need no rank; a profile that refuses honor
+gear (no_pvp) names it in allow_restrictions to admit them.
+
 pvp_rank_9 refuses honor gear that needs a PvP rank above 9 (Champion's and Lieutenant Commander's helms and
 shoulders, every epic), for builds whose player has reached rank 9.
 
@@ -292,6 +295,14 @@ def no_epic_crafts_pvp_exalted(forevergear):
             'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
+def premier_blue(_):
+    """Forever's blue Premier honor pieces: honor gear that needs no PvP rank (its epics, named for a rank's title, do)."""
+    deny = {item['id']: f'{item["name"]}: blue Premier honor gear, no rank needed' for item in json.loads(DB.read_text())['items']
+            if item['name'].startswith('Premier ') and item.get('quality') == 3 and any('pvp' in s for s in item.get('sources') or [])}
+    return {'description': "Forever's blue Premier honor pieces (no rank needed), for allow_restrictions",
+            'deny': {str(k): deny[k] for k in sorted(deny)}}
+
+
 # Warsong Gulch's reputation factions.
 WARSONG = {889: 'Warsong Outriders', 890: 'Silverwing Sentinels'}
 
@@ -537,7 +548,7 @@ RESTRICTIONS = {'farm_consumables': farm_consumables, 'no_enriched_thorium': no_
                 'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics,
                 'no_ironfoe_persuader': no_ironfoe_persuader, 'no_adaptive': no_adaptive, 'no_blacksmithing': no_blacksmithing,
                 'no_pvp': no_pvp, 'no_arcanite_crafts': no_arcanite_crafts, 'pvp_rank_9': pvp_rank_9, 'unobtainable': unobtainable,
-                'no_warsong': no_warsong}
+                'no_warsong': no_warsong, 'premier_blue': premier_blue}
 
 
 def main():

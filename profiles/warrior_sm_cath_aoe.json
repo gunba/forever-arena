@@ -5409,7 +5409,7 @@
    "encounter: 10 farmed mobs (engine/farm.go) averaged over the Cathedral trash roster",
    "cooldowns and item uses over a minute refused",
    "22 Nov: round 1 stopped in its winner stage (its engine counted overhealing and credited kills of gray mobs, which Victory Rush needs); round 2 starts from its best build on the fixed engine (agent-04, 841.1 against 316.6 for the start)",
-   "24 Nov: Force Reactive Disk refused (unobtainable for every build) and Darkmoon Faire rewards no longer admitted; buffs are only the solo farmer\u2019s own and consumables only those costing 0.25 gold or less an hour of farming (restriction farm_consumables), Jordan: \"Solo self buffs and consumes that are so cheap they are free\"",
+   "24 Nov: Force Reactive Disk refused (unobtainable for every build) and Darkmoon Faire rewards no longer admitted; buffs are only the solo farmer’s own and consumables only those costing 0.25 gold or less an hour of farming (restriction farm_consumables), Jordan: \"Solo self buffs and consumes that are so cheap they are free\"",
    "24 Nov: round 3 starts from the gear search's refit of round 2's winner, made playable by SecretProbe after Gunba's port: no casts aimed at other targets' indexes, Revenge's window read only as Revenge castable, Battle Shout kept up in the fight (it ran out 2 minutes into a 3-minute pull; +28.1 in Gunba's port)",
    "24 Nov: round 3 promoted by hand: its best build (agent-03, Persuader and Skullforge Reaver, 905.2) as the request; Jordan keeps the Ravager (901.5) and Crest of Retribution (853.3) builds as options, in profiles/alternatives/",
    "24 Nov: Jordan chose the Crest of Retribution build (agent-04, Teebu's Blazing Longsword and Crest, 853.3) as the request; the Persuader and Skullforge Reaver build (905.2) and the Ravager build (812.3 once Bladestorm stops auto attacks) stay in profiles/alternatives/",
@@ -5424,7 +5424,8 @@
    "24 Nov: Jordan commits to the shield build; request: Crest of Retribution with Sword of Zeal without the 0.5 set, 803.1 (the 0.5 version 801.6 and a cheaper Skullforge Reaver version 787.0 in profiles/alternatives/)",
    "24 Nov: gear Jordan can get: no epic crafts but the new cheap ones, no world-drop BoE epics, no Exalted rewards (no_epic_crafts_exalted_darkmoon_world_epics) and no honor or battleground gear (no_pvp), in place of unobtainable, pvp_rank_9 and no_pvp_exalted",
    "24 Nov: Band of the Cultist refused (a Silithus reward Jordan can't get)",
-   "24 Nov: request on gear Jordan can realistically get: Battlegear of Valor 5-piece, Valiant's Waistguard, Master Cannoneer Boots, Band of the Steadfast Hero, 778.4; alternatives his rules now refuse removed"
+   "24 Nov: request on gear Jordan can realistically get: Battlegear of Valor 5-piece, Valiant's Waistguard, Master Cannoneer Boots, Band of the Steadfast Hero, 778.4; alternatives his rules now refuse removed",
+   "24 Nov: blue Premier honor pieces (no rank needed) admitted: Jordan can buy them"
   ]
  },
  "deny_items": {
@@ -5440,5 +5441,8 @@
   "272510": "Premier Centurion's Mortarplate Boots: Jordan replaces it (24 Nov)",
   "2246": "Myrmidon's Signet: Jordan replaces it (24 Nov, too costly)",
   "20721": "Band of the Cultist: a Silithus reward Jordan can't get (24 Nov)"
- }
+ },
+ "allow_restrictions": [
+  "premier_blue"
+ ]
 }

@@ -739,9 +739,8 @@
   ]
  },
  "gear_restrictions": [
-  "unobtainable",
-  "pvp_rank_9",
-  "no_pvp_exalted",
+  "no_epic_crafts_exalted_darkmoon_world_epics",
+  "no_pvp",
   "no_warsong"
  ],
  "request": {
@@ -5174,7 +5173,20 @@
   "277202": "Artifact Seeker's Pendant: Jordan replaces it (24 Nov)",
   "18511": "Shifting Cloak: Jordan replaces it (24 Nov)",
   "272510": "Premier Centurion's Mortarplate Boots: Jordan replaces it (24 Nov)",
-  "2246": "Myrmidon's Signet: Jordan replaces it (24 Nov, too costly)"
+  "2246": "Myrmidon's Signet: Jordan replaces it (24 Nov, too costly)",
+  "20721": "Band of the Cultist: a Silithus reward Jordan can't get (24 Nov)",
+  "226857": "Battleboots of Heroism: the 0.5 set, which Jordan leaves for later (24 Nov: about 600 g)",
+  "226858": "Spaulders of Heroism: the 0.5 set, which Jordan leaves for later (24 Nov: about 600 g)",
+  "226859": "Legplates of Heroism: the 0.5 set, which Jordan leaves for later (24 Nov: about 600 g)",
+  "226861": "Gauntlets of Heroism: the 0.5 set, which Jordan leaves for later (24 Nov: about 600 g)",
+  "226863": "Bracers of Heroism: the 0.5 set, which Jordan leaves for later (24 Nov: about 600 g)",
+  "226864": "Belt of Heroism: the 0.5 set, which Jordan leaves for later (24 Nov: about 600 g)",
+  "226865": "Wristguards of Heroism: the 0.5 set, which Jordan leaves for later (24 Nov: about 600 g)",
+  "226866": "Waistguard of Heroism: the 0.5 set, which Jordan leaves for later (24 Nov: about 600 g)",
+  "226867": "Pauldrons of Heroism: the 0.5 set, which Jordan leaves for later (24 Nov: about 600 g)",
+  "226868": "Legguards of Heroism: the 0.5 set, which Jordan leaves for later (24 Nov: about 600 g)",
+  "226870": "Handguards of Heroism: the 0.5 set, which Jordan leaves for later (24 Nov: about 600 g)",
+  "226871": "Sabatons of Heroism: the 0.5 set, which Jordan leaves for later (24 Nov: about 600 g)"
  },
  "origin": {
   "source": "warrior_pvp_prot_gear's gear rules, opponents, PvP set and consumables, with warrior_sm_cath_aoe's Crest of Retribution build's talents, rotation and stance options",
@@ -5192,7 +5204,9 @@
    "24 Nov: party buffs left over from warrior_tank_restricted (Retribution and Devotion Aura, Blood Pact, Stoneskin Totem, Admiral's Hat, Dark Inspiration, Darkspear) removed: a duel has none",
    "24 Nov: Warsong Gulch reputation rewards refused (no_warsong): Jordan has not started the reputation",
    "24 Nov: Jordan replaces Artifact Seeker's Pendant, Shifting Cloak, Premier Centurion's Mortarplate Boots and Myrmidon's Signet",
-   "24 Nov: Helm of Valor allowed again: Jordan can farm it"
+   "24 Nov: Helm of Valor allowed again: Jordan can farm it",
+   "24 Nov: the gear limits of Jordan's Cathedral build: no epic crafts but the new cheap ones, no world-drop BoE epics or Exalted rewards, no honor or battleground gear (the insignia stays required), no Warsong rewards, no 0.5 set, and his refused items",
+   "24 Nov: blue Premier honor pieces (no rank needed) admitted: Jordan can buy them"
   ]
  },
  "start_request": {
@@ -6964,5 +6978,8 @@
     "change": "head and chest refitted to Jordan's gear: Lionheart Helm and Silithid Queen's Husk for Crown and Breastplate of Heroism; Wristguards of Heroism"
    }
   }
+ ],
+ "allow_restrictions": [
+  "premier_blue"
  ]
 }
