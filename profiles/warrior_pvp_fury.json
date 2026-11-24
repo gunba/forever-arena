@@ -755,28 +755,26 @@
        "equipment": {
         "items": [
          {
-          "enchant": 1503,
-          "id": 226860
+          "id": 12640
          },
          {
           "enchant": 904,
           "id": 277202
          },
          {
-          "enchant": 2488,
-          "id": 226867
+          "id": 226867,
+          "enchant": 2488
          },
          {
           "enchant": 7667,
           "id": 18511
          },
          {
-          "enchant": 1891,
-          "id": 226862
+          "id": 286590
          },
          {
-          "enchant": 7656,
-          "id": 226863
+          "id": 226865,
+          "enchant": 7656
          },
          {
           "enchant": 2563,
@@ -5185,7 +5183,8 @@
    "refused: the player's cooldowns, Bloodrage, Disarm, Concussion Blow, interrupts, Sunder Armor, every item use, casts at other targets and reads of aura 5302",
    "start: the PvP set with Crest of Retribution for its Force Reactive Disk and the Crest rotation (its Bloodrage and Rough Dynamite pre-pull dropped), to be fitted by tools/gear-search.py",
    "start fitted by tools/gear-search.py on pvp_mixed calibrated on the unfitted start: 8580.36 -> 9562.05 on 10,000 fresh fights",
-   "24 Nov: round 1 winner (agent-01, Iceblade Hacker and Intricately Runed Shield, Defensive Stance home, 16,481.0 on the holdout); Reckless Swings' health cost is not in the pvp metric, so its build without them (16,002.8) is kept as an alternative"
+   "24 Nov: round 1 winner (agent-01, Iceblade Hacker and Intricately Runed Shield, Defensive Stance home, 16,481.0 on the holdout); Reckless Swings' health cost is not in the pvp metric, so its build without them (16,002.8) is kept as an alternative",
+   "24 Nov: request refitted to Jordan's gear (no Valor helm or chest, so no Heroism head or chest): Lionheart Helm, Silithid Queen's Husk, Wristguards of Heroism, 15,481.0 on the holdout; the winner as found (16,481.0) and the owned build without Reckless Swings (15,054.5) in profiles/alternatives/"
   ]
  },
  "start_request": {
@@ -6957,6 +6956,13 @@
      "link": "https://tinyurl.com/2ccv7t2u",
      "file": "profiles/alternatives/warrior_pvp_fury_no_reckless_swings.json"
     }
+   },
+   "owned": {
+    "mean_dps": 15481.0,
+    "fights": 5000,
+    "seed_start": 1744086047,
+    "link": "https://tinyurl.com/287hfaq8",
+    "change": "head and chest refitted to Jordan's gear: Lionheart Helm and Silithid Queen's Husk for Crown and Breastplate of Heroism; Wristguards of Heroism"
    }
   }
  ]

@@ -1,8 +1,8 @@
 {
  "profile": "warrior_pvp_fury",
- "label": "agent-01's build without Reckless Swings, whose 652 health a cast the pvp metric does not count",
- "score": 16002.8,
- "link": "https://tinyurl.com/2ccv7t2u",
+ "label": "agent-01's build without Reckless Swings (whose 652 health a cast the pvp metric does not count), refitted to Jordan's gear",
+ "score": 15054.5,
+ "link": "https://tinyurl.com/24qblnu8",
  "run": "/home/jordan/.cache/forever-arena/runs/warrior_pvp_fury-20261124-r01",
  "request": {
   "raid": {
@@ -16,8 +16,7 @@
        "equipment": {
         "items": [
          {
-          "enchant": 1503,
-          "id": 226860
+          "id": 12640
          },
          {
           "enchant": 904,
@@ -32,8 +31,7 @@
           "id": 18511
          },
          {
-          "enchant": 1891,
-          "id": 226862
+          "id": 286590
          },
          {
           "enchant": 1886,
