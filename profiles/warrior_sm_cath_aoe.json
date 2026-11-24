@@ -379,8 +379,7 @@
        "equipment": {
         "items": [
          {
-          "id": 226860,
-          "enchant": 1506
+          "id": 12620
          },
          {
           "id": 277202,
@@ -394,8 +393,7 @@
           "enchant": 7667
          },
          {
-          "id": 226872,
-          "enchant": 8220
+          "id": 12628
          },
          {
           "id": 226863,
@@ -429,8 +427,8 @@
           "id": 11810
          },
          {
-          "enchant": 1900,
-          "id": 1728
+          "id": 6622,
+          "enchant": 1900
          },
          {
           "id": 13375,
@@ -5318,6 +5316,37 @@
      "Scroll of Protection IV (10305)"
     ]
    }
+  },
+  {
+   "promoted_at": "2026-11-24T10:18:38+00:00",
+   "winner": {
+    "label": "Crest of Retribution with Sword of Zeal (Jordan's gear now), 8/31/12",
+    "mean_dps": 793.0,
+    "fights": 5000,
+    "seed_start": 20261124,
+    "scope": "5,000 cath_pull10 fights (seed 20261124) on upstream 1b6eca8168 with Ravager's spin stopping auto attacks; gear limited to what Jordan can get: no Teebu's Blazing Longsword, Persuader, Helm or Breastplate of Valor or the Heroism head and chest they buy",
+    "source": "Crest build refitted by selftest owned_search.py (head, chest, waist, feet, weapons and Heroism pairs)"
+   },
+   "alternatives": {
+    "crest_reaver_owned": {
+     "label": "Crest of Retribution with Skullforge Reaver (after farming it), 8/31/12",
+     "mean_dps": 809.8,
+     "link": "https://tinyurl.com/229vrmxx",
+     "file": "profiles/alternatives/warrior_sm_cath_aoe_crest_reaver_owned.json"
+    },
+    "dw_reaver_owned": {
+     "label": "Sword of Zeal and Skullforge Reaver dual wield (after farming it), 17/34/0",
+     "mean_dps": 847.4,
+     "link": "https://tinyurl.com/2cg22my4",
+     "file": "profiles/alternatives/warrior_sm_cath_aoe_dw_reaver_owned.json"
+    },
+    "ravager_owned": {
+     "label": "Ravager (Jordan has it), 20/31/0; scored with the spin stopping auto attacks",
+     "mean_dps": 747.6,
+     "link": "https://tinyurl.com/293jsff2",
+     "file": "profiles/alternatives/warrior_sm_cath_aoe_ravager_owned.json"
+    }
+   }
   }
  ],
  "origin": {
@@ -5333,7 +5362,8 @@
    "24 Nov: round 3 promoted by hand: its best build (agent-03, Persuader and Skullforge Reaver, 905.2) as the request; Jordan keeps the Ravager (901.5) and Crest of Retribution (853.3) builds as options, in profiles/alternatives/",
    "24 Nov: Jordan chose the Crest of Retribution build (agent-04, Teebu's Blazing Longsword and Crest, 853.3) as the request; the Persuader and Skullforge Reaver build (905.2) and the Ravager build (812.3 once Bladestorm stops auto attacks) stay in profiles/alternatives/",
    "24 Nov: upstream 1b6eca8168 counts a scroll with the elixirs at the strongest amount alone: the Crest build drops Elixir of Strength, Scroll of Agility III and Scroll of Protection IV, which no longer add anything, and scores 833.7 (853.3 before); no other legal consumable gains (tools: selftest refit, one swap at a time)",
-   "24 Nov: consumables whose use has a cooldown over a minute (potions such as Healing Potion) refused with the items"
+   "24 Nov: consumables whose use has a cooldown over a minute (potions such as Healing Potion) refused with the items",
+   "24 Nov: request refitted to Jordan's gear (no Teebu's, Valor helm or chest, or Persuader): Sword of Zeal, Enchanted Thorium Helm, Demon Forged Breastplate, 793.0; the Teebu's build (833.7) and the owned Ravager, Skullforge Reaver and dual-wield refits in profiles/alternatives/"
   ]
  }
 }
