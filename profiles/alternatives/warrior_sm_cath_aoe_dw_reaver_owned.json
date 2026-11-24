@@ -1,8 +1,8 @@
 {
  "profile": "warrior_sm_cath_aoe",
  "label": "Sword of Zeal and Skullforge Reaver dual wield (after farming it), 17/34/0",
- "score": 847.4,
- "link": "https://tinyurl.com/2cg22my4",
+ "score": 853.5,
+ "link": "https://tinyurl.com/28r8r26d",
  "scope": "5,000 cath_pull10 fights (seed 20261124) on upstream 1b6eca8168 with Ravager's spin stopping auto attacks; gear limited to what Jordan can get: no Teebu's Blazing Longsword, Persuader, Helm or Breastplate of Valor or the Heroism head and chest they buy",
  "request": {
   "raid": {
@@ -16,7 +16,8 @@
        "equipment": {
         "items": [
          {
-          "id": 272480
+          "id": 272480,
+          "enchant": 1506
          },
          {
           "id": 15411,

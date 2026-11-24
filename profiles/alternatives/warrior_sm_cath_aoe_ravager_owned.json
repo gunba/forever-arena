@@ -1,8 +1,8 @@
 {
  "profile": "warrior_sm_cath_aoe",
  "label": "Ravager (Jordan has it), 20/31/0; scored with the spin stopping auto attacks",
- "score": 747.6,
- "link": "https://tinyurl.com/293jsff2",
+ "score": 757.1,
+ "link": "https://tinyurl.com/23dvwu68",
  "scope": "5,000 cath_pull10 fights (seed 20261124) on upstream 1b6eca8168 with Ravager's spin stopping auto attacks; gear limited to what Jordan can get: no Teebu's Blazing Longsword, Persuader, Helm or Breastplate of Valor or the Heroism head and chest they buy",
  "request": {
   "raid": {
@@ -16,7 +16,8 @@
        "equipment": {
         "items": [
          {
-          "id": 12620
+          "id": 12620,
+          "enchant": 1504
          },
          {
           "id": 277202,

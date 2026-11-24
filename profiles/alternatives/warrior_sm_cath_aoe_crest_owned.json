@@ -1,8 +1,8 @@
 {
  "profile": "warrior_sm_cath_aoe",
  "label": "Crest of Retribution with Sword of Zeal (Jordan's gear now), 8/31/12",
- "score": 793.0,
- "link": "https://tinyurl.com/2ddulufy",
+ "score": 810.0,
+ "link": "https://tinyurl.com/294zbgxy",
  "scope": "5,000 cath_pull10 fights (seed 20261124) on upstream 1b6eca8168 with Ravager's spin stopping auto attacks; gear limited to what Jordan can get: no Teebu's Blazing Longsword, Persuader, Helm or Breastplate of Valor or the Heroism head and chest they buy",
  "request": {
   "raid": {
@@ -16,7 +16,8 @@
        "equipment": {
         "items": [
          {
-          "id": 12620
+          "id": 12620,
+          "enchant": 1506
          },
          {
           "id": 277202,
@@ -30,7 +31,8 @@
           "enchant": 7667
          },
          {
-          "id": 12628
+          "id": 12628,
+          "enchant": 8220
          },
          {
           "id": 226863,
