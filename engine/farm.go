@@ -49,13 +49,18 @@ func init() {
 }
 
 // clearRecord is one pull: when it was cleared (or, if it was not, the fight's drawn length), the damage that
-// went into the mobs' health, overkill left out, the health the player had lost by then and whether its health
-// reached 0 on the way. The player's health is upstream's health bar: damage taken comes off it, healing goes
-// back on up to the maximum (overhealing is lost), and health costs such as Reckless Swings' come off too.
+// went into the mobs' health, overkill left out, the health the player had lost by then, the most it was
+// missing at any point (Deepest, at least Lost) and whether its health reached 0 on the way. The player's
+// health is upstream's health bar: damage taken comes off it, healing goes back on up to the maximum
+// (overhealing is lost), and health costs such as Reckless Swings' come off too.
+//
+// Deepest is read whenever a mob hits the player or the player's damage lands on a mob, and at the end, so a
+// health cost followed by healing before either is missed.
 type clearRecord struct {
 	Seconds float64
 	Damage  float64
 	Lost    float64
+	Deepest float64
 	Cleared bool
 	Died    bool
 }
@@ -72,7 +77,19 @@ type farmMob struct {
 	killShare float64
 	taken     float64
 	dying     bool
-	recorded  bool // On the encounter's first target only: whether this fight's record is written.
+	recorded  bool    // On the encounter's first target only: whether this fight's record is written.
+	deepest   float64 // On the encounter's first target only: the most health the player has been missing.
+}
+
+// noteHealth raises the pull's deepest health deficit to the player's current one, less the given damage about
+// to come off its health.
+func noteHealth(sim *core.Simulation, damage float64) {
+	first, ok := sim.Encounter.AllTargets[0].AI.(*farmMob)
+	if !ok {
+		return
+	}
+	player := sim.Raid.Parties[0].Players[0].GetCharacter()
+	first.deepest = max(first.deepest, player.MaxHealth()-max(player.CurrentHealth()-damage, 0))
 }
 
 func (ai *farmMob) Initialize(target *core.Target, config *proto.Target) {
@@ -85,6 +102,7 @@ func (ai *farmMob) Initialize(target *core.Target, config *proto.Target) {
 		ai.health = inputs[0].GetNumberValue()
 	}
 	take := func(_ *core.Aura, sim *core.Simulation, _ *core.Spell, result *core.SpellResult) {
+		noteHealth(sim, 0)
 		ai.taken += result.Damage
 		if ai.taken < ai.health || ai.dying {
 			return
@@ -102,11 +120,17 @@ func (ai *farmMob) Initialize(target *core.Target, config *proto.Target) {
 		Label:                 "Farmed mob health",
 		OnSpellHitTaken:       take,
 		OnPeriodicDamageTaken: take,
+		// A mob's hit is dealt before the player takes it, so its damage is still on the health bar.
+		OnSpellHitDealt: func(_ *core.Aura, sim *core.Simulation, _ *core.Spell, result *core.SpellResult) {
+			if result.Damage > 0 {
+				noteHealth(sim, result.Damage)
+			}
+		},
 	}))
 }
 
 func (ai *farmMob) Reset(sim *core.Simulation) {
-	ai.taken, ai.dying, ai.recorded = 0, false, false
+	ai.taken, ai.dying, ai.recorded, ai.deepest = 0, false, false, 0
 	if !ai.target.IsEnabled() {
 		ai.target.Enable(sim)
 	}
@@ -139,8 +163,9 @@ func recordPull(sim *core.Simulation, cleared bool) {
 		}
 	}
 	player := sim.Raid.Parties[0].Players[0].GetCharacter()
+	lost := player.MaxHealth() - player.CurrentHealth()
 	record := clearRecord{Seconds: sim.CurrentTime.Seconds(), Damage: damage, Cleared: cleared,
-		Lost: player.MaxHealth() - player.CurrentHealth(), Died: player.Metrics.Died}
+		Lost: lost, Deepest: max(first.deepest, lost), Died: player.Metrics.Died}
 	clearRecords.Lock()
 	clearRecords.bySeed[sim.Options.RandomSeed] = append(clearRecords.bySeed[sim.Options.RandomSeed], record)
 	clearRecords.Unlock()
@@ -159,17 +184,18 @@ func takeClears(seeds []int64) []clearRecord {
 }
 
 // pullSummary is what a scenario's pulls averaged: the seconds to clear, the damage into the mobs' health, the
-// health lost by the clear, the damage taken and the healing (upstream's per-second values times the fight's drawn
+// health lost by the clear, the most health missing at any point, the damage taken and the healing (upstream's per-second values times the fight's drawn
 // length, since nothing hits the player after the clear; overhealing included), the share of pulls cleared within
 // the fight's length and the share in which the player's health reached 0.
 func pullSummary(result *proto.RaidSimResult, pulls []clearRecord, lengths []float64, health float64) map[string]float64 {
 	player := result.GetRaidMetrics().GetParties()[0].GetPlayers()[0]
 	dtps, hps := player.GetDtps().GetAllValues(), player.GetHps().GetAllValues()
-	sum := map[string]float64{"seconds": 0, "damage": 0, "health_lost": 0, "damage_taken": 0, "healing": 0, "cleared": 0, "deaths": 0}
+	sum := map[string]float64{"seconds": 0, "damage": 0, "health_lost": 0, "deepest": 0, "damage_taken": 0, "healing": 0, "cleared": 0, "deaths": 0}
 	for i, pull := range pulls {
 		sum["seconds"] += pull.Seconds
 		sum["damage"] += pull.Damage
 		sum["health_lost"] += pull.Lost
+		sum["deepest"] += pull.Deepest
 		sum["damage_taken"] += dtps[i] * lengths[i]
 		if i < len(hps) {
 			sum["healing"] += hps[i] * lengths[i]
@@ -190,13 +216,20 @@ func pullSummary(result *proto.RaidSimResult, pulls []clearRecord, lengths []flo
 
 // clearValues scores each pull as the damage that went into the mobs over the time it took to deal it and then
 // eat back the health lost at restHPS health a second; a pull in which the player's health reached 0 scores 0.
-func clearValues(pulls []clearRecord, restHPS float64) []float64 {
+// With lowPoint the eating counts the most health the pull ever had missing rather than what was missing at its
+// end, so health kept through the pull counts as health kept for the next one: a margin against what the
+// simulation leaves out, such as a patrol joining.
+func clearValues(pulls []clearRecord, restHPS float64, lowPoint bool) []float64 {
 	values := make([]float64, len(pulls))
 	for i, pull := range pulls {
 		if pull.Died || pull.Seconds <= 0 {
 			continue
 		}
-		values[i] = pull.Damage / (pull.Seconds + pull.Lost/restHPS)
+		lost := pull.Lost
+		if lowPoint {
+			lost = pull.Deepest
+		}
+		values[i] = pull.Damage / (pull.Seconds + lost/restHPS)
 	}
 	return values
 }

@@ -54,6 +54,9 @@ type BankSpec struct {
 	Metric string `json:"metric"`
 	// RestHPS is the health a second the player wins back between pulls (eating), for the clear metric.
 	RestHPS float64 `json:"rest_hps"`
+	// EatLowPoint makes the clear metric's eating time count the most health a pull ever had missing, not what
+	// was missing at its end (clearValues).
+	EatLowPoint bool `json:"eat_low_point"`
 	// DefenseFloor, when above zero, is the defense skill every gear set the first player can wear must reach
 	// (tankSheets); a build below it is refused as not legal.
 	DefenseFloor float64 `json:"defense_floor"`
@@ -123,6 +126,9 @@ func runBank(args []string) {
 	}
 	if total > 100000 {
 		fail("a bank holds at most 100000 fights")
+	}
+	if spec.EatLowPoint && spec.Metric != "clear" {
+		fail("eat_low_point weighs a pull's health: it needs the clear metric")
 	}
 	switch spec.Metric {
 	case "", "dps", "tps", "dtps", "exchange", "pvp":
@@ -198,7 +204,7 @@ func runBank(args []string) {
 			if int32(len(pulls)) != s.Fights {
 				fail("a scenario's targets are not farmed mobs, or it recorded the wrong number of pulls")
 			}
-			fights = clearValues(pulls, spec.RestHPS)
+			fights = clearValues(pulls, spec.RestHPS, spec.EatLowPoint)
 		}
 		if int32(len(fights)) != s.Fights {
 			fail("a scenario returned the wrong number of fights")

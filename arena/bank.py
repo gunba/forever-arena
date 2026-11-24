@@ -92,6 +92,11 @@ def load_spec(path):
     rest = float(spec.get('rest_hps', 0))
     if (metric == 'clear') != (rest > 0):
         raise ValueError('A clear bank needs rest_hps, the health a second won back between pulls, and only a clear bank has it')
+    # Eating back the most health a pull ever had missing, not what was missing at its end, values health kept
+    # through the pull as a margin against what the simulation leaves out.
+    low_point = spec.get('eat_low_point', False)
+    if not isinstance(low_point, bool) or (low_point and metric != 'clear'):
+        raise ValueError('eat_low_point is true or false, and true only for a clear bank')
     opponents = spec.get('opponents') or []
     if opponents:
         names = [o.get('name') for o in opponents]
@@ -131,6 +136,7 @@ def load_spec(path):
             **({'scale_reference': reference} if reference != 'own' else {}),
             **({'starting_rage': rage} if rage else {}),
             **({'rest_hps': rest} if rest else {}),
+            **({'eat_low_point': True} if low_point else {}),
             **({'opponents': [{'name': o['name'], 'share': float(o['share']), 'target': o['target'],
                                **({'about': o['about']} if o.get('about') else {})} for o in opponents]} if opponents else {}),
             **({'defense_floor': floor} if floor else {}),
@@ -204,7 +210,8 @@ def scenarios(bank, seed, count, ablate=True):
                         next_seed += n
     return {'scenarios': out, 'ablate': ablate, 'screen_fights': bank.get('screen_fights', 20), 'metric': bank.get('metric', 'dps'),
             **({'levelling': bank['levelling']} if bank.get('levelling') else {}),
-            **({'rest_hps': bank['rest_hps']} if bank.get('rest_hps') else {}), **tank_fields(bank)}
+            **({'rest_hps': bank['rest_hps']} if bank.get('rest_hps') else {}),
+            **({'eat_low_point': True} if bank.get('eat_low_point') else {}), **tank_fields(bank)}
 
 
 def run(binary, request, spec, threads, policy=None, results=None, folder=None):
@@ -392,7 +399,10 @@ def describe(bank, fights):
                 f'{"; ".join(parts)}. '
                 'Each mob dies when it has taken its health in damage, and the pull is over when the last one dies. A fight scores '
                 f'its {label}: the damage that went into the mobs\' health (overkill left out) divided by the pull\'s time plus '
-                f'the time to eat back the health you lost at {bank["rest_hps"]:g} health per second. Your health starts each pull '
+                + (f'the time to eat back, at {bank["rest_hps"]:g} health per second, the most health you were missing at any point '
+                   'in the pull, so health kept through the pull counts even if you heal back to full by its end. '
+                   if bank.get('eat_low_point') else f'the time to eat back the health you lost at {bank["rest_hps"]:g} health per second. ')
+                + 'Your health starts each pull '
                 'full: damage taken and health costs (such as Reckless Swings\') come off it, and your own healing goes back on up '
                 'to full, so healing at full health is lost. A pull in which your health reaches 0 would have killed you and '
                 'scores 0. Each pull lasts '
