@@ -5226,5 +5226,9 @@
    "24 Nov: Force Reactive Disk refused (unobtainable for every build) and Darkmoon Faire rewards no longer admitted; buffs are only the solo farmer\u2019s own and consumables only those costing 0.25 gold or less an hour of farming (restriction farm_consumables), Jordan: \"Solo self buffs and consumes that are so cheap they are free\"",
    "24 Nov: round 3 starts from the gear search's refit of round 2's winner, made playable by SecretProbe after Gunba's port: no casts aimed at other targets' indexes, Revenge's window read only as Revenge castable, Battle Shout kept up in the fight (it ran out 2 minutes into a 3-minute pull; +28.1 in Gunba's port)"
   ]
+ },
+ "deny_items": {
+  "22384": "Persuader: Jordan doesn't have it (24 Nov 2026)",
+  "13361": "Skullforge Reaver: Jordan doesn't have it (24 Nov 2026)"
  }
 }
