@@ -1,8 +1,8 @@
 {
  "profile": "warrior_sm_cath_aoe",
  "label": "agent-03, sudden death: Persuader and Skullforge Reaver, 17/34/0",
- "score": 905.2,
- "link": "https://tinyurl.com/2cmffwz9",
+ "score": 880.0,
+ "link": "https://tinyurl.com/2c9rn44c",
  "run": "/home/jordan/.cache/forever-arena/runs/warrior_sm_cath_aoe-20261124-r03",
  "request": {
   "raid": {
@@ -83,14 +83,11 @@
          3825,
          9187,
          13445,
-         247755,
-         250349
+         247755
         ],
         "explosiveId": 4358,
         "extraIds": [
-         4425,
          4426,
-         10305,
          10307,
          21151
         ],
@@ -1733,5 +1730,6 @@
     "seconds": 0.15
    }
   ]
- }
+ },
+ "note": "Scored on upstream 1b6eca8168 (905.2 on round 3's engine); Elixir of Strength, Scroll of Agility III and Scroll of Protection IV dropped, as they no longer add anything"
 }

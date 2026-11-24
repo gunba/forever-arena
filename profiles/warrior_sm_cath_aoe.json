@@ -361,14 +361,11 @@
          3825,
          9187,
          13445,
-         247755,
-         250349
+         247755
         ],
         "explosiveId": 4358,
         "extraIds": [
-         4425,
          4426,
-         10305,
          10307
         ],
         "foodId": 13927,
@@ -5212,8 +5209,9 @@
     "lifesteal": {
      "label": "agent-03: Persuader and Skullforge Reaver",
      "mean_dps": 905.2,
-     "link": "https://tinyurl.com/2cmffwz9",
-     "file": "profiles/alternatives/warrior_sm_cath_aoe_lifesteal.json"
+     "link": "https://tinyurl.com/2c9rn44c",
+     "file": "profiles/alternatives/warrior_sm_cath_aoe_lifesteal.json",
+     "mean_dps_1b6eca8168": 880.0
     },
     "ravager": {
      "label": "agent-01: Ravager",
@@ -5222,6 +5220,18 @@
      "link": "https://tinyurl.com/2yctdtqd",
      "file": "profiles/alternatives/warrior_sm_cath_aoe_ravager.json"
     }
+   },
+   "rescored": {
+    "upstream": "1b6eca8168",
+    "mean_dps": 833.7,
+    "fights": 5000,
+    "seed_start": 20261124,
+    "link": "https://tinyurl.com/242tqehv",
+    "consumables_dropped": [
+     "Elixir of Strength (250349)",
+     "Scroll of Agility III (4425)",
+     "Scroll of Protection IV (10305)"
+    ]
    }
   }
  ],
@@ -5236,7 +5246,8 @@
    "24 Nov: Force Reactive Disk refused (unobtainable for every build) and Darkmoon Faire rewards no longer admitted; buffs are only the solo farmer\u2019s own and consumables only those costing 0.25 gold or less an hour of farming (restriction farm_consumables), Jordan: \"Solo self buffs and consumes that are so cheap they are free\"",
    "24 Nov: round 3 starts from the gear search's refit of round 2's winner, made playable by SecretProbe after Gunba's port: no casts aimed at other targets' indexes, Revenge's window read only as Revenge castable, Battle Shout kept up in the fight (it ran out 2 minutes into a 3-minute pull; +28.1 in Gunba's port)",
    "24 Nov: round 3 promoted by hand: its best build (agent-03, Persuader and Skullforge Reaver, 905.2) as the request; Jordan keeps the Ravager (901.5) and Crest of Retribution (853.3) builds as options, in profiles/alternatives/",
-   "24 Nov: Jordan chose the Crest of Retribution build (agent-04, Teebu's Blazing Longsword and Crest, 853.3) as the request; the Persuader and Skullforge Reaver build (905.2) and the Ravager build (812.3 once Bladestorm stops auto attacks) stay in profiles/alternatives/"
+   "24 Nov: Jordan chose the Crest of Retribution build (agent-04, Teebu's Blazing Longsword and Crest, 853.3) as the request; the Persuader and Skullforge Reaver build (905.2) and the Ravager build (812.3 once Bladestorm stops auto attacks) stay in profiles/alternatives/",
+   "24 Nov: upstream 1b6eca8168 counts a scroll with the elixirs at the strongest amount alone: the Crest build drops Elixir of Strength, Scroll of Agility III and Scroll of Protection IV, which no longer add anything, and scores 833.7 (853.3 before); no other legal consumable gains (tools: selftest refit, one swap at a time)"
   ]
  }
 }
