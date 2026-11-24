@@ -72,6 +72,13 @@ def load_spec(path):
         raise ValueError('A bank needs single-target fights: they set the scale')
     if not 0 < low < high:
         raise ValueError('Bank lengths need 0 < min < max')
+    # Length bands share out each target count's fights, each band's lengths uniform within it, so lengths can spread
+    # over a wide range without long fights outnumbering short ones.
+    bands = [(float(b['min']), float(b['max']), float(b['share'])) for b in spec['duration'].get('bands') or []]
+    if bands and (any(not low <= a < b <= high or s <= 0 for a, b, s in bands) or abs(sum(s for *_, s in bands) - 1) > 1e-9
+                  or min(a for a, *_ in bands) != low or max(b for _, b, _ in bands) != high):
+        raise ValueError('Bank length bands need min < max inside the bank\'s range, covering its ends, with positive shares '
+                         'that sum to 1')
     penalty = float(spec.get('unused_entry_penalty_pct', 0))
     if not 0 <= penalty < 10:
         raise ValueError('The unused-entry penalty is a percentage below 10')
@@ -118,6 +125,7 @@ def load_spec(path):
     if not re.fullmatch(r'MobType[A-Z][a-z]+', mob_type):
         raise ValueError('A bank\'s mob_type is a WoWSims MobType name, such as MobTypeUndead')
     return {'metric': metric, 'targets': {str(k): shares[k] for k in sorted(shares)}, 'duration_min': low, 'duration_max': high,
+            **({'duration_bands': [list(b) for b in bands]} if bands else {}),
             **({'mob_type': mob_type} if mob_type != NEUTRAL_MOB_TYPE else {}),
             'unused_entry_penalty_pct': penalty, 'screen_fights': int(spec.get('screen_fights', 20)),
             **({'scale_reference': reference} if reference != 'own' else {}),
@@ -176,8 +184,7 @@ def scenarios(bank, seed, count, ablate=True):
     fights = {k: math.floor(x) for k, x in exact.items()}
     for k in sorted(shares, key=lambda k: (-(exact[k] - fights[k]), k))[:count - sum(fights.values())]:
         fights[k] += 1
-    middle = (bank['duration_min'] + bank['duration_max']) / 2
-    spread = (bank['duration_max'] - bank['duration_min']) / 2
+    bands = bank.get('duration_bands') or [[bank['duration_min'], bank['duration_max'], 1.0]]
     scales = bank.get('scales') or {}
     # A bank with starting rages shares each target count's fights evenly among them; a bank with opponents shares
     # them among its opponents by their shares (largest remainders), each with its own target and scale.
@@ -187,12 +194,14 @@ def scenarios(bank, seed, count, ablate=True):
     for k in sorted(shares):
         for opponent, m in zip(opponents, shared(fights[k], [o['share'] for o in opponents] if opponents[0] else [1.0])):
             key = f'{k}/{opponent["name"]}' if opponent else str(k)
-            for rage, n in zip(rages, split(m, len(rages))):
-                if n:
-                    out.append({'targets': k, 'duration': middle, 'variation': spread, 'fights': n, 'seed': next_seed,
-                                'scale': scales.get(key, 1.0), **({'starting_rage': rage} if rage is not None else {}),
-                                **({'target': opponent['target']} if opponent else {})})
-                    next_seed += n
+            for rage, r in zip(rages, split(m, len(rages))):
+                for (low, high, _), n in zip(bands, shared(r, [b[2] for b in bands])):
+                    if n:
+                        out.append({'targets': k, 'duration': (low + high) / 2, 'variation': (high - low) / 2, 'fights': n,
+                                    'seed': next_seed, 'scale': scales.get(key, 1.0),
+                                    **({'starting_rage': rage} if rage is not None else {}),
+                                    **({'target': opponent['target']} if opponent else {})})
+                        next_seed += n
     return {'scenarios': out, 'ablate': ablate, 'screen_fights': bank.get('screen_fights', 20), 'metric': bank.get('metric', 'dps'),
             **({'levelling': bank['levelling']} if bank.get('levelling') else {}),
             **({'rest_hps': bank['rest_hps']} if bank.get('rest_hps') else {}), **tank_fields(bank)}
@@ -393,8 +402,11 @@ def describe(bank, fights):
     else:
         kind = bank.get('mob_type', NEUTRAL_MOB_TYPE).removeprefix('MobType')
         kind = 'of no creature type, so bonuses against a creature type (Undead, Mechanical and the like) never apply'             if kind == 'Unknown' else f'of creature type {kind}'
-        text = (f'Every score covers {fights:,} fights. Each fight lasts a random {bank["duration_min"]:g}–{bank["duration_max"]:g} '
-                f'seconds (uniform) against a random number of identical targets {kind}: {"; ".join(parts)}. A fight scores its {label} '
+        lengths = (f'a random {bank["duration_min"]:g}–{bank["duration_max"]:g} seconds (uniform)' if not bank.get('duration_bands')
+                   else 'a random length, uniform within one of these ranges with its share of the fights: '
+                   + ', '.join(f'{a:g}–{b:g} s {100 * s:.3g}%' for a, b, s in bank['duration_bands']) + ',')
+        text = (f'Every score covers {fights:,} fights. Each fight lasts {lengths} '
+                f'against a random number of identical targets {kind}: {"; ".join(parts)}. A fight scores its {label} '
                 f'({meaning}) relative to the starting build\'s average {label} at its target count, scaled to single-target {label}, '
                 'so each target count weighs by its share of fights.')
     if bank.get('opponents'):
