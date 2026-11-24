@@ -2054,5 +2054,7 @@
     "seconds": 0.15
    }
   ]
- }
+ },
+ "score_without_spin_swings": 812.3,
+ "note": "Scores 812.3 on 5,000 fights when Bladestorm (9632) stops auto attacks for its 9 s, as upstream means it to; upstream only pauses the swing timer, which haste changes pull back in, and 901.5 counts the swings and Cleaves that land during spins"
 }
