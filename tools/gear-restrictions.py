@@ -135,11 +135,13 @@ def battleground_rewards(items):
     out = {}
     for item in items:
         sources = item.get('sources') or []
-        if not sources or not all('pvp' in s or faction(s) or ('soldBy' in s and s['soldBy']['npcId'] in quartermasters) for s in sources):
+        # Honor gear may also be listed under its vendor (Lady Palanseer's Blood Guard's gear).
+        honor = any('pvp' in s for s in sources) and all('pvp' in s or 'soldBy' in s for s in sources)
+        if not sources or not (honor or all('pvp' in s or faction(s) or ('soldBy' in s and s['soldBy']['npcId'] in quartermasters) for s in sources)):
             continue
         rep = next((PVP_FACTIONS[s['rep']['repFactionId']] for s in sources if faction(s)), None)
-        vendor = next((quartermasters[s['soldBy']['npcId']] for s in sources if 'soldBy' in s), None)
-        out[item['id']] = rep or (f'sold by {vendor}, a battleground quartermaster' if vendor else 'honor gear')
+        vendor = next((quartermasters[s['soldBy']['npcId']] for s in sources if 'soldBy' in s and s['soldBy']['npcId'] in quartermasters), None)
+        out[item['id']] = rep or ('honor gear' if any('pvp' in s for s in sources) else f'sold by {vendor}, a battleground quartermaster')
     return out
 
 
