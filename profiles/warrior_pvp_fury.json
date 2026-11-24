@@ -741,7 +741,8 @@
  "gear_restrictions": [
   "unobtainable",
   "pvp_rank_9",
-  "no_pvp_exalted"
+  "no_pvp_exalted",
+  "no_warsong"
  ],
  "request": {
   "raid": {
@@ -5170,7 +5171,11 @@
   "226872": "Chestguard of Heroism: needs the Valor helm or chest, which Jordan does not have (24 Nov)",
   "16730": "Breastplate of Valor: Jordan doesn't have it (24 Nov)",
   "16731": "Helm of Valor: Jordan doesn't have it (24 Nov)",
-  "22384": "Persuader: Jordan doesn't have it (24 Nov)"
+  "22384": "Persuader: Jordan doesn't have it (24 Nov)",
+  "277202": "Artifact Seeker's Pendant: Jordan replaces it (24 Nov)",
+  "18511": "Shifting Cloak: Jordan replaces it (24 Nov)",
+  "272510": "Premier Centurion's Mortarplate Boots: Jordan replaces it (24 Nov)",
+  "2246": "Myrmidon's Signet: Jordan replaces it (24 Nov, too costly)"
  },
  "origin": {
   "source": "warrior_pvp_prot_gear's gear rules, opponents, PvP set and consumables, with warrior_sm_cath_aoe's Crest of Retribution build's talents, rotation and stance options",
@@ -5185,7 +5190,9 @@
    "24 Nov: round 1 winner (agent-01, Iceblade Hacker and Intricately Runed Shield, Defensive Stance home, 16,481.0 on the holdout); Reckless Swings' health cost is not in the pvp metric, so its build without them (16,002.8) is kept as an alternative",
    "24 Nov: request refitted to Jordan's gear (no Valor helm or chest, so no Heroism head or chest): Lionheart Helm, Silithid Queen's Husk, Wristguards of Heroism, 15,481.0 on the holdout; the winner as found (16,481.0) and the owned build without Reckless Swings (15,054.5) in profiles/alternatives/",
    "24 Nov: Jordan's gear: Teebu's Blazing Longsword, Persuader, Helm and Breastplate of Valor and the Heroism heads and chests they buy refused",
-   "24 Nov: party buffs left over from warrior_tank_restricted (Retribution and Devotion Aura, Blood Pact, Stoneskin Totem, Admiral's Hat, Dark Inspiration, Darkspear) removed: a duel has none"
+   "24 Nov: party buffs left over from warrior_tank_restricted (Retribution and Devotion Aura, Blood Pact, Stoneskin Totem, Admiral's Hat, Dark Inspiration, Darkspear) removed: a duel has none",
+   "24 Nov: Warsong Gulch reputation rewards refused (no_warsong): Jordan has not started the reputation",
+   "24 Nov: Jordan replaces Artifact Seeker's Pendant, Shifting Cloak, Premier Centurion's Mortarplate Boots and Myrmidon's Signet"
   ]
  },
  "start_request": {

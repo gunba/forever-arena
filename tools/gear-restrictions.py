@@ -30,6 +30,8 @@ quartermasters, at any rank or standing.
 
 no_arcanite_crafts refuses the crafts whose every recipe takes Arcanite Bar, for builds that otherwise allow crafts.
 
+no_warsong refuses Warsong Gulch's reputation rewards at any standing, for a player who has not started the reputation.
+
 pvp_rank_9 refuses honor gear that needs a PvP rank above 9 (Champion's and Lieutenant Commander's helms and
 shoulders, every epic), for builds whose player has reached rank 9.
 
@@ -288,6 +290,36 @@ def no_epic_crafts_pvp_exalted(forevergear):
             'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
+# Warsong Gulch's reputation factions.
+WARSONG = {889: 'Warsong Outriders', 890: 'Silverwing Sentinels'}
+
+
+def no_warsong(forevergear):
+    """Warsong Gulch's reputation rewards, for a player who has not started the reputation: items with a Warsong
+    Outriders or Silverwing Sentinels reputation source in upstream's database or ForeverGear's item data, and the
+    Warsong Gulch quartermasters' wares, which upstream lists without one; an item with a source outside PvP stays."""
+    items = json.loads(DB.read_text())['items']
+    names = item_names()
+    exalted = set(VENDOR_EXALTED['Warsong Gulch'])
+    def faction(source):
+        return 'rep' in source and source['rep'].get('repFactionId') in WARSONG
+    quartermasters = {s['soldBy']['npcId'] for item in items if item['name'] in exalted or any(faction(s) for s in item.get('sources') or [])
+                      for s in item.get('sources') or [] if 'soldBy' in s}
+    def warsong(source):
+        return faction(source) or ('soldBy' in source and source['soldBy']['npcId'] in quartermasters)
+    deny = {}
+    for item in items:
+        sources = item.get('sources') or []
+        if any(warsong(s) for s in sources) and all(warsong(s) or 'pvp' in s for s in sources):
+            deny[item['id']] = f'{item["name"]}: Warsong Gulch reputation reward'
+    for item_id, (record, _) in forevergear_items(forevergear).items():
+        rep = REP.search(record)
+        if rep and int(rep[1]) in WARSONG:
+            deny.setdefault(item_id, f'{names.get(item_id, item_id)}: {WARSONG[int(rep[1])]} reward')
+    return {'description': 'No Warsong Gulch reputation rewards (Warsong Outriders, Silverwing Sentinels)',
+            'deny': {str(k): deny[k] for k in sorted(deny)}}
+
+
 def darkmoon_rewards():
     """The Darkmoon Faire's rewards: its cards, its ticket quests' rewards and Lhara's wares (Amulet of the Darkmoon,
     Darkmoon Ring)."""
@@ -502,7 +534,8 @@ RESTRICTIONS = {'farm_consumables': farm_consumables, 'no_enriched_thorium': no_
                 'no_epic_crafts_pvp_exalted': no_epic_crafts_pvp_exalted,
                 'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics,
                 'no_ironfoe_persuader': no_ironfoe_persuader, 'no_adaptive': no_adaptive, 'no_blacksmithing': no_blacksmithing,
-                'no_pvp': no_pvp, 'no_arcanite_crafts': no_arcanite_crafts, 'pvp_rank_9': pvp_rank_9, 'unobtainable': unobtainable}
+                'no_pvp': no_pvp, 'no_arcanite_crafts': no_arcanite_crafts, 'pvp_rank_9': pvp_rank_9, 'unobtainable': unobtainable,
+                'no_warsong': no_warsong}
 
 
 def main():
