@@ -5170,7 +5170,6 @@
   "226862": "Breastplate of Heroism: needs the Valor helm or chest, which Jordan does not have (24 Nov)",
   "226872": "Chestguard of Heroism: needs the Valor helm or chest, which Jordan does not have (24 Nov)",
   "16730": "Breastplate of Valor: Jordan doesn't have it (24 Nov)",
-  "16731": "Helm of Valor: Jordan doesn't have it (24 Nov)",
   "22384": "Persuader: Jordan doesn't have it (24 Nov)",
   "277202": "Artifact Seeker's Pendant: Jordan replaces it (24 Nov)",
   "18511": "Shifting Cloak: Jordan replaces it (24 Nov)",
@@ -5192,7 +5191,8 @@
    "24 Nov: Jordan's gear: Teebu's Blazing Longsword, Persuader, Helm and Breastplate of Valor and the Heroism heads and chests they buy refused",
    "24 Nov: party buffs left over from warrior_tank_restricted (Retribution and Devotion Aura, Blood Pact, Stoneskin Totem, Admiral's Hat, Dark Inspiration, Darkspear) removed: a duel has none",
    "24 Nov: Warsong Gulch reputation rewards refused (no_warsong): Jordan has not started the reputation",
-   "24 Nov: Jordan replaces Artifact Seeker's Pendant, Shifting Cloak, Premier Centurion's Mortarplate Boots and Myrmidon's Signet"
+   "24 Nov: Jordan replaces Artifact Seeker's Pendant, Shifting Cloak, Premier Centurion's Mortarplate Boots and Myrmidon's Signet",
+   "24 Nov: Helm of Valor allowed again: Jordan can farm it"
   ]
  },
  "start_request": {

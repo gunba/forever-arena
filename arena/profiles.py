@@ -17,6 +17,7 @@ compared section by section. `drift --accept` makes DIR the new reference once t
 """
 import argparse
 import copy
+import hashlib
 import json
 import math
 import re
@@ -175,6 +176,9 @@ def policy_for(profile):
     if sets:
         policy['require_sets'] = [{'sets': [int(i) for i in s['sets']], 'pieces': int(s['pieces'])} for s in sets]
     POLICIES.mkdir(parents=True, exist_ok=True)
+    # A long list of refused items outgrows a file name (255 bytes); such a name keeps its restrictions and a digest.
+    if len(name) > 200:
+        name = '+'.join(names) + '+' + hashlib.sha1(name.encode()).hexdigest()[:16]
     path = POLICIES / f'{name}.json'
     path.write_text(json.dumps(policy, indent=1) + '\n')
     return path
