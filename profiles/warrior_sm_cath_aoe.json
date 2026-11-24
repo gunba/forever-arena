@@ -365,7 +365,8 @@
   "unobtainable",
   "pvp_rank_9",
   "no_pvp_exalted",
-  "farm_consumables"
+  "farm_consumables",
+  "no_warsong"
  ],
  "request": {
   "raid": {
@@ -379,18 +380,18 @@
        "equipment": {
         "items": [
          {
-          "id": 12620,
+          "id": 16731,
           "enchant": 1506
          },
          {
-          "id": 277202,
+          "id": 15411,
           "enchant": 856
          },
          {
-          "id": 226867
+          "id": 16733
          },
          {
-          "id": 18511,
+          "id": 287044,
           "enchant": 7667
          },
          {
@@ -398,29 +399,29 @@
           "enchant": 8220
          },
          {
-          "id": 226863,
+          "id": 16735,
           "enchant": 8214
          },
          {
-          "enchant": 2563,
-          "id": 226861
+          "id": 12639,
+          "enchant": 2563
          },
          {
           "id": 276742
          },
          {
-          "enchant": 1506,
-          "id": 226859
+          "id": 14554,
+          "enchant": 1506
          },
          {
-          "id": 272510,
+          "id": 22858,
           "enchant": 1887
          },
          {
-          "id": 2246
+          "id": 272409
          },
          {
-          "id": 19510
+          "id": 20721
          },
          {
           "id": 22321
@@ -5350,6 +5351,32 @@
      "file": "profiles/alternatives/warrior_sm_cath_aoe_ravager_owned.json"
     }
    }
+  },
+  {
+   "promoted_at": "2026-11-24T11:35:44+00:00",
+   "winner": {
+    "label": "Crest of Retribution and Sword of Zeal without the 0.5 set (Valor helm, shoulders, bracers), 8/31/12",
+    "mean_dps": 803.1,
+    "fights": 5000,
+    "seed_start": 20261124,
+    "link": "https://tinyurl.com/2dmuvkng",
+    "scope": "5,000 cath_pull10 fights (seed 20261124) on upstream 1b6eca8168, gear limited to what Jordan has or will get (24 Nov)",
+    "source": "selftest shield_refit.py (neck, cape, boots, rings) then valor_refit.py (head, shoulders, wrists, hands, waist, legs, feet, Valor combinations), enchants restored"
+   },
+   "alternatives": {
+    "shield_heroism": {
+     "label": "Crest of Retribution and Sword of Zeal with the 0.5 shoulders, bracers, gauntlets and legs, 8/31/12",
+     "mean_dps": 801.6,
+     "link": "https://tinyurl.com/2djgpr3k",
+     "file": "profiles/alternatives/warrior_sm_cath_aoe_shield_heroism.json"
+    },
+    "shield_valor_cheap": {
+     "label": "Crest of Retribution and Skullforge Reaver without the 0.5 set, Legplates of the Eternal Guardian (no Sword of Zeal or Cloudkeeper Legplates to buy), 8/31/12",
+     "mean_dps": 787.0,
+     "link": "https://tinyurl.com/29l63677",
+     "file": "profiles/alternatives/warrior_sm_cath_aoe_shield_valor_cheap.json"
+    }
+   }
   }
  ],
  "origin": {
@@ -5368,7 +5395,11 @@
    "24 Nov: consumables whose use has a cooldown over a minute (potions such as Healing Potion) refused with the items",
    "24 Nov: request refitted to Jordan's gear (no Teebu's, Valor helm or chest, or Persuader): Sword of Zeal, Enchanted Thorium Helm, Demon Forged Breastplate, 793.0; the Teebu's build (833.7) and the owned Ravager, Skullforge Reaver and dual-wield refits in profiles/alternatives/",
    "24 Nov: Jordan's gear: Teebu's Blazing Longsword, Persuader, Helm and Breastplate of Valor and the Heroism heads and chests they buy refused",
-   "24 Nov: head and chest enchants restored on the owned refits (the search had left the new pieces bare): Crest with Sword of Zeal 810.0"
+   "24 Nov: head and chest enchants restored on the owned refits (the search had left the new pieces bare): Crest with Sword of Zeal 810.0",
+   "24 Nov: Warsong Gulch reputation rewards refused (no_warsong): Jordan has not started the reputation",
+   "24 Nov: Jordan replaces Artifact Seeker's Pendant, Shifting Cloak, Premier Centurion's Mortarplate Boots and Myrmidon's Signet",
+   "24 Nov: Helm of Valor allowed again: Jordan can farm it",
+   "24 Nov: Jordan commits to the shield build; request: Crest of Retribution with Sword of Zeal without the 0.5 set, 803.1 (the 0.5 version 801.6 and a cheaper Skullforge Reaver version 787.0 in profiles/alternatives/)"
   ]
  },
  "deny_items": {
@@ -5378,7 +5409,10 @@
   "226862": "Breastplate of Heroism: needs the Valor helm or chest, which Jordan does not have (24 Nov)",
   "226872": "Chestguard of Heroism: needs the Valor helm or chest, which Jordan does not have (24 Nov)",
   "16730": "Breastplate of Valor: Jordan doesn't have it (24 Nov)",
-  "16731": "Helm of Valor: Jordan doesn't have it (24 Nov)",
-  "22384": "Persuader: Jordan doesn't have it (24 Nov)"
+  "22384": "Persuader: Jordan doesn't have it (24 Nov)",
+  "277202": "Artifact Seeker's Pendant: Jordan replaces it (24 Nov)",
+  "18511": "Shifting Cloak: Jordan replaces it (24 Nov)",
+  "272510": "Premier Centurion's Mortarplate Boots: Jordan replaces it (24 Nov)",
+  "2246": "Myrmidon's Signet: Jordan replaces it (24 Nov, too costly)"
  }
 }
