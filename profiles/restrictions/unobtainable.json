@@ -59,8 +59,6 @@
   "22688": "Verimonde's Last Resort: Argent Dawn Armaments of Battle reward, reported not obtainable",
   "22689": "Sanctified Leather Helm: Argent Dawn Armaments of Battle reward, reported not obtainable",
   "22690": "Leggings of the Plague Hunter: Argent Dawn Armaments of Battle reward, reported not obtainable",
-  "226965": "Virtuous Helm: set piece of no known source",
-  "226968": "Virtuous Chest: set piece of no known source",
   "274237": "Premier Centurion's Scaled Boots: reported not obtainable",
   "275968": "Initiate's Signet of Ferocity: The Watchers reward; players report the reputation cannot be earned",
   "275969": "Initiate's Signet of Brilliance: The Watchers reward; players report the reputation cannot be earned",
@@ -86,6 +84,7 @@
   "284716": "Band of the Better Half: no known source"
  },
  "deny_consumables": {
+  "1400": "Swiftfeather Token: no known source; the game files mark it unused",
   "23194": "Lesser Mark of the Dawn: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date",
   "23195": "Mark of the Dawn: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date",
   "23196": "Greater Mark of the Dawn: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date",

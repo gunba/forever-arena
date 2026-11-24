@@ -647,8 +647,6 @@
   "23467": "High Warlord's Quickblade: epic honor gear, which needs rank 14",
   "23468": "High Warlord's Tome of Destruction: epic honor gear, which needs rank 14",
   "23469": "High Warlord's Tome of Mending: epic honor gear, which needs rank 14",
-  "226965": "Virtuous Helm: set piece of no known source",
-  "226968": "Virtuous Chest: set piece of no known source",
   "234032": "234032: Brood of Nozdormu reward at Exalted",
   "234034": "234034: Brood of Nozdormu reward at Exalted",
   "234202": "234202: Brood of Nozdormu reward at Exalted",
@@ -1199,6 +1197,7 @@
   "289303": "289303: epic world drop that binds when equipped"
  },
  "deny_consumables": {
+  "1400": "Swiftfeather Token: no known source; the game files mark it unused",
   "23194": "Lesser Mark of the Dawn: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date",
   "23195": "Mark of the Dawn: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date",
   "23196": "Greater Mark of the Dawn: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date",
