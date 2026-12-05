@@ -83,7 +83,8 @@
     12451,
     12460,
     5206,
-    8410
+    8410,
+    12217
    ],
    "elixirIds": [
     13452
@@ -1667,22 +1668,53 @@
       {
        "action": {
         "condition": {
-         "cmp": {
-          "op": "OpLt",
-          "lhs": {
-           "auraNumStacks": {
-            "sourceUnit": {
-             "type": "CurrentTarget"
-            },
-            "auraId": {
-             "spellId": 11597
-            },
-            "includeReactionTime": true
-           }
-          },
-          "rhs": {
-           "const": {
-            "val": "5"
+         "not": {
+          "val": {
+           "or": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "auraNumStacks": {
+                 "sourceUnit": {
+                  "type": "CurrentTarget"
+                 },
+                 "auraId": {
+                  "spellId": 11597
+                 },
+                 "includeReactionTime": true
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "5"
+                }
+               }
+              }
+             },
+             {
+              "auraIsActive": {
+               "sourceUnit": {
+                "type": "CurrentTarget"
+               },
+               "auraId": {
+                "spellId": 11198,
+                "tag": -1
+               }
+              }
+             },
+             {
+              "auraIsActive": {
+               "sourceUnit": {
+                "type": "CurrentTarget"
+               },
+               "auraId": {
+                "spellId": 11198
+               }
+              }
+             }
+            ]
            }
           }
          }
@@ -1702,34 +1734,69 @@
       {
        "action": {
         "condition": {
-         "and": {
-          "vals": [
-           {
-            "variableRef": {
-             "name": "Delay Check"
-            }
-           },
-           {
-            "cmp": {
-             "op": "OpLe",
-             "lhs": {
-              "auraRemainingTime": {
+         "not": {
+          "val": {
+           "or": {
+            "vals": [
+             {
+              "not": {
+               "val": {
+                "and": {
+                 "vals": [
+                  {
+                   "variableRef": {
+                    "name": "Delay Check"
+                   }
+                  },
+                  {
+                   "cmp": {
+                    "op": "OpLe",
+                    "lhs": {
+                     "auraRemainingTime": {
+                      "sourceUnit": {
+                       "type": "CurrentTarget"
+                      },
+                      "auraId": {
+                       "spellId": 11597
+                      }
+                     }
+                    },
+                    "rhs": {
+                     "const": {
+                      "val": "10s"
+                     }
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              }
+             },
+             {
+              "auraIsActive": {
                "sourceUnit": {
                 "type": "CurrentTarget"
                },
                "auraId": {
-                "spellId": 11597
+                "spellId": 11198,
+                "tag": -1
                }
               }
              },
-             "rhs": {
-              "const": {
-               "val": "10s"
+             {
+              "auraIsActive": {
+               "sourceUnit": {
+                "type": "CurrentTarget"
+               },
+               "auraId": {
+                "spellId": 11198
+               }
               }
              }
-            }
+            ]
            }
-          ]
+          }
          }
         },
         "castSpell": {
@@ -1939,6 +2006,28 @@
         "castSpell": {
          "spellId": {
           "itemId": 13965
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "condition": {
+         "multipleCdUsages": {
+          "targetSpellId": {
+           "itemId": 10725
+          },
+          "offset": {
+           "const": {
+            "val": "0ms"
+           }
+          },
+          "alignCdEnd": true
+         }
+        },
+        "castSpell": {
+         "spellId": {
+          "itemId": 10725
          }
         }
        }
@@ -2216,7 +2305,7 @@
     }
    ]
   },
-  "reactionTimeMs": 100,
+  "reactionTimeMs": 150,
   "distanceFromTarget": 25
  },
  "partyBuffs": {},
@@ -2236,7 +2325,7 @@
   "giftOfArthas": true
  },
  "encounter": {
-  "apiVersion": 2,
+  "apiVersion": 4,
   "duration": 180,
   "durationVariation": 5,
   "executeProportion20": 0.2,
@@ -2277,6 +2366,7 @@
      3731,
      0,
      1428900,
+     0,
      0,
      0,
      0,

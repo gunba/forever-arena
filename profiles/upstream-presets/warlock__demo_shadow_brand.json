@@ -23,53 +23,53 @@
      "enchant": 8218
     },
     {
-     "id": 19050
+     "id": 18681
     },
     {
      "id": 272411,
      "enchant": 2621
     },
     {
-     "id": 280057,
+     "id": 14153,
      "enchant": 8492
     },
     {
      "id": 18497,
-     "enchant": 1901
+     "enchant": 7665
     },
     {
-     "id": 13253,
+     "id": 14146,
      "enchant": 8492
     },
     {
-     "id": 11662
+     "id": 18405
     },
     {
-     "id": 13170,
-     "enchant": 8492
+     "id": 226910,
+     "enchant": 2544
     },
     {
      "id": 11822,
-     "enchant": 911
+     "enchant": 8492
     },
     {
      "id": 272406
     },
     {
-     "id": 12545
+     "id": 22339
     },
     {
-     "id": 18467
+     "id": 272438
     },
     {
      "id": 13968
     },
     {
-     "id": 13964,
+     "id": 22383,
      "enchant": 8217
     },
     {
-     "id": 18316
+     "id": 19315
     },
     {
      "id": 13938
@@ -563,7 +563,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 11661
+        "spellId": 11661,
+        "rank": 9
        }
       }
      }
@@ -687,7 +688,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 11661
+        "spellId": 11661,
+        "rank": 9
        }
       }
      }
@@ -1520,6 +1522,7 @@
        }
       },
       {
+       "hide": true,
        "action": {
         "condition": {
          "and": {
@@ -1625,7 +1628,7 @@
         },
         "castSpell": {
          "spellId": {
-          "itemId": 18820
+          "itemId": 272438
          }
         }
        }
@@ -1943,7 +1946,8 @@
         },
         "castSpell": {
          "spellId": {
-          "spellId": 11661
+          "spellId": 11661,
+          "rank": 9
          }
         }
        }
@@ -2259,7 +2263,7 @@
   "curseOfWeakness": true
  },
  "encounter": {
-  "apiVersion": 2,
+  "apiVersion": 4,
   "duration": 180,
   "durationVariation": 5,
   "executeProportion20": 0.2,
@@ -2300,6 +2304,7 @@
      3731,
      0,
      1428900,
+     0,
      0,
      0,
      0,

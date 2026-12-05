@@ -5,7 +5,7 @@
  "build": "Subtlety Hemo",
  "group": "",
  "rotationSource": "simple; generated",
- "gearPreset": "Backstab Subtlety",
+ "gearPreset": "Subtlety",
  "talentsPreset": "Subtlety Hemo",
  "rotationPreset": "Configurable",
  "player": {
@@ -83,12 +83,14 @@
    "mhImbueId": 12643,
    "ohImbueId": 12404,
    "extraIds": [
-    12460
+    12460,
+    8412,
+    12217
    ],
    "elixirIds": [
     13452,
     250335,
-    250350
+    9206
    ],
    "mhWeaponImbueId": 8928,
    "ohWeaponImbueId": 8985,
@@ -1418,6 +1420,14 @@
                 }
                }
               ]
+             }
+            },
+            {
+             "auraIsActive": {
+              "auraId": {
+               "spellId": 14177
+              },
+              "includeReactionTime": true
              }
             }
            ]
@@ -3098,7 +3108,7 @@
   "giftOfArthas": true
  },
  "encounter": {
-  "apiVersion": 2,
+  "apiVersion": 4,
   "duration": 180,
   "durationVariation": 5,
   "executeProportion20": 0.2,
@@ -3139,6 +3149,7 @@
      3731,
      0,
      1428900,
+     0,
      0,
      0,
      0,

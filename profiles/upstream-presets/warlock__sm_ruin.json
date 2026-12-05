@@ -23,40 +23,40 @@
      "enchant": 8218
     },
     {
-     "id": 19050
+     "id": 18681
     },
     {
      "id": 272411,
      "enchant": 2621
     },
     {
-     "id": 280057,
+     "id": 14153,
      "enchant": 8492
     },
     {
      "id": 18497,
-     "enchant": 1901
+     "enchant": 7665
     },
     {
-     "id": 18407,
+     "id": 14146,
      "enchant": 8492
     },
     {
-     "id": 11662
+     "id": 18405
     },
     {
-     "id": 13170,
-     "enchant": 8492
+     "id": 22342,
+     "enchant": 2544
     },
     {
      "id": 11822,
-     "enchant": 911
+     "enchant": 8492
     },
     {
      "id": 272406
     },
     {
-     "id": 12543
+     "id": 22339
     },
     {
      "id": 272438
@@ -65,11 +65,11 @@
      "id": 13968
     },
     {
-     "id": 18372,
+     "id": 22383,
      "enchant": 8217
     },
     {
-     "id": 18316
+     "id": 19315
     },
     {
      "id": 13396
@@ -182,6 +182,22 @@
   "profession2": "Tailoring",
   "rotation": {
    "type": "TypeAPL",
+   "prepullActions": [
+    {
+     "action": {
+      "castSpell": {
+       "spellId": {
+        "itemId": 13937
+       }
+      }
+     },
+     "doAtValue": {
+      "const": {
+       "val": "-1.5s"
+      }
+     }
+    }
+   ],
    "priorityList": [
     {
      "action": {
@@ -718,7 +734,7 @@
   "curseOfWeakness": true
  },
  "encounter": {
-  "apiVersion": 2,
+  "apiVersion": 4,
   "duration": 180,
   "durationVariation": 5,
   "executeProportion20": 0.2,
@@ -759,6 +775,7 @@
      3731,
      0,
      1428900,
+     0,
      0,
      0,
      0,

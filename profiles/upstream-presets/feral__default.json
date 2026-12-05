@@ -15,7 +15,7 @@
   "equipment": {
    "items": [
     {
-     "id": 8345,
+     "id": 226792,
      "enchant": 1508
     },
     {
@@ -23,10 +23,11 @@
      "enchant": 904
     },
     {
-     "id": 271955
+     "id": 226790,
+     "enchant": 2488
     },
     {
-     "id": 18511,
+     "id": 13340,
      "enchant": 7667
     },
     {
@@ -34,12 +35,12 @@
      "enchant": 1891
     },
     {
-     "id": 19587,
+     "id": 226788,
      "enchant": 7656
     },
     {
      "id": 19049,
-     "enchant": 2564
+     "enchant": 8206
     },
     {
      "id": 272396
@@ -49,20 +50,20 @@
      "enchant": 1508
     },
     {
-     "id": 12553,
+     "id": 226794,
      "enchant": 1887
     },
     {
      "id": 19325
     },
     {
-     "id": 275981
+     "id": 272408
     },
     {
-     "id": 19120
+     "id": 13965
     },
     {
-     "id": 270275
+     "id": 280065
     },
     {
      "id": 19323,
@@ -70,7 +71,7 @@
     },
     {},
     {
-     "id": 272427
+     "id": 220606
     }
    ]
   },
@@ -83,13 +84,19 @@
    "extraIds": [
     12460,
     8412,
-    10646
+    10646,
+    12451,
+    21151,
+    12217
    ],
    "elixirIds": [
-    250328,
+    13452,
     250329,
     250341,
-    250351
+    9088,
+    247755,
+    13454,
+    6373
    ],
    "swapMhImbueId": 12643,
    "resourcePotId": 13444,
@@ -158,7 +165,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 9913
+        "spellId": 9913,
+        "rank": 3
        }
       }
      },
@@ -193,7 +201,8 @@
      "action": {
       "castSpell": {
        "spellId": {
-        "spellId": 9821
+        "spellId": 9821,
+        "rank": 2
        }
       }
      },
@@ -228,7 +237,8 @@
       },
       "cancelAura": {
        "auraId": {
-        "spellId": 9913
+        "spellId": 9913,
+        "rank": 3
        }
       }
      }
@@ -242,12 +252,16 @@
          {
           "spellIsKnown": {
            "spellId": {
-            "spellId": 9907
+            "spellId": 9907,
+            "rank": 4
            }
           }
          },
          {
           "auraShouldRefresh": {
+           "sourceUnit": {
+            "type": "CurrentTarget"
+           },
            "auraId": {
             "spellId": 9907
            },
@@ -263,7 +277,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 9907
+        "spellId": 9907,
+        "rank": 4
        }
       }
      }
@@ -336,13 +351,15 @@
       "condition": {
        "auraIsActive": {
         "auraId": {
-         "spellId": 9913
+         "spellId": 9913,
+         "rank": 3
         }
        }
       },
       "castSpell": {
        "spellId": {
-        "spellId": 9867
+        "spellId": 9867,
+        "rank": 4
        }
       }
      }
@@ -351,8 +368,21 @@
      "notes": "Activate the equipped MCP once in melee and out of Prowl",
      "action": {
       "condition": {
-       "variableRef": {
-        "name": "Ready to activate MCP"
+       "and": {
+        "vals": [
+         {
+          "spellIsKnown": {
+           "spellId": {
+            "itemId": 9449
+           }
+          }
+         },
+         {
+          "variableRef": {
+           "name": "Ready to activate MCP"
+          }
+         }
+        ]
        }
       },
       "castSpell": {
@@ -393,7 +423,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 22829
+        "spellId": 22829,
+        "rank": 5
        }
       }
      }
@@ -449,7 +480,24 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 22829
+        "spellId": 22829,
+        "rank": 5
+       }
+      }
+     }
+    },
+    {
+     "notes": "Bleeds cannot land on this target: Bite is the only finisher",
+     "action": {
+      "condition": {
+       "variableRef": {
+        "name": "Bleed-immune Bite is ready"
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "spellId": 22829,
+        "rank": 5
        }
       }
      }
@@ -489,7 +537,7 @@
      "action": {
       "condition": {
        "variableRef": {
-        "name": "Rune can restore mana after Tea"
+        "name": "Demonic Rune can restore mana after Tea"
        }
       },
       "castSpell": {
@@ -500,13 +548,41 @@
      }
     },
     {
+     "notes": "Use Dark Rune after Tea when missing 1500 mana",
+     "action": {
+      "condition": {
+       "variableRef": {
+        "name": "Dark Rune can restore mana after Tea"
+       }
+      },
+      "castSpell": {
+       "spellId": {
+        "itemId": 20520
+       }
+      }
+     }
+    },
+    {
      "notes": "In Cat Form: use the selected offensive potion",
      "action": {
       "condition": {
-       "auraIsActive": {
-        "auraId": {
-         "spellId": 768
-        }
+       "and": {
+        "vals": [
+         {
+          "spellIsKnown": {
+           "spellId": {
+            "otherId": "OtherActionOffensivePotion"
+           }
+          }
+         },
+         {
+          "auraIsActive": {
+           "auraId": {
+            "spellId": 768
+           }
+          }
+         }
+        ]
        }
       },
       "castSpell": {
@@ -526,7 +602,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 22829
+        "spellId": 22829,
+        "rank": 5
        }
       }
      }
@@ -556,13 +633,14 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 9830
+        "spellId": 9830,
+        "rank": 5
        }
       }
      }
     },
     {
-     "notes": "Refresh Rip at four points; with zero or two Blood Frenzy points, build to five first when the following Rip is funded",
+     "notes": "Build to five points before Rip when the following Rip is funded",
      "action": {
       "condition": {
        "and": {
@@ -584,7 +662,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 9896
+        "spellId": 9896,
+        "rank": 6
        }
       }
      }
@@ -612,7 +691,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 9904
+        "spellId": 9904,
+        "rank": 4
        }
       }
      }
@@ -646,7 +726,8 @@
            "rhs": {
             "spellCurrentCost": {
              "spellId": {
-              "spellId": 9830
+              "spellId": 9830,
+              "rank": 5
              }
             }
            }
@@ -662,7 +743,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 9830
+        "spellId": 9830,
+        "rank": 5
        }
       }
      }
@@ -700,7 +782,8 @@
            "rhs": {
             "spellCurrentCost": {
              "spellId": {
-              "spellId": 9850
+              "spellId": 9850,
+              "rank": 5
              }
             }
            }
@@ -716,7 +799,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 9850
+        "spellId": 9850,
+        "rank": 5
        }
       }
      }
@@ -741,7 +825,8 @@
            "rhs": {
             "spellCurrentCost": {
              "spellId": {
-              "spellId": 9850
+              "spellId": 9850,
+              "rank": 5
              }
             }
            }
@@ -752,7 +837,8 @@
       },
       "castSpell": {
        "spellId": {
-        "spellId": 9850
+        "spellId": 9850,
+        "rank": 5
        }
       }
      }
@@ -783,6 +869,22 @@
      }
     },
     {
+     "name": "Howling Shifting Power energy ceiling",
+     "value": {
+      "const": {
+       "val": "48"
+      }
+     }
+    },
+    {
+     "name": "Howling Shifting Power cooldown cutoff",
+     "value": {
+      "const": {
+       "val": "8s"
+      }
+     }
+    },
+    {
      "name": "Tea energy ceiling",
      "value": {
       "const": {
@@ -799,7 +901,7 @@
      }
     },
     {
-     "name": "Preferred Rip CP with zero or two Blood Frenzy points",
+     "name": "Preferred Rip CP",
      "value": {
       "const": {
        "val": "5"
@@ -811,6 +913,14 @@
      "value": {
       "const": {
        "val": "8s"
+      }
+     }
+    },
+    {
+     "name": "Rake minimum fight left",
+     "value": {
+      "const": {
+       "val": "3s"
       }
      }
     },
@@ -835,6 +945,22 @@
      "value": {
       "const": {
        "val": "75"
+      }
+     }
+    },
+    {
+     "name": "Bite energy target with one Blood Frenzy point",
+     "value": {
+      "const": {
+       "val": "85"
+      }
+     }
+    },
+    {
+     "name": "Bite energy target with two Blood Frenzy points",
+     "value": {
+      "const": {
+       "val": "65"
       }
      }
     },
@@ -866,7 +992,7 @@
      "name": "Bite minimum Rip remaining with Blood Frenzy",
      "value": {
       "const": {
-       "val": "3s"
+       "val": "4s"
       }
      }
     },
@@ -895,18 +1021,26 @@
      }
     },
     {
-     "name": "Paid-builder pooling CP",
+     "name": "Ferocity paid-builder energy threshold",
      "value": {
       "const": {
-       "val": "4"
+       "val": "65"
       }
      }
     },
     {
-     "name": "Paid-builder pooling CP with two Blood Frenzy points",
+     "name": "Howling paid-builder energy threshold",
      "value": {
       "const": {
-       "val": "3"
+       "val": "70"
+      }
+     }
+    },
+    {
+     "name": "Paid-builder pooling CP",
+     "value": {
+      "const": {
+       "val": "4"
       }
      }
     },
@@ -935,6 +1069,38 @@
      }
     },
     {
+     "name": "Bleed-immune Bite CP",
+     "value": {
+      "const": {
+       "val": "5"
+      }
+     }
+    },
+    {
+     "name": "Bleed-immune Bite energy",
+     "value": {
+      "const": {
+       "val": "95"
+      }
+     }
+    },
+    {
+     "name": "Low mana threshold",
+     "value": {
+      "const": {
+       "val": "1400"
+      }
+     }
+    },
+    {
+     "name": "Mana cooldown minimum fight left",
+     "value": {
+      "const": {
+       "val": "15s"
+      }
+     }
+    },
+    {
      "name": "Shifting Power ready",
      "value": {
       "and": {
@@ -947,23 +1113,68 @@
          }
         },
         {
-         "cmp": {
-          "op": "OpLe",
-          "lhs": {
-           "currentEnergy": {}
-          },
-          "rhs": {
-           "variableRef": {
-            "name": "Shifting Power energy ceiling"
-           }
-          }
-         }
-        },
-        {
          "spellCanCast": {
           "spellId": {
            "spellId": 1322605
           }
+         }
+        },
+        {
+         "or": {
+          "vals": [
+           {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentEnergy": {}
+                },
+                "rhs": {
+                 "variableRef": {
+                  "name": "Howling Shifting Power energy ceiling"
+                 }
+                }
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Howling Hybrid in a longer fight"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentEnergy": {}
+                },
+                "rhs": {
+                 "variableRef": {
+                  "name": "Shifting Power energy ceiling"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Howling Hybrid in a longer fight"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           }
+          ]
          }
         }
        ]
@@ -975,6 +1186,13 @@
      "value": {
       "and": {
        "vals": [
+        {
+         "not": {
+          "val": {
+           "targetIsBleedImmune": {}
+          }
+         }
+        },
         {
          "auraIsInactive": {
           "sourceUnit": {
@@ -997,8 +1215,8 @@
            }
           },
           "rhs": {
-           "const": {
-            "val": "6s"
+           "variableRef": {
+            "name": "Rake minimum fight left"
            }
           }
          }
@@ -1012,6 +1230,13 @@
      "value": {
       "and": {
        "vals": [
+        {
+         "not": {
+          "val": {
+           "targetIsBleedImmune": {}
+          }
+         }
+        },
         {
          "cmp": {
           "op": "OpGe",
@@ -1029,54 +1254,37 @@
          "or": {
           "vals": [
            {
-            "not": {
-             "val": {
-              "or": {
-               "vals": [
-                {
-                 "not": {
-                  "val": {
-                   "talentIsKnown": {
-                    "talentId": {
-                     "spellId": 16958
-                    }
-                   }
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "talentRank": {
+                  "talentId": {
+                   "spellId": 16958
                   }
                  }
                 },
-                {
-                 "and": {
-                  "vals": [
-                   {
-                    "cmp": {
-                     "op": "OpGe",
-                     "lhs": {
-                      "talentRank": {
-                       "talentId": {
-                        "spellId": 16958
-                       }
-                      }
-                     },
-                     "rhs": {
-                      "const": {
-                       "val": "2"
-                      }
-                     }
-                    }
-                   },
-                   {
-                    "talentIsKnown": {
-                     "talentId": {
-                      "spellId": 1322605
-                     }
-                    }
-                   }
-                  ]
+                "rhs": {
+                 "const": {
+                  "val": "2"
                  }
                 }
-               ]
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "talentIsKnown": {
+                  "talentId": {
+                   "spellId": 1322605
+                  }
+                 }
+                }
+               }
               }
-             }
+             ]
             }
            },
            {
@@ -1087,7 +1295,7 @@
              },
              "rhs": {
               "variableRef": {
-               "name": "Preferred Rip CP with zero or two Blood Frenzy points"
+               "name": "Preferred Rip CP"
               }
              }
             }
@@ -1230,7 +1438,8 @@
           "val": {
            "auraIsActive": {
             "auraId": {
-             "spellId": 9913
+             "spellId": 9913,
+             "rank": 3
             }
            }
           }
@@ -1323,8 +1532,8 @@
            "currentMana": {}
           },
           "rhs": {
-           "const": {
-            "val": "1400"
+           "variableRef": {
+            "name": "Low mana threshold"
            }
           }
          }
@@ -1336,8 +1545,8 @@
            "remainingTime": {}
           },
           "rhs": {
-           "const": {
-            "val": "15s"
+           "variableRef": {
+            "name": "Mana cooldown minimum fight left"
            }
           }
          }
@@ -1351,6 +1560,13 @@
      "value": {
       "and": {
        "vals": [
+        {
+         "spellIsKnown": {
+          "spellId": {
+           "itemId": 7676
+          }
+         }
+        },
         {
          "auraIsActive": {
           "auraId": {
@@ -1372,6 +1588,13 @@
             "selectedConjured": {
              "conjuredId": {
               "itemId": 12662
+             }
+            }
+           },
+           {
+            "selectedConjured": {
+             "conjuredId": {
+              "itemId": 20520
              }
             }
            }
@@ -1400,13 +1623,6 @@
      "value": {
       "and": {
        "vals": [
-        {
-         "selectedConjured": {
-          "conjuredId": {
-           "itemId": 12662
-          }
-         }
-        },
         {
          "cmp": {
           "op": "OpGt",
@@ -1456,6 +1672,62 @@
             "val": "2000"
            }
           }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Demonic Rune can restore mana after Tea",
+     "value": {
+      "and": {
+       "vals": [
+        {
+         "spellIsKnown": {
+          "spellId": {
+           "itemId": 12662
+          }
+         }
+        },
+        {
+         "selectedConjured": {
+          "conjuredId": {
+           "itemId": 12662
+          }
+         }
+        },
+        {
+         "variableRef": {
+          "name": "Rune can restore mana after Tea"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Dark Rune can restore mana after Tea",
+     "value": {
+      "and": {
+       "vals": [
+        {
+         "spellIsKnown": {
+          "spellId": {
+           "itemId": 20520
+          }
+         }
+        },
+        {
+         "selectedConjured": {
+          "conjuredId": {
+           "itemId": 20520
+          }
+         }
+        },
+        {
+         "variableRef": {
+          "name": "Rune can restore mana after Tea"
          }
         }
        ]
@@ -1540,6 +1812,15 @@
       "and": {
        "vals": [
         {
+         "not": {
+          "val": {
+           "variableRef": {
+            "name": "Pool combo points for a bleed-immune Bite"
+           }
+          }
+         }
+        },
+        {
          "auraIsActive": {
           "auraId": {
            "spellId": 768
@@ -1551,7 +1832,8 @@
           "val": {
            "spellCanCast": {
             "spellId": {
-             "spellId": 9830
+             "spellId": 9830,
+             "rank": 5
             }
            }
           }
@@ -1566,7 +1848,8 @@
           "rhs": {
            "spellCurrentCost": {
             "spellId": {
-             "spellId": 9830
+             "spellId": 9830,
+             "rank": 5
             }
            }
           }
@@ -1667,8 +1950,8 @@
            "currentMana": {}
           },
           "rhs": {
-           "const": {
-            "val": "1400"
+           "variableRef": {
+            "name": "Low mana threshold"
            }
           }
          }
@@ -1717,8 +2000,8 @@
            "remainingTime": {}
           },
           "rhs": {
-           "const": {
-            "val": "15s"
+           "variableRef": {
+            "name": "Mana cooldown minimum fight left"
            }
           }
          }
@@ -1828,7 +2111,8 @@
         {
          "auraIsActive": {
           "auraId": {
-           "spellId": 9913
+           "spellId": 9913,
+           "rank": 3
           }
          }
         },
@@ -1865,7 +2149,8 @@
                 "val": {
                  "spellCanCast": {
                   "spellId": {
-                   "spellId": 9867
+                   "spellId": 9867,
+                   "rank": 4
                   }
                  }
                 }
@@ -1929,7 +2214,8 @@
               {
                "spellCanCast": {
                 "spellId": {
-                 "spellId": 9830
+                 "spellId": 9830,
+                 "rank": 5
                 }
                }
               },
@@ -1955,14 +2241,16 @@
                   "lhs": {
                    "spellCurrentCost": {
                     "spellId": {
-                     "spellId": 9830
+                     "spellId": 9830,
+                     "rank": 5
                     }
                    }
                   },
                   "rhs": {
                    "spellCurrentCost": {
                     "spellId": {
-                     "spellId": 9896
+                     "spellId": 9896,
+                     "rank": 6
                     }
                    }
                   }
@@ -1990,7 +2278,8 @@
               {
                "spellCanCast": {
                 "spellId": {
-                 "spellId": 9850
+                 "spellId": 9850,
+                 "rank": 5
                 }
                }
               },
@@ -2016,14 +2305,16 @@
                   "lhs": {
                    "spellCurrentCost": {
                     "spellId": {
-                     "spellId": 9850
+                     "spellId": 9850,
+                     "rank": 5
                     }
                    }
                   },
                   "rhs": {
                    "spellCurrentCost": {
                     "spellId": {
-                     "spellId": 9896
+                     "spellId": 9896,
+                     "rank": 6
                     }
                    }
                   }
@@ -2160,7 +2451,8 @@
                 "lhs": {
                  "dotRemainingTime": {
                   "spellId": {
-                   "spellId": 9896
+                   "spellId": 9896,
+                   "rank": 6
                   }
                  }
                 },
@@ -2205,7 +2497,8 @@
                       "lhs": {
                        "dotRemainingTime": {
                         "spellId": {
-                         "spellId": 9896
+                         "spellId": 9896,
+                         "rank": 6
                         }
                        }
                       },
@@ -2237,7 +2530,8 @@
                       "lhs": {
                        "dotRemainingTime": {
                         "spellId": {
-                         "spellId": 9896
+                         "spellId": 9896,
+                         "rank": 6
                         }
                        }
                       },
@@ -2272,6 +2566,15 @@
         {
          "not": {
           "val": {
+           "variableRef": {
+            "name": "Pool combo points for a bleed-immune Bite"
+           }
+          }
+         }
+        },
+        {
+         "not": {
+          "val": {
            "and": {
             "vals": [
              {
@@ -2298,138 +2601,103 @@
           "vals": [
            {
             "cmp": {
-             "op": "OpEq",
+             "op": "OpLt",
              "lhs": {
-              "talentRank": {
-               "talentId": {
-                "spellId": 16958
-               }
-              }
-             },
-             "rhs": {
-              "const": {
-               "val": "1"
-              }
-             }
-            }
-           },
-           {
-            "cmp": {
-             "op": "OpGe",
-             "lhs": {
-              "currentEnergy": {}
+              "currentComboPoints": {}
              },
              "rhs": {
               "variableRef": {
-               "name": "Paid-builder energy threshold"
+               "name": "Paid-builder pooling CP"
               }
              }
             }
            },
            {
-            "and": {
+            "or": {
              "vals": [
               {
-               "or": {
+               "and": {
                 "vals": [
                  {
-                  "not": {
-                   "val": {
-                    "talentIsKnown": {
-                     "talentId": {
-                      "spellId": 16958
-                     }
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentEnergy": {}
+                   },
+                   "rhs": {
+                    "variableRef": {
+                     "name": "Paid-builder energy threshold"
                     }
                    }
                   }
                  },
                  {
-                  "and": {
-                   "vals": [
-                    {
-                     "cmp": {
-                      "op": "OpGe",
-                      "lhs": {
-                       "talentRank": {
-                        "talentId": {
-                         "spellId": 16958
-                        }
-                       }
-                      },
-                      "rhs": {
-                       "const": {
-                        "val": "2"
-                       }
-                      }
-                     }
-                    },
-                    {
-                     "variableRef": {
-                      "name": "Use Ferocity with two Blood Frenzy points"
-                     }
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "Use Ferocity Hybrid tuning"
                     }
-                   ]
+                   }
+                  }
+                 },
+                 {
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "Howling Hybrid in a longer fight"
+                    }
+                   }
                   }
                  }
                 ]
                }
               },
               {
-               "cmp": {
-                "op": "OpLt",
-                "lhs": {
-                 "currentComboPoints": {}
-                },
-                "rhs": {
-                 "variableRef": {
-                  "name": "Paid-builder pooling CP"
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           {
-            "and": {
-             "vals": [
-              {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "talentRank": {
-                  "talentId": {
-                   "spellId": 16958
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentEnergy": {}
+                   },
+                   "rhs": {
+                    "variableRef": {
+                     "name": "Ferocity paid-builder energy threshold"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "Use Ferocity Hybrid tuning"
                   }
                  }
-                },
-                "rhs": {
-                 "const": {
-                  "val": "2"
-                 }
-                }
+                ]
                }
               },
               {
-               "not": {
-                "val": {
-                 "variableRef": {
-                  "name": "Use Ferocity with two Blood Frenzy points"
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentEnergy": {}
+                   },
+                   "rhs": {
+                    "variableRef": {
+                     "name": "Howling paid-builder energy threshold"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "Howling Hybrid in a longer fight"
+                  }
                  }
-                }
-               }
-              },
-              {
-               "cmp": {
-                "op": "OpLt",
-                "lhs": {
-                 "currentComboPoints": {}
-                },
-                "rhs": {
-                 "variableRef": {
-                  "name": "Paid-builder pooling CP with two Blood Frenzy points"
-                 }
-                }
+                ]
                }
               }
              ]
@@ -2502,40 +2770,10 @@
      }
     },
     {
-     "name": "Use Ferocity with two Blood Frenzy points",
+     "name": "Howling Hybrid in a longer fight",
      "value": {
       "and": {
        "vals": [
-        {
-         "and": {
-          "vals": [
-           {
-            "cmp": {
-             "op": "OpGe",
-             "lhs": {
-              "talentRank": {
-               "talentId": {
-                "spellId": 16958
-               }
-              }
-             },
-             "rhs": {
-              "const": {
-               "val": "2"
-              }
-             }
-            }
-           },
-           {
-            "talentIsKnown": {
-             "talentId": {
-              "spellId": 1322605
-             }
-            }
-           }
-          ]
-         }
-        },
         {
          "not": {
           "val": {
@@ -2548,9 +2786,13 @@
          }
         },
         {
-         "talentIsKnown": {
-          "talentId": {
-           "spellId": 1328613
+         "not": {
+          "val": {
+           "talentIsKnown": {
+            "talentId": {
+             "spellId": 16958
+            }
+           }
           }
          }
         },
@@ -2562,16 +2804,28 @@
          }
         },
         {
-         "auraIsKnown": {
-          "auraId": {
-           "spellId": 27851
+         "cmp": {
+          "op": "OpLt",
+          "lhs": {
+           "spellFullCooldown": {
+            "spellId": {
+             "spellId": 1322605
+            }
+           }
+          },
+          "rhs": {
+           "variableRef": {
+            "name": "Howling Shifting Power cooldown cutoff"
+           }
           }
          }
         },
         {
-         "auraIsActive": {
-          "auraId": {
-           "spellId": 27851
+         "not": {
+          "val": {
+           "variableRef": {
+            "name": "Use the short Claw Bite window"
+           }
           }
          }
         }
@@ -2678,16 +2932,111 @@
             "or": {
              "vals": [
               {
-               "cmp": {
-                "op": "OpGe",
-                "lhs": {
-                 "currentEnergy": {}
-                },
-                "rhs": {
-                 "variableRef": {
-                  "name": "Bite energy target"
+               "or": {
+                "vals": [
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "not": {
+                      "val": {
+                       "talentIsKnown": {
+                        "talentId": {
+                         "spellId": 16958
+                        }
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "currentEnergy": {}
+                      },
+                      "rhs": {
+                       "variableRef": {
+                        "name": "Bite energy target"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpEq",
+                      "lhs": {
+                       "talentRank": {
+                        "talentId": {
+                         "spellId": 16958
+                        }
+                       }
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "1"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "currentEnergy": {}
+                      },
+                      "rhs": {
+                       "variableRef": {
+                        "name": "Bite energy target with one Blood Frenzy point"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "talentRank": {
+                        "talentId": {
+                         "spellId": 16958
+                        }
+                       }
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "2"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "currentEnergy": {}
+                      },
+                      "rhs": {
+                       "variableRef": {
+                        "name": "Bite energy target with two Blood Frenzy points"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
                  }
-                }
+                ]
                }
               },
               {
@@ -2771,10 +3120,80 @@
        ]
       }
      }
+    },
+    {
+     "name": "Pool combo points for a bleed-immune Bite",
+     "value": {
+      "and": {
+       "vals": [
+        {
+         "targetIsBleedImmune": {}
+        },
+        {
+         "cmp": {
+          "op": "OpGe",
+          "lhs": {
+           "currentComboPoints": {}
+          },
+          "rhs": {
+           "variableRef": {
+            "name": "Bleed-immune Bite CP"
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Bleed-immune Bite is ready",
+     "value": {
+      "and": {
+       "vals": [
+        {
+         "auraIsActive": {
+          "auraId": {
+           "spellId": 768
+          }
+         }
+        },
+        {
+         "targetIsBleedImmune": {}
+        },
+        {
+         "cmp": {
+          "op": "OpGe",
+          "lhs": {
+           "currentComboPoints": {}
+          },
+          "rhs": {
+           "variableRef": {
+            "name": "Bleed-immune Bite CP"
+           }
+          }
+         }
+        },
+        {
+         "cmp": {
+          "op": "OpGe",
+          "lhs": {
+           "currentEnergy": {}
+          },
+          "rhs": {
+           "variableRef": {
+            "name": "Bleed-immune Bite energy"
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
     }
    ]
   },
-  "reactionTimeMs": 250,
+  "reactionTimeMs": 150,
   "distanceFromTarget": 25
  },
  "partyBuffs": {
@@ -2797,7 +3216,7 @@
   "vindication": true
  },
  "encounter": {
-  "apiVersion": 2,
+  "apiVersion": 4,
   "duration": 180,
   "durationVariation": 5,
   "executeProportion20": 0.2,
@@ -2838,6 +3257,7 @@
      3731,
      0,
      1428900,
+     0,
      0,
      0,
      0,

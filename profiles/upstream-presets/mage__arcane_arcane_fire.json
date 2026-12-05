@@ -77,12 +77,13 @@
   },
   "consumables": {
    "flaskId": 13512,
-   "foodId": 13931,
-   "mhImbueId": 20749,
+   "foodId": 13933,
+   "mhImbueId": 20750,
    "elixirIds": [
     13454,
     250348,
-    20007
+    250341,
+    250329
    ],
    "mhWeaponImbueId": 277502,
    "resourcePotId": 13444
@@ -105,6 +106,44 @@
   "rotation": {
    "type": "TypeAPL",
    "prepullActions": [
+    {
+     "action": {
+      "castSpell": {
+       "spellId": {
+        "itemId": 13937
+       }
+      }
+     },
+     "doAtValue": {
+      "math": {
+       "op": "OpMul",
+       "lhs": {
+        "math": {
+         "op": "OpAdd",
+         "lhs": {
+          "spellCastTime": {
+           "spellId": {
+            "spellId": 1326082
+           }
+          }
+         },
+         "rhs": {
+          "spellGcdHastedDuration": {
+           "spellId": {
+            "spellId": 1326082
+           }
+          }
+         }
+        }
+       },
+       "rhs": {
+        "const": {
+         "val": "-1"
+        }
+       }
+      }
+     }
+    },
     {
      "action": {
       "castSpell": {
@@ -217,6 +256,24 @@
     },
     {
      "action": {
+      "condition": {
+       "cmp": {
+        "op": "OpLe",
+        "lhs": {
+         "spellTimeToReady": {
+          "spellId": {
+           "spellId": 10199,
+           "rank": 7
+          }
+         }
+        },
+        "rhs": {
+         "const": {
+          "val": "200ms"
+         }
+        }
+       }
+      },
       "castSpell": {
        "spellId": {
         "spellId": 10199
@@ -594,7 +651,7 @@
     }
    ]
   },
-  "reactionTimeMs": 100,
+  "reactionTimeMs": 150,
   "channelClipDelayMs": 100,
   "distanceFromTarget": 20
  },
@@ -615,7 +672,7 @@
   "curseOfElements": true
  },
  "encounter": {
-  "apiVersion": 2,
+  "apiVersion": 4,
   "duration": 180,
   "durationVariation": 5,
   "executeProportion20": 0.2,
@@ -656,6 +713,7 @@
      3731,
      0,
      1428900,
+     0,
      0,
      0,
      0,

@@ -361,7 +361,7 @@
     }
    ]
   },
-  "reactionTimeMs": 100,
+  "reactionTimeMs": 150,
   "inFrontOfTarget": true,
   "distanceFromTarget": 5,
   "healingModel": {
@@ -441,6 +441,7 @@
      3731,
      0,
      1428900,
+     0,
      0,
      0,
      0,

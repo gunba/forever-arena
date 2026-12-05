@@ -23,7 +23,7 @@
      "enchant": 904
     },
     {
-     "id": 272106
+     "id": 272640
     },
     {
      "id": 13340,
@@ -38,25 +38,25 @@
      "enchant": 7656
     },
     {
-     "id": 272099,
+     "id": 15063,
      "enchant": 8206
     },
     {
      "id": 272397
     },
     {
-     "id": 18736,
+     "id": 15062,
      "enchant": 1508
     },
     {
-     "id": 13967,
-     "enchant": 1887
+     "id": 272496,
+     "enchant": 911
     },
     {
      "id": 272408
     },
     {
-     "id": 18500
+     "id": 19325
     },
     {
      "id": 22321
@@ -65,13 +65,13 @@
      "id": 13965
     },
     {
-     "id": 13285,
+     "id": 12784,
      "enchant": 2646
     },
     {},
     {
-     "id": 19107,
-     "enchant": 8720
+     "id": 280020,
+     "enchant": 664
     }
    ]
   },
@@ -116,6 +116,18 @@
   "rotation": {
    "type": "TypeAPL",
    "prepullActions": [
+    {
+     "action": {
+      "groupReference": {
+       "groupName": "Track the target"
+      }
+     },
+     "doAtValue": {
+      "const": {
+       "val": "-24s"
+      }
+     }
+    },
     {
      "action": {
       "castSpell": {
@@ -1017,6 +1029,74 @@
        }
       }
      ]
+    },
+    {
+     "name": "Track the target",
+     "actions": [
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "spellId": 1494
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "spellId": 19878
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "spellId": 19879
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "spellId": 19880
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "spellId": 19882
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "spellId": 19883
+         }
+        }
+       }
+      },
+      {
+       "action": {
+        "castSpell": {
+         "spellId": {
+          "spellId": 19884
+         }
+        }
+       }
+      }
+     ]
     }
    ],
    "valueVariables": [
@@ -1329,6 +1409,7 @@
      3731,
      0,
      1428900,
+     0,
      0,
      0,
      0,

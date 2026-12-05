@@ -30,7 +30,7 @@
     },
     {
      "id": 14152,
-     "enchant": 1893
+     "enchant": 8492
     },
     {
      "id": 226929,
@@ -38,7 +38,7 @@
     },
     {
      "id": 226930,
-     "enchant": 7647
+     "enchant": 8492
     },
     {
      "id": 18405
@@ -55,21 +55,19 @@
      "id": 272406
     },
     {
-     "id": 12543
+     "id": 22339
     },
     {
-     "id": 22268
+     "id": 272438
     },
     {
      "id": 13968
     },
     {
-     "id": 22383,
-     "enchant": 8217
+     "id": 944,
+     "enchant": 7662
     },
-    {
-     "id": 19315
-    },
+    {},
     {
      "id": 13938
     }
@@ -77,14 +75,15 @@
   },
   "consumables": {
    "flaskId": 13512,
-   "foodId": 13931,
-   "mhImbueId": 20749,
+   "foodId": 13933,
+   "mhImbueId": 20750,
    "elixirIds": [
     13454,
     250348,
-    20007
+    250341,
+    250329
    ],
-   "mhWeaponImbueId": 277502,
+   "mhWeaponImbueId": 277500,
    "resourcePotId": 13444
   },
   "buffs": {
@@ -105,6 +104,32 @@
   "rotation": {
    "type": "TypeAPL",
    "prepullActions": [
+    {
+     "action": {
+      "castSpell": {
+       "spellId": {
+        "itemId": 13937
+       }
+      }
+     },
+     "doAtValue": {
+      "math": {
+       "op": "OpMul",
+       "lhs": {
+        "spellCastTime": {
+         "spellId": {
+          "spellId": 18809
+         }
+        }
+       },
+       "rhs": {
+        "const": {
+         "val": "-1"
+        }
+       }
+      }
+     }
+    },
     {
      "action": {
       "castSpell": {
@@ -483,7 +508,7 @@
     }
    ]
   },
-  "reactionTimeMs": 100,
+  "reactionTimeMs": 150,
   "channelClipDelayMs": 100,
   "distanceFromTarget": 20
  },
@@ -504,7 +529,7 @@
   "curseOfElements": true
  },
  "encounter": {
-  "apiVersion": 2,
+  "apiVersion": 4,
   "duration": 180,
   "durationVariation": 5,
   "executeProportion20": 0.2,
@@ -545,6 +570,7 @@
      3731,
      0,
      1428900,
+     0,
      0,
      0,
      0,

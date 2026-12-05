@@ -23,54 +23,52 @@
      "enchant": 8218
     },
     {
-     "id": 19050
+     "id": 18681
     },
     {
      "id": 272411,
      "enchant": 2621
     },
     {
-     "id": 280057,
+     "id": 14153,
      "enchant": 8492
     },
     {
      "id": 18497,
-     "enchant": 1901
+     "enchant": 7665
     },
     {
-     "id": 18408,
+     "id": 14146,
      "enchant": 8492
     },
     {
-     "id": 11662
+     "id": 18405
     },
     {
      "id": 13170,
-     "enchant": 8492
+     "enchant": 2544
     },
     {
      "id": 11822,
-     "enchant": 911
+     "enchant": 8492
     },
     {
      "id": 272406
     },
     {
-     "id": 12545
-    },
-    {
-     "id": 18467
+     "id": 22339
     },
     {
      "id": 13968
     },
     {
-     "id": 13964,
-     "enchant": 8217
+     "id": 272438
     },
     {
-     "id": 11904
+     "id": 13937,
+     "enchant": 7662
     },
+    {},
     {
      "id": 13938
     }
@@ -183,6 +181,44 @@
   "rotation": {
    "type": "TypeAPL",
    "prepullActions": [
+    {
+     "action": {
+      "castSpell": {
+       "spellId": {
+        "itemId": 13937
+       }
+      }
+     },
+     "doAtValue": {
+      "math": {
+       "op": "OpMul",
+       "lhs": {
+        "math": {
+         "op": "OpAdd",
+         "lhs": {
+          "spellCastTime": {
+           "spellId": {
+            "spellId": 17924
+           }
+          }
+         },
+         "rhs": {
+          "spellTravelTime": {
+           "spellId": {
+            "spellId": 17924
+           }
+          }
+         }
+        }
+       },
+       "rhs": {
+        "const": {
+         "val": "-0.9"
+        }
+       }
+      }
+     }
+    },
     {
      "action": {
       "castSpell": {
@@ -455,7 +491,7 @@
           "dotIsActive": {
            "spellId": {
             "spellId": 11668,
-            "rank": 8
+            "rank": 7
            }
           }
          },
@@ -679,7 +715,7 @@
          "dotRemainingTime": {
           "spellId": {
            "spellId": 11668,
-           "rank": 8
+           "rank": 7
           }
          }
         },
@@ -695,7 +731,7 @@
       "castSpell": {
        "spellId": {
         "spellId": 11668,
-        "rank": 8
+        "rank": 7
        }
       }
      }
@@ -1059,7 +1095,7 @@
               "dotBaseDuration": {
                "spellId": {
                 "spellId": 11668,
-                "rank": 8
+                "rank": 7
                }
               }
              }
@@ -2136,7 +2172,7 @@
               "dotRemainingTime": {
                "spellId": {
                 "spellId": 11668,
-                "rank": 8
+                "rank": 7
                }
               }
              },
@@ -2155,7 +2191,7 @@
         "castSpell": {
          "spellId": {
           "spellId": 11668,
-          "rank": 8
+          "rank": 7
          }
         }
        }
@@ -2446,7 +2482,7 @@
   "curseOfWeakness": true
  },
  "encounter": {
-  "apiVersion": 2,
+  "apiVersion": 4,
   "duration": 180,
   "durationVariation": 5,
   "executeProportion20": 0.2,
@@ -2487,6 +2523,7 @@
      3731,
      0,
      1428900,
+     0,
      0,
      0,
      0,
