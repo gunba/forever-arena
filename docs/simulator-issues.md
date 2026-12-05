@@ -93,6 +93,12 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   placeholder items and the other faction's honor-rank gear and battleground reputation rewards are listed
   from ForeverGear's data (`tools/forevergear-policy.py`). An item with no known source is allowed: Forever has
   not launched, and many of its items have no source recorded yet.
+- Ravager's spin (9632) is meant to stop the wearer's auto attacks for its 9 s, but upstream only moves the next
+  swing to the spin's end (`PauseMeleeBy`), and a haste change during the spin (Flurry, Enrage) reschedules it
+  from the weapon's speed, so white swings and the Cleaves and Heroic Strikes queued on them land during the spin.
+  On 10-mob Cathedral pulls this was about 6% of a Ravager build's damage; on one target about 0.4%. The engine
+  stops warriors' and hunters' swings for the whole spin (`engine/ravager.go`); other classes that can wield it
+  are not covered yet.
 - Stratholme Holy Water (13180) and Anthion's Holy Water (22151) damage only Undead in the game, but upstream
   registers them as ordinary explosives that hit any target, including the arena's mechanical boss. The policy
   denies both (`deny_consumables`).

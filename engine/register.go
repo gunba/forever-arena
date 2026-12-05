@@ -29,7 +29,8 @@ import (
 // factory that keeps them in combat while Bloodrage runs (bloodrageKeepsInCombat); rogues and DPS
 // warriors also give their auto attacks the weapons a pre-pull swap equips (prepullSwapsRefreshAutoAttacks),
 // and the two tanks, protection warriors and paladins, record their threat on each target (recordTargetThreat);
-// warriors and protection paladins get Deathbone Guardian's 5-piece bonus upstream leaves out (deathboneExpertise).
+// warriors and protection paladins get Deathbone Guardian's 5-piece bonus upstream leaves out (deathboneExpertise);
+// warriors and hunters stop swinging for the whole of Ravager's spin (ravagerSpinStopsSwings).
 // Upstream
 // panics on a second factory for a spec, so the list is repeated here rather than amended;
 // tools/update-upstream.sh shows any change to upstream's list.
@@ -52,7 +53,22 @@ func registerAll() {
 	feralbear.RegisterFeralBearDruid()
 	restoDruid.RegisterRestorationDruid()
 
-	hunter.RegisterHunter()
+	core.RegisterAgentFactory(
+		proto.Player_Hunter{},
+		proto.Spec_SpecHunter,
+		func(character *core.Character, options *proto.Player, raid *proto.Raid) core.Agent {
+			agent := hunter.NewHunter(character, options, options.GetHunter().Options.ClassOptions, raid)
+			ravagerSpinStopsSwings(agent.GetCharacter())
+			return agent
+		},
+		func(player *proto.Player, spec interface{}) {
+			playerSpec, ok := spec.(*proto.Player_Hunter)
+			if !ok {
+				panic("Invalid spec value for Hunter!")
+			}
+			player.Spec = playerSpec
+		},
+	)
 
 	mage.RegisterMage()
 
@@ -111,6 +127,7 @@ func registerAll() {
 			bloodrageKeepsInCombat(agent.GetCharacter())
 			prepullSwapsRefreshAutoAttacks(agent.GetCharacter())
 			deathboneExpertise(agent.GetCharacter())
+			ravagerSpinStopsSwings(agent.GetCharacter())
 			return agent
 		},
 		func(player *proto.Player, spec interface{}) {
@@ -130,6 +147,7 @@ func registerAll() {
 			prepullSwapsRefreshAutoAttacks(agent.GetCharacter())
 			recordTargetThreat(agent.GetCharacter())
 			deathboneExpertise(agent.GetCharacter())
+			ravagerSpinStopsSwings(agent.GetCharacter())
 			return agent
 		},
 		func(player *proto.Player, spec interface{}) {
