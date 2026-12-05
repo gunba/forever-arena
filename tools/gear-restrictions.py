@@ -110,6 +110,7 @@ DARKMOON_VENDORS = {'Lhara'}
 REPORTED_UNOBTAINABLE_ENCHANTS = {8719: 'Wild Leather Armor Kit: its pattern comes from a raid, players report; the raids open on 9 December'}
 REFUSED_CONSUMABLES = {284868: 'Holy Hand Grenade of Alterac: the simulator leaves out its backfire',
                        1400: 'Swiftfeather Token: no known source; the game files mark it unused',
+                       15723: 'Tea with Sugar: a one-time quest reward with three charges, which a raider cannot replace',
                        **{i: f'{n}: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date'
                           for i, n in ((23194, 'Lesser Mark of the Dawn'), (23195, 'Mark of the Dawn'), (23196, 'Greater Mark of the Dawn'))}}
 ARCANITE_BAR = 12360
