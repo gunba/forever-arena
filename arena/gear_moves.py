@@ -137,6 +137,18 @@ def near(margin):
     return lambda rows: [r for r in rows if r[0] > -margin]
 
 
+def near_best(margin, count):
+    """The best count rows of each group within margin of the base: near(margin) alone keeps nearly every move of a
+    slot left empty, since anything beats nothing there."""
+    def keep(rows):
+        by = {}
+        for row in rows:
+            if row[0] > -margin:
+                by.setdefault(row[1], []).append(row)
+        return [r for v in by.values() for r in sorted(v, key=lambda r: -r[0])[:count]]
+    return keep
+
+
 def gaining(rows):
     return [r for r in rows if r[0] > 0]
 

@@ -6,20 +6,24 @@ nothing (at most four passes). Rotation, talents, consumables and the swap set s
 Single swaps are screened on 400 paired fights, the near ones rescored on 3,000 and the best three a slot confirmed
 on 10,000 fresh fights; set combinations on 1,000, 4,000 (the best three a set) and 10,000.
 
-    tools/gear-search.py PROFILE RUN [--single-target] [--start REQUEST] [--require-set SETS:PIECES] [--out FILE]
-      RUN is a run directory or its name under ~/.cache/forever-arena/runs. --single-target keeps the bank's fight
-      lengths with one target a fight and removes the swap set. --start begins from another request (default: the
-      profile's), which must already be legal. --require-set keeps a set bonus on every build: PIECES worn items of
+    tools/gear-search.py PROFILE RUN [--single-target] [--start REQUEST] [--refit] [--passes N] [--require-set SETS:PIECES] [--out FILE]
+      RUN is a run directory or its name under ~/.cache/forever-arena/runs, whose calibrated bank and engine are used,
+      or a single-target bank file such as profiles/banks/single.json, run on build/arena-sim. --single-target keeps
+      the bank's fight lengths with one target a fight and removes the swap set. --start begins from another request
+      (default: the profile's), which must already be legal. --refit first takes off every item the profile's rules
+      refuse, leaving its enchant for the item that replaces it, and drops the rotation's uses of those items; the
+      rest of the request must already be legal. --passes caps the passes (default 4). --require-set keeps a set bonus on every build: PIECES worn items of
       one of the comma-separated item set ids, such as 281,537:4 for the Horde warrior honor sets' shorter Intercept
       cooldown; it may be repeated. THREADS (4) and WORKERS (5) come from the environment.
 
 Writes the best request to --out (default ~/.cache/forever-arena/gear-search/PROFILE[_single].request.json) and the
 moves applied beside it (the same name ending .moves.json)."""
-import argparse, json, shutil, sys
+import argparse, copy, json, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'arena'))
+import bank as B
 import gear_moves as G
 import profiles as PR
 
@@ -34,9 +38,9 @@ def search(scorer, start, policy, catalog, passes=4, refused_uses=()):
     for number in range(1, passes + 1):
         applied = []
         for kind, moves, steps in (
-                ('slots', G.slot_moves(catalog, build), [(400, 8484000001, G.near(3)), (3000, 8585000001, G.best_per_group(3)),
+                ('slots', G.slot_moves(catalog, build), [(400, 8484000001, G.near_best(3, 6)), (3000, 8585000001, G.best_per_group(3)),
                                                           (10000, 8686000001, G.best_per_group(3))]),
-                ('sets', G.set_moves(catalog, build), [(1000, 8888000001, G.near(5)), (4000, 8585000001, G.best_per_group(3)),
+                ('sets', G.set_moves(catalog, build), [(1000, 8888000001, G.near_best(5, 6)), (4000, 8585000001, G.best_per_group(3)),
                                                         (10000, 8686000001, G.gaining)])):
             print(f'pass {number} {kind}: {len(moves)} moves', flush=True)
             confirmed = G.screen(scorer, build, moves, policy, on_use, steps)
@@ -50,6 +54,24 @@ def search(scorer, start, policy, catalog, passes=4, refused_uses=()):
     return build, history
 
 
+def without_refused(request, catalog):
+    """The request without the items its catalog does not offer in their slots, each slot keeping only its enchant,
+    and without the rotation's uses of those items; and the (slot, item id) pairs taken off."""
+    request = copy.deepcopy(request)
+    legal = {name: {item['id'] for item in items} for name, items in catalog['slots'].items()}
+    items, removed = G.equipment(request), []
+    for slot, item in enumerate(items):
+        if item.get('id') and item['id'] not in legal.get(G.SLOTS.get(slot), ()):
+            removed.append((slot, item['id']))
+            items[slot] = {'enchant': item['enchant']} if item.get('enchant') else {}
+    ids = {i for _, i in removed}
+    rotation = G.player(request)['rotation']
+    for key in ('prepullActions', 'priorityList'):
+        if key in rotation:
+            rotation[key] = [a for a in rotation[key] if not (a.get('action') or {}).get('castSpell', {}).get('spellId', {}).get('itemId') in ids]
+    return request, removed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('profile')
@@ -57,10 +79,18 @@ def main():
     parser.add_argument('--single-target', action='store_true')
     parser.add_argument('--start')
     parser.add_argument('--require-set', action='append', default=[])
+    parser.add_argument('--refit', action='store_true')
+    parser.add_argument('--passes', type=int, default=4)
     parser.add_argument('--out')
     args = parser.parse_args()
-    run = Path(args.run) if '/' in args.run else Path.home() / '.cache/forever-arena/runs' / args.run
-    bank = json.loads((run / 'rules.json').read_text())['bank']
+    if args.run.endswith('.json'):
+        bank = B.load_spec(args.run)
+        if set(bank['targets']) != {'1'}:
+            raise SystemExit('a bank file is uncalibrated, so only a single-target one can score builds; give a run instead')
+    else:
+        run = Path(args.run) if '/' in args.run else Path.home() / '.cache/forever-arena/runs' / args.run
+        bank = json.loads((run / 'rules.json').read_text())['bank']
+        G.ENGINE = run / 'engine/arena-sim'
     profile = PR.load(args.profile)
     if args.require_set:
         sets = [{'sets': [int(i) for i in ids.split(',')], 'pieces': int(pieces)}
@@ -77,9 +107,14 @@ def main():
     G.ENGINE = Path(shutil.copy2(G.ENGINE, out.parent / f'{stem}.arena-sim'))
     scorer = G.Scorer(bank, areas=start['encounter'].get('areaTypes') or [])
     catalog = PR.catalog_for(start, policy)
+    if args.refit:
+        start, removed = without_refused(start, catalog)
+        print('taken off:', ', '.join(f'{G.SLOT_NAMES[s]} {i}' for s, i in removed) or 'nothing', flush=True)
+        if problems := PR.legality(start, policy):
+            raise SystemExit(f'still not legal: {problems}')
     before = scorer.score(start, 10000, 8787000001)[0]
     refused = [i for rule in (profile.get('identity') or {}).get('forbidden_actions', []) for i in rule.get('item_ids', [])]
-    build, history = search(scorer, start, policy, catalog, refused_uses=refused)
+    build, history = search(scorer, start, policy, catalog, passes=args.passes, refused_uses=refused)
     after = scorer.score(build, 10000, 8787000001)[0]
     out.write_text(json.dumps(build))
     (out.parent / f'{stem}.moves.json').write_text(json.dumps({'before': round(before, 2), 'after': round(after, 2), 'passes': history}, indent=1))
