@@ -143,13 +143,13 @@ func runSim(args []string) {
 			fail(problems[0])
 		}
 	}
-	parts := core.SplitSimRequestForConcurrency(request, int32(*threads))
-	if parts.ErrorResult != "" {
-		fail(parts.ErrorResult)
+	parts, err := splitRequest(request, int32(*threads))
+	if err != nil {
+		fail(err.Error())
 	}
-	results := make([]*proto.RaidSimResult, len(parts.Requests))
+	results := make([]*proto.RaidSimResult, len(parts))
 	var workers sync.WaitGroup
-	for i, part := range parts.Requests {
+	for i, part := range parts {
 		workers.Add(1)
 		go func(index int, input *proto.RaidSimRequest) {
 			defer workers.Done()

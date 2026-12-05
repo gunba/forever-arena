@@ -330,21 +330,20 @@ func fightDurations(s BankScenario) []float64 {
 	return out
 }
 
-// runSplit simulates the request across threads; fight i keeps seed RandomSeed+i.
-// runSplit runs the request's fights across threads. It also returns each part's starting seed, in the order
-// the combined result lists the parts' fights.
+// runSplit runs the request's fights across threads, fight i on seed RandomSeed+i. It also returns each part's
+// starting seed, in the order the combined result lists the parts' fights.
 func runSplit(request *proto.RaidSimRequest, threads int) (*proto.RaidSimResult, []int64) {
-	parts := core.SplitSimRequestForConcurrency(request, int32(threads))
-	if parts.ErrorResult != "" {
-		return &proto.RaidSimResult{Error: &proto.ErrorOutcome{Message: parts.ErrorResult}}, nil
+	parts, err := splitRequest(request, int32(threads))
+	if err != nil {
+		return &proto.RaidSimResult{Error: &proto.ErrorOutcome{Message: err.Error()}}, nil
 	}
-	seeds := make([]int64, len(parts.Requests))
-	for i, part := range parts.Requests {
+	seeds := make([]int64, len(parts))
+	for i, part := range parts {
 		seeds[i] = part.SimOptions.RandomSeed
 	}
-	results := make([]*proto.RaidSimResult, len(parts.Requests))
+	results := make([]*proto.RaidSimResult, len(parts))
 	var workers sync.WaitGroup
-	for i, part := range parts.Requests {
+	for i, part := range parts {
 		workers.Add(1)
 		go func(index int, input *proto.RaidSimRequest) {
 			defer workers.Done()
