@@ -1,6 +1,6 @@
 {
  "key": "warrior_fury_hyjal_st",
- "label": "Fury on single targets in Hyjal Summit, every obtainable item: all crafts, PvP and reputation rewards, Darkmoon Faire rewards and the Natural flasks; no world boss loot or items of no known source",
+ "label": "Fury on single targets in Hyjal Summit, any spec: every obtainable item but the battleground factions' Exalted rewards (all crafts, other PvP and reputation rewards, the Natural flasks); no Darkmoon Faire rewards, world boss loot or items of no known source",
  "class": "ClassWarrior",
  "spec": "SpecDpsWarrior",
  "request": {
@@ -23,7 +23,7 @@
           "enchant": 856
          },
          {
-          "id": 272105
+          "id": 272637
          },
          {
           "id": 272414,
@@ -34,11 +34,11 @@
           "enchant": 1891
          },
          {
-          "id": 19578,
+          "id": 12936,
           "enchant": 1885
          },
          {
-          "id": 272095,
+          "id": 272478,
           "enchant": 2563
          },
          {
@@ -53,13 +53,13 @@
           "enchant": 1887
          },
          {
-          "id": 19325
+          "id": 19510
          },
          {
           "id": 260219
          },
          {
-          "id": 19289
+          "id": 11815
          },
          {
           "id": 22321
@@ -88,7 +88,6 @@
         ],
         "explosiveId": 18641,
         "extraIds": [
-         1400,
          8410,
          10646,
          12217,
@@ -5892,7 +5891,10 @@
   "changes": [
    "20 Nov: single-target fights (profiles/banks/single.json); the 7+ target Ravager swap set and its swap actions removed; Darkmoon Card: Maelstrom for Hand of Justice (tools/gear-conditions.py --single-target neutral build, +1.7)",
    "20 Nov: upstream's default Fury rotation and talents (warrior__fury_pre_bis, 30303213002-050530045122100231) in place of the Hyjal winner's multi-target rotation, talents and spell waits; gear and consumables kept",
-   "20 Nov, after round 1 (1109.1 from upstream's default rotation): round 2 starts from the Hyjal round-3 winner's rotation, talents and spell waits on the round-1 start gear (about 1120 on these fights)"
+   "20 Nov, after round 1 (1109.1 from upstream's default rotation): round 2 starts from the Hyjal round-3 winner's rotation, talents and spell waits on the round-1 start gear (about 1120 on these fights)",
+   "5 Dec: Darkmoon Faire rewards refused (Jordan: \"No darkmoon\"), battleground Exalted rewards refused, as for the hunter",
+   "5 Dec: Swiftfeather Token (no known source) taken out of the consumables",
+   "5 Dec: the refused Darkmoon Faire rewards refitted (tools/gear-search.py --refit, 2 passes on single.json): Truestrike Shoulders, Battleborn Armbraces, Stormshroud Gloves, Cutthroat's Signet and Hand of Justice, then Premier Mortarplate Gloves and Shoulders and Legionnaire's Band; 969.2 with the slots empty, 1093.2 after"
   ]
  },
  "history": [
@@ -11669,15 +11671,13 @@
  },
  "gear_restrictions": [
   "unobtainable",
-  "no_adaptive"
+  "no_adaptive",
+  "no_pvp_exalted"
  ],
  "allow_consumables": [
   274273,
   274274,
   274275,
   274276
- ],
- "allow_restrictions": [
-  "darkmoon"
  ]
 }

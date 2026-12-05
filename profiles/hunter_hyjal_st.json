@@ -1,6 +1,6 @@
 {
  "key": "hunter_hyjal_st",
- "label": "Hunter on single targets in Hyjal Summit, every obtainable item but the battleground factions' Exalted rewards: all crafts, other PvP and reputation rewards, Darkmoon Faire rewards and the Natural flasks; no world boss loot or items of no known source",
+ "label": "Hunter on single targets in Hyjal Summit, any spec: every obtainable item but the battleground factions' Exalted rewards (all crafts, other PvP and reputation rewards, the Natural flasks); no Darkmoon Faire rewards, world boss loot or items of no known source",
  "class": "ClassHunter",
  "spec": "SpecHunter",
  "request": {
@@ -82,7 +82,6 @@
          13454,
          247755,
          250328,
-         250337,
          250338,
          250341,
          250343,
@@ -1809,7 +1808,9 @@
   "made_at": "2026-11-20",
   "changes": [
    "20 Nov: single-target fights (profiles/banks/single.json); rules as hunter_sv_weave",
-   "20 Nov: talents open to any spec (no tree floors or caps; hunter_sv_weave held Marksmanship 17+, Survival 28+, Beast Mastery 3 or less)"
+   "20 Nov: talents open to any spec (no tree floors or caps; hunter_sv_weave held Marksmanship 17+, Survival 28+, Beast Mastery 3 or less)",
+   "5 Dec: Darkmoon Faire rewards refused (Jordan: \"No darkmoon\"), battleground Exalted rewards refused, as for the hunter",
+   "5 Dec: Elixir of the Owl dropped (it does not stack with the other Critical Strike elixir; keeping the other scores 1115.9)"
   ]
  },
  "history": [
@@ -3530,8 +3531,5 @@
   274274,
   274275,
   274276
- ],
- "allow_restrictions": [
-  "darkmoon"
  ]
 }
