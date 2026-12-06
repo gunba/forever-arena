@@ -95,11 +95,10 @@
         ],
         "flaskId": 274274,
         "foodId": 20452,
-        "mhImbueId": 18262,
+        "mhImbueId": 12643,
         "offensivePotId": 250953,
         "ohImbueId": 3824,
-        "resourcePotId": 13442,
-        "swapMhImbueId": 18262
+        "resourcePotId": 13442
        },
        "dpsWarrior": {
         "options": {
@@ -4513,7 +4512,9 @@
     "familywise_lower_bound": 41.79466368332667,
     "scope": "One-sided 95% lower bound; the winner's stage build beat the confirmed winner on the same fights"
    },
-   "link": "https://tinyurl.com/23a69p24"
+   "link": "https://tinyurl.com/24rbtbho",
+   "imbue_change": "Dense Weightstone on Persuader for Elemental Sharpening Stone, which does not exist in Forever: 1133.2 on the holdout fights (1135.6 with it); swap imbue dropped",
+   "link_before_imbue_change": "https://tinyurl.com/23a69p24"
   }
  ],
  "start_request": {

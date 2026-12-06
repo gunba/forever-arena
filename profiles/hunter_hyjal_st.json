@@ -96,7 +96,7 @@
         ],
         "flaskId": 274274,
         "foodId": 250072,
-        "mhImbueId": 18262,
+        "mhImbueId": 3824,
         "potions": [
          250943
         ],
@@ -2027,14 +2027,16 @@
    "replaced_winner": true,
    "candidate_id": "c20a0681378ec75ec50d41550e5e1260131f81e64eca5d79033ad01012d79d11",
    "note": "The round's winner (1195.4 on its 5,000 holdout fights) uses Tea with Sugar, a one-time quest reward with three charges that a raider cannot replace (refused since 8d96f9f). Agent-04's tea-free build from the winner's stage, with Razorlash Root, scores 1192.8 on the same holdout fights (starting build 1114.9).",
-   "link": "https://tinyurl.com/2xvwymv6",
+   "link": "https://tinyurl.com/29d8kryd",
    "holdout": {
     "mean_dps": 1192.8,
     "fights": 5000,
     "seed_start": 1322668331,
     "baseline": 1114.9,
     "round_winner_with_tea": 1195.4
-   }
+   },
+   "imbue_change": "Shadow Oil on Arcanite Reaper for Elemental Sharpening Stone, which does not exist in Forever: 1190.3 on the holdout fights (1192.8 with it)",
+   "link_before_imbue_change": "https://tinyurl.com/2xvwymv6"
   }
  ],
  "start_request": {

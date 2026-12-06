@@ -1,11 +1,12 @@
 # Tasks
 
-## Single-target DPS rounds: Warrior and Hunter (any spec)
+## Single-target DPS rounds: Warrior and Hunter (any spec) — done, awaiting Jordan on two hunter items
 - Who: the WoW sim arena conversation in Desk (Jordan's build searches).
 - Goal: Jordan (5 Dec 2026) asked for maximum single-target DPS rounds for a Warrior and a Hunter, any spec and build: talents, gear, enchants, consumables and APL all open. Rules he set: every obtainable item and the Natural flasks, but no Darkmoon Faire rewards, world-boss loot or battleground Exalted rewards; Hyjal Summit; Windshaper Skyborne; one boss with full raid buffs and debuffs; 2-5 minute fights (profiles/banks/single.json). Warrior agents run on openai-codex/gpt-6.2-sol (reasoning xhigh), Hunter agents on openai-codex/gpt-6.1-terra (max).
-- State: upstream updated to 0f5a06ad8b (5b858a4) and the Ravager spin fix added (8b661a0). hunter_hyjal_st is legal (1115.9 on the new engine). warrior_fury_hyjal_st's refused items (Darkmoon rewards) are being refitted with `tools/gear-search.py warrior_fury_hyjal_st profiles/banks/single.json --refit --passes 2` (unit gear-warrior-st, log ~/.cache/forever-arena/logs/gear-warrior-st.log, result ~/.cache/forever-arena/gear-search/warrior_fury_hyjal_st.request.json). Next: put the refit request into the profile, run the warrior round, then the hunter round, one at a time; confirm, promote, link, report to Jordan, send the APLs to Gunba.
+- State: upstream updated to 0f5a06ad8b (5b858a4), Ravager spin fix (8b661a0), both starting builds legal (f1ab131: warrior 1093.2 after a --refit gear search, hunter 1115.9). The warrior round warrior_fury_hyjal_st-20261205-r03 is done and promoted (f1ccb67: 1135.6 against 1092.7, https://tinyurl.com/23a69p24) and sent to Gunba. The hunter round hunter_hyjal_st-20261205-r02 is done: its winner used Tea with Sugar (now refused, 8d96f9f), so agent-04's tea-free build was promoted (cebc1e5: 1192.8 against 1114.9 on the holdout fights, https://tinyurl.com/2xvwymv6) and sent to Gunba. Open: Jordan to say whether Swiftfeather Arrow and SAF-T Ultra Precision Scope (crafted, schematics of no known source) count as obtainable; if not, refuse them and refit the hunter.
 - Files: launch scripts and briefs in ~/.cache/forever-arena/launch/ (warrior-st.sh, hunter-st.sh); runs go to ~/.cache/forever-arena/runs/warrior_fury_hyjal_st-20261205-r03 and hunter_hyjal_st-20261205-r02.
 - Checks: each profile passes `python3 arena/profiles.py check` before its round; a winner is confirmed on its holdout fights before promotion.
+- Note: Elemental Sharpening Stone is refused since 5 Dec (Jordan: it does not exist in Forever); both builds switched imbues (warrior Dense Weightstone 1133.2, hunter Shadow Oil 1190.3, on the holdout fights). Other profiles that use it fail the check until refitted.
 
 ## Profiles failing on upstream 0f5a06ad8b
 - Who: the WoW sim arena conversation in Desk.
