@@ -36,8 +36,8 @@ METRICS = {
     'tps': ('TPS', 'threat per second over all targets'),
     'tps_min': ('TPS', 'threat per second on the least-threatened target, which with one target is all its threat per second'),
     'tps_alive': ('TPS', 'threat per second on the least-threatened target (with one target, all its threat per second) '
-                  'in a fight the tank survives, and 0 in a fight where its health reaches 0, which counts as a wipe: '
-                  'the boss hits as a raid boss and the raid\'s healers keep it up at a fixed healing per second'),
+                  'in a fight the tank survives, and 0 in a fight where its health reaches 0, which counts as a wipe; '
+                  'its healers heal it at a fixed rate'),
     'dtps': ('DTPS', 'damage taken per second'),
     'exchange': ('exchange', 'damage dealt per second over damage taken per second, times 1000, fight by fight: '
                  'which of two players with like health dies first'),
@@ -100,14 +100,36 @@ def load_spec(path):
     low_point = spec.get('eat_low_point', False)
     if not isinstance(low_point, bool) or (low_point and metric != 'clear'):
         raise ValueError('eat_low_point is true or false, and true only for a clear bank')
-    opponents = spec.get('opponents') or []
+    # Opponents (or situations) each have a target, a share of the fights and, optionally, their own target counts,
+    # fight lengths and healing per second for the first player (a tank's healers in that kind of group).
+    opponents = []
+    for o in spec.get('opponents') or []:
+        counts = {int(k): float(v) for k, v in (o.get('targets') or {'1': 1}).items()}
+        span = o.get('duration')
+        healing = o.get('healing_hps')
+        healing = {int(k): float(v) for k, v in healing.items()} if isinstance(healing, dict) else healing
+        if (any(k < 1 or k > 20 or v <= 0 for k, v in counts.items()) or abs(sum(counts.values()) - 1) > 1e-9
+                or (span and not 0 < float(span['min']) < float(span['max']))
+                or (isinstance(healing, dict) and (set(healing) != set(counts) or min(healing.values()) <= 0))
+                or (healing is not None and not isinstance(healing, dict) and float(healing) <= 0)):
+            raise ValueError(f'Opponent {o.get("name")}: target shares for 1-20 targets that sum to 1, a duration with '
+                             '0 < min < max, and positive healing_hps (a number, or one per target count)')
+        opponents.append({**o, 'targets': {str(k): counts[k] for k in sorted(counts)},
+                          **({'duration': {'min': float(span['min']), 'max': float(span['max'])}} if span else {}),
+                          **({'healing_hps': {str(k): v for k, v in sorted(healing.items())} if isinstance(healing, dict)
+                              else float(healing)} if healing is not None else {})})
     if opponents:
         names = [o.get('name') for o in opponents]
+        own_counts = any(o.get('targets') for o in spec['opponents'])
         if (len(set(names)) != len(names) or not all(isinstance(n, str) and n and '/' not in n for n in names)
                 or any(float(o.get('share', 0)) <= 0 or not isinstance(o.get('target'), dict) for o in opponents)
-                or abs(sum(float(o['share']) for o in opponents) - 1) > 1e-9 or set(shares) != {1}):
-            raise ValueError('A bank\'s opponents have distinct names without "/", positive shares that sum to 1 and a target '
-                             'each, and the bank has single-target fights only')
+                or abs(sum(float(o['share']) for o in opponents) - 1) > 1e-9 or (set(shares) != {1} and not own_counts)
+                or any(o['target'].get('name') != o['name'] for o in opponents)):
+            raise ValueError('A bank\'s opponents have distinct names without "/" that their targets carry, positive shares '
+                             'that sum to 1 and a target each; without their own target counts the bank has single-target '
+                             'fights only')
+        if not any('1' in o['targets'] for o in opponents):
+            raise ValueError('A bank needs single-target fights: they set the scale')
     reference = spec.get('scale_reference', 'own')
     if reference not in ('own', 'even_share') or (reference == 'even_share' and metric != 'tps_min'):
         raise ValueError('scale_reference is own, or even_share for the tps_min metric')
@@ -141,7 +163,9 @@ def load_spec(path):
             **({'rest_hps': rest} if rest else {}),
             **({'eat_low_point': True} if low_point else {}),
             **({'opponents': [{'name': o['name'], 'share': float(o['share']), 'target': o['target'],
-                               **({'about': o['about']} if o.get('about') else {})} for o in opponents]} if opponents else {}),
+                               **({'targets': o['targets']} if (spec['opponents'][i].get('targets')) else {}),
+                               **{key: o[key] for key in ('duration', 'healing_hps', 'about') if o.get(key)}}
+                              for i, o in enumerate(opponents)]} if opponents else {}),
             **({'defense_floor': floor} if floor else {}),
             **({'effective_health': True} if effective_health else {}),
             **({'parse': guard_list[0] if len(guard_list) == 1 else guard_list} if guard_list else {})}
@@ -200,17 +224,30 @@ def scenarios(bank, seed, count, ablate=True):
     rages = bank.get('starting_rage') or [None]
     opponents = bank.get('opponents') or [None]
     out, next_seed = [], seed
-    for k in sorted(shares):
-        for opponent, m in zip(opponents, shared(fights[k], [o['share'] for o in opponents] if opponents[0] else [1.0])):
-            key = f'{k}/{opponent["name"]}' if opponent else str(k)
-            for rage, r in zip(rages, split(m, len(rages))):
-                for (low, high, _), n in zip(bands, shared(r, [b[2] for b in bands])):
-                    if n:
-                        out.append({'targets': k, 'duration': (low + high) / 2, 'variation': (high - low) / 2, 'fights': n,
-                                    'seed': next_seed, 'scale': scales.get(key, 1.0),
-                                    **({'starting_rage': rage} if rage is not None else {}),
-                                    **({'target': opponent['target']} if opponent else {})})
-                        next_seed += n
+    if opponents[0] and any(o.get('targets') for o in opponents):
+        # Opponents with their own target counts take their share of all the fights, then share them among their
+        # counts; each may also have its own lengths and healing.
+        groups = []
+        for o, n in zip(opponents, shared(count, [o['share'] for o in opponents])):
+            counts = {int(k): v for k, v in (o.get('targets') or bank['targets']).items()}
+            groups += [(k, o, m) for k, m in zip(sorted(counts), shared(n, [counts[k] for k in sorted(counts)]))]
+    else:
+        groups = [(k, opponent, m) for k in sorted(shares)
+                  for opponent, m in zip(opponents, shared(fights[k], [o['share'] for o in opponents] if opponents[0] else [1.0]))]
+    for k, opponent, m in groups:
+        key = f'{k}/{opponent["name"]}' if opponent else str(k)
+        spans = [(opponent['duration']['min'], opponent['duration']['max'], 1.0)] if opponent and opponent.get('duration') else bands
+        healing = (opponent or {}).get('healing_hps')
+        healing = healing.get(str(k)) if isinstance(healing, dict) else healing
+        for rage, r in zip(rages, split(m, len(rages))):
+            for (low, high, _), n in zip(spans, shared(r, [b[2] for b in spans])):
+                if n:
+                    out.append({'targets': k, 'duration': (low + high) / 2, 'variation': (high - low) / 2, 'fights': n,
+                                'seed': next_seed, 'scale': scales.get(key, 1.0),
+                                **({'starting_rage': rage} if rage is not None else {}),
+                                **({'target': opponent['target']} if opponent else {}),
+                                **({'healing_hps': healing} if healing is not None else {})})
+                    next_seed += n
     return {'scenarios': out, 'ablate': ablate, 'screen_fights': bank.get('screen_fights', 20), 'metric': bank.get('metric', 'dps'),
             **({'levelling': bank['levelling']} if bank.get('levelling') else {}),
             **({'rest_hps': bank['rest_hps']} if bank.get('rest_hps') else {}),
@@ -267,9 +304,16 @@ def calibrate(binary, request, bank, threads, fights=5000):
     Returns the bank with `reference_dps` and `scales`, and the engine output (with the unused entries)."""
     counts = sorted(int(k) for k in bank['targets'])
     even = {**bank, 'targets': {str(k): 1 / len(counts) for k in counts}, 'scales': {}}
+    keys = len(counts)
+    if any(o.get('targets') for o in bank.get('opponents') or []):
+        # Every opponent and target count gets the same calibration fights.
+        keys = sum(len(o.get('targets') or bank['targets']) for o in bank['opponents'])
+        even['opponents'] = [{**o, 'share': len(o.get('targets') or bank['targets']) / keys,
+                              'targets': {k: 1 / len(o.get('targets') or bank['targets']) for k in (o.get('targets') or bank['targets'])}}
+                             for o in bank['opponents']]
     # The starting build's own effective health becomes the reference, so its factor is 1.
     even.pop('effective_health_reference', None)
-    spec = scenarios(even, CALIBRATION_SEED, fights * len(counts))
+    spec = scenarios(even, CALIBRATION_SEED, fights * keys)
     output = run(binary, request, spec, threads)
     tank = {'effective_health_reference': output['tank']['effective_health']} if bank.get('effective_health') else {}
     measured = output
@@ -282,8 +326,10 @@ def calibrate(binary, request, bank, threads, fights=5000):
         share = 1 / row['targets'] if bank.get('scale_reference') == 'even_share' else 1
         total[0] += row['mean_dps'] * share * row['fights']; total[1] += row['fights']
     reference = {k: value / n for k, (value, n) in totals.items()}
-    # With opponents each one is scaled to their share-weighted average, so each weighs by its share of fights.
-    base = (sum(o['share'] * reference[f"1/{o['name']}"] for o in bank['opponents']) if bank.get('opponents')
+    # With opponents each one, at each of its target counts, is scaled to their share-weighted average, so each
+    # weighs by its share of fights.
+    base = (sum(o['share'] * share * reference[f"{k}/{o['name']}"] for o in bank['opponents']
+                for k, share in (o.get('targets') or {'1': 1.0}).items()) if bank.get('opponents')
             else reference[str(counts[0])])
     scales = {k: base / value for k, value in reference.items()}
     return {**bank, **tank, 'reference_dps': reference, 'scales': scales, 'calibration_seed': CALIBRATION_SEED,
@@ -422,7 +468,25 @@ def describe(bank, fights):
                 f'against a random number of identical targets {kind}: {"; ".join(parts)}. A fight scores its {label} '
                 f'({meaning}) relative to the starting build\'s average {label} at its target count, scaled to single-target {label}, '
                 'so each target count weighs by its share of fights.')
-    if bank.get('opponents'):
+    if any(o.get('targets') for o in bank.get('opponents') or []):
+        def situation(o):
+            counts = sorted(int(k) for k in o['targets'])
+            same = len({round(v, 9) for v in o['targets'].values()}) == 1
+            many = (f'{counts[0]} target' + ('s' if counts[0] > 1 else '') if len(counts) == 1 else
+                    f'{counts[0]} to {counts[-1]} targets' + (' in equal shares' if same else ''))
+            span = o.get('duration') or {'min': bank['duration_min'], 'max': bank['duration_max']}
+            hps = o.get('healing_hps')
+            heal = ('' if hps is None else f', healed at {hps:g} health per second' if not isinstance(hps, dict) else
+                    ', healed at ' + ', '.join(f'{v:g}' for v in hps.values()) + ' health per second at '
+                    + ', '.join(hps) + ' targets')
+            return (f"{o['name']} {share_text(o['share'])}: {many}, fights of {span['min']:g}–{span['max']:g} s (uniform){heal}"
+                    + (f" ({o['about']})" if o.get('about') else ''))
+        text = (f'Every score covers {fights:,} fights. Each fight is one of these situations, in these shares of the fights, '
+                f'against identical targets {kind}: ' + '; '.join(situation(o) for o in bank['opponents'])
+                + f'. A fight scores its {label} ({meaning}) relative to the starting build\'s average {label} in its situation '
+                'at its target count, so each situation and target count weighs by its share of fights; scores list '
+                'by_opponent gains.')
+    elif bank.get('opponents'):
         text += (' Each fight is against one of these opponents, in these shares of the fights: '
                  + '; '.join(f"{o['name']} {share_text(o['share'])}" + (f" ({o['about']})" if o.get('about') else '')
                              for o in bank['opponents'])

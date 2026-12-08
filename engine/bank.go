@@ -34,6 +34,9 @@ type BankScenario struct {
 	Target json.RawMessage `json:"target,omitempty"`
 	// StartingRage, when set, is the warrior's rage when the fight begins in this scenario's fights.
 	StartingRage *float64 `json:"starting_rage,omitempty"`
+	// HealingHPS, when set, replaces the first player's healing model's healing per second in this scenario's
+	// fights (its other settings stay): a bank whose opponents stand for different groups heals each its own way.
+	HealingHPS *float64 `json:"healing_hps,omitempty"`
 }
 
 // BankSpec lists the scenarios of a bank. With Ablate, every APL entry is also removed in turn to find the
@@ -144,8 +147,13 @@ func runBank(args []string) {
 			fail(fmt.Sprintf("the %s metric needs a protection warrior or paladin, the specs that record threat by target",
 				spec.Metric))
 		}
-		if spec.Metric == "tps_alive" && player.GetHealingModel().GetHps() <= 0 {
-			fail("the tps_alive metric needs a healing model with healing per second, or every long fight ends in death")
+		if spec.Metric == "tps_alive" {
+			for _, s := range spec.Scenarios {
+				if hps := player.GetHealingModel().GetHps(); (s.HealingHPS == nil && hps <= 0) ||
+					(s.HealingHPS != nil && *s.HealingHPS <= 0) {
+					fail("the tps_alive metric needs healing per second in every scenario, or every long fight ends in death")
+				}
+			}
 		}
 	case "levelling":
 		fail("the levelling metric needs fights that end on their targets' health, which WoWSims dropped (7b667d65ca)")
@@ -300,6 +308,13 @@ func scenarioRequest(request *proto.RaidSimRequest, s BankScenario, seed int64, 
 	input.Encounter.DurationVariation = s.Variation
 	if s.StartingRage != nil {
 		warriorClassOptions(input.Raid.Parties[0].Players[0]).StartingRage = *s.StartingRage
+	}
+	if s.HealingHPS != nil {
+		player := input.Raid.Parties[0].Players[0]
+		if player.HealingModel == nil {
+			player.HealingModel = &proto.HealingModel{}
+		}
+		player.HealingModel.Hps = *s.HealingHPS
 	}
 	input.SimOptions = &proto.SimOptions{Iterations: fights, RandomSeed: seed, SaveAllValues: true, UseLabeledRands: true}
 	return input
