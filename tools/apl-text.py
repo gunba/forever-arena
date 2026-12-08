@@ -123,7 +123,8 @@ def main():
     player = request['raid']['parties'][0]['players'][0]
     text = '\n'.join(lines(player['rotation'])) + '\n'
     waits = request.get('arenaWaits') or []
-    text += ''.join(f"WAIT {name(w.get('spell', {}))}: {w.get('seconds')} s\n" for w in waits)
+    text += ''.join(f"WAIT {name(w.get('spell', {}))}: {val(w['value']) if 'value' in w else str(w.get('seconds')) + ' s'}\n"
+                    for w in waits)
     if len(sys.argv) > 2:
         Path(sys.argv[2]).write_text(text)
     else:
