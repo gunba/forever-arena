@@ -7145,6 +7145,14 @@
      "Dungeon pack": 1188,
      "Single elite": 3331
     }
+   },
+   "death_rates_10000_fights_seed_4242": {
+    "Raid boss": 0.0274,
+    "Raid trash 2-4": "0.00-0.02%",
+    "Dungeon boss": 0,
+    "Dungeon pack 2-5": 0,
+    "Single elite": 0,
+    "note": "The winning agent's 0.6% raid-boss figure came from its 500 raid-boss search fights; Gunba measured 3.1% on 5,000 bank fights"
    }
   }
  ],
