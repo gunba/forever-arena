@@ -1,11 +1,11 @@
 # Tasks
 
-## Barrow Deeps tank round (Protection warrior) — done, with Gunba
+## All-situations tank round (Protection warrior)
 - Who: the WoW sim arena conversation in Desk (Jordan's build searches).
-- Goal: Jordan (8 Dec 2026) wants a tank spec for the 10-man Barrow Deeps: talents and rotation, ported into SecretProbe.
-- State: round warrior_tank_barrow-20261208-r01 promoted (2e9cf62): 1/19/31 Fury-Protection, no Impale, 2169.9 on the holdout fights against 1516.2, deaths in 300 s fights 1.5% against 19%; link https://tinyurl.com/23fvp7nj; rotation sent to Gunba, who needs Jordan's own go-ahead to put it live. Remove this section once Jordan has it in game.
-- Files: profiles/warrior_tank_barrow.json, profiles/banks/tank_barrow.json; ~/.cache/forever-arena/export/gunba/tank_barrow_r01_*.
-- Checks: the death rate at 300 s (arena-sim sim, chanceOfDeath).
+- Goal: Jordan (8 Dec 2026, via Gunba): "The sim should have been for all tanking situations." One tank build and order for raid bosses, raid trash, dungeon bosses, dungeon packs and single elites, which Gunba ports as SecretProbe's whole tank order (replacing the dungeon order warrior_tank_restricted r01 and the raid-boss order warrior_tank_barrow r01).
+- State: bank profiles/banks/tank_all.json and profile warrior_tank_all (9674092); round warrior_tank_all-20261208-r01 runs in unit arena-tank-all from 17:58 (agents tankall_01-05 on gpt-6.2-sol xhigh, ids in its subagents.json); sudden-death and winner-stage briefs are sent by hand when arena.json's phase changes. Next: promote, sim link, apl-text, check that target changes are changeTarget NextTarget only and the death rates per situation, send to Gunba (told about 23:00), report to Jordan.
+- Files: ~/.cache/forever-arena/launch/tank-all*; log ~/.cache/forever-arena/logs/arena-tank-all.log.
+- Checks: per-situation threat and death rate of the winner against the start.
 
 ## Single-target DPS rounds: Warrior and Hunter (any spec) — done, awaiting Jordan on two hunter items
 - Who: the WoW sim arena conversation in Desk (Jordan's build searches).
