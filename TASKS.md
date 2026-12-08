@@ -1,5 +1,12 @@
 # Tasks
 
+## Barrow Deeps tank round (Protection warrior) — done, with Gunba
+- Who: the WoW sim arena conversation in Desk (Jordan's build searches).
+- Goal: Jordan (8 Dec 2026) wants a tank spec for the 10-man Barrow Deeps: talents and rotation, ported into SecretProbe.
+- State: round warrior_tank_barrow-20261208-r01 promoted (2e9cf62): 1/19/31 Fury-Protection, no Impale, 2169.9 on the holdout fights against 1516.2, deaths in 300 s fights 1.5% against 19%; link https://tinyurl.com/23fvp7nj; rotation sent to Gunba, who needs Jordan's own go-ahead to put it live. Remove this section once Jordan has it in game.
+- Files: profiles/warrior_tank_barrow.json, profiles/banks/tank_barrow.json; ~/.cache/forever-arena/export/gunba/tank_barrow_r01_*.
+- Checks: the death rate at 300 s (arena-sim sim, chanceOfDeath).
+
 ## Single-target DPS rounds: Warrior and Hunter (any spec) — done, awaiting Jordan on two hunter items
 - Who: the WoW sim arena conversation in Desk (Jordan's build searches).
 - Goal: Jordan (5 Dec 2026) asked for maximum single-target DPS rounds for a Warrior and a Hunter, any spec and build: talents, gear, enchants, consumables and APL all open. Rules he set: every obtainable item and the Natural flasks, but no Darkmoon Faire rewards, world-boss loot or battleground Exalted rewards; Hyjal Summit; Windshaper Skyborne; one boss with full raid buffs and debuffs; 2-5 minute fights (profiles/banks/single.json). Warrior agents run on openai-codex/gpt-6.2-sol (reasoning xhigh), Hunter agents on openai-codex/gpt-6.1-terra (max).
