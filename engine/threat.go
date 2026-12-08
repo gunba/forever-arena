@@ -7,9 +7,11 @@ import (
 )
 
 // fightRecord is what the bank keeps of one fight beyond upstream's per-fight values: the first player's threat
-// per second on each enemy target.
+// per second on each enemy target, and whether its health reached 0 (upstream's chance-of-death tracking, which
+// lets the fight run on).
 type fightRecord struct {
 	Threat []float64
+	Died   bool
 }
 
 // fightRecords holds a record of every fight the bank runs. Fights are keyed by the starting seed of the split
@@ -50,7 +52,7 @@ func recordTargetThreat(character *core.Character) {
 			}
 			fightRecords.Lock()
 			fightRecords.bySeed[sim.Options.RandomSeed] = append(fightRecords.bySeed[sim.Options.RandomSeed],
-				fightRecord{Threat: values})
+				fightRecord{Threat: values, Died: character.Unit.Metrics.Died})
 			fightRecords.Unlock()
 		},
 	}))

@@ -35,6 +35,9 @@ METRICS = {
     'dps': ('DPS', 'damage per second'),
     'tps': ('TPS', 'threat per second over all targets'),
     'tps_min': ('TPS', 'threat per second on the least-threatened target, which with one target is all its threat per second'),
+    'tps_alive': ('TPS', 'threat per second on the least-threatened target (with one target, all its threat per second) '
+                  'in a fight the tank survives, and 0 in a fight where its health reaches 0, which counts as a wipe: '
+                  'the boss hits as a raid boss and the raid\'s healers keep it up at a fixed healing per second'),
     'dtps': ('DTPS', 'damage taken per second'),
     'exchange': ('exchange', 'damage dealt per second over damage taken per second, times 1000, fight by fight: '
                  'which of two players with like health dies first'),
@@ -88,7 +91,7 @@ def load_spec(path):
     if metric == 'levelling':
         raise ValueError('A levelling bank needs fights that end on their targets\' health, which WoWSims dropped (7b667d65ca)')
     if metric not in METRICS or metric == 'dtps':
-        raise ValueError(f'A bank scores dps, tps, tps_min, exchange, pvp or clear, not {metric}')
+        raise ValueError(f'A bank scores dps, tps, tps_min, tps_alive, exchange, pvp or clear, not {metric}')
     rest = float(spec.get('rest_hps', 0))
     if (metric == 'clear') != (rest > 0):
         raise ValueError('A clear bank needs rest_hps, the health a second won back between pulls, and only a clear bank has it')
@@ -112,8 +115,8 @@ def load_spec(path):
     if not 0 <= floor <= 600:
         raise ValueError('A defense floor is a defense skill from 0 to 600')
     effective_health = bool(spec.get('effective_health', False))
-    if effective_health and metric not in ('tps', 'tps_min'):
-        raise ValueError('Effective health weighs a tank\'s threat: it needs the tps or tps_min metric')
+    if effective_health and metric not in ('tps', 'tps_min', 'tps_alive'):
+        raise ValueError('Effective health weighs a tank\'s threat: it needs the tps, tps_min or tps_alive metric')
     guard_list = []
     for guard in guards({'parse': spec.get('parse')}):
         guard_metric = guard.get('metric', 'dps')

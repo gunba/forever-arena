@@ -44,7 +44,9 @@ type BankSpec struct {
 	Ablate       bool           `json:"ablate"`
 	ScreenFights int32          `json:"screen_fights"`
 	// Metric is what a fight scores: "dps" (the default), "tps" (the first player's threat per second over all
-	// targets), "tps_min" (its threat per second on the least-threatened target, for a tank holding a pack) or
+	// targets), "tps_min" (its threat per second on the least-threatened target, for a tank holding a pack),
+	// "tps_alive" (tps_min in a fight the player survives, 0 in one where its health reaches 0: a tank's death
+	// taken as a wipe, under the request's healing model) or
 	// "dtps" (damage it takes per second), "exchange" (its damage per second over the damage it takes per
 	// second, times 1000, fight by fight: who wins a duel between two players of like health) or "pvp" (its
 	// damage per second times the seconds its health lasts at the damage it takes per second, fight by fight:
@@ -136,10 +138,14 @@ func runBank(args []string) {
 		if spec.RestHPS <= 0 {
 			fail("the clear metric needs rest_hps, the health a second won back between pulls")
 		}
-	case "tps_min":
-		if player := request.GetRaid().GetParties()[0].GetPlayers()[0]; player.GetProtectionWarrior() == nil &&
-			player.GetProtectionPaladin() == nil {
-			fail("the tps_min metric needs a protection warrior or paladin, the specs that record threat by target")
+	case "tps_min", "tps_alive":
+		player := request.GetRaid().GetParties()[0].GetPlayers()[0]
+		if player.GetProtectionWarrior() == nil && player.GetProtectionPaladin() == nil {
+			fail(fmt.Sprintf("the %s metric needs a protection warrior or paladin, the specs that record threat by target",
+				spec.Metric))
+		}
+		if spec.Metric == "tps_alive" && player.GetHealingModel().GetHps() <= 0 {
+			fail("the tps_alive metric needs a healing model with healing per second, or every long fight ends in death")
 		}
 	case "levelling":
 		fail("the levelling metric needs fights that end on their targets' health, which WoWSims dropped (7b667d65ca)")
@@ -196,7 +202,7 @@ func runBank(args []string) {
 			writeJSON(*outputPath, map[string]any{"error": map[string]any{"message": problems[0]}, "legality": problems})
 			fail(problems[0])
 		}
-		if spec.Metric == "tps_min" && int32(len(records)) != s.Fights {
+		if (spec.Metric == "tps_min" || spec.Metric == "tps_alive") && int32(len(records)) != s.Fights {
 			fail("a scenario recorded the wrong number of fights")
 		}
 		fights := scoreValues(result, spec.Metric, records)
@@ -370,7 +376,7 @@ func metricName(metric string) string {
 }
 
 // scoreValues is each fight's score under the metric. records holds the fights' records in the result's fight
-// order; only tps_min reads them.
+// order; only tps_min and tps_alive read them.
 func scoreValues(result *proto.RaidSimResult, metric string, records []fightRecord) []float64 {
 	player := result.GetRaidMetrics().GetParties()[0].GetPlayers()[0]
 	switch metric {
@@ -391,10 +397,12 @@ func scoreValues(result *proto.RaidSimResult, metric string, records []fightReco
 			values[i] = scale * dps[i] / max(dtps[i], 1)
 		}
 		return values
-	case "tps_min":
+	case "tps_min", "tps_alive":
 		values := make([]float64, len(records))
 		for i, record := range records {
-			values[i] = slices.Min(record.Threat)
+			if metric == "tps_min" || !record.Died {
+				values[i] = slices.Min(record.Threat)
+			}
 		}
 		return values
 	}
