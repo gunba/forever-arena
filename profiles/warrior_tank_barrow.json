@@ -1494,7 +1494,6 @@
    "debuffs": {
     "curseOfRecklessness": true,
     "curseOfWeakness": true,
-    "exposeArmor": true,
     "faerieFire": true,
     "insectSwarm": true,
     "vindication": true
@@ -1670,7 +1669,8 @@
    "raid buffs, debuffs, party buffs, tanks, encounter target and healing model from the upstream preset",
    "encounter areaTypes: Barrow Deeps taken as cavernous",
    "Elemental Sharpening Stone (refused) replaced by the preset's weapon imbue",
-   "talents, rotation and warrior options from the upstream Balanced Pre-BiS preset: on this bank it scores 1520.8 against 763.7 for the 17 Nov winner, which fights in Berserker Stance and dies in 98% of 300 s fights"
+   "talents, rotation and warrior options from the upstream Balanced Pre-BiS preset: on this bank it scores 1520.8 against 763.7 for the 17 Nov winner, which fights in Berserker Stance and dies in 98% of 300 s fights",
+   "8 Dec: no Expose Armor in the raid's debuffs. Jordan: \"Obviously we're going to be sundering\"; Expose Armor does not stack with Sunder Armor, so it kept the tank's own Sunders from ever landing (uptime 0) and gave every enemy full armor reduction from the pull"
   ]
  },
  "history": [

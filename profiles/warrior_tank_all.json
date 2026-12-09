@@ -6834,7 +6834,6 @@
    "debuffs": {
     "curseOfRecklessness": true,
     "curseOfWeakness": true,
-    "exposeArmor": true,
     "faerieFire": true,
     "insectSwarm": true,
     "vindication": true
@@ -7018,7 +7017,8 @@
   "upstream_commit": "16b2294391",
   "changes": [
    "Jordan, 8 Dec 2026 (via Gunba): \"The sim should have been for all tanking situations.\"",
-   "talents, rotation and warrior options from warrior_tank_restricted round 1 (17 Nov), the dungeon order SecretProbe plays: 2983.1 on tank_all against 1488.2 for the Barrow r01 build (calibrated on Barrow r01), far ahead on packs and behind on raid bosses"
+   "talents, rotation and warrior options from warrior_tank_restricted round 1 (17 Nov), the dungeon order SecretProbe plays: 2983.1 on tank_all against 1488.2 for the Barrow r01 build (calibrated on Barrow r01), far ahead on packs and behind on raid bosses",
+   "8 Dec: no Expose Armor in the raid's debuffs. Jordan: \"Obviously we're going to be sundering\"; Expose Armor does not stack with Sunder Armor, so it kept the tank's own Sunders from ever landing (uptime 0) and gave every enemy full armor reduction from the pull"
   ]
  },
  "history": [

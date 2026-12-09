@@ -408,7 +408,7 @@ class Arena:
             'unused_entries':[{'path':entry['path'],**({'hidden':True} if entry.get('hidden') else {}),
                 'action':json.dumps(entry.get('action'),separators=(',',':'))[:200]} for entry in unused],
             'scenario_results':str(folder/(label+'-scenarios')),
-            'bank_scenarios':[{key:row[key] for key in ('targets','fights','mean_dps','dps_values','durations','starting_rage') if key in row}
+            'bank_scenarios':[{key:row[key] for key in ('targets','fights','mean_dps','dps_values','durations','starting_rage','opponent') if key in row}
                 for row in result['scenarios']]}
 
     def initialize(self):
