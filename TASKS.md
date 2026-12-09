@@ -2,10 +2,10 @@
 
 ## All-situations tank round (Protection warrior) — done, with Gunba
 - Who: the WoW sim arena conversation in Desk (Jordan's build searches).
-- Goal: Jordan (8 Dec 2026, via Gunba): one tank build and order for all tanking, ported as SecretProbe's whole tank order.
-- State: round warrior_tank_all-20261208-r01 promoted (58c14c8): 1/19/31, 2216.6 on the holdout fights against 1456.1, every situation up, raid-boss deaths about 0.6%; link https://tinyurl.com/2bj8glfy; sent to Gunba, who needs Jordan's own go-ahead to put it live. Open: the team-mode score output drops by_opponent (arena/arena.py's native result mapping leaves out each scenario's opponent), reported by four agents. Remove this section once Jordan has the order in game.
-- Files: profiles/warrior_tank_all.json, profiles/banks/tank_all.json; ~/.cache/forever-arena/export/gunba/tank_all_r01_*.
-- Checks: per-situation threat of the profile's request against its start_request on the round's holdout seed.
+- Goal: Jordan (8 Dec 2026, via Gunba): one tank build and order for all tanking, ported as SecretProbe's whole tank order. Jordan (9 Dec): the tank does its own sundering, so the profiles carry no Expose Armor.
+- State: round r02 (warrior_tank_all-20261208-r02, from the r01 winner with Expose Armor removed, db49fc0) promoted: talents 1-0505003501-250230120330001351 (two Anticipation points moved to Improved Sunder Armor), 1690.5 on the holdout fights against 1652.0, every situation up; link https://tinyurl.com/2chntqgw; sent to Gunba, who needs Jordan's go-ahead to put it live. Raid-boss deaths on 20,000 fresh fights rose to 3.9% from 2.7% (the score counts a death only as that fight's lost threat; agents tune deaths on their fixed search fights, so their own death counts overstate the gain). Remove this section once Jordan has the order in game or asks for deaths to weigh more.
+- Files: profiles/warrior_tank_all.json, profiles/banks/tank_all.json; ~/.cache/forever-arena/export/gunba/tank_all_r02_*.
+- Checks: per-situation threat of the profile's request against its start_request on the round's holdout seed; raid-boss deaths with arena-sim bank on the Raid boss scenario at 20,000 fights, seed 4242.
 
 ## Single-target DPS rounds: Warrior and Hunter (any spec) — done, awaiting Jordan on two hunter items
 - Who: the WoW sim arena conversation in Desk (Jordan's build searches).
