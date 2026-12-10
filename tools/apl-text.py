@@ -10,7 +10,7 @@ import json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DB = json.loads((ROOT / 'upstream/assets/database/db.json').read_text())
+DB = json.loads((ROOT / 'build/db.json').read_text())
 SPELLS = {s['id']: s['name'] for s in DB.get('spellIcons', []) if s.get('name')}
 ITEMS = {i['id']: i['name'] for i in DB.get('items', [])}
 ITEMS.update({c['id']: c['name'] for c in DB.get('consumables', []) if c.get('name')})

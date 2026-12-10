@@ -45,7 +45,7 @@ def read_entries(run):
 @lru_cache(maxsize=1)
 def _names():
     """Map spell and item IDs to display names from the simulator database."""
-    data = load(UPSTREAM / 'assets/database/db.json', {}) or {}
+    data = load(UPSTREAM.parent / 'build/db.json', {}) or {}
     spells = {row['id']: row['name'] + (f" r{row['rank']}" if row.get('rank') else '')
               for row in data.get('spellIcons', []) if row.get('name')}
     items = {row['id']: row['name'] for row in data.get('items', []) if row.get('name')}

@@ -54,7 +54,7 @@ import argparse, concurrent.futures, importlib.util, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DB = ROOT / 'upstream/assets/database/db.json'
+DB = ROOT / 'build/db.json'
 OUT = ROOT / 'profiles/restrictions'
 FOREVERGEAR = Path.home() / 'Desktop/Projects/wow-addons/projects/ForeverGear'
 
@@ -357,6 +357,13 @@ def darkmoon(_):
     return {'description': 'Darkmoon Faire rewards', 'deny': {str(k): deny[k] for k in sorted(deny)}}
 
 
+def watchers(forevergear):
+    """The Watchers' rewards alone, which unobtainable also refuses. A profile lists watchers in allow_restrictions
+    to admit them past unobtainable: Jordan's raid builds wear the ring at Exalted (10 Dec 2026)."""
+    deny = {k: v for k, v in unobtainable(forevergear)['deny'].items() if 'The Watchers reward' in v}
+    return {'description': "The Watchers' rewards", 'deny': deny}
+
+
 def unobtainable(forevergear):
     """Items the gear policy admits that cannot be had or do not work as simulated, whatever else a build allows."""
     names = item_names()
@@ -551,7 +558,7 @@ RESTRICTIONS = {'farm_consumables': farm_consumables, 'no_enriched_thorium': no_
                 'no_epic_crafts_exalted_darkmoon_world_epics': no_epic_crafts_exalted_darkmoon_world_epics,
                 'no_ironfoe_persuader': no_ironfoe_persuader, 'no_adaptive': no_adaptive, 'no_blacksmithing': no_blacksmithing,
                 'no_pvp': no_pvp, 'no_arcanite_crafts': no_arcanite_crafts, 'pvp_rank_9': pvp_rank_9, 'unobtainable': unobtainable,
-                'no_warsong': no_warsong, 'premier_blue': premier_blue}
+                'no_warsong': no_warsong, 'premier_blue': premier_blue, 'watchers': watchers}
 
 
 def main():

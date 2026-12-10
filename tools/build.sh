@@ -31,4 +31,16 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
 fi
 cd "$root/engine"
 go build -tags with_db -o "$root/build/arena-sim" .
+# build/db.json is upstream's database with the items the engine adds (engine/items/*.json, see extraitems.go) that
+# upstream lacks, so the Python tools read the items the engine simulates.
+python3 - "$root" <<'EOF'
+import json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+db = json.loads((root / 'upstream/assets/database/db.json').read_text())
+known = {item['id'] for item in db['items']}
+for path in sorted((root / 'engine/items').glob('*.json')):
+    db['items'] += [item for item in json.loads(path.read_text())['items'] if item['id'] not in known]
+(root / 'build/db.json').write_text(json.dumps(db))
+EOF
 echo "built $root/build/arena-sim from upstream $(git -C "$root/upstream" rev-parse --short HEAD)"

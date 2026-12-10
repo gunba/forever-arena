@@ -37,7 +37,7 @@ import profiles as PR
 # A copy of build/arena-sim made at the start: launching an arena round rebuilds that file, which would fail the
 # runs of a job already under way ("Text file busy") or switch it to another engine part way.
 BIN = ROOT / 'build/arena-sim'
-DB = ROOT / 'upstream/assets/database/db.json'
+DB = ROOT / 'build/db.json'
 OUT = Path.home() / '.cache/forever-arena/gear-conditions'
 THREADS = int(os.environ.get('THREADS', '4'))
 WORKERS = int(os.environ.get('WORKERS', '5'))

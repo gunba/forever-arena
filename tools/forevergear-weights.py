@@ -45,7 +45,7 @@ import bank as banks
 
 RUNS = Path.home() / '.cache/forever-arena/runs'
 ENGINE = ROOT / 'build/arena-sim'
-DB = ROOT / 'upstream/assets/database/db.json'
+DB = ROOT / 'build/db.json'
 SEED = 9301000001
 LEVEL_SKILL = 300            # level 60 x 5
 CRIT_PER_AGI = {'ClassWarrior': 0.05, 'ClassDruid': 0.05}   # level 60, upstream's CritPerAgiMaxLevel

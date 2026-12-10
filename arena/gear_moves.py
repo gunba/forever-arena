@@ -14,7 +14,7 @@ import bank as banks
 import profiles as PR
 
 ROOT = Path(__file__).resolve().parent.parent
-DB = ROOT / 'upstream/assets/database/db.json'
+DB = ROOT / 'build/db.json'
 # The engine the scores use. A long job sets a copy of build/arena-sim: launching an arena round rebuilds that file,
 # which fails the runs of a job already under way ("Text file busy") or switches it to another engine part way.
 ENGINE = ROOT / 'build/arena-sim'

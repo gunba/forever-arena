@@ -30,7 +30,7 @@ FILES = {'unavailable': 'data/unavailable.tsv', 'index': 'data/index.tsv', 'avai
             for c in ('Druid', 'Hunter', 'Mage', 'Paladin', 'Priest', 'Rogue', 'Shaman', 'Warlock', 'Warrior')}}
 # An item record's faction in ForeverGear's item data: fa=1 Alliance, fa=2 Horde.
 ITEM_FACTION = re.compile(r'^\[(\d+)\]=\{[^\n]*?\bfa=([12])\b', re.M)
-DATABASE = ROOT / 'upstream' / 'assets' / 'database' / 'db.json'
+DATABASE = ROOT / 'build' / 'db.json'
 
 
 def database_factions():

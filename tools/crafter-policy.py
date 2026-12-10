@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 POLICY = ROOT / 'profiles' / 'gear-policy.json'
-DATABASE = ROOT / 'upstream' / 'assets' / 'database' / 'db.json'
+DATABASE = ROOT / 'build' / 'db.json'
 TOOLTIP = 'https://nether.wowhead.com/forever/tooltip/item/{}'
 SPELL_TOOLTIP = 'https://nether.wowhead.com/forever/tooltip/spell/{}'
 # Materials only raids that have not opened give, by the raid. Enchanted Elementium Bar is made from Elementium
