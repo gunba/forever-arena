@@ -6,7 +6,7 @@ only if it gains through every screening stage; confirmed moves are then applied
 the combined build still gains 0.5 DPS. Single-item swaps cannot find a set bonus that needs several pieces at
 once (on 20 November the rogue's searches never tried Stormshroud's three pieces together, worth about 50 DPS), so
 every item set is also tried as combinations of its legal pieces."""
-import copy, itertools, json, os
+import copy, functools, itertools, json, os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -85,13 +85,22 @@ class Scorer:
             return list(pool.map(lambda r: self.score(r, fights, seed)[0], requests))
 
 
+@functools.cache
+def stone_counterparts():
+    """Each sharpening stone's weightstone of the same damage bonus, and the reverse. A weightstone fits only blunt
+    weapons and a sharpening stone only edged ones, so a swap to the other kind of weapon must change the stone too."""
+    stones = [c for c in json.loads(DB.read_text()).get('consumables', []) if (c.get('temporaryEnchant') or {}).get('weaponDamage')]
+    return {a['id']: b['id'] for a in stones for b in stones if a['temporaryEnchant']['weaponDamage'] == b['temporaryEnchant']['weaponDamage']
+            and a.get('weaponSubclassMask') != b.get('weaponSubclassMask')}
+
+
 def label(move):
     return ' + '.join(f'{SLOT_NAMES[s]}: {i["name"]}' for s, i in move)
 
 
 def wear(request, move, policy, on_use):
     """The request with the move's items in their slots, keeping each worn enchant where it still fits (a two-hander
-    empties the off hand), and a cast at the top of the priority list for each item with an on-use effect, which the
+    empties the off hand) and changing a weapon's stone for its counterpart when the new weapon cannot take it, and a cast at the top of the priority list for each item with an on-use effect, which the
     rotation does not otherwise use; None if not legal or if it changes nothing."""
     request = copy.deepcopy(request)
     items = equipment(request)
@@ -106,6 +115,13 @@ def wear(request, move, policy, on_use):
         for slot, item in move:
             trial = copy.deepcopy(request)
             equipment(trial)[slot].pop('enchant', None)
+            if len(PR.legality(trial, policy)) < len(PR.legality(request, policy)):
+                request = trial
+    for key in ('mhImbueId', 'ohImbueId'):
+        stone = player(request).get('consumables', {}).get(key)
+        if PR.legality(request, policy) and stone in stone_counterparts():
+            trial = copy.deepcopy(request)
+            player(trial)['consumables'][key] = stone_counterparts()[stone]
             if len(PR.legality(trial, policy)) < len(PR.legality(request, policy)):
                 request = trial
     if PR.legality(request, policy):
