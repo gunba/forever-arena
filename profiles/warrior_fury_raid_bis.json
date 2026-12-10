@@ -61,14 +61,14 @@
           "enchant": 1506
          },
          {
-          "id": 15411,
+          "id": 278271,
           "enchant": 856
          },
          {
-          "id": 272637
+          "id": 280903
          },
          {
-          "id": 272414,
+          "id": 278412,
           "enchant": 7667
          },
          {
@@ -80,25 +80,25 @@
           "enchant": 1885
          },
          {
-          "id": 272478,
+          "id": 278239,
           "enchant": 2563
          },
          {
-          "id": 272403
+          "id": 278616
          },
          {
           "id": 22385,
           "enchant": 2543
          },
          {
-          "id": 226857,
+          "id": 280900,
           "enchant": 1887
          },
          {
-          "id": 19510
+          "id": 278433
          },
          {
-          "id": 260219
+          "id": 278311
          },
          {
           "id": 10725
@@ -115,7 +115,7 @@
           "enchant": 1900
          },
          {
-          "id": 19107
+          "id": 278666
          }
         ]
        },
@@ -4356,7 +4356,127 @@
  "origin": {
   "from": "warrior_fury_hyjal_st",
   "at": "2026-12-10",
-  "why": "Jordan (10 Dec 2026): \"There's new items coming out as people clear the raids on WoWhead. Can we somehow add them all to the sim and see what raid BIS looks like for Fury Warrior DPS including the Watcher rep ring at exalted?\""
+  "why": "Jordan (10 Dec 2026): \"There's new items coming out as people clear the raids on WoWhead. Can we somehow add them all to the sim and see what raid BIS looks like for Fury Warrior DPS including the Watcher rep ring at exalted?\"",
+  "gear_search": {
+   "at": "2026-12-10",
+   "bank": "profiles/banks/single.json",
+   "fresh_fights": "1135.2 -> 1196.0",
+   "moves": {
+    "before": 1135.17,
+    "after": 1196.0,
+    "passes": [
+     [
+      {
+       "move": "Ring 1: Loop of Lingering Echoes",
+       "items": [
+        [
+         10,
+         278433
+        ]
+       ],
+       "combined": 1143.49
+      },
+      {
+       "move": "Ring 2: Ring of Violet Diamonds",
+       "items": [
+        [
+         11,
+         278921
+        ]
+       ],
+       "combined": 1150.96
+      },
+      {
+       "move": "Back: Cloak of the Unerring",
+       "items": [
+        [
+         3,
+         278412
+        ]
+       ],
+       "combined": 1156.89
+      },
+      {
+       "move": "Neck: Seed of Unreason",
+       "items": [
+        [
+         1,
+         278271
+        ]
+       ],
+       "combined": 1160.54
+      },
+      {
+       "move": "Hands: Grips of Fading Life",
+       "items": [
+        [
+         6,
+         278239
+        ]
+       ],
+       "combined": 1164.43
+      },
+      {
+       "move": "Waist: Winterhide Cinch",
+       "items": [
+        [
+         7,
+         278616
+        ]
+       ],
+       "combined": 1165.19
+      },
+      {
+       "move": "Ranged: Crystalstring Hornbow",
+       "items": [
+        [
+         16,
+         278666
+        ]
+       ],
+       "combined": 1165.98
+      },
+      {
+       "move": "Shoulder: Shoulders of Glory",
+       "items": [
+        [
+         2,
+         280903
+        ]
+       ],
+       "combined": 1179.25
+      },
+      {
+       "move": "Feet: Greaves of Glory + Shoulder: Shoulders of Glory",
+       "items": [
+        [
+         9,
+         280900
+        ],
+        [
+         2,
+         280903
+        ]
+       ],
+       "combined": 1193.97
+      }
+     ],
+     [
+      {
+       "move": "Ring 2: Ring of Last Light",
+       "items": [
+        [
+         11,
+         278311
+        ]
+       ],
+       "combined": 1196.85
+      }
+     ],
+     []
+    ]
+   }
+  }
  },
  "history": []
 }
