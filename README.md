@@ -81,9 +81,10 @@ and in areas, the creatures that drop each item, and "Chance on hit" damage proc
 assumed one a minute (Wowhead states no rate). Effects it cannot model (uses, bonuses at night or in water, set
 bonuses upstream lacks) are listed under `unmodelled` there, and the item counts its stats alone. The engine embeds the
 file (`engine/extraitems.go`), and `tools/build.sh` merges it into `build/db.json`, the database the Python tools
-read. An item upstream adds later keeps upstream's record. Wowhead lists no drop sources for these items yet, so
-the gear policy admits them as any other new item; a profile admits ones above its item level cap with
-`allow_items`. Links of builds that wear them open in the web sim without those items.
+read. An item upstream adds later keeps upstream's record. The gear policy admits these items as any other item of
+their id and level; a profile admits ones above its item level cap (the raids' item level 75 drops) with
+`allow_items`. The caps themselves keep out classic content Forever has not opened (Naxxramas crafts, Ahn'Qiraj
+and Blackwing Lair quest rewards, high-rank PvP gear). Links of builds that wear them open in the web sim without those items.
 
 `tools/gear-search.py` finds a build's best gear by single swaps and set combinations; `tools/slot-ranking.py` ranks
 every legal item for chosen slots (weapons, rings) against a build, each alone in its slot. Both change a weapon's
