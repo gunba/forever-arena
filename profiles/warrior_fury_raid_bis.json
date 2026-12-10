@@ -37,7 +37,17 @@
   "279496": "Broodweaver's Sabatons: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
   "18403": "Dragonslayer's Signet: Onyxia head quest reward; Onyxia's Lair opened 9 Dec 2026",
   "18404": "Onyxia Tooth Pendant: Onyxia head quest reward; Onyxia's Lair opened 9 Dec 2026",
-  "18406": "Onyxia Blood Talisman: Onyxia head quest reward; Onyxia's Lair opened 9 Dec 2026"
+  "18406": "Onyxia Blood Talisman: Onyxia head quest reward; Onyxia's Lair opened 9 Dec 2026",
+  "278497": "raid loot above the item level cap (Wowhead, 75)",
+  "278498": "raid loot above the item level cap (Wowhead, 75)",
+  "278499": "raid loot above the item level cap (Wowhead, 75)",
+  "278501": "raid loot above the item level cap (Wowhead, 75)",
+  "278505": "raid loot above the item level cap (Wowhead, 75)",
+  "278506": "raid loot above the item level cap (Wowhead, 75)",
+  "278507": "raid loot above the item level cap (Wowhead, 75)",
+  "279494": "raid loot above the item level cap (Wowhead, 75)",
+  "279495": "raid loot above the item level cap (Wowhead, 75)",
+  "279497": "raid loot above the item level cap (Wowhead, 75)"
  },
  "allow_consumables": [
   274273,

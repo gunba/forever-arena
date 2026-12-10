@@ -525,6 +525,32 @@
    }
   },
   {
+   "id": 278219,
+   "name": "Featherstorm Longbow",
+   "type": 14,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "weaponSpeed": 2.9,
+   "rangedWeaponType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {},
+     "weaponDamageMin": 74,
+     "weaponDamageMax": 139,
+     "unroundedDps": 36.72
+    }
+   }
+  },
+  {
    "id": 278220,
    "name": "Stormwraith's Talon",
    "type": 13,
@@ -597,6 +623,113 @@
        }
       }
      ]
+    }
+   }
+  },
+  {
+   "id": 278222,
+   "name": "Beastbreaker",
+   "type": 13,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "weaponSpeed": 1.9,
+   "weaponType": 4,
+   "handType": 2,
+   "mobTypes": [
+    1
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "14": 18,
+      "15": 18,
+      "2": 7
+     },
+     "weaponDamageMin": 62,
+     "weaponDamageMax": 117,
+     "unroundedDps": 47.11,
+     "mobTypeStats": [
+      {
+       "mobTypes": [
+        1
+       ],
+       "stats": {
+        "14": 15,
+        "15": 15
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 278223,
+   "name": "Fang of the Forlorn",
+   "type": 13,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "weaponSpeed": 1.7,
+   "weaponType": 2,
+   "handType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "13": 12,
+      "5": 6,
+      "4": 6,
+      "2": 13
+     },
+     "weaponDamageMin": 37,
+     "weaponDamageMax": 70,
+     "unroundedDps": 31.47
+    }
+   }
+  },
+  {
+   "id": 278224,
+   "name": "Yjn'raathma, Sword of the Still Wind",
+   "type": 13,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "weaponSpeed": 2.6,
+   "weaponType": 9,
+   "handType": 2,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "1": 10,
+      "2": 8
+     },
+     "weaponDamageMin": 86,
+     "weaponDamageMax": 160,
+     "unroundedDps": 47.31
     }
    }
   },
@@ -1103,6 +1236,34 @@
    }
   },
   {
+   "id": 278256,
+   "name": "Belt of Endless Marches",
+   "type": 8,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 234,
+      "1": 26,
+      "3": 8,
+      "13": 8,
+      "2": 15
+     }
+    }
+   }
+  },
+  {
    "id": 278257,
    "name": "Spiritbound Wristguards",
    "type": 6,
@@ -1371,6 +1532,34 @@
    }
   },
   {
+   "id": 278268,
+   "name": "Girdle of Living Granite",
+   "type": 8,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 415,
+      "19": 20,
+      "3": 15,
+      "4": 18,
+      "5": 18
+     }
+    }
+   }
+  },
+  {
    "id": 278269,
    "name": "Basaltus' Seal",
    "type": 11,
@@ -1449,6 +1638,63 @@
    }
   },
   {
+   "id": 278272,
+   "name": "Belt of Restorative Gales",
+   "type": 8,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 56,
+      "3": 14,
+      "13": 14,
+      "4": 19,
+      "5": 19
+     }
+    }
+   }
+  },
+  {
+   "id": 278273,
+   "name": "Roostkeeper's Visage",
+   "type": 1,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 2,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 160,
+      "22": 10,
+      "21": 9,
+      "35": 10,
+      "2": 31,
+      "0": 21
+     }
+    }
+   }
+  },
+  {
    "id": 278274,
    "name": "Summitrider Footpads",
    "type": 10,
@@ -1472,6 +1718,34 @@
       "3": 14,
       "13": 10,
       "2": 22
+     }
+    }
+   }
+  },
+  {
+   "id": 278275,
+   "name": "Cuirass of the Broken Oath",
+   "type": 5,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 416,
+      "1": 26,
+      "18": 14,
+      "3": 16,
+      "2": 24
      }
     }
    }
@@ -1502,6 +1776,172 @@
       "5": 12,
       "2": 15,
       "0": 22
+     }
+    }
+   }
+  },
+  {
+   "id": 278278,
+   "name": "Libram of the Wild Sky",
+   "type": 14,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "rangedWeaponType": 7,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {}
+    }
+   }
+  },
+  {
+   "id": 278280,
+   "name": "Tempestwing Circlet",
+   "type": 1,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 81,
+      "18": 21,
+      "3": 27,
+      "4": 9,
+      "5": 9,
+      "2": 20
+     }
+    }
+   }
+  },
+  {
+   "id": 278294,
+   "name": "Dusksong Dungarees",
+   "type": 9,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 2,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 173,
+      "1": 26,
+      "18": 14,
+      "36": 17,
+      "2": 20
+     }
+    }
+   }
+  },
+  {
+   "id": 278295,
+   "name": "Girdle of Soothing Winds",
+   "type": 8,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 234,
+      "18": 14,
+      "3": 24,
+      "4": 5,
+      "5": 5,
+      "2": 15
+     }
+    }
+   }
+  },
+  {
+   "id": 278296,
+   "name": "Aerieguard Breastplate",
+   "type": 5,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 738,
+      "3": 31,
+      "13": 17,
+      "4": 7,
+      "5": 7,
+      "2": 22
+     }
+    }
+   }
+  },
+  {
+   "id": 278297,
+   "name": "Thundercrest Pauldrons",
+   "type": 3,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 553,
+      "1": 10,
+      "22": 7,
+      "17": 10,
+      "2": 16,
+      "0": 24
      }
     }
    }
@@ -1645,6 +2085,34 @@
    }
   },
   {
+   "id": 278303,
+   "name": "Shattering Star Girdle",
+   "type": 8,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 415,
+      "18": 14,
+      "17": 5,
+      "2": 24,
+      "0": 16
+     }
+    }
+   }
+  },
+  {
    "id": 278304,
    "name": "Prism of Duality",
    "type": 12,
@@ -1722,6 +2190,62 @@
       "4": 10,
       "5": 10,
       "2": 24
+     }
+    }
+   }
+  },
+  {
+   "id": 278307,
+   "name": "Starshaper Vestments",
+   "type": 5,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 2,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 197,
+      "18": 14,
+      "3": 31,
+      "4": 18,
+      "5": 18,
+      "2": 21
+     }
+    }
+   }
+  },
+  {
+   "id": 278308,
+   "name": "Moonsplitter Cord",
+   "type": 8,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 2,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 111,
+      "1": 24,
+      "18": 14,
+      "12": 6
      }
     }
    }
@@ -1869,6 +2393,149 @@
    }
   },
   {
+   "id": 278314,
+   "name": "Chain of the Dark Elder",
+   "type": 5,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 416,
+      "1": 19,
+      "3": 17,
+      "4": 19,
+      "5": 19,
+      "0": 27
+     }
+    }
+   }
+  },
+  {
+   "id": 278315,
+   "name": "Helm of the Unbreakable",
+   "type": 1,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 599,
+      "22": 8,
+      "21": 15,
+      "34": 10,
+      "2": 28,
+      "0": 18
+     }
+    }
+   }
+  },
+  {
+   "id": 278316,
+   "name": "Froststride Sabatons",
+   "type": 10,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 507,
+      "3": 15,
+      "4": 10,
+      "5": 10,
+      "2": 21
+     }
+    }
+   }
+  },
+  {
+   "id": 278317,
+   "name": "Shroud of Vitality",
+   "type": 4,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 50,
+      "3": 7,
+      "13": 14,
+      "4": 12,
+      "5": 12,
+      "2": 8
+     }
+    }
+   }
+  },
+  {
+   "id": 278318,
+   "name": "Headdress of Enduring Faith",
+   "type": 1,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 81,
+      "3": 15,
+      "13": 29,
+      "4": 10,
+      "5": 10,
+      "2": 22
+     }
+    }
+   }
+  },
+  {
    "id": 278319,
    "name": "Leggings of the White Summit",
    "type": 9,
@@ -1892,6 +2559,91 @@
       "34": 17,
       "2": 27,
       "0": 22
+     }
+    }
+   }
+  },
+  {
+   "id": 278320,
+   "name": "Waistband of Ala'ro",
+   "type": 8,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 234,
+      "17": 10,
+      "3": 14,
+      "4": 20,
+      "5": 20,
+      "2": 18
+     }
+    }
+   }
+  },
+  {
+   "id": 278321,
+   "name": "Snowdrift Bindings",
+   "type": 6,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 182,
+      "18": 7,
+      "3": 12,
+      "4": 6,
+      "5": 6,
+      "2": 18
+     }
+    }
+   }
+  },
+  {
+   "id": 278322,
+   "name": "Bearclaw Bracers",
+   "type": 6,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 323,
+      "18": 14,
+      "2": 14,
+      "0": 13
      }
     }
    }
@@ -1947,6 +2699,230 @@
       "3": 23,
       "4": 26,
       "5": 26,
+      "2": 18
+     }
+    }
+   }
+  },
+  {
+   "id": 278390,
+   "name": "Godhunter Grips",
+   "type": 7,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 2,
+   "mobTypes": [
+    1
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 123,
+      "1": 14,
+      "3": 8,
+      "2": 18,
+      "0": 17
+     },
+     "mobTypeStats": [
+      {
+       "mobTypes": [
+        1
+       ],
+       "stats": {
+        "14": 15,
+        "15": 15
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 278392,
+   "name": "Grovemender's Cinch",
+   "type": 8,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 234,
+      "18": 14,
+      "3": 18,
+      "4": 13,
+      "5": 13,
+      "2": 10
+     }
+    }
+   }
+  },
+  {
+   "id": 278394,
+   "name": "Drake Root Pauldrons",
+   "type": 3,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 553,
+      "1": 15,
+      "26": 12,
+      "2": 15,
+      "0": 18
+     }
+    }
+   }
+  },
+  {
+   "id": 278395,
+   "name": "Band of the Bound Wyrm",
+   "type": 11,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "mobTypes": [
+    2
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "17": 12,
+      "4": 14,
+      "5": 14,
+      "2": 15
+     },
+     "mobTypeStats": [
+      {
+       "mobTypes": [
+        2
+       ],
+       "stats": {
+        "5": 12
+       }
+      }
+     ]
+    }
+   },
+   "unique": true
+  },
+  {
+   "id": 278405,
+   "name": "Despair's End",
+   "type": 13,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "weaponType": 5,
+   "handType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "3": 13,
+      "4": 11,
+      "5": 11,
+      "2": 14
+     }
+    }
+   }
+  },
+  {
+   "id": 278408,
+   "name": "Chaps of Faded Reverie",
+   "type": 9,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 2,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 173,
+      "3": 19,
+      "31": 10,
+      "4": 21,
+      "5": 21
+     }
+    }
+   }
+  },
+  {
+   "id": 278410,
+   "name": "Spaulders of the King's Hunt",
+   "type": 3,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 312,
+      "1": 14,
+      "17": 10,
+      "3": 14,
+      "13": 9,
       "2": 18
      }
     }
@@ -2360,6 +3336,33 @@
    }
   },
   {
+   "id": 278429,
+   "name": "Dreambound Husk",
+   "type": 5,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 2,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 197,
+      "22": 11,
+      "2": 25,
+      "0": 31
+     }
+    }
+   }
+  },
+  {
    "id": 278430,
    "name": "Rothide Handguards",
    "type": 7,
@@ -2665,6 +3668,35 @@
    }
   },
   {
+   "id": 278441,
+   "name": "Dreamless Sky Epaulets",
+   "type": 3,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 75,
+      "17": 10,
+      "3": 18,
+      "4": 20,
+      "5": 20,
+      "2": 13
+     }
+    }
+   }
+  },
+  {
    "id": 278442,
    "name": "Sunken Spaulders",
    "type": 3,
@@ -2694,6 +3726,34 @@
    }
   },
   {
+   "id": 278444,
+   "name": "Boots of Emerald Lightning",
+   "type": 10,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 286,
+      "1": 21,
+      "17": 10,
+      "3": 15,
+      "2": 15
+     }
+    }
+   }
+  },
+  {
    "id": 278445,
    "name": "Vambraces of Bound Spirit",
    "type": 6,
@@ -2717,6 +3777,35 @@
       "26": 12,
       "2": 18,
       "0": 9
+     }
+    }
+   }
+  },
+  {
+   "id": 278448,
+   "name": "Lucid Slumber Leggings",
+   "type": 9,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 88,
+      "3": 17,
+      "13": 27,
+      "4": 12,
+      "5": 12,
+      "2": 19
      }
     }
    }
@@ -2793,6 +3882,177 @@
    }
   },
   {
+   "id": 278451,
+   "name": "Crown of Vigilance",
+   "type": 1,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 599,
+      "3": 27,
+      "13": 17,
+      "4": 12,
+      "5": 12,
+      "2": 19
+     }
+    }
+   }
+  },
+  {
+   "id": 278452,
+   "name": "Warplate of Burden",
+   "type": 5,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 738,
+      "1": 20,
+      "18": 14,
+      "13": 15,
+      "0": 30
+     }
+    }
+   }
+  },
+  {
+   "id": 278453,
+   "name": "Whisperchain Amulet",
+   "type": 2,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "18": 14,
+      "36": 13,
+      "4": 7,
+      "5": 7,
+      "2": 10
+     }
+    }
+   }
+  },
+  {
+   "id": 278455,
+   "name": "Footwraps of Serenity",
+   "type": 10,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 69,
+      "18": 14,
+      "13": 17,
+      "4": 7,
+      "5": 7,
+      "2": 21
+     }
+    }
+   }
+  },
+  {
+   "id": 278458,
+   "name": "Bracers of Natural Order",
+   "type": 6,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 182,
+      "1": 8,
+      "3": 11,
+      "2": 12,
+      "0": 15
+     }
+    }
+   }
+  },
+  {
+   "id": 278461,
+   "name": "Secare'alas, Edge of Shattering Skies",
+   "type": 13,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "weaponSpeed": 1.6,
+   "weaponType": 2,
+   "handType": 2,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "17": 10,
+      "2": 8
+     },
+     "weaponDamageMin": 53,
+     "weaponDamageMax": 98,
+     "unroundedDps": 47.19
+    }
+   }
+  },
+  {
    "id": 278463,
    "name": "Shriekstep Slippers",
    "type": 10,
@@ -2816,6 +4076,76 @@
       "11": 34,
       "13": 18
      }
+    }
+   }
+  },
+  {
+   "id": 278464,
+   "name": "Gloves of Bitter Service",
+   "type": 7,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 2,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 123,
+      "22": 9,
+      "17": 10,
+      "13": 8,
+      "2": 14,
+      "0": 18
+     }
+    }
+   }
+  },
+  {
+   "id": 278473,
+   "name": "Sky-Shorn Bracers",
+   "type": 6,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "mobTypes": [
+    3
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 182,
+      "1": 14,
+      "3": 12,
+      "2": 13
+     },
+     "mobTypeStats": [
+      {
+       "mobTypes": [
+        3
+       ],
+       "stats": {
+        "14": 15,
+        "15": 15
+       }
+      }
+     ]
     }
    }
   },
@@ -2844,6 +4174,33 @@
       "4": 10,
       "5": 10,
       "2": 19
+     }
+    }
+   }
+  },
+  {
+   "id": 278475,
+   "name": "Gorget of Remorse",
+   "type": 2,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "21": 5,
+      "17": 5,
+      "13": 5,
+      "2": 13,
+      "0": 16
      }
     }
    }
@@ -2902,6 +4259,71 @@
    }
   },
   {
+   "id": 278486,
+   "name": "Mortal King Legguards",
+   "type": 9,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 646,
+      "1": 14,
+      "18": 14,
+      "2": 24,
+      "0": 25
+     }
+    }
+   }
+  },
+  {
+   "id": 278487,
+   "name": "Wild God's Favor",
+   "type": 12,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "mobTypes": [
+    1
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "35": 20
+     },
+     "mobTypeStats": [
+      {
+       "mobTypes": [
+        1
+       ],
+       "stats": {
+        "14": 81,
+        "15": 81
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
    "id": 278496,
    "name": "Starbreaker Gauntlets",
    "type": 7,
@@ -2925,6 +4347,88 @@
       "10": 19,
       "2": 19,
       "0": 23
+     }
+    }
+   }
+  },
+  {
+   "id": 278497,
+   "name": "Cord of Ancient Burden",
+   "type": 8,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 2,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 75,
+     "stats": {
+      "27": 125,
+      "1": 15,
+      "22": 12,
+      "2": 26,
+      "0": 7
+     }
+    }
+   }
+  },
+  {
+   "id": 278498,
+   "name": "Astraea's Promise",
+   "type": 11,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 75,
+     "stats": {
+      "13": 19,
+      "4": 13,
+      "5": 13,
+      "2": 10
+     }
+    }
+   },
+   "unique": true
+  },
+  {
+   "id": 278499,
+   "name": "Kindred Bands",
+   "type": 6,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 75,
+     "stats": {
+      "27": 208,
+      "1": 19,
+      "3": 16,
+      "2": 12
      }
     }
    }
@@ -2954,6 +4458,35 @@
       "3": 16,
       "2": 23,
       "0": 26
+     }
+    }
+   }
+  },
+  {
+   "id": 278501,
+   "name": "Blackthorne Boots",
+   "type": 10,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 75,
+     "stats": {
+      "27": 79,
+      "3": 12,
+      "13": 11,
+      "4": 12,
+      "5": 12,
+      "2": 12
      }
     }
    }
@@ -3017,6 +4550,90 @@
        }
       }
      ]
+    }
+   }
+  },
+  {
+   "id": 278505,
+   "name": "Shackles of Lost Sisters",
+   "type": 6,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 75,
+     "stats": {
+      "27": 50,
+      "13": 13,
+      "4": 14,
+      "5": 14,
+      "2": 15
+     }
+    }
+   }
+  },
+  {
+   "id": 278506,
+   "name": "Ring of Root and Star",
+   "type": 11,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 75,
+     "stats": {
+      "1": 7,
+      "22": 4,
+      "2": 15,
+      "0": 11
+     }
+    }
+   },
+   "unique": true
+  },
+  {
+   "id": 278507,
+   "name": "Dream Prison Shackles",
+   "type": 6,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 75,
+     "stats": {
+      "27": 370,
+      "22": 5,
+      "17": 9,
+      "4": 20,
+      "5": 20,
+      "2": 17
+     }
     }
    }
   },
@@ -3303,6 +4920,76 @@
    }
   },
   {
+   "id": 278526,
+   "name": "Pauldrons of Zin-Azshari",
+   "type": 3,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 553,
+      "3": 13,
+      "4": 18,
+      "5": 18,
+      "2": 13,
+      "0": 21
+     }
+    }
+   }
+  },
+  {
+   "id": 278537,
+   "name": "Great-Horn Gauntlets",
+   "type": 7,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "mobTypes": [
+    1
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 461,
+      "17": 10,
+      "2": 21,
+      "0": 21
+     },
+     "mobTypeStats": [
+      {
+       "mobTypes": [
+        1
+       ],
+       "stats": {
+        "14": 21,
+        "15": 21
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
    "id": 278538,
    "name": "Oath of Elune",
    "type": 2,
@@ -3386,6 +5073,78 @@
    }
   },
   {
+   "id": 278541,
+   "name": "Vest of Unshackled Beasts",
+   "type": 5,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "mobTypes": [
+    6
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 100,
+      "3": 25,
+      "12": 5,
+      "4": 18,
+      "5": 18,
+      "2": 23
+     },
+     "mobTypeStats": [
+      {
+       "mobTypes": [
+        6
+       ],
+       "stats": {
+        "5": 11
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 278542,
+   "name": "Dreamsap Wristguards",
+   "type": 6,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 2,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 86,
+      "17": 10,
+      "3": 10,
+      "13": 11,
+      "4": 12,
+      "5": 12,
+      "2": 7
+     }
+    }
+   }
+  },
+  {
    "id": 278544,
    "name": "Wildfang Chainmail",
    "type": 5,
@@ -3454,6 +5213,62 @@
      }
     }
    }
+  },
+  {
+   "id": 278546,
+   "name": "Shockseed Amulet",
+   "type": 2,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "18": 14,
+      "3": 10,
+      "12": 3,
+      "2": 13
+     }
+    }
+   }
+  },
+  {
+   "id": 278547,
+   "name": "Nighthunt Signet",
+   "type": 11,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "1": 9,
+      "3": 12,
+      "12": 2,
+      "4": 6,
+      "5": 6,
+      "2": 10,
+      "0": 9
+     }
+    }
+   },
+   "unique": true
   },
   {
    "id": 278548,
@@ -3922,6 +5737,37 @@
       "4": 9,
       "5": 9,
       "2": 13
+     }
+    }
+   }
+  },
+  {
+   "id": 278658,
+   "name": "Crystalline Rampart",
+   "type": 13,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "weaponType": 7,
+   "handType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 2468,
+      "24": 44,
+      "17": 5,
+      "3": 11,
+      "4": 18,
+      "5": 18,
+      "2": 14
      }
     }
    }
@@ -4427,6 +6273,33 @@
    "unique": true
   },
   {
+   "id": 278927,
+   "name": "Purified Loop",
+   "type": 11,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "22": 6,
+      "9": 21,
+      "3": 8,
+      "2": 13
+     }
+    }
+   },
+   "unique": true
+  },
+  {
    "id": 278928,
    "name": "Manaflow Bracers",
    "type": 6,
@@ -4757,6 +6630,34 @@
       "4": 11,
       "5": 11,
       "2": 20
+     }
+    }
+   }
+  },
+  {
+   "id": 278947,
+   "name": "Hands of the Ancestors",
+   "type": 7,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 2,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 123,
+      "3": 16,
+      "13": 16,
+      "4": 18,
+      "5": 18
      }
     }
    }
@@ -5111,6 +7012,34 @@
    }
   },
   {
+   "id": 279487,
+   "name": "Shoulders of the First Priestess",
+   "type": 3,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 75,
+      "13": 24,
+      "4": 12,
+      "5": 12,
+      "2": 16
+     }
+    }
+   }
+  },
+  {
    "id": 279489,
    "name": "Starcaller Cord",
    "type": 8,
@@ -5135,6 +7064,35 @@
       "4": 18,
       "5": 18,
       "2": 17
+     }
+    }
+   }
+  },
+  {
+   "id": 279490,
+   "name": "Vanguard Greathelm",
+   "type": 1,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 4,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 599,
+      "22": 7,
+      "3": 10,
+      "4": 28,
+      "5": 28,
+      "2": 32
      }
     }
    }
@@ -5225,6 +7183,62 @@
    }
   },
   {
+   "id": 279494,
+   "name": "Vambraces of Echoing Stone",
+   "type": 6,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 75,
+     "stats": {
+      "27": 208,
+      "18": 14,
+      "3": 12,
+      "4": 16,
+      "5": 16,
+      "2": 11
+     }
+    }
+   }
+  },
+  {
+   "id": 279495,
+   "name": "Leggings of Overwhelming Power",
+   "type": 9,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 75,
+     "stats": {
+      "27": 100,
+      "3": 18,
+      "11": 54,
+      "2": 15
+     }
+    }
+   }
+  },
+  {
    "id": 279496,
    "name": "Broodweaver's Sabatons",
    "type": 10,
@@ -5248,6 +7262,36 @@
       "4": 22,
       "5": 22,
       "2": 15
+     }
+    }
+   }
+  },
+  {
+   "id": 279497,
+   "name": "Warbelt of the Wildlord",
+   "type": 8,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 75,
+     "stats": {
+      "27": 268,
+      "1": 12,
+      "3": 8,
+      "4": 9,
+      "5": 9,
+      "2": 18,
+      "0": 26
      }
     }
    }
@@ -5523,6 +7567,35 @@
        }
       }
      ]
+    }
+   }
+  },
+  {
+   "id": 280210,
+   "name": "Ritualforged Breastplate",
+   "type": 5,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 3,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 416,
+      "1": 19,
+      "4": 22,
+      "5": 22,
+      "2": 20,
+      "0": 20
+     }
     }
    }
   },
@@ -5941,6 +8014,218 @@
    ],
    "setId": 2099,
    "setName": "Grimstitch Armor"
+  },
+  {
+   "id": 280882,
+   "name": "Demonheart Spaulders",
+   "type": 3,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 75,
+      "18": 14,
+      "17": 10,
+      "3": 13,
+      "35": 7,
+      "4": 14,
+      "5": 14,
+      "2": 14
+     }
+    }
+   },
+   "classAllowlist": [
+    9
+   ],
+   "setId": 2100,
+   "setName": "Demonheart Raiment"
+  },
+  {
+   "id": 280883,
+   "name": "Demonheart Robes",
+   "type": 5,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 100,
+      "17": 20,
+      "3": 16,
+      "35": 10,
+      "4": 20,
+      "5": 20,
+      "2": 21
+     }
+    }
+   },
+   "classAllowlist": [
+    9
+   ],
+   "setId": 2100,
+   "setName": "Demonheart Raiment"
+  },
+  {
+   "id": 280886,
+   "name": "Demonheart Leggings",
+   "type": 9,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 88,
+      "17": 12,
+      "3": 20,
+      "35": 10,
+      "13": 11,
+      "4": 21,
+      "5": 21,
+      "2": 17
+     }
+    }
+   },
+   "classAllowlist": [
+    9
+   ],
+   "setId": 2100,
+   "setName": "Demonheart Raiment"
+  },
+  {
+   "id": 280887,
+   "name": "Demonheart Skullcap",
+   "type": 1,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 81,
+      "17": 11,
+      "3": 17,
+      "35": 10,
+      "12": 4,
+      "4": 21,
+      "5": 21,
+      "2": 20
+     }
+    }
+   },
+   "classAllowlist": [
+    9
+   ],
+   "setId": 2100,
+   "setName": "Demonheart Raiment"
+  },
+  {
+   "id": 280888,
+   "name": "Demonheart Gloves",
+   "type": 7,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 63,
+      "18": 14,
+      "3": 15,
+      "35": 7,
+      "4": 14,
+      "5": 14,
+      "2": 16
+     }
+    }
+   },
+   "classAllowlist": [
+    9
+   ],
+   "setId": 2100,
+   "setName": "Demonheart Raiment"
+  },
+  {
+   "id": 280889,
+   "name": "Demonheart Boots",
+   "type": 10,
+   "reqLvl": 60,
+   "phase": 1,
+   "quality": 4,
+   "sources": [
+    {
+     "drop": {
+      "otherName": "New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet"
+     }
+    }
+   ],
+   "armorType": 1,
+   "scalingOptions": {
+    "0": {
+     "ilvl": 65,
+     "stats": {
+      "27": 69,
+      "3": 16,
+      "35": 7,
+      "4": 18,
+      "5": 18,
+      "2": 21
+     }
+    }
+   },
+   "classAllowlist": [
+    9
+   ],
+   "setId": 2100,
+   "setName": "Demonheart Raiment"
   },
   {
    "id": 280893,
@@ -9109,6 +11394,18 @@
   "278218": [
    "Misses with Rumination have a 50% chance to strike again. (Proc chance: 50%, 6s cooldown)"
   ],
+  "278219": [
+   "Chance on hit: Strike your ranged target with a Storm Shot for 85 to 125 Nature damage."
+  ],
+  "278222": [
+   "Increased Maces +1."
+  ],
+  "278223": [
+   "Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects while in Snowy areas."
+  ],
+  "278224": [
+   "Chance on hit: Blasts a target for 84 Frost damage. In Snowy areas, also deals an additional 1 to 167 Fire damage."
+  ],
   "278229": [
    "Chance on harmful spell cast to deal 82 to 114 Shadow damage to the target and drain 98 Mana. Deals 3 times as much damage to Undead. (1s cooldown)"
   ],
@@ -9136,6 +11433,12 @@
   "278264": [
    "Improves your chance to hit with Off Hand attacks by 2.0%."
   ],
+  "278268": [
+   "Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects while in Mountainous areas."
+  ],
+  "278278": [
+   "Judgement casts against Beasts reduce the remaining cooldown on Holy Strike by 1.0 sec."
+  ],
   "278298": [
    "Reduces ranged damage taken by 12."
   ],
@@ -9144,6 +11447,9 @@
   ],
   "278304": [
    "Chance on harmful spellcast to deal 123 to 185 Nature or Arcane damage. Deals 3 times as much damage to Elves. (100ms cooldown)"
+  ],
+  "278316": [
+   "Movement speed increased by 3% in Snowy areas."
   ],
   "278419": [
    "Use: Increases your effective stealth detection level by 4 for 10 sec. (5 Min Cooldown)"
@@ -9157,17 +11463,29 @@
   "278450": [
    "Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects while in Haunted areas."
   ],
+  "278452": [
+   "Increases Strength by 8 while carrying a full inventory."
+  ],
+  "278461": [
+   "Chance on hit: Deal 51 to 71 Nature damage to the target. Deals 3 times as much damage to Dragonkin and Winged enemies."
+  ],
   "278476": [
    "Restores 235 Health when you kill a Dragonkin that gives experience. This effect cannot occur more than once every 10 sec. (10s cooldown)"
   ],
   "278480": [
    "Increases your effective stealth level by 1 in Forest and Grassland areas."
   ],
+  "278501": [
+   "Improves your chance to get a critical strike or heal by 6.0% against targets below 25% Health."
+  ],
   "278503": [
    "Increases your effective stealth level by 2."
   ],
   "278504": [
    "Reduces the hit chance of Charm effects against you by 10%."
+  ],
+  "278506": [
+   "When struck in combat you inflict 3 Nature and 3 Arcane damage to the attacker."
   ],
   "278540": [
    "Increases all threat generated by 1%."
