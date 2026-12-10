@@ -70,6 +70,18 @@ and DPS against the previous check. Nothing is committed. Then:
 Runs record the upstream commit and the engine's hash, and a run lineage starts a new comparison when the
 engine changes, so results from different upstream versions are never mixed.
 
+### Items upstream does not have yet
+
+New loot (the raids that opened on 9 Dec 2026) reaches Wowhead from players' game caches before it reaches the
+game files upstream reads. The project tool `.pi/tools/wowhead_items.js` collects Wowhead's records for new items in
+Chrome, and `tools/wowhead-items.py` turns them into `engine/items/wowhead.json`: stats from Wowhead's list rows,
+bonuses against creature types and in areas from its tooltips. Effects it cannot model (procs, uses, bonuses at
+night or in water) are listed under `unmodelled` there, and the item counts its stats alone. The engine embeds the
+file (`engine/extraitems.go`), and `tools/build.sh` merges it into `build/db.json`, the database the Python tools
+read. An item upstream adds later keeps upstream's record. Wowhead lists no drop sources for these items yet, so
+the gear policy admits them as any other new item; a profile admits ones above its item level cap with
+`allow_items`. Links of builds that wear them open in the web sim without those items.
+
 ## Profiles
 
 `profiles/<key>.json` is one DPS build: the full simulator request, the raid it plays in, its identity

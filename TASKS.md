@@ -15,11 +15,25 @@
 - Checks: each profile passes `python3 arena/profiles.py check` before its round; a winner is confirmed on its holdout fights before promotion.
 - Note: Elemental Sharpening Stone is refused since 5 Dec (Jordan: it does not exist in Forever); both builds switched imbues (warrior Dense Weightstone 1133.2, hunter Shadow Oil 1190.3, on the holdout fights). Other profiles that use it fail the check until refitted.
 
-## Profiles failing on upstream 0f5a06ad8b
+## Fury raid best in slot (raid loot from Wowhead)
+- Who: the WoW sim arena conversation in Desk (Jordan's build searches).
+- Goal: Jordan (10 Dec 2026): raid best in slot for Fury Warrior DPS with the new raids' loot as Wowhead gets it, including The Watchers' ring at Exalted (Warden's Signet).
+- State: upstream's database has none of the new raid loot, so tools/wowhead-items.py turns Wowhead's records into engine/items/wowhead.json (283 items on 10 Dec, 39 with effects not modelled; Wowhead lists no drop sources yet), which the engine embeds and build/db.json merges (201f4f9). Profile warrior_fury_raid_bis (from warrior_fury_hyjal_st; allow_items admits the item level 75 drops and Onyxia's head quest rewards, allow_restrictions watchers). Gear search running (unit gear-raid-bis, log ~/.cache/forever-arena/logs/gear-raid-bis.log); next: set its result as the profile's request, run an arena round on profiles/banks/single.json (launch like ~/.cache/forever-arena/launch/warrior-st.sh), promote, link, Gunba, report with the unmodelled items named.
+- Files: tools/wowhead-items.py, engine/extraitems.go, engine/items/wowhead.json, .pi/tools/wowhead_items.js (refresh from Wowhead in Chrome, then commit wowhead.json), profiles/warrior_fury_raid_bis.json; raw Wowhead records in ~/.cache/forever-arena/wowhead/.
+- Checks: build/arena-sim sims a build wearing a new item (Helm of Glory 280904); the profile's catalog lists the new items; rerun the refresh before a later round, since Wowhead gains items daily and upstream may add them (upstream's record then wins).
+
+## Backlog
+- Who: the WoW sim arena conversation in Desk.
+- Goal: smaller follow-ups from earlier requests.
+- State: waiting on Jordan: go-ahead for the tank r02 order in SecretProbe (Gunba holds it); whether Swiftfeather Arrow and SAF-T Ultra Precision Scope are obtainable (refuse and refit the hunter if not); whether raid-boss deaths should weigh more than one lost fight in the tank score (r02: 3.9% against 2.7%); per-situation buffs for 5-man tank fights. To do: hunter rerun (1172.0 after the Arcane Shot hotfix); legality guards (Gnomish Battle Chicken swapped off after use, Bloodseeker with Ice Barbed Spear, Mocking Blow for DPS warriors, Natural flasks outside their zones, Elderberry Pie); Ravager fix for paladins and shamans; ForeverGear world-epic detection drift (regenerating no_epic_crafts_exalted_darkmoon_world_epics drops 55 items); rogue, Barrow, open and Feral reruns; Dark Iron Bomb zero damage, pre-pull rage decay, Dragonbreath Chili duration; rogue_subtlety_backstab's check panics on item 22005, which upstream removed.
+- Files: profiles/, tools/gear-restrictions.py.
+- Checks: `python3 arena/profiles.py check`.
+
+## Profiles failing on upstream 32522a2dbc
 - Who: the WoW sim arena conversation in Desk.
 - Goal: keep every profile runnable for its next round.
-- State: 57 profiles fail `python3 arena/profiles.py check` (elixirs that do not stack, the removed judgementOfTheCrusader debuff field, Force Reactive Disk, items now listed as unobtainable). Refit each before its next round; `tools/gear-search.py PROFILE BANK_OR_RUN --refit` replaces refused gear.
-- Files: the check's output is in the update log (~/.cache/forever-arena/logs/upstream-20261205b.log).
+- State: 61 profiles fail `python3 arena/profiles.py check` (elixirs that do not stack, the removed judgementOfTheCrusader debuff field, Force Reactive Disk, items now listed as unobtainable). Refit each before its next round; `tools/gear-search.py PROFILE BANK_OR_RUN --refit` replaces refused gear.
+- Files: the check's output is in the update log (~/.cache/forever-arena/logs/upstream-20261210.log).
 - Checks: `python3 arena/profiles.py check`.
 
 ## Arena cache size
