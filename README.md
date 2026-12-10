@@ -73,10 +73,13 @@ engine changes, so results from different upstream versions are never mixed.
 ### Items upstream does not have yet
 
 New loot (the raids that opened on 9 Dec 2026) reaches Wowhead from players' game caches before it reaches the
-game files upstream reads. The project tool `.pi/tools/wowhead_items.js` collects Wowhead's records for new items in
-Chrome, and `tools/wowhead-items.py` turns them into `engine/items/wowhead.json`: stats from Wowhead's list rows,
-bonuses against creature types and in areas from its tooltips. Effects it cannot model (procs, uses, bonuses at
-night or in water) are listed under `unmodelled` there, and the item counts its stats alone. The engine embeds the
+game files upstream reads. The project tool `.pi/tools/wowhead_items.js` collects Wowhead's records in Chrome: list
+rows of new item ids, the loot lists of the open raids' creatures (Hyjal Summit, the Barrow Deeps, Onyxia), and
+tooltips. Raid loot that reuses classic item ids (Vis'kag, Deathbringer, Eskhandar's pieces) is read from its
+tooltip. `tools/wowhead-items.py` turns them into `engine/items/wowhead.json`: stats, bonuses against creature types
+and in areas, the creatures that drop each item, and "Chance on hit" damage procs, which the engine simulates at an
+assumed one a minute (Wowhead states no rate). Effects it cannot model (uses, bonuses at night or in water, set
+bonuses upstream lacks) are listed under `unmodelled` there, and the item counts its stats alone. The engine embeds the
 file (`engine/extraitems.go`), and `tools/build.sh` merges it into `build/db.json`, the database the Python tools
 read. An item upstream adds later keeps upstream's record. Wowhead lists no drop sources for these items yet, so
 the gear policy admits them as any other new item; a profile admits ones above its item level cap with
