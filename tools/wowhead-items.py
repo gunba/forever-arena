@@ -14,8 +14,15 @@ Stats come from the rows, whose fields match upstream's stats on every item both
 get wrong, which are read from the tooltip: bonuses against a creature type (rows leave them out), and bonuses an
 area adds to or doubles (rows add the area's part to the base, or leave the line out). Any other effect line of the
 tooltip that is not one of the row's stats (a proc, a use, a bonus at night or in water) is not modelled: the item still counts its stats, and the line is listed under "unmodelled" in the output and in this
-script's report, so a build that wears the item is known to undervalue it. Wowhead lists no source for these items
-yet; each gets a drop source named for that."""
+script's report, so a build that wears the item is known to undervalue it.
+
+"Chance on hit" damage (a fatal wound, a bolt, a bleed) is modelled as a proc that the engine registers
+(engine/extraitems.go): its damage and school, the bonus below a health percent and the multiplier against creature
+types. Wowhead states no rate for them, so each procs ASSUMED_PPM times a minute; the report lists them.
+
+An item Wowhead gives no list row for (the list pages refuse scripts that ask too often; items of classic ids that
+Forever reworked) is read from its tooltip alone. DIR/npc-drops.json, the loot lists of the raids' creatures, gives
+each item the creatures that drop it; an item in none of them gets a drop source that says its drop is not listed."""
 import argparse, html, json, re, sys
 from pathlib import Path
 
@@ -32,6 +39,8 @@ STATS = {'str': [0], 'agi': [1], 'sta': [2], 'int': [3], 'splheal': [4], 'spldmg
          'blockrtng': [23], 'blockamount': [24], 'dodgertng': [25], 'parryrtng': [26], 'armor': [27],
          'armorbonus': [28], 'health': [29], 'mana': [30], 'manargn': [31], 'arcres': [32], 'firres': [33],
          'frores': [34], 'natres': [35], 'shares': [36]}
+ASSUMED_PPM = 1.0
+SCHOOLS = ('Physical', 'Holy', 'Fire', 'Nature', 'Frost', 'Shadow', 'Arcane')
 MOB_TYPES = {'beast': 1, 'demon': 2, 'dragonkin': 3, 'elemental': 4, 'giant': 5, 'humanoid': 6, 'mechanical': 7,
              'undead': 8}
 AREAS = {'Forest and Grassland': 1, 'Mountainous': 2, 'Snowy': 3, 'Desert': 4, 'Swamp': 5, 'Wasteland': 6,
@@ -71,11 +80,86 @@ def effect_lines(tooltip):
     return lines
 
 
-def convert(row, tooltip):
+# Tooltip slot text -> Wowhead inventory slot, for items read from their tooltip alone.
+SLOT_TEXT = {'Head': 1, 'Neck': 2, 'Shoulder': 3, 'Chest': 5, 'Waist': 6, 'Legs': 7, 'Feet': 8, 'Wrist': 9, 'Hands': 10,
+             'Finger': 11, 'Trinket': 12, 'One-Hand': 13, 'Back': 16, 'Two-Hand': 17, 'Main Hand': 21, 'Off Hand': 22,
+             'Held In Off-hand': 23, 'Thrown': 25, 'Ranged': 26, 'Relic': 28}
+# Tooltip stat lines -> row fields; percent lines become ratings at the rows' rates.
+STAT_TEXT = {'Strength': 'str', 'Agility': 'agi', 'Stamina': 'sta', 'Intellect': 'int', 'Spirit': 'spi',
+             'Arcane Resistance': 'arcres', 'Fire Resistance': 'firres', 'Frost Resistance': 'frores',
+             'Nature Resistance': 'natres', 'Shadow Resistance': 'shares'}
+RATING_TEXT = [(r'Improves your chance to get a critical strike by ([\d.]+)%\.', 'critstrkrtng', 14),
+               (r'Improves your chance to hit by ([\d.]+)%\.', 'hitrtng', 10),
+               (r'Increases your chance to Dodge an attack by ([\d.]+)%\.', 'dodgertng', 12),
+               (r'Increases your chance to Parry an attack by ([\d.]+)%\.', 'parryrtng', 15),
+               (r'Increases your chance to Block attacks with a shield by ([\d.]+)%\.', 'blockrtng', 5),
+               (r'Increased Defense \+(\d+)\.', 'defrtng', 1), (r'\+ ?(\d+) Attack Power\.', 'atkpwr', 1),
+               (r'Increases damage and healing done by magical spells and effects by up to (\d+)', 'splpwr', 1)]
+
+
+def row_from_tooltip(item_id, tooltip):
+    """A list row built from a tooltip: name, quality, item level, slot, class, weapon damage, armor and stats."""
+    text = html.unescape(re.sub(r'<[^>]+>', ' ', tooltip))
+    name = re.search(r'<b class="q(\d)">(.*?)</b>', tooltip)
+    row = {'id': item_id, 'name': html.unescape(name[2]), 'quality': int(name[1]),
+           'level': int(re.search(r'Item Level <!--ilvl-->(\d+)', tooltip)[1]), 'classs': 4, 'subclass': 0}
+    if m := re.search(r'Requires Level <!--rlvl-->(\d+)', tooltip):
+        row['reqlevel'] = int(m[1])
+    if m := re.search(r'<td>([\w -]+)</td>', tooltip):
+        row['slot'] = SLOT_TEXT.get(m[1], 0)
+    if m := re.search(r'<!--scstart(\d+):(\d+)-->', tooltip):
+        row['classs'], row['subclass'] = int(m[1]), int(m[2])
+    if row['classs'] == 2 and row.get('slot') == 26 and row['subclass'] == 2:
+        row['slot'] = 15
+    if row['classs'] == 4 and row['subclass'] == 6:
+        row['slot'] = 14
+    if m := re.search(r'<!--dmg-->(\d+) - (\d+) Damage', tooltip):
+        row.update(dmgmin1=int(m[1]), dmgmax1=int(m[2]), speed=float(re.search(r'<!--spd-->([\d.]+)', tooltip)[1]))
+        row['dps'] = float(re.search(r'\(([\d.]+) damage per second\)', tooltip)[1])
+    if m := re.search(r'(\d+) Armor', text):
+        row['armor'] = int(m[1])
+    for value, stat in re.findall(r'\+(\d+) (%s)' % '|'.join(STAT_TEXT), text):
+        row[STAT_TEXT[stat]] = int(value)
+    if m := re.search(r'\+(\d+) to All Resistances', text):
+        row.update({f: int(m[1]) for f in ('arcres', 'firres', 'frores', 'natres', 'shares')})
+    for line in effect_lines(tooltip):
+        for pattern, field, rating in RATING_TEXT:
+            if m := re.fullmatch(pattern + r'.*', line):
+                row[field] = round(float(m[1]) * rating)
+    if m := re.search(r'item-set=(\d+)', tooltip):
+        row['itemset'] = int(m[1])
+    return row
+
+
+def proc_of(line, tooltip):
+    """The damage proc a "Chance on hit" line describes, or None."""
+    if not line.startswith('Chance on hit: '):
+        return None
+    damage = re.search(r'(?:for|causing|Deal) (\d+)(?: to (\d+))? (%s) damage' % '|'.join(SCHOOLS), line)
+    bleed = re.search(r'bleed for (\d+) damage over', line)
+    if not damage and not bleed:
+        return None
+    spell = re.search(r'Chance on hit: (?:<!--[^>]*-->)?<a href="[^"]*spell=(\d+)', tooltip)
+    proc = {'spell': int(spell[1]) if spell else 0, 'ppm': ASSUMED_PPM, 'text': line}
+    if damage:
+        proc.update(school=damage[3], min=int(damage[1]), max=int(damage[2] or damage[1]))
+    else:
+        proc.update(school='Physical', min=int(bleed[1]), max=int(bleed[1]), bleed=True)
+    if m := re.search(r'Deals (\d+)% increased damage to targets below (\d+)% health', line):
+        proc.update(below_health=int(m[2]), below_bonus=1 + int(m[1]) / 100)
+    if m := re.search(r'Deals (\d+) times as much damage to (.+?)\.', line):
+        types = [MOB_TYPES[w.lower().removesuffix('s')] for w in re.split(r', | and ', m[2]) if w.lower().removesuffix('s') in MOB_TYPES]
+        if types:
+            proc.update(mob_types=types, mob_multiplier=int(m[1]))
+    return proc
+
+
+def convert(row, tooltip, drops=()):
     item_type, hand = SLOTS[row['slot']]
+    sources = [{'drop': {'npcId': npc, 'zoneId': zone}} for npc, zone in drops] or [{'drop': {'otherName': SOURCE}}]
     item = {'id': row['id'], 'name': row['name'], 'type': item_type, 'reqLvl': row.get('reqlevel', 0), 'phase': 1,
-            'quality': row['quality'], 'sources': [{'drop': {'otherName': SOURCE}}]}
-    stats, mob, area, unmodelled = {}, {}, {}, []
+            'quality': row['quality'], 'sources': sources}
+    stats, mob, area, unmodelled, proc = {}, {}, {}, [], None
     for field, value in row.items():
         if field in STATS and value:
             for stat in STATS[field]:
@@ -97,6 +181,8 @@ def convert(row, tooltip):
                     break
             else:
                 unmodelled.append(line)
+        elif not proc and (proc := proc_of(line, tooltip)):
+            pass
         elif not any(re.fullmatch(p, line) for p in COVERED):
             unmodelled.append(line)
     scaling = {'ilvl': row['level'], 'stats': stats}
@@ -130,7 +216,7 @@ def convert(row, tooltip):
     if row.get('itemset'):
         m = re.search(r'item-set=%d/[^"]*"[^>]*>([^<]+)</a>' % row['itemset'], tooltip)
         item.update(setId=row['itemset'], setName=html.unescape(m[1]) if m else '')
-    return item, unmodelled
+    return item, unmodelled, proc
 
 
 def main():
@@ -141,20 +227,35 @@ def main():
     rows = {r['id']: r for r in json.loads((args.folder / 'rows.json').read_text())}
     tooltips = {int(k): v for k, v in json.loads((args.folder / 'tooltips.json').read_text()).items() if v}
     known = {i['id'] for i in json.loads(DB.read_text())['items']}
-    items, unmodelled = [], {}
+    drops = {}
+    if (args.folder / 'npc-drops.json').exists():
+        loot = json.loads((args.folder / 'npc-drops.json').read_text())
+        for npc, listed in loot['drops'].items():
+            for entry in listed:
+                drops.setdefault(entry[0], []).append((int(npc), loot['npcs'][npc]['zone']))
+    for item_id, tooltip in tooltips.items():
+        if item_id not in rows and item_id not in known:
+            rows[item_id] = row_from_tooltip(item_id, tooltip)
+    items, unmodelled, procs = [], {}, {}
     for item_id, row in sorted(rows.items()):
         if (item_id in known or row.get('slot') not in SLOTS or row.get('level', 0) < args.min_ilvl
                 or row['name'].startswith(('[DNT]', 'Placeholder'))):
             continue
         if item_id not in tooltips:
             sys.exit(f'{row["name"]} ({item_id}) has no tooltip in {args.folder}; collect it first')
-        item, lines = convert(row, tooltips[item_id])
+        item, lines, proc = convert(row, tooltips[item_id], drops.get(item_id, ()))
         items.append(item)
         if lines:
             unmodelled[str(item_id)] = lines
+        if proc:
+            procs[str(item_id)] = proc
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(json.dumps({'items': items, 'unmodelled': unmodelled}, indent=1) + '\n')
-    print(f'{len(items)} items written to {OUT.relative_to(ROOT)}; {len(unmodelled)} have effects not modelled:')
+    OUT.write_text(json.dumps({'items': items, 'procs': procs, 'unmodelled': unmodelled}, indent=1) + '\n')
+    print(f'{len(items)} items written to {OUT.relative_to(ROOT)}, {sum(1 for i in items if "npcId" in i["sources"][0]["drop"])} '
+          f'with their drop sources; {len(procs)} procs modelled at an assumed {ASSUMED_PPM:g} a minute:')
+    for item_id, proc in procs.items():
+        print(f'  {rows[int(item_id)]["name"]} ({item_id}): {proc["text"]}')
+    print(f'{len(unmodelled)} have effects not modelled:')
     for item_id, lines in unmodelled.items():
         print(f'  {rows[int(item_id)]["name"]} ({item_id}): ' + ' | '.join(lines))
 
