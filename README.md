@@ -82,6 +82,10 @@ read. An item upstream adds later keeps upstream's record. Wowhead lists no drop
 the gear policy admits them as any other new item; a profile admits ones above its item level cap with
 `allow_items`. Links of builds that wear them open in the web sim without those items.
 
+`tools/gear-search.py` finds a build's best gear by single swaps and set combinations; `tools/slot-ranking.py` ranks
+every legal item for chosen slots (weapons, rings) against a build, each alone in its slot. Both change a weapon's
+stone for its counterpart (weightstone or sharpening stone) when a swap needs the other kind.
+
 ## Profiles
 
 `profiles/<key>.json` is one DPS build: the full simulator request, the raid it plays in, its identity

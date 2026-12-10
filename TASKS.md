@@ -15,13 +15,6 @@
 - Checks: each profile passes `python3 arena/profiles.py check` before its round; a winner is confirmed on its holdout fights before promotion.
 - Note: Elemental Sharpening Stone is refused since 5 Dec (Jordan: it does not exist in Forever); both builds switched imbues (warrior Dense Weightstone 1133.2, hunter Shadow Oil 1190.3, on the holdout fights). Other profiles that use it fail the check until refitted.
 
-## Fury raid best in slot (raid loot from Wowhead)
-- Who: the WoW sim arena conversation in Desk (Jordan's build searches).
-- Goal: Jordan (10 Dec 2026): raid best in slot for Fury Warrior DPS with the new raids' loot as Wowhead gets it, including The Watchers' ring at Exalted (Warden's Signet).
-- State: upstream's database has none of the new raid loot, so tools/wowhead-items.py turns Wowhead's records into engine/items/wowhead.json (359 items after the 10 Dec 12:20 refresh, 50 with effects not modelled; Wowhead lists no drop sources yet), which the engine embeds and build/db.json merges. Profile warrior_fury_raid_bis (allow_items admits the item level 75 drops and Onyxia's head quest rewards, allow_restrictions watchers). First gear search 1135.2 -> 1196.0 (d0f592d). Jordan wants the gear list only, not an arena round: round r02 was stopped. Second gear search with the refreshed items runs as unit gear-raid-bis-2 (log ~/.cache/forever-arena/logs/gear-raid-bis-2.log). Next: set its result as the profile request, compare Warden's Signet of Ferocity in each ring slot, report the gear with the DPS each item adds; then remove this section.
-- Files: tools/wowhead-items.py, engine/extraitems.go, engine/items/wowhead.json, .pi/tools/wowhead_items.js (refresh from Wowhead in Chrome, then commit wowhead.json), profiles/warrior_fury_raid_bis.json; raw Wowhead records in ~/.cache/forever-arena/wowhead/.
-- Checks: build/arena-sim sims a build wearing a new item (Helm of Glory 280904); the profile's catalog lists the new items; rerun the refresh before a later round, since Wowhead gains items daily and upstream may add them (upstream's record then wins).
-
 ## Backlog
 - Who: the WoW sim arena conversation in Desk.
 - Goal: smaller follow-ups from earlier requests.
