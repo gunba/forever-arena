@@ -77,7 +77,7 @@
           "enchant": 856
          },
          {
-          "id": 280903
+          "id": 278297
          },
          {
           "id": 278412,
@@ -99,7 +99,7 @@
           "id": 279497
          },
          {
-          "id": 22385,
+          "id": 280901,
           "enchant": 2543
          },
          {
@@ -4510,6 +4510,64 @@
          ]
         ],
         "combined": 1174.7
+       }
+      ],
+      []
+     ]
+    }
+   },
+   {
+    "at": "2026-12-12",
+    "upstream": "82bf6533e1",
+    "bank": "profiles/banks/single.json",
+    "start": "profile request with Titanic Leggings refitted off (Jordan: not available)",
+    "fresh_fights": "1100.24 -> 1162.86",
+    "moves": {
+     "before": 1100.24,
+     "after": 1162.86,
+     "passes": [
+      [
+       {
+        "move": "Legs: Legplates of Glory",
+        "items": [
+         [
+          8,
+          280901
+         ]
+        ],
+        "combined": 1152.37
+       },
+       {
+        "move": "Ring 2: Gloomrunner's Ring",
+        "items": [
+         [
+          11,
+          278426
+         ]
+        ],
+        "combined": 1156.29
+       },
+       {
+        "move": "Shoulder: Thundercrest Pauldrons",
+        "items": [
+         [
+          2,
+          278297
+         ]
+        ],
+        "combined": 1157.91
+       }
+      ],
+      [
+       {
+        "move": "Ring 2: Ring of Last Light",
+        "items": [
+         [
+          11,
+          278311
+         ]
+        ],
+        "combined": 1163.68
        }
       ],
       []
