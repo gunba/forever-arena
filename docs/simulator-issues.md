@@ -83,6 +83,10 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   rogue_hyjal_st-20261120-r01 scored about 31 DPS lower (924.6 to 893.6 on 5,000 single-target fights) and the
   Combat build no differently. Until the game's behaviour is known, judge a Mutilate build's lead over other specs
   without that 31. Reported by agent-04 and agent-05 of that round.
+- The warrior tuning Blizzard announced on 11 Dec 2026 for the next maintenance is simulated before upstream's spell
+  data has it (`engine/warriortuning.go`): Spearing Strike costs nothing and gives 15 rage on the cast, and Mortal
+  Strike deals 1.5 times its damage. Fury's new Enrage is not: it triggers only on hits the warrior takes, about 1%
+  of a DPS warrior's fight. Each change turns itself off once upstream's data carries it.
 
 ## Gear and buffs
 
