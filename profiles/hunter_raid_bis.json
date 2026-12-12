@@ -73,14 +73,14 @@
           "enchant": 1508
          },
          {
-          "id": 15411,
+          "id": 18404,
           "enchant": 904
          },
          {
-          "id": 16708
+          "id": 280897
          },
          {
-          "id": 13340,
+          "id": 278259,
           "enchant": 7667
          },
          {
@@ -88,38 +88,38 @@
           "enchant": 1891
          },
          {
-          "id": 18375,
+          "id": 278499,
           "enchant": 7656
          },
          {
-          "id": 15063,
+          "id": 278205,
           "enchant": 8206
          },
          {
-          "id": 272397
+          "id": 278308
          },
          {
-          "id": 15062,
+          "id": 278436,
           "enchant": 1508
          },
          {
-          "id": 226881,
+          "id": 278444,
           "enchant": 1887
          },
          {
-          "id": 260217
+          "id": 278426
          },
          {
-          "id": 272408
-         },
-         {
-          "id": 19120
+          "id": 278433
          },
          {
           "id": 22321
          },
          {
-          "id": 12784,
+          "id": 19120
+         },
+         {
+          "id": 278614,
           "enchant": 2646
          },
          {},
@@ -1934,7 +1934,65 @@
  "origin": {
   "from": "hunter_hyjal_st",
   "at": "2026-12-12",
-  "why": "Jordan (12 Dec 2026): \"Can you do full BIS run for the new gear from Hyjal/Barrows/Onyxia since it should all now be available on WoWhead for Hunter/Warrior DPS? Just optimising gear\" and \"Can start from their BIS lists if they have new gear already\""
+  "why": "Jordan (12 Dec 2026): \"Can you do full BIS run for the new gear from Hyjal/Barrows/Onyxia since it should all now be available on WoWhead for Hunter/Warrior DPS? Just optimising gear\" and \"Can start from their BIS lists if they have new gear already\"",
+  "gear_searches": [
+   {
+    "at": "2026-12-12",
+    "upstream": "82bf6533e1",
+    "bank": "profiles/banks/single.json",
+    "start": "upstream's bis_weave set (Don Julio's Band refitted off)",
+    "fresh_fights": "1178.03 -> 1247.71",
+    "moves": {
+     "before": 1178.03,
+     "after": 1247.71,
+     "passes": [
+      [
+       {
+        "move": "Ranged: Bloodseeker",
+        "items": [
+         [
+          16,
+          19107
+         ]
+        ],
+        "combined": 1208.06
+       },
+       {
+        "move": "Ring 1: Gloomrunner's Ring",
+        "items": [
+         [
+          10,
+          278426
+         ]
+        ],
+        "combined": 1237.49
+       },
+       {
+        "move": "Wrist: Kindred Bands",
+        "items": [
+         [
+          5,
+          278499
+         ]
+        ],
+        "combined": 1243.58
+       },
+       {
+        "move": "Feet: Boots of Emerald Lightning",
+        "items": [
+         [
+          9,
+          278444
+         ]
+        ],
+        "combined": 1246.41
+       }
+      ],
+      []
+     ]
+    }
+   }
+  ]
  },
  "history": []
 }

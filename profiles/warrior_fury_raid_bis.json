@@ -96,7 +96,7 @@
           "enchant": 2563
          },
          {
-          "id": 278616
+          "id": 279497
          },
          {
           "id": 22385,
@@ -4488,7 +4488,35 @@
      []
     ]
    }
-  }
+  },
+  "gear_searches": [
+   {
+    "at": "2026-12-12",
+    "upstream": "82bf6533e1",
+    "bank": "profiles/banks/single.json",
+    "start": "profile request",
+    "fresh_fights": "1171.36 -> 1174.07",
+    "moves": {
+     "before": 1171.36,
+     "after": 1174.07,
+     "passes": [
+      [
+       {
+        "move": "Waist: Warbelt of the Wildlord",
+        "items": [
+         [
+          7,
+          279497
+         ]
+        ],
+        "combined": 1174.7
+       }
+      ],
+      []
+     ]
+    }
+   }
+  ]
  },
  "history": []
 }
