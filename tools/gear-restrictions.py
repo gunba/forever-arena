@@ -113,7 +113,6 @@ DARKMOON_VENDORS = {'Lhara'}
 REPORTED_UNOBTAINABLE_ENCHANTS = {8719: 'Wild Leather Armor Kit: its pattern comes from a raid, players report; the raids open on 9 December'}
 REFUSED_CONSUMABLES = {284868: 'Holy Hand Grenade of Alterac: the simulator leaves out its backfire',
                        1400: 'Swiftfeather Token: no known source; the game files mark it unused',
-                       18262: 'Elemental Sharpening Stone: Jordan reports it does not exist in Forever (5 Dec 2026)',
                        4945: 'Faintly Glowing Skull: single-use, which the simulator does not limit',
                        15723: 'Tea with Sugar: a one-time quest reward with three charges, which a raider cannot replace',
                        **{i: f'{n}: a Scourge Invasion reward; the invasion comes with Naxxramas, which has no announced date'
