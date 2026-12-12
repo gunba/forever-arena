@@ -83,7 +83,7 @@ UNKNOWN_SOURCE = {284716: 'Band of the Better Half', 284086: "Scarlet Executione
 # Items players report they cannot get, whatever the databases say.
 REPORTED_UNOBTAINABLE = {12895: 'Breastplate of the Chromatic Flight', 22678: 'Talisman of Ascendance',
                          274237: "Premier Centurion's Scaled Boots", 284261: 'Magically Fortified Legguards',
-                         18168: 'Force Reactive Disk'}
+                         18168: 'Force Reactive Disk', 22385: 'Titanic Leggings'}
 # Factions players report no reputation can be earned with, so none of their rewards can be had.
 REPORTED_CLOSED_FACTIONS = {2819: 'The Watchers'}
 # World boss loot: the epics in Wowhead Classic's drop tables of Azuregos, Lord Kazzak and the four Emerald Dragons that
@@ -94,6 +94,9 @@ WORLD_BOSS_LOOT = {17111: 'Blazefury Medallion', 18543: 'Ring of Entropy', 18665
                    21531: 'Drake Tooth Necklace', 21532: 'Drudge Boots',
                    # Silithus's summoned Abyssal Council lords, outdoor bosses that come with Ahn'Qiraj.
                    20682: 'Elemental Focus Band', 20685: 'Wavefront Necklace'}
+# Raid loot of classic item ids that upstream's database holds with no source, which Wowhead's Forever database shows
+# dropping in the raids that opened on 9 December 2026.
+RAID_DROPS = {18202: "Eskhandar's Left Claw (Bandalar, Summit Guardian)", 18204: "Eskhandar's Pelt (Chillhowl)"}
 # Open-world epics that bind when equipped which the restricted builds may still wear.
 WORLD_EPICS_ALLOWED = {14552: 'Stockade Pauldrons', 871: 'Flurry Axe'}
 # Items whose simulated value a damage dealer does not get in game.
@@ -390,7 +393,10 @@ def unobtainable(forevergear):
         if quests and all(q == 'Armaments of War' for q in quests):
             deny.setdefault(item['id'], f'{item["name"]}: Armaments of War reward, for killing an Abyssal High Lord (world boss)')
     # Each Dungeon Set 2 comes twice in the item data, the second copy (Sorcerer's Gloves beside Sorcerer's Gauntlets)
-    # with no vendor, quest or drop in upstream's database or on Wowhead; so do a few other set pieces.
+    # with no vendor, quest or drop in upstream's database or on Wowhead; so do a few other set pieces. Forever's own
+    # items (ids from the gear policy's new_item_id_floor) are left to the policy: the raids' tier pieces come with no
+    # source in upstream's database while their crafted namesakes (Battlegear of Glory) have one.
+    floor = json.loads((ROOT / 'profiles/gear-policy.json').read_text())['new_item_id_floor']
     fg = forevergear_items(forevergear)
     sets = {}
     for item in json.loads(DB.read_text())['items']:
@@ -399,7 +405,8 @@ def unobtainable(forevergear):
     for pieces in sets.values():
         if any(item.get('sources') for item in pieces):
             for item in pieces:
-                if not item.get('sources') and (item['id'] not in fg or 'na="nosource"' in fg[item['id']][0]):
+                if (not item.get('sources') and item['id'] < floor and item['id'] not in RAID_DROPS
+                        and (item['id'] not in fg or 'na="nosource"' in fg[item['id']][0])):
                     deny.setdefault(item['id'], f'{item["name"]}: set piece of no known source')
     deny.update(REFUSED)
     return {'description': 'Darkmoon Cards, items of no known source, world boss loot, The Watchers\' and the Armaments of Battle rewards, '
