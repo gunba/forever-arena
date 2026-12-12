@@ -1,5 +1,12 @@
 # Tasks
 
+## Warrior DPS round with the announced warrior tuning
+- Who: the WoW sim arena conversation in Desk (Jordan's build searches).
+- Goal: Jordan (12 Dec 2026): Spearing Strike now generates rage (announced for the next maintenance with Mortal Strike at 150% weapon damage); rerun the warrior sims to find the best APL. Any spec, single boss in Hyjal, 2-5 minute fights; agents on openai-codex/gpt-6.2-sol xhigh.
+- State: upstream at 775eed4e42 (b23d8d1); the engine simulates the tuning (c43db89, engine/warriortuning.go; it turns itself off once upstream's spell data has it). Round warrior_fury_raid_bis-20261212-r01 started 16:31 from warrior_fury_raid_bis (1173.3 under the tuning, 1160 without). Next: sudden-death and winner-stage briefs, promote, sim link, APL to Gunba, report; tell the gold arena when CPU use ends.
+- Files: ~/.cache/forever-arena/launch/fury-raid-bis.sh and fury-raid-bis-focus.txt; run in ~/.cache/forever-arena/runs/warrior_fury_raid_bis-20261212-r01; log ~/.cache/forever-arena/logs/fury-raid-20261212-r01.log.
+- Checks: the winner is confirmed on its holdout fights before promotion; Spearing Strike's rage gain shows in the sim's resource metrics (+15 a cast).
+
 ## All-situations tank round (Protection warrior) — done, with Gunba
 - Who: the WoW sim arena conversation in Desk (Jordan's build searches).
 - Goal: Jordan (8 Dec 2026, via Gunba): one tank build and order for all tanking, ported as SecretProbe's whole tank order. Jordan (9 Dec): the tank does its own sundering, so the profiles carry no Expose Armor.
@@ -22,11 +29,11 @@
 - Files: profiles/, tools/gear-restrictions.py.
 - Checks: `python3 arena/profiles.py check`.
 
-## Profiles failing on upstream 82bf6533e1
+## Profiles failing on upstream 775eed4e42
 - Who: the WoW sim arena conversation in Desk.
 - Goal: keep every profile runnable for its next round.
-- State: 62 profiles fail `python3 arena/profiles.py check` (elixirs that do not stack, the removed judgementOfTheCrusader debuff field, consumables upstream removed such as Zul'Gurub ones, Force Reactive Disk, items now listed as unobtainable; rogue_subtlety_backstab panics on item 22005). Refit each before its next round; `tools/gear-search.py PROFILE BANK_OR_RUN --refit` replaces refused gear.
-- Files: the check's output is in the update log (~/.cache/forever-arena/logs/upstream-20261212.log).
+- State: 64 profiles fail `python3 arena/profiles.py check` (elixirs that do not stack, the removed judgementOfTheCrusader debuff field, consumables upstream removed such as Zul'Gurub ones, Force Reactive Disk, items now listed as unobtainable; rogue_subtlety_backstab panics on item 22005). Refit each before its next round; `tools/gear-search.py PROFILE BANK_OR_RUN --refit` replaces refused gear.
+- Files: the check's output is in the update log (~/.cache/forever-arena/logs/upstream-20261212b.log).
 - Checks: `python3 arena/profiles.py check`.
 
 ## Arena cache size
