@@ -29,13 +29,6 @@
 - Files: the check's output is in the update log (~/.cache/forever-arena/logs/upstream-20261212.log).
 - Checks: `python3 arena/profiles.py check`.
 
-## Raid best in slot for Warrior and Hunter (gear only)
-- Who: the WoW sim arena conversation in Desk (Jordan's build searches).
-- Goal: Jordan (12 Dec 2026): best gear from Hyjal Summit, the Barrow Deeps and Onyxia for his Fury warrior and the Hunter, gear only (no arena round); start from upstream's BiS lists where they exist.
-- State: upstream 82bf6533e1 holds every raid item (the Wowhead overlay is empty now). Profiles warrior_fury_raid_bis and hunter_raid_bis (Watcher rings allowed; the 19 item level 75 raid items admitted with allow_items). Gear searches run as units gear-warrior-raid-bis (from the profile's raid set) and gear-hunter-raid-bis (from upstream's bis_weave set, Don Julio's Band refitted off); logs ~/.cache/forever-arena/logs/gear-*-raid-bis.log, results ~/.cache/forever-arena/gear-search/<profile>.request.json. Next: set each result as its profile's request, rank weapons (tools/slot-ranking.py), name each item's boss from ~/.cache/forever-arena/wowhead/npc-drops.json (refresh with .pi/tools/wowhead_items.js once Wowhead stops refusing the browser), report; then remove this section.
-- Files: profiles/warrior_fury_raid_bis.json, profiles/hunter_raid_bis.json, tools/gear-search.py, tools/slot-ranking.py.
-- Checks: each profile passes legality (arena/profiles.py policy_for + legality) before its search.
-
 ## Arena cache size
 - Who: the WoW sim arena conversation in Desk.
 - Goal: keep ~/.cache/forever-arena from filling the disk again (another agent deleted it on 28 Nov when it reached 333 GB listed).
