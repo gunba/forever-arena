@@ -1568,7 +1568,8 @@
    ],
    "areaTypes": [
     "AreaTypeCavernous"
-   ]
+   ],
+   "zoneId": 16871
   },
   "arenaWaits": [
    {

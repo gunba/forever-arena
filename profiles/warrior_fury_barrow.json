@@ -1,6 +1,6 @@
 {
  "key": "warrior_fury_barrow",
- "label": "Warrior DPS, any talents, fights in the Barrow Deeps, taken to count as cavernous, Flasks of Natural Accuracy, Aggression, Precision and Swiftness allowed, 1-10 minute fights \u2014 every obtainable item; no unobtainable items or Darkmoon Cards",
+ "label": "Warrior DPS, any talents, fights in the Barrow Deeps, taken to count as cavernous, Flasks of Natural Accuracy, Aggression, Precision and Swiftness allowed, 1-10 minute fights — every obtainable item; no unobtainable items or Darkmoon Cards",
  "class": "ClassWarrior",
  "spec": "SpecDpsWarrior",
  "request": {
@@ -11593,7 +11593,8 @@
    ],
    "areaTypes": [
     "AreaTypeCavernous"
-   ]
+   ],
+   "zoneId": 16871
   },
   "arenaWaits": [
    {

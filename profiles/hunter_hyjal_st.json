@@ -1842,7 +1842,8 @@
    "areaTypes": [
     "AreaTypeForestGrassland",
     "AreaTypeMountainous"
-   ]
+   ],
+   "zoneId": 16597
   },
   "arenaWaits": [
    {
