@@ -1,0 +1,1940 @@
+{
+ "key": "hunter_raid_bis",
+ "label": "Hunter raid best in slot (Hyjal Summit, Barrow Deeps, Onyxia)",
+ "class": "ClassHunter",
+ "spec": "SpecHunter",
+ "raid": {
+  "size": 20,
+  "party": [
+   "Druid",
+   "Shaman",
+   "Shaman",
+   "Warrior"
+  ]
+ },
+ "identity": {
+  "anchor_talents": "-00530501114-550200030050220151",
+  "tree_slack": 3,
+  "tree_floors": [],
+  "tree_caps": [],
+  "forbidden_actions": []
+ },
+ "gear_restrictions": [
+  "unobtainable",
+  "no_adaptive",
+  "no_pvp_exalted"
+ ],
+ "allow_restrictions": [
+  "watchers"
+ ],
+ "allow_items": {
+  "278496": "Starbreaker Gauntlets: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "278500": "Convergence Plate: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "278503": "Boots of Hidden Tracks: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "278504": "Gharalis' Nightmare: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "279047": "Black Court Bindings: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "279493": "Chillhowl's Dominion: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "279496": "Broodweaver's Sabatons: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "18403": "Dragonslayer's Signet: Onyxia head quest reward; Onyxia's Lair opened 9 Dec 2026",
+  "18404": "Onyxia Tooth Pendant: Onyxia head quest reward; Onyxia's Lair opened 9 Dec 2026",
+  "18406": "Onyxia Blood Talisman: Onyxia head quest reward; Onyxia's Lair opened 9 Dec 2026",
+  "278497": "raid loot above the item level cap (Wowhead, 75)",
+  "278498": "raid loot above the item level cap (Wowhead, 75)",
+  "278499": "raid loot above the item level cap (Wowhead, 75)",
+  "278501": "raid loot above the item level cap (Wowhead, 75)",
+  "278505": "raid loot above the item level cap (Wowhead, 75)",
+  "278506": "raid loot above the item level cap (Wowhead, 75)",
+  "278507": "raid loot above the item level cap (Wowhead, 75)",
+  "279494": "raid loot above the item level cap (Wowhead, 75)",
+  "279495": "raid loot above the item level cap (Wowhead, 75)",
+  "279497": "raid loot above the item level cap (Wowhead, 75)",
+  "278488": "raid loot above the item level cap (Thaloruun, Crown of the Wild King, item level 75)",
+  "278502": "raid loot above the item level cap (Stillwind's Bindings, item level 75)"
+ },
+ "allow_consumables": [
+  274273,
+  274274,
+  274275,
+  274276
+ ],
+ "request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "SV Weave",
+       "race": "RaceWindshaperSkyborne",
+       "class": "ClassHunter",
+       "equipment": {
+        "items": [
+         {
+          "id": 252605,
+          "enchant": 1508
+         },
+         {
+          "id": 15411,
+          "enchant": 904
+         },
+         {
+          "id": 16708
+         },
+         {
+          "id": 13340,
+          "enchant": 7667
+         },
+         {
+          "id": 252483,
+          "enchant": 1891
+         },
+         {
+          "id": 18375,
+          "enchant": 7656
+         },
+         {
+          "id": 15063,
+          "enchant": 8206
+         },
+         {
+          "id": 272397
+         },
+         {
+          "id": 15062,
+          "enchant": 1508
+         },
+         {
+          "id": 226881,
+          "enchant": 1887
+         },
+         {
+          "id": 260217
+         },
+         {
+          "id": 272408
+         },
+         {
+          "id": 19120
+         },
+         {
+          "id": 22321
+         },
+         {
+          "id": 12784,
+          "enchant": 2646
+         },
+         {},
+         {
+          "id": 19107,
+          "enchant": 8720
+         }
+        ]
+       },
+       "consumables": {
+        "conjuredId": 17747,
+        "elixirIds": [
+         6373,
+         13454,
+         247755,
+         250328,
+         250341,
+         250343,
+         250350,
+         250351
+        ],
+        "extraIds": [
+         8412,
+         10646,
+         12217,
+         12451,
+         12460
+        ],
+        "flaskId": 274274,
+        "foodId": 250072,
+        "mhImbueId": 3824,
+        "potions": [
+         250943
+        ],
+        "resourcePotId": 13444
+       },
+       "hunter": {
+        "options": {
+         "classOptions": {
+          "petUptime": 1,
+          "quiverBonus": "AncientSinewWrappedLamina",
+          "ammo": "SwiftfeatherArrow",
+          "cobraReflexes": true,
+          "petAttackSpeed": "FasterAttackVII"
+         }
+        }
+       },
+       "talentsString": "-00531500105-530200230050122051",
+       "profession1": "Engineering",
+       "profession2": "Blacksmithing",
+       "rotation": {
+        "type": "TypeAPL",
+        "prepullActions": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 14325
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-4.5s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 5118
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-20s"
+           }
+          }
+         },
+         {
+          "action": {
+           "move": {
+            "rangeFromTarget": {
+             "const": {
+              "val": "11.67"
+             }
+            }
+           },
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "6"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "and": {
+                  "vals": [
+                   {
+                    "cmp": {
+                     "op": "OpGe",
+                     "lhs": {
+                      "numberTargets": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "5"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "op": "OpLe",
+                     "lhs": {
+                      "numberTargets": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "5"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "op": "OpLt",
+                     "lhs": {
+                      "math": {
+                       "op": "OpAdd",
+                       "lhs": {
+                        "remainingTime": {}
+                       },
+                       "rhs": {
+                        "currentTime": {}
+                       }
+                      }
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "5s"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-19s"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "1"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20904
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.9s"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "math": {
+                  "op": "OpAdd",
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "rhs": {
+                   "currentTime": {}
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "15s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 250943
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-2.5s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1259686
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-6s"
+           }
+          }
+         }
+        ],
+        "priorityList": [
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "2.25s"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "unitDistance": {
+                  "sourceUnit": {
+                   "type": "Self"
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 10646
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0.25s"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "unitDistance": {
+                  "sourceUnit": {
+                   "type": "Self"
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "10"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 10646
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentManaPercent": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "83%"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "13s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 17747
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "currentManaPercent": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "80%"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionResourcePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpEq",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "1"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpGt",
+                   "lhs": {
+                    "remainingTime": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "20s"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentManaPercent": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "75%"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "remainingTime": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "100s"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 250943
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "not": {
+             "val": {
+              "auraIsActive": {
+               "sourceUnit": {
+                "type": "CurrentTarget"
+               },
+               "auraId": {
+                "spellId": 14325
+               }
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 14325
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 14271
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "op": "OpGe",
+                   "rhs": {
+                    "const": {
+                     "val": "2"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "lhs": {
+                    "remainingTime": {}
+                   },
+                   "op": "OpLt",
+                   "rhs": {
+                    "const": {
+                     "val": "12s"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "unitDistance": {
+                  "sourceUnit": {
+                   "type": "Self"
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 14317
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "autocastOtherCooldowns": {}
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "2s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20904
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "unitDistance": {
+                  "sourceUnit": {
+                   "type": "Self"
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "12s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 14305
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "not": {
+             "val": {
+              "and": {
+               "vals": [
+                {
+                 "cmp": {
+                  "op": "OpLt",
+                  "lhs": {
+                   "currentManaPercent": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "15%"
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "30s"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 14268
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "currentManaPercent": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "15%"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "30s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2974
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "multidot": {
+            "spellId": {
+             "spellId": 13555
+            },
+            "maxDots": 10,
+            "maxOverlap": {
+             "const": {
+              "val": "0ms"
+             }
+            }
+           },
+           "condition": {
+            "cmp": {
+             "op": "OpGt",
+             "lhs": {
+              "remainingTime": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "2s"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "and": {
+                "vals": [
+                 {
+                  "variableRef": {
+                   "name": "Use Arcane Shot"
+                  }
+                 },
+                 {
+                  "not": {
+                   "val": {
+                    "variableRef": {
+                     "name": "Use Summon Hawk"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "and": {
+                  "vals": [
+                   {
+                    "cmp": {
+                     "op": "OpLt",
+                     "lhs": {
+                      "currentManaPercent": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "8%"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "op": "OpGt",
+                     "lhs": {
+                      "remainingTime": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "60s"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 14287
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Use Multi-Shot"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2643
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 14266,
+             "tag": 1
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Melee weave"
+            }
+           },
+           "groupReference": {
+            "groupName": "Weave"
+           }
+          }
+         }
+        ],
+        "groups": [
+         {
+          "name": "Weave",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "gcdTimeToReady": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "0s"
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpLe",
+                  "lhs": {
+                   "gcdTimeToReady": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "450ms"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             "wait": {
+              "duration": {
+               "gcdTimeToReady": {}
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "wait": {
+              "duration": {
+               "min": {
+                "vals": [
+                 {
+                  "math": {
+                   "op": "OpSub",
+                   "lhs": {
+                    "variableRef": {
+                     "name": "Wait at melee"
+                    }
+                   },
+                   "rhs": {
+                    "autoTimeSinceLast": {
+                     "autoType": "MainHandAuto"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "max": {
+                   "vals": [
+                    {
+                     "gcdTimeToReady": {}
+                    },
+                    {
+                     "inputDelay": {}
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "cmp": {
+                  "op": "OpLe",
+                  "lhs": {
+                   "variableRef": {
+                    "name": "Time to walk in"
+                   }
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "0s"
+                   }
+                  }
+                 }
+                },
+                {
+                 "variableRef": {
+                  "name": "Weave fits"
+                 }
+                },
+                {
+                 "or": {
+                  "vals": [
+                   {
+                    "and": {
+                     "vals": [
+                      {
+                       "cmp": {
+                        "op": "OpEq",
+                        "lhs": {
+                         "numberTargets": {}
+                        },
+                        "rhs": {
+                         "const": {
+                          "val": "1"
+                         }
+                        }
+                       }
+                      },
+                      {
+                       "cmp": {
+                        "op": "OpGt",
+                        "lhs": {
+                         "autoTimeToNext": {
+                          "autoType": "RangedAuto"
+                         }
+                        },
+                        "rhs": {
+                         "const": {
+                          "val": "800ms"
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "and": {
+                     "vals": [
+                      {
+                       "cmp": {
+                        "op": "OpGe",
+                        "lhs": {
+                         "numberTargets": {}
+                        },
+                        "rhs": {
+                         "const": {
+                          "val": "2"
+                         }
+                        }
+                       }
+                      },
+                      {
+                       "cmp": {
+                        "op": "OpGt",
+                        "lhs": {
+                         "autoTimeToNext": {
+                          "autoType": "RangedAuto"
+                         }
+                        },
+                        "rhs": {
+                         "const": {
+                          "val": "500ms"
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "unitDistance": {
+                    "sourceUnit": {
+                     "type": "Self"
+                    }
+                   }
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "5"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             "move": {
+              "rangeFromTarget": {
+               "variableRef": {
+                "name": "Melee spot"
+               }
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "move": {
+              "rangeFromTarget": {
+               "variableRef": {
+                "name": "Shoot spot"
+               }
+              }
+             },
+             "condition": {
+              "cmp": {
+               "op": "OpLt",
+               "lhs": {
+                "numberTargets": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "6"
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "variableRef": {
+                    "name": "Time to walk in"
+                   }
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "0s"
+                   }
+                  }
+                 }
+                },
+                {
+                 "variableRef": {
+                  "name": "Weave fits"
+                 }
+                }
+               ]
+              }
+             },
+             "wait": {
+              "duration": {
+               "min": {
+                "vals": [
+                 {
+                  "variableRef": {
+                   "name": "Time to walk in"
+                  }
+                 },
+                 {
+                  "max": {
+                   "vals": [
+                    {
+                     "gcdTimeToReady": {}
+                    },
+                    {
+                     "inputDelay": {}
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              }
+             }
+            }
+           }
+          ]
+         }
+        ],
+        "valueVariables": [
+         {
+          "name": "Melee weave",
+          "value": {
+           "const": {
+            "val": "true"
+           }
+          }
+         },
+         {
+          "name": "Time to weave",
+          "value": {
+           "const": {
+            "val": "550ms"
+           }
+          }
+         },
+         {
+          "name": "Ranged range",
+          "value": {
+           "const": {
+            "val": "11.67"
+           }
+          }
+         },
+         {
+          "name": "Walk-in range",
+          "value": {
+           "const": {
+            "val": "4.5"
+           }
+          }
+         },
+         {
+          "name": "Wait at melee",
+          "value": {
+           "max": {
+            "vals": [
+             {
+              "inputDelay": {}
+             },
+             {
+              "variableRef": {
+               "name": "Time to weave"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Max Auto Shot delay",
+          "value": {
+           "const": {
+            "val": "2.5s"
+           }
+          }
+         },
+         {
+          "name": "Max long weave delay",
+          "value": {
+           "const": {
+            "val": "4s"
+           }
+          }
+         },
+         {
+          "name": "Shoot spot",
+          "value": {
+           "max": {
+            "vals": [
+             {
+              "variableRef": {
+               "name": "Ranged range"
+              }
+             },
+             {
+              "const": {
+               "val": "11.67"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Melee spot",
+          "value": {
+           "min": {
+            "vals": [
+             {
+              "variableRef": {
+               "name": "Walk-in range"
+              }
+             },
+             {
+              "const": {
+               "val": "4.99"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Run speed",
+          "value": {
+           "unitMovementSpeed": {
+            "sourceUnit": {
+             "type": "Self"
+            }
+           }
+          }
+         },
+         {
+          "name": "Time to melee",
+          "value": {
+           "math": {
+            "op": "OpMul",
+            "lhs": {
+             "const": {
+              "val": "1s"
+             }
+            },
+            "rhs": {
+             "math": {
+              "op": "OpDiv",
+              "lhs": {
+               "math": {
+                "op": "OpSub",
+                "lhs": {
+                 "unitDistance": {
+                  "sourceUnit": {
+                   "type": "Self"
+                  }
+                 }
+                },
+                "rhs": {
+                 "variableRef": {
+                  "name": "Melee spot"
+                 }
+                }
+               }
+              },
+              "rhs": {
+               "variableRef": {
+                "name": "Run speed"
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Time to range",
+          "value": {
+           "math": {
+            "op": "OpMul",
+            "lhs": {
+             "const": {
+              "val": "1s"
+             }
+            },
+            "rhs": {
+             "math": {
+              "op": "OpDiv",
+              "lhs": {
+               "math": {
+                "op": "OpSub",
+                "lhs": {
+                 "variableRef": {
+                  "name": "Shoot spot"
+                 }
+                },
+                "rhs": {
+                 "variableRef": {
+                  "name": "Melee spot"
+                 }
+                }
+               }
+              },
+              "rhs": {
+               "variableRef": {
+                "name": "Run speed"
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Time to walk in",
+          "value": {
+           "math": {
+            "op": "OpAdd",
+            "lhs": {
+             "math": {
+              "op": "OpSub",
+              "lhs": {
+               "math": {
+                "op": "OpSub",
+                "lhs": {
+                 "autoTimeToNext": {
+                  "autoType": "MainHandAuto"
+                 }
+                },
+                "rhs": {
+                 "variableRef": {
+                  "name": "Time to melee"
+                 }
+                }
+               }
+              },
+              "rhs": {
+               "inputDelay": {}
+              }
+             }
+            },
+            "rhs": {
+             "const": {
+              "val": "200ms"
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Weave done",
+          "value": {
+           "math": {
+            "op": "OpAdd",
+            "lhs": {
+             "math": {
+              "op": "OpAdd",
+              "lhs": {
+               "max": {
+                "vals": [
+                 {
+                  "autoTimeToNext": {
+                   "autoType": "MainHandAuto"
+                  }
+                 },
+                 {
+                  "variableRef": {
+                   "name": "Time to melee"
+                  }
+                 }
+                ]
+               }
+              },
+              "rhs": {
+               "variableRef": {
+                "name": "Time to range"
+               }
+              }
+             }
+            },
+            "rhs": {
+             "math": {
+              "op": "OpAdd",
+              "lhs": {
+               "variableRef": {
+                "name": "Wait at melee"
+               }
+              },
+              "rhs": {
+               "inputDelay": {}
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Allowed delay",
+          "value": {
+           "max": {
+            "vals": [
+             {
+              "variableRef": {
+               "name": "Max Auto Shot delay"
+              }
+             },
+             {
+              "min": {
+               "vals": [
+                {
+                 "variableRef": {
+                  "name": "Max long weave delay"
+                 }
+                },
+                {
+                 "math": {
+                  "op": "OpAdd",
+                  "lhs": {
+                   "math": {
+                    "op": "OpSub",
+                    "lhs": {
+                     "variableRef": {
+                      "name": "Weave done"
+                     }
+                    },
+                    "rhs": {
+                     "autoSwingTime": {
+                      "autoType": "Ranged"
+                     }
+                    }
+                   }
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "1s"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Weave fits",
+          "value": {
+           "cmp": {
+            "op": "OpGe",
+            "lhs": {
+             "math": {
+              "op": "OpAdd",
+              "lhs": {
+               "autoTimeToNext": {
+                "autoType": "RangedAuto"
+               }
+              },
+              "rhs": {
+               "variableRef": {
+                "name": "Allowed delay"
+               }
+              }
+             }
+            },
+            "rhs": {
+             "variableRef": {
+              "name": "Weave done"
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Use Aimed Shot",
+          "value": {
+           "const": {
+            "val": "false"
+           }
+          }
+         },
+         {
+          "name": "Use Multi-Shot",
+          "value": {
+           "const": {
+            "val": "true"
+           }
+          }
+         },
+         {
+          "name": "Use Arcane Shot",
+          "value": {
+           "const": {
+            "val": "true"
+           }
+          }
+         },
+         {
+          "name": "Use Summon Hawk",
+          "value": {
+           "const": {
+            "val": "false"
+           }
+          }
+         },
+         {
+          "name": "Pull range",
+          "value": {
+           "const": {
+            "val": "25"
+           }
+          }
+         },
+         {
+          "name": "Auto Shot due",
+          "value": {
+           "cmp": {
+            "op": "OpGe",
+            "lhs": {
+             "autoTimeSinceLast": {
+              "autoType": "RangedAuto"
+             }
+            },
+            "rhs": {
+             "math": {
+              "op": "OpSub",
+              "lhs": {
+               "math": {
+                "op": "OpSub",
+                "lhs": {
+                 "autoSwingTime": {
+                  "autoType": "Ranged"
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "500ms"
+                 }
+                }
+               }
+              },
+              "rhs": {
+               "inputDelay": {}
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Just shot",
+          "value": {
+           "cmp": {
+            "op": "OpLt",
+            "lhs": {
+             "autoTimeSinceLast": {
+              "autoType": "RangedAuto"
+             }
+            },
+            "rhs": {
+             "inputDelay": {}
+            }
+           }
+          }
+         },
+         {
+          "name": "Not weaving yet",
+          "value": {
+           "cmp": {
+            "op": "OpGt",
+            "lhs": {
+             "autoTimeSinceLast": {
+              "autoType": "MainHandAuto"
+             }
+            },
+            "rhs": {
+             "currentTime": {}
+            }
+           }
+          }
+         }
+        ]
+       },
+       "reactionTimeMs": 250,
+       "distanceFromTarget": 12,
+       "buffs": {
+        "greaterBlessingOfKings": true,
+        "greaterBlessingOfMight": 1,
+        "greaterBlessingOfWisdom": 1,
+        "innervates": 1
+       }
+      }
+     ],
+     "buffs": {
+      "admiralsHat": true,
+      "darkInspiration": 5,
+      "darkspear": true,
+      "manaSpringTotem": 2,
+      "manaTideTotems": 1
+     }
+    }
+   ],
+   "buffs": {
+    "arcaneIntellect": true,
+    "battleShout": 1,
+    "furiousHowl": true,
+    "graceOfAirTotem": 1,
+    "leaderOfThePack": true,
+    "markOfTheWild": true,
+    "moonkinAura": true,
+    "prayerOfSpirit": true,
+    "strengthOfEarthTotem": 1,
+    "trueshotAura": true,
+    "windfuryTotem": true
+   },
+   "debuffs": {
+    "armorShatter": true,
+    "curseOfElements": true,
+    "curseOfRecklessness": true,
+    "exposeArmor": true,
+    "faerieFire": true,
+    "giftOfArthas": true,
+    "insectSwarm": true,
+    "judgementOfLight": true,
+    "judgementOfWisdom": true,
+    "sunderArmor": true
+   }
+  },
+  "encounter": {
+   "apiVersion": 2,
+   "duration": 210.0,
+   "durationVariation": 90.0,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "targets": [
+    {
+     "id": 31146,
+     "name": "Raid Target",
+     "level": 63,
+     "mobType": "MobTypeUnknown",
+     "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      3731,
+      0,
+      1428900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "minBaseDamage": 2601,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": true
+    }
+   ],
+   "areaTypes": [
+    "AreaTypeForestGrassland",
+    "AreaTypeMountainous"
+   ]
+  },
+  "arenaWaits": [
+   {
+    "spell": {
+     "spellId": 20904
+    },
+    "seconds": 0.5
+   },
+   {
+    "spell": {
+     "spellId": 14317
+    },
+    "seconds": 0.2
+   },
+   {
+    "spell": {
+     "spellId": 14271
+    },
+    "seconds": 0.1
+   },
+   {
+    "spell": {
+     "spellId": 14287
+    },
+    "seconds": 0.2
+   },
+   {
+    "spell": {
+     "spellId": 14305
+    },
+    "seconds": 0.2
+   }
+  ]
+ },
+ "origin": {
+  "from": "hunter_hyjal_st",
+  "at": "2026-12-12",
+  "why": "Jordan (12 Dec 2026): \"Can you do full BIS run for the new gear from Hyjal/Barrows/Onyxia since it should all now be available on WoWhead for Hunter/Warrior DPS? Just optimising gear\" and \"Can start from their BIS lists if they have new gear already\""
+ },
+ "history": []
+}
