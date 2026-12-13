@@ -110,7 +110,7 @@ REFUSED_ENCHANTS = {7603: 'Enchant Shield - Law of Nature', 7645: 'Enchant Chest
 # The Darkmoon Faire's vendors of gear.
 DARKMOON_VENDORS = {'Lhara'}
 # Enchants players report they cannot get yet.
-REPORTED_UNOBTAINABLE_ENCHANTS = {8719: 'Wild Leather Armor Kit: its pattern comes from a raid, players report; the raids open on 9 December'}
+REPORTED_UNOBTAINABLE_ENCHANTS = {}
 REFUSED_CONSUMABLES = {284868: 'Holy Hand Grenade of Alterac: the simulator leaves out its backfire',
                        1400: 'Swiftfeather Token: no known source; the game files mark it unused',
                        4945: 'Faintly Glowing Skull: single-use, which the simulator does not limit',
