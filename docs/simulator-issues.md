@@ -90,6 +90,11 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   data has it (`engine/warriortuning.go`): Spearing Strike costs nothing and gives 15 rage on the cast, and Mortal
   Strike deals 1.5 times its damage. Fury's new Enrage is not: it triggers only on hits the warrior takes, about 1%
   of a DPS warrior's fight. Each change turns itself off once upstream's data carries it.
+- A paladin's judgements stay on every enemy he judges: the game allows one Judgement per paladin at a time, but the
+  simulator keeps one aura array per judgement (`newJudgementAuras` in `sim/paladin/seals.go`) and judging a new
+  enemy, or judging another seal, does not remove the earlier one. A rotation that spreads Judgement of the
+  Crusader (or keeps two kinds up) gets bonuses the game would not give; builds must judge one enemy with one
+  judgement. Reported by agent-01 and agent-04 of paladin_tank_sunde-20261213-r01.
 
 ## Gear and buffs
 
