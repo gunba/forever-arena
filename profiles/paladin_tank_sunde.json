@@ -1,0 +1,2923 @@
+{
+ "key": "paladin_tank_sunde",
+ "label": "Protection Paladin raid tank for sunde (Jordan's friend): Undead, every obtainable item including the open raids' (Hyjal Summit, the Barrow Deeps, Onyxia's Lair) and The Watchers' rings; 440 defense; scored on threat weighted by effective health",
+ "class": "ClassPaladin",
+ "spec": "SpecProtectionPaladin",
+ "raid": {
+  "size": 20,
+  "party": [
+   "Druid",
+   "Shaman",
+   "Shaman",
+   "Warrior"
+  ]
+ },
+ "identity": {
+  "anchor_talents": "-05302102313501531-50233000201",
+  "tree_slack": 3,
+  "tree_floors": [
+   {
+    "tree": 1,
+    "points": 31,
+    "anchor": 35
+   }
+  ],
+  "tree_caps": [],
+  "forbidden_actions": []
+ },
+ "gear_restrictions": [
+  "unobtainable",
+  "no_pvp_exalted"
+ ],
+ "allow_restrictions": [
+  "watchers"
+ ],
+ "allow_items": {
+  "1203": "Aegis of Stormwind: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "1973": "Orb of Deception: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "2564": "Elven Spirit Claws: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "4696": "Lapidis Tankard of Tidesippe: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "5266": "Eye of Adaegus: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "5267": "Scarlet Kris: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "6622": "Sword of Zeal: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "7734": "Six Demon Bag: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "7976": "Plans: Mithril Shield Spike: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "7991": "Plans: Mithril Plate Shoulders: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "8028": "Plans: Runed Mithril Hammer: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "9297": "Recipe: Draught of Dream Vision: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "9402": "Earthborn Kilt: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10246": "Master's Vest: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10247": "Master's Boots: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10248": "Master's Bracers: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10249": "Master's Cloak: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10250": "Master's Hat: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10251": "Master's Gloves: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10252": "Master's Leggings: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10253": "Master's Mantle: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10254": "Master's Robe: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10255": "Master's Belt: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10257": "Adventurer's Boots: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10258": "Adventurer's Cape: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10259": "Adventurer's Belt: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10260": "Adventurer's Gloves: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10261": "Adventurer's Bandana: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10262": "Adventurer's Legguards: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10263": "Adventurer's Shoulders: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10264": "Adventurer's Tunic: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10265": "Masterwork Bracers: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10266": "Masterwork Breastplate: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10267": "Masterwork Cape: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10270": "Masterwork Boots: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10272": "Masterwork Circlet: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10273": "Masterwork Legplates: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10274": "Masterwork Pauldrons: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10367": "Hyperion Shield: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10384": "Hyperion Armor: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10385": "Hyperion Greaves: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10386": "Hyperion Gauntlets: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10387": "Hyperion Girdle: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10388": "Hyperion Helm: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10389": "Hyperion Legplates: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10390": "Hyperion Pauldrons: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10391": "Hyperion Vambraces: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10605": "Schematic: Spellpower Goggles Xtreme: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "10608": "Schematic: Sniper Scope: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "11224": "Formula: Enchant Shield - Frost Resistance: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "11226": "Formula: Enchant Gloves - Riding Skill: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "11302": "Uther's Strength: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12017": "Prismatic Band: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12048": "Prismatic Pendant: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12682": "Plans: Thorium Armor: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12683": "Plans: Thorium Belt: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12684": "Plans: Thorium Bracers: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12685": "Plans: Radiant Belt: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12689": "Plans: Radiant Breastplate: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12691": "Pattern: Wildthorn Mail: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12692": "Plans: Thorium Shield Spike: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12693": "Plans: Thorium Boots: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12694": "Plans: Thorium Helm: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12695": "Plans: Radiant Gloves: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12697": "Plans: Radiant Boots: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12702": "Plans: Radiant Circlet: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12703": "Pattern: Storm Gauntlets: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12704": "Plans: Thorium Leggings: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12711": "Plans: Whitesoul Helm: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12713": "Plans: Radiant Leggings: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12716": "Pattern: Helm of the Great Chief: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12717": "Plans: Lionheart Helm: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12720": "Plans: Stronghold Gauntlets: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "12728": "Pattern: Invulnerable Mail: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13000": "Staff of Hale Magefire: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13001": "Maiden's Circle: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13002": "Lady Alizabeth's Pendant: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13003": "Lord Alexander's Battle Axe: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13004": "Torch of Austen: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13006": "Mass of McGowan: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13007": "Mageflame Cloak: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13008": "Dalewind Trousers: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13009": "Cow King's Hide: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13013": "Elder Wizard's Mantle: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13015": "Serathil: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13030": "Basilisk Bone: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13036": "Assassination Blade: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13040": "Heartseeking Crossbow: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13047": "Twig of the World Tree: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13053": "Doombringer: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13060": "The Needler: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13066": "Wyrmslayer Spaulders: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13067": "Hydralick Armor: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13070": "Sapphiron's Scale Boots: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13072": "Stonegrip Gauntlets: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13073": "Mugthol's Helm: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13075": "Direwing Legguards: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13077": "Girdle of Uther: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13083": "Garrett Family Crest: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13085": "Horizon Choker: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13091": "Medallion of Grand Marshal Morris: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13096": "Band of the Hierophant: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13107": "Magiskull Cuffs: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13111": "Sandals of the Insurgent: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13113": "Feathermoon Headdress: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13116": "Spaulders of the Unseen: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13118": "Serpentine Sash: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13120": "Deepfury Bracers: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13123": "Dreamwalker Armor: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13125": "Elven Chain Boots: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13126": "Battlecaller Gauntlets: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13130": "Windrunner Legguards: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13133": "Drakesfire Epaulets: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13135": "Lordly Armguards: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13144": "Serenity Belt: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13146": "Shell Launcher Shotgun: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13486": "Recipe: Transmute Undeath to Water: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13487": "Recipe: Transmute Water to Undeath: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13488": "Recipe: Transmute Life to Earth: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13489": "Recipe: Transmute Earth to Life: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13490": "Recipe: Greater Stoneshield Potion: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13492": "Recipe: Purification Potion: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13493": "Recipe: Greater Arcane Elixir: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "13518": "Recipe: Flask of Petrification: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14466": "Pattern: Frostweave Tunic: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14467": "Pattern: Frostweave Robe: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14470": "Pattern: Runecloth Tunic: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14474": "Pattern: Frostweave Gloves: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14478": "Pattern: Brightcloth Robe: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14479": "Pattern: Brightcloth Gloves: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14484": "Pattern: Brightcloth Cloak: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14489": "Pattern: Frostweave Pants: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14491": "Pattern: Runecloth Pants: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14492": "Pattern: Felcloth Boots: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14494": "Pattern: Brightcloth Pants: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14496": "Pattern: Felcloth Hood: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14497": "Pattern: Mooncloth Leggings: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14498": "Pattern: Runecloth Headband: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14499": "Pattern: Mooncloth Bag: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14501": "Pattern: Mooncloth Vest: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14504": "Pattern: Runecloth Shoulders: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14506": "Pattern: Felcloth Robe: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14507": "Pattern: Mooncloth Shoulders: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14508": "Pattern: Felcloth Shoulders: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14509": "Pattern: Mooncloth Circlet: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14510": "Pattern: Bottomless Bag: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14511": "Pattern: Gloves of Spell Mastery: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "14982": "Exalted Shield: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15138": "crafted; its recipe needs Scale of Onyxia (Onyxia's Lair), which an open raid gives",
+  "15141": "crafted; its recipe needs Scale of Onyxia (Onyxia's Lair), which an open raid gives",
+  "15221": "Holy War Sword: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15229": "Blesswind Hammer: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15240": "Demon's Claw: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15247": "Bloodstrike Dagger: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15258": "Divine Warblade: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15267": "Brutehammer: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15273": "Death Striker: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15278": "Solstice Staff: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15283": "Lunar Wand: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15325": "Sharpshooter Harquebus: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15410": "Scale of Onyxia: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15731": "Pattern: Runic Leather Gauntlets: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15737": "Pattern: Chimeric Boots: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15742": "Pattern: Warbear Harness: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15743": "Pattern: Heavy Scorpid Belt: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15745": "Pattern: Runic Leather Belt: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15746": "Pattern: Chimeric Leggings: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15755": "Pattern: Chimeric Vest: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15757": "Pattern: Wicked Leather Pants: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15765": "Pattern: Runic Leather Pants: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "15942": "Master's Rod: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "16043": "Schematic: Thorium Rifle: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "16044": "Schematic: Lifelike Mechanical Toad: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "16051": "Schematic: Thorium Shells: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "16055": "Schematic: Arcane Bomb: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "16215": "Formula: Enchant Boots - Greater Stamina: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "16218": "Formula: Enchant Bracer - Superior Spirit: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "16220": "Formula: Enchant Boots - Spirit: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "16245": "Formula: Enchant Boots - Greater Agility: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "16251": "Formula: Enchant Bracer - Superior Stamina: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "16253": "Formula: Enchant Chest - Greater Stats: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17064": "Shard of the Scale: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17067": "Ancient Cornerstone Grimoire: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17068": "Deathbringer: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17075": "Vis'kag the Bloodletter: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17078": "Sapphiron Drape: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17413": "Codex: Prayer of Fortitude: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17414": "Codex: Prayer of Fortitude II: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17682": "Book: Gift of the Wild: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17683": "Book: Gift of the Wild II: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17962": "Blue Sack of Gems: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17963": "Green Sack of Gems: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17964": "Gray Sack of Gems: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17965": "Yellow Sack of Gems: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17966": "Onyxia Hide Backpack: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "17969": "Red Sack of Gems: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "18204": "Eskhandar's Pelt: loot of Chillhowl in the Barrow Deeps as Wowhead lists it",
+  "18205": "Eskhandar's Collar: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "18403": "Dragonslayer's Signet: Onyxia head quest reward; Onyxia's Lair opened 9 Dec 2026",
+  "18404": "Onyxia Tooth Pendant: Onyxia head quest reward; Onyxia's Lair opened 9 Dec 2026",
+  "18406": "Onyxia Blood Talisman: Onyxia head quest reward; Onyxia's Lair opened 9 Dec 2026",
+  "18422": "Head of Onyxia: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "18423": "Head of Onyxia: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "18600": "Tome of Arcane Brilliance: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "18705": "Mature Black Dragon Sinew: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "18813": "Ring of Binding: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "21106": "Draconic for Dummies: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "21108": "Draconic for Dummies: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "22389": "Plans: Sageblade: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "22390": "Plans: Persuader: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "22393": "Codex: Prayer of Shadow Protection: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "22890": "Tome of Frost Ward V: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "22891": "Grimoire of Shadow Ward IV: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "228162": "Deceit: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "228165": "Dragonslayer's Javelin: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "228166": "Key to the Kingdom: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "272403": "Valiant's Waistguard: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "273884": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273885": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273886": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273887": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273888": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273889": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273890": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273891": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273892": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273893": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273894": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273895": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273896": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273897": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273898": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273899": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273900": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273901": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273902": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273903": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273904": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273905": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273906": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273907": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273908": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273909": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273910": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273911": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273912": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273913": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273914": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273915": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273916": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273917": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273918": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273919": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273920": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273921": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273922": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273923": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273924": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273925": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273926": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273927": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273928": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273929": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273930": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273931": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273932": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273933": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273934": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273935": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273936": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273937": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273938": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273939": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273940": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273941": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273942": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273943": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273944": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273945": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273946": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273947": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273948": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273949": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273950": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "273951": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "276538": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "276539": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "276540": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "276541": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "277172": "Corrupted Chillhowl Shard: loot of Chillhowl in the Barrow Deeps as Wowhead lists it",
+  "277174": "Corrupted Dreadspinner Shard: loot of Khalith the Dreadspinner in the Barrow Deeps as Wowhead lists it",
+  "277175": "Corrupted Tangleclaw Shard: loot of Elder Tangleclaw in the Barrow Deeps as Wowhead lists it",
+  "277178": "Corrupted Sorrowful Shard: loot of Well of Sorrow in the Barrow Deeps as Wowhead lists it",
+  "277179": "Corrupted Amethrax Shard: loot of Amethrax in the Barrow Deeps as Wowhead lists it",
+  "278202": "Dreampiercer: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278203": "Moonwoven Leggings: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278204": "Wildkeeper's Cord: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278205": "Longwatch Handguards: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278206": "Dreamcaller's Visage: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278207": "Ironoak Breastplate: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278208": "Seed of Eternity: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278209": "Bandalar's Grasp: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278210": "Moonwake Bands: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278211": "Grovewalker Treads: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278212": "Mantle of the Greatstag: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278213": "Stormroot Bindings: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278214": "Rootbreaker Boots: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278215": "Drape of the Black Thorn: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278216": "Bulwark of Lost Seasons: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278217": "Wyr'raendor, the Rotcleaver: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278218": "Rumination: loot of Vaelorian in Hyjal Summit as Wowhead lists it",
+  "278219": "Featherstorm Longbow: loot of Sylvestris Dusksong in Hyjal Summit as Wowhead lists it",
+  "278220": "Stormwraith's Talon: loot of Sylvestris Dusksong in Hyjal Summit as Wowhead lists it",
+  "278221": "Eventide Blade: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278226": "Wand of Forgotten Wails: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278227": "Dreadmire Hatchet: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278229": "Soulrip Staff: loot of Kathris in Hyjal Summit as Wowhead lists it",
+  "278236": "Robe of Withered Boughs: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278237": "Mask of Festering Madness: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278238": "Thornrot Treads: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278239": "Grips of Fading Life: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278240": "Rootbound Girdle: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278247": "Hood of Twisted Renewal: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278248": "Leggings of Forgotten Duty: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278250": "Sporebloom Bracers: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278251": "Blightbark Hauberk: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278253": "Fallen Grove Sabatons: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278256": "Belt of Endless Marches: loot of Vaelorian in Hyjal Summit as Wowhead lists it",
+  "278257": "Spiritbound Wristguards: loot of Vaelorian in Hyjal Summit as Wowhead lists it",
+  "278259": "Phantom Commander Cloak: loot of Vaelorian in Hyjal Summit as Wowhead lists it",
+  "278260": "Wraithfang Knives: loot of Vaelorian in Hyjal Summit as Wowhead lists it",
+  "278264": "Vaelorian's Clutches: loot of Vaelorian in Hyjal Summit as Wowhead lists it",
+  "278267": "Legguards of the Last Stand: loot of Vaelorian in Hyjal Summit as Wowhead lists it",
+  "278269": "Basaltus' Seal: loot of Vaelorian in Hyjal Summit as Wowhead lists it",
+  "278270": "Decayer's Drape: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278271": "Seed of Unreason: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278272": "Belt of Restorative Gales: loot of Sylvestris Dusksong in Hyjal Summit as Wowhead lists it",
+  "278273": "Roostkeeper's Visage: loot of Sylvestris Dusksong in Hyjal Summit as Wowhead lists it",
+  "278275": "Cuirass of the Broken Oath: loot of Sylvestris Dusksong in Hyjal Summit as Wowhead lists it",
+  "278277": "Huntmaster's Gauntlets: loot of Sylvestris Dusksong in Hyjal Summit as Wowhead lists it",
+  "278278": "Libram of the Wild Sky: loot of Sylvestris Dusksong in Hyjal Summit as Wowhead lists it",
+  "278280": "Tempestwing Circlet: loot of Sylvestris Dusksong in Hyjal Summit as Wowhead lists it",
+  "278294": "Dusksong Dungarees: loot of Sylvestris Dusksong in Hyjal Summit as Wowhead lists it",
+  "278295": "Girdle of Soothing Winds: loot of Sylvestris Dusksong in Hyjal Summit as Wowhead lists it",
+  "278296": "Aerieguard Breastplate: loot of Sylvestris Dusksong in Hyjal Summit as Wowhead lists it",
+  "278299": "Robe of Veiled Stars: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278300": "Astral Bindings: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278301": "Phasewalkers: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278302": "Crown of the Crescent Hunt: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278303": "Shattering Star Girdle: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278304": "Prism of Duality: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278305": "Wand of Pale Light: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278306": "Moonstep Slippers: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278307": "Starshaper Vestments: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278309": "Starfall Leggings: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278310": "Gauntlets of Lunar Resolve: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278311": "Ring of Last Light: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278312": "Frozen Shoulderpads: loot of Elder Minderel in Hyjal Summit as Wowhead lists it",
+  "278313": "Cowl of Winter's Grace: loot of Elder Minderel in Hyjal Summit as Wowhead lists it",
+  "278317": "Shroud of Vitality: loot of Elder Minderel in Hyjal Summit as Wowhead lists it",
+  "278318": "Headdress of Enduring Faith: loot of Elder Minderel in Hyjal Summit as Wowhead lists it",
+  "278319": "Leggings of the White Summit: loot of Elder Minderel in Hyjal Summit as Wowhead lists it",
+  "278320": "Waistband of Ala'ro: loot of Elder Minderel in Hyjal Summit as Wowhead lists it",
+  "278389": "Wildweave Pants: loot of Tracker Stillwind in Hyjal Summit as Wowhead lists it",
+  "278390": "Godhunter Grips: loot of Tracker Stillwind in Hyjal Summit as Wowhead lists it",
+  "278412": "Cloak of the Unerring: loot of Tracker Stillwind in Hyjal Summit as Wowhead lists it",
+  "278413": "Mirewoven Mitts: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278414": "Miststalker Leggings: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278416": "Belt of Faded Steps: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278417": "Helm of the Murkwatch: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278418": "Suffocating Gauntlets: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278419": "Old Gloomlurker Eye: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278420": "Robe of Unseen Whispers: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278421": "Spaulders of Lost Paths: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278422": "Gloomhide Chestguard: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278424": "Girdle of the Drowned: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278425": "Patient Terror Pauldrons: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278426": "Gloomrunner's Ring: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278443": "Leggings of Ancient Council: loot of Elder Sendariel in Hyjal Summit as Wowhead lists it",
+  "278445": "Vambraces of Bound Spirit: loot of Kathris in Hyjal Summit as Wowhead lists it",
+  "278449": "Tunic of the Restless: loot of Kathris in Hyjal Summit as Wowhead lists it",
+  "278450": "Phantomspeaker Mask: loot of Kathris in Hyjal Summit as Wowhead lists it",
+  "278453": "Whisperchain Amulet: loot of Kathris in Hyjal Summit as Wowhead lists it",
+  "278474": "Legplates of Mourning: loot of Kathris in Hyjal Summit as Wowhead lists it",
+  "278480": "Foreststalker Treads: loot of Elder Minderel in Hyjal Summit as Wowhead lists it",
+  "278488": "raid loot above the item level cap (Thaloruun, Crown of the Wild King, item level 75)",
+  "278496": "Starbreaker Gauntlets: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278497": "raid loot above the item level cap (Wowhead, 75)",
+  "278498": "raid loot above the item level cap (Wowhead, 75)",
+  "278499": "raid loot above the item level cap (Wowhead, 75)",
+  "278500": "Convergence Plate: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "278501": "raid loot above the item level cap (Wowhead, 75)",
+  "278502": "raid loot above the item level cap (Stillwind's Bindings, item level 75)",
+  "278503": "Boots of Hidden Tracks: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278504": "Gharalis' Nightmare: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "278505": "raid loot above the item level cap (Wowhead, 75)",
+  "278506": "raid loot above the item level cap (Wowhead, 75)",
+  "278507": "raid loot above the item level cap (Wowhead, 75)",
+  "278508": "Last Seer's Handwraps: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278509": "Vest of the Lightless Sky: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278510": "Thunderwake Handguards: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278511": "Kaldorei Resistance Leggings: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "278513": "Belt of Fallen Kingdoms: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278514": "Shroud of Bygone Thrones: loot of Old Gloomlurker in Hyjal Summit as Wowhead lists it",
+  "278519": "Votive Ring: loot of Bandalar, Summit Guardian in Hyjal Summit as Wowhead lists it",
+  "278524": "Moon Guard Warhelm: loot of Anara Chillwind in Hyjal Summit as Wowhead lists it",
+  "278526": "Pauldrons of Zin-Azshari: loot of Vaelorian in Hyjal Summit as Wowhead lists it",
+  "278539": "Astral Veil: loot of Vaelorian in Hyjal Summit as Wowhead lists it",
+  "278541": "Vest of Unshackled Beasts: loot of Elder Minderel in Hyjal Summit as Wowhead lists it",
+  "278542": "Dreamsap Wristguards: loot of Elder Minderel in Hyjal Summit as Wowhead lists it",
+  "278546": "Shockseed Amulet: loot of Sylvestris Dusksong in Hyjal Summit as Wowhead lists it",
+  "278547": "Nighthunt Signet: loot of Sylvestris Dusksong in Hyjal Summit as Wowhead lists it",
+  "278548": "Sash of the Broodmother: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "278549": "Bracers of Royal Authority: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "278550": "Regent's Veil: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "278551": "Matron's Call: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "278552": "Grips of Influence: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "278553": "Prestor's Stride: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "278555": "Deepscar Knucklebreaker: loot of Chillhowl in the Barrow Deeps as Wowhead lists it",
+  "278607": "Auroral Epaulets: loot of Chillhowl in the Barrow Deeps as Wowhead lists it",
+  "278611": "Legguards of Bitter Cold: loot of Chillhowl in the Barrow Deeps as Wowhead lists it",
+  "278614": "Strataspike: loot of Amethrax in the Barrow Deeps as Wowhead lists it",
+  "278615": "Crown of the Hollow Queen: loot of Chillhowl in the Barrow Deeps as Wowhead lists it",
+  "278616": "Winterhide Cinch: loot of Chillhowl in the Barrow Deeps as Wowhead lists it",
+  "278656": "Snowrunners: loot of Chillhowl in the Barrow Deeps as Wowhead lists it",
+  "278657": "Deepwell Armguards: loot of Chillhowl in the Barrow Deeps as Wowhead lists it",
+  "278658": "Crystalline Rampart: loot of Amethrax in the Barrow Deeps as Wowhead lists it",
+  "278659": "Webwoven Sash: loot of Khalith the Dreadspinner in the Barrow Deeps as Wowhead lists it",
+  "278660": "Twin Fang Mantle: loot of Khalith the Dreadspinner in the Barrow Deeps as Wowhead lists it",
+  "278661": "Hexcalibur: loot of Well of Sorrow in the Barrow Deeps as Wowhead lists it",
+  "278662": "Garb of Endless Gleam: loot of Amethrax in the Barrow Deeps as Wowhead lists it",
+  "278663": "Cabochon-Stitched Leggings: loot of Amethrax in the Barrow Deeps as Wowhead lists it",
+  "278664": "Gallowsbough: loot of Khalith the Dreadspinner in the Barrow Deeps as Wowhead lists it",
+  "278666": "Crystalstring Hornbow: loot of Chillhowl in the Barrow Deeps as Wowhead lists it",
+  "278668": "The Tangleclaw: loot of Elder Tangleclaw in the Barrow Deeps as Wowhead lists it",
+  "278669": "Blackmaw Chopper: loot of Elder Tangleclaw in the Barrow Deeps as Wowhead lists it",
+  "278914": "Crystalheart Skullcap: loot of Amethrax in the Barrow Deeps as Wowhead lists it",
+  "278918": "Gemcutter's Grips: loot of Amethrax in the Barrow Deeps as Wowhead lists it",
+  "278919": "Pulsewalker Boots: loot of Amethrax in the Barrow Deeps as Wowhead lists it",
+  "278921": "Ring of Violet Diamonds: loot of Amethrax in the Barrow Deeps as Wowhead lists it",
+  "278927": "Purified Loop: loot of Well of Sorrow in the Barrow Deeps as Wowhead lists it",
+  "278931": "Breastplate of the Drowned Moon: loot of Well of Sorrow in the Barrow Deeps as Wowhead lists it",
+  "278933": "Riptide Pendant: loot of Well of Sorrow in the Barrow Deeps as Wowhead lists it",
+  "278934": "Dreadspun Legwraps: loot of Khalith the Dreadspinner in the Barrow Deeps as Wowhead lists it",
+  "278935": "Scarletfang Vest: loot of Khalith the Dreadspinner in the Barrow Deeps as Wowhead lists it",
+  "278938": "Venomclasp Gauntlets: loot of Khalith the Dreadspinner in the Barrow Deeps as Wowhead lists it",
+  "278939": "The Hanging Thread: loot of Khalith the Dreadspinner in the Barrow Deeps as Wowhead lists it",
+  "278942": "Gravesilk Mantle: loot of Khalith the Dreadspinner in the Barrow Deeps as Wowhead lists it",
+  "278947": "Hands of the Ancestors: loot of Elder Tangleclaw in the Barrow Deeps as Wowhead lists it",
+  "278958": "Greatbear Legguards: loot of Elder Tangleclaw in the Barrow Deeps as Wowhead lists it",
+  "278960": "Crown of the Blackmaw: loot of Elder Tangleclaw in the Barrow Deeps as Wowhead lists it",
+  "278961": "Earthshaker Sabatons: loot of Elder Tangleclaw in the Barrow Deeps as Wowhead lists it",
+  "278962": "Omenfur Pelt: loot of Elder Tangleclaw in the Barrow Deeps as Wowhead lists it",
+  "278963": "Totem of Elders: loot of Elder Tangleclaw in the Barrow Deeps as Wowhead lists it",
+  "278991": "Ancient Verdict: loot of Enslaved Felhunter in the Barrow Deeps as Wowhead lists it",
+  "279028": "Corrupted Pauldrons of the Warden: loot of Kathris in Hyjal Summit as Wowhead lists it",
+  "279029": "Corrupted Pauldrons of the Sentinel: loot of Kathris in Hyjal Summit as Wowhead lists it",
+  "279030": "Corrupted Pauldrons of the Harbinger: loot of Kathris in Hyjal Summit as Wowhead lists it",
+  "279031": "Corrupted Helm of the Warden: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "279032": "Corrupted Helm of the Sentinel: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "279033": "Corrupted Helm of the Harbinger: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "279040": "Corrupted Boots of the Warden: loot of Tracker Stillwind in Hyjal Summit as Wowhead lists it",
+  "279041": "Corrupted Boots of the Sentinel: loot of Tracker Stillwind in Hyjal Summit as Wowhead lists it",
+  "279042": "Corrupted Boots of the Harbinger: loot of Tracker Stillwind in Hyjal Summit as Wowhead lists it",
+  "279047": "Black Court Bindings: loot of Onyxia in Onyxia's Lair as Wowhead lists it",
+  "279246": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279247": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279248": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279249": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279250": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279251": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279252": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279253": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279254": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279255": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279256": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279257": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279259": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279260": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279261": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279262": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279263": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279264": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279265": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279266": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279267": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279268": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279269": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279270": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279273": "crafted; its recipe needs Malleable Essence of Nature (Hyjal Summit and Barrow Deeps), which an open raid gives",
+  "279484": "Shawl of the Seventh Vision: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "279485": "Gloves of Unbound Thought: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "279486": "Dynastic Breastplate: loot of Ancient of Decay in Hyjal Summit as Wowhead lists it",
+  "279488": "Nightsaber Leggings: loot of Lady Starsong in Hyjal Summit as Wowhead lists it",
+  "279489": "Starcaller Cord: loot of Vaelorian in Hyjal Summit as Wowhead lists it",
+  "279493": "Chillhowl's Dominion: loot of Chillhowl in the Barrow Deeps as Wowhead lists it",
+  "279494": "Vambraces of Echoing Stone: loot of Amethrax in the Barrow Deeps as Wowhead lists it",
+  "279495": "raid loot above the item level cap (Wowhead, 75)",
+  "279496": "Broodweaver's Sabatons: loot of Khalith the Dreadspinner in the Barrow Deeps as Wowhead lists it",
+  "279497": "Warbelt of the Wildlord: loot of Elder Tangleclaw in the Barrow Deeps as Wowhead lists it"
+ },
+ "origin": {
+  "from": "his Sixty Upgrades set https://sixtyupgrades.com/forever/set/oLAqrCWKeKr9KC9XmMHi4U with the enchants he can get (no Enchant Weapon - Spell Power, Enchant Cloak - Dodge or Law of Nature: Excellent Stamina on the shield, Superior Defense on the cloak); APL, consumables, buffs and healing from paladin_tank_restricted",
+  "at": "2026-12-13",
+  "why": "Jordan (13 Dec 2026), for his friend sunde: \"Can you do a sim for him with some agents?\" sunde's own priorities: 440 defense, then 8% hit, then 6.5% expertise (6% acceptable), then as much stamina and spell power as possible."
+ },
+ "history": [],
+ "request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "sunde",
+       "race": "RaceUndead",
+       "class": "ClassPaladin",
+       "equipment": {
+        "items": [
+         {
+          "id": 280937,
+          "enchant": 1503
+         },
+         {
+          "id": 275736,
+          "enchant": 8218
+         },
+         {
+          "id": 14552,
+          "enchant": 2488
+         },
+         {
+          "id": 278446,
+          "enchant": 1889
+         },
+         {
+          "id": 226992,
+          "enchant": 8719
+         },
+         {
+          "id": 278507,
+          "enchant": 8214
+         },
+         {
+          "id": 280938,
+          "enchant": 7646
+         },
+         {
+          "id": 278240
+         },
+         {
+          "id": 273916,
+          "enchant": 8719
+         },
+         {
+          "id": 280939,
+          "enchant": 8719
+         },
+         {
+          "id": 275980
+         },
+         {
+          "id": 278927
+         },
+         {
+          "id": 278208
+         },
+         {
+          "id": 272437
+         },
+         {
+          "id": 22383
+         },
+         {
+          "id": 278992,
+          "enchant": 7663
+         },
+         {
+          "id": 272435
+         }
+        ]
+       },
+       "consumables": {
+        "conjuredId": 12662,
+        "elixirIds": [
+         13445,
+         13452,
+         13453,
+         13454,
+         21546,
+         250329,
+         250341
+        ],
+        "explosiveId": 18641,
+        "extraIds": [
+         5206,
+         8411,
+         10307,
+         10646,
+         12460,
+         21151
+        ],
+        "flaskId": 13510,
+        "foodId": 21023,
+        "mhImbueId": 20750,
+        "offensivePotId": 250937,
+        "resourcePotId": 13444
+       },
+       "protectionPaladin": {
+        "options": {
+         "classOptions": {}
+        }
+       },
+       "talentsString": "-05302102313501531-50233000201",
+       "profession1": "Blacksmithing",
+       "profession2": "Engineering",
+       "rotation": {
+        "type": "TypeAPL",
+        "prepullActions": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 25780
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-45s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-20.9s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-18.35s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-15.80s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-13.25s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-10.70s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-8.15s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-5.60s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20423,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-3s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1239570,
+             "rank": 4
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.5s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "itemId": 250937
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-0.1s"
+           }
+          }
+         }
+        ],
+        "priorityList": [
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "currentManaPercent": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "85%"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 12662
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "autocastOtherCooldowns": {}
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "0.0s, 9.8s, 19.6s, 29.4s, 39.2s, 49.0s, 58.8s, 68.6s, 78.4s, 88.2s, 98.0s, 107.8s, 117.6s, 127.4s, 137.2s, 147.0s, 156.8s, 166.6s, 176.4s, 186.2s, 196.0s, 205.8s, 215.6s, 225.4s, 235.2s, 245.0s, 254.8s, 264.6s, 274.4s, 284.2s, 294.0s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 4
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "1.5s, 11.3s, 21.1s, 30.9s, 40.7s, 50.5s, 60.3s, 70.1s, 79.9s, 89.7s, 99.5s, 109.3s, 119.1s, 128.9s, 138.7s, 148.5s, 158.3s, 168.1s, 177.9s, 187.7s, 197.5s, 207.3s, 217.1s, 226.9s, 236.7s, 246.5s, 256.3s, 266.1s, 275.9s, 285.7s, 295.5s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 1
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "3.2s, 13.0s, 22.8s, 32.6s, 42.4s, 52.2s, 62.0s, 71.8s, 81.6s, 91.4s, 101.2s, 111.0s, 120.8s, 130.6s, 140.4s, 150.2s, 160.0s, 169.8s, 179.6s, 189.4s, 199.2s, 209.0s, 218.8s, 228.6s, 238.4s, 248.2s, 258.0s, 267.8s, 277.6s, 287.4s, 297.2s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 4
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "4.7s, 14.5s, 24.3s, 34.1s, 43.9s, 53.7s, 63.5s, 73.3s, 83.1s, 92.9s, 102.7s, 112.5s, 122.3s, 132.1s, 141.9s, 151.7s, 161.5s, 171.3s, 181.1s, 190.9s, 200.7s, 210.5s, 220.3s, 230.1s, 239.9s, 249.7s, 259.5s, 269.3s, 279.1s, 288.9s, 298.7s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 2
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "6.4s, 16.2s, 26.0s, 35.8s, 45.6s, 55.4s, 65.2s, 75.0s, 84.8s, 94.6s, 104.4s, 114.2s, 124.0s, 133.8s, 143.6s, 153.4s, 163.2s, 173.0s, 182.8s, 192.6s, 202.4s, 212.2s, 222.0s, 231.8s, 241.6s, 251.4s, 261.2s, 271.0s, 280.8s, 290.6s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 3
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "8.1s, 17.9s, 27.7s, 37.5s, 47.3s, 57.1s, 66.9s, 76.7s, 86.5s, 96.3s, 106.1s, 115.9s, 125.7s, 135.5s, 145.3s, 155.1s, 164.9s, 174.7s, 184.5s, 194.3s, 204.1s, 213.9s, 223.7s, 233.5s, 243.3s, 253.1s, 262.9s, 272.7s, 282.5s, 292.3s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 0
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310994
+            },
+            "target": {
+             "type": "Target",
+             "index": 4
+            }
+           },
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "currentTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "300s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "2"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310994
+            },
+            "target": {
+             "type": "Target",
+             "index": 0
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1239570,
+             "rank": 4
+            }
+           },
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "1"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20271
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20924,
+             "rank": 5
+            }
+           },
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "2"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "0.00s, 7.00s, 14.00s, 21.00s, 28.00s, 35.00s, 42.00s, 49.00s, 56.00s, 63.00s, 70.00s, 77.00s, 84.00s, 91.00s, 98.00s, 105.00s, 112.00s, 119.00s, 126.00s, 133.00s, 140.00s, 147.00s, 154.00s, 161.00s, 168.00s, 175.00s, 182.00s, 189.00s, 196.00s, 203.00s, 210.00s, 217.00s, 224.00s, 231.00s, 238.00s, 245.00s, 252.00s, 259.00s, 266.00s, 273.00s, 280.00s, 287.00s, 294.00s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "NextTarget"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "3"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "5.00s, 13.40s, 21.80s, 30.20s, 38.60s, 47.00s, 55.40s, 63.80s, 72.20s, 80.60s, 89.00s, 97.40s, 105.80s, 114.20s, 122.60s, 131.00s, 139.40s, 147.80s, 156.20s, 164.60s, 173.00s, 181.40s, 189.80s, 198.20s, 206.60s, 215.00s, 223.40s, 231.80s, 240.20s, 248.60s, 257.00s, 265.40s, 273.80s, 282.20s, 290.60s, 299.00s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "NextTarget"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "4"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "3.40s, 8.60s, 13.80s, 19.00s, 24.20s, 29.40s, 34.60s, 39.80s, 45.00s, 50.20s, 55.40s, 60.60s, 65.80s, 71.00s, 76.20s, 81.40s, 86.60s, 91.80s, 97.00s, 102.20s, 107.40s, 112.60s, 117.80s, 123.00s, 128.20s, 133.40s, 138.60s, 143.80s, 149.00s, 154.20s, 159.40s, 164.60s, 169.80s, 175.00s, 180.20s, 185.40s, 190.60s, 195.80s, 201.00s, 206.20s, 211.40s, 216.60s, 221.80s, 227.00s, 232.20s, 237.40s, 242.60s, 247.80s, 253.00s, 258.20s, 263.40s, 268.60s, 273.80s, 279.00s, 284.20s, 289.40s, 294.60s, 299.80s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "NextTarget"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "3"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "4"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "sequence": {
+            "name": "cycle",
+            "actions": [
+             {
+              "changeTarget": {
+               "newTarget": {
+                "type": "NextTarget"
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 20924,
+                "rank": 5
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "sequenceIsComplete": {
+             "sequenceName": "cycle"
+            }
+           },
+           "resetSequence": {
+            "sequenceName": "cycle"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1239570,
+             "rank": 4
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "auraRemainingTime": {
+                  "auraId": {
+                   "spellId": 20423
+                  }
+                 }
+                },
+                "rhs": {
+                 "autoTimeToNext": {
+                  "autoType": "MainHandAuto"
+                 }
+                }
+               }
+              },
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 20423
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20423,
+             "rank": 7
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 10333,
+             "rank": 8
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310994
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "autoTimeToNext": {
+                  "autoType": "MainHandAuto"
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0ms"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 24239,
+             "rank": 3
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "currentMana": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "650"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20923,
+             "rank": 4
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20924,
+             "rank": 5
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGt",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "1"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "3"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "autoTimeToNext": {
+                  "autoType": "MainHandAuto"
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0ms"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 24239,
+             "rank": 3
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentHealthPercent": {
+                  "sourceUnit": {
+                   "type": "Self"
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "70%"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentManaPercent": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "50%"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 19943,
+             "rank": 6
+            }
+           }
+          }
+         }
+        ]
+       },
+       "reactionTimeMs": 100,
+       "inFrontOfTarget": true,
+       "distanceFromTarget": 5,
+       "healingModel": {
+        "hps": 2200,
+        "cadenceSeconds": 0.4,
+        "cadenceVariation": 1.2,
+        "absorbFrac": 0.02,
+        "burstWindow": 6,
+        "inspirationUptime": 0.25
+       },
+       "buffs": {
+        "greaterBlessingOfKings": true,
+        "greaterBlessingOfMight": 1,
+        "greaterBlessingOfWisdom": 1,
+        "innervates": 1,
+        "thorns": true,
+        "thornsSpellPower": 450
+       }
+      }
+     ],
+     "buffs": {
+      "admiralsHat": true,
+      "bloodPact": true,
+      "darkInspiration": 2,
+      "darkspear": true,
+      "devotionAura": true,
+      "manaSpringTotem": "TristateEffectRegular",
+      "manaTideTotems": 1,
+      "retributionAura": true,
+      "retributionAuraSpellPower": 450
+     }
+    }
+   ],
+   "buffs": {
+    "arcaneIntellect": true,
+    "battleShout": 1,
+    "furiousHowl": true,
+    "graceOfAirTotem": 1,
+    "leaderOfThePack": true,
+    "markOfTheWild": true,
+    "moonkinAura": true,
+    "powerWordFortitude": true,
+    "prayerOfSpirit": true,
+    "shadowProtection": true,
+    "strengthOfEarthTotem": 1,
+    "trueshotAura": true,
+    "windfuryTotem": true
+   },
+   "debuffs": {
+    "armorShatter": true,
+    "curseOfElements": true,
+    "curseOfRecklessness": true,
+    "demoralizingShout": true,
+    "exposeArmor": true,
+    "faerieFire": true,
+    "giftOfArthas": true,
+    "huntersMark": true,
+    "insectSwarm": true,
+    "judgementOfLight": true,
+    "judgementOfWisdom": true,
+    "sunderArmor": true
+   },
+   "tanks": [
+    {
+     "type": "Player",
+     "index": 0
+    }
+   ]
+  },
+  "encounter": {
+   "duration": 150.5,
+   "durationVariation": 149.5,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "targets": [
+    {
+     "id": 31146,
+     "name": "Raid Target",
+     "level": 63,
+     "mobType": "MobTypeUnknown",
+     "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      3731,
+      0,
+      1428900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "minBaseDamage": 2601,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": true
+    }
+   ]
+  }
+ },
+ "start_request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "sunde",
+       "race": "RaceUndead",
+       "class": "ClassPaladin",
+       "equipment": {
+        "items": [
+         {
+          "id": 280937,
+          "enchant": 1503
+         },
+         {
+          "id": 275736,
+          "enchant": 8218
+         },
+         {
+          "id": 14552,
+          "enchant": 2488
+         },
+         {
+          "id": 278446,
+          "enchant": 1889
+         },
+         {
+          "id": 226992,
+          "enchant": 8719
+         },
+         {
+          "id": 278507,
+          "enchant": 8214
+         },
+         {
+          "id": 280938,
+          "enchant": 7646
+         },
+         {
+          "id": 278240
+         },
+         {
+          "id": 273916,
+          "enchant": 8719
+         },
+         {
+          "id": 280939,
+          "enchant": 8719
+         },
+         {
+          "id": 275980
+         },
+         {
+          "id": 278927
+         },
+         {
+          "id": 278208
+         },
+         {
+          "id": 272437
+         },
+         {
+          "id": 22383
+         },
+         {
+          "id": 278992,
+          "enchant": 7663
+         },
+         {
+          "id": 272435
+         }
+        ]
+       },
+       "consumables": {
+        "conjuredId": 12662,
+        "elixirIds": [
+         13445,
+         13452,
+         13453,
+         13454,
+         21546,
+         250329,
+         250341
+        ],
+        "explosiveId": 18641,
+        "extraIds": [
+         5206,
+         8411,
+         10307,
+         10646,
+         12460,
+         21151
+        ],
+        "flaskId": 13510,
+        "foodId": 21023,
+        "mhImbueId": 20750,
+        "offensivePotId": 250937,
+        "resourcePotId": 13444
+       },
+       "protectionPaladin": {
+        "options": {
+         "classOptions": {}
+        }
+       },
+       "talentsString": "-05302102313501531-50233000201",
+       "profession1": "Blacksmithing",
+       "profession2": "Engineering",
+       "rotation": {
+        "type": "TypeAPL",
+        "prepullActions": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 25780
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-45s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-20.9s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-18.35s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-15.80s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-13.25s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-10.70s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-8.15s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 10328,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-5.60s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20423,
+             "rank": 7
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-3s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1239570,
+             "rank": 4
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.5s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "itemId": 250937
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-0.1s"
+           }
+          }
+         }
+        ],
+        "priorityList": [
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLe",
+             "lhs": {
+              "currentManaPercent": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "85%"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "itemId": 12662
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "autocastOtherCooldowns": {}
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "0.0s, 9.8s, 19.6s, 29.4s, 39.2s, 49.0s, 58.8s, 68.6s, 78.4s, 88.2s, 98.0s, 107.8s, 117.6s, 127.4s, 137.2s, 147.0s, 156.8s, 166.6s, 176.4s, 186.2s, 196.0s, 205.8s, 215.6s, 225.4s, 235.2s, 245.0s, 254.8s, 264.6s, 274.4s, 284.2s, 294.0s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 4
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "1.5s, 11.3s, 21.1s, 30.9s, 40.7s, 50.5s, 60.3s, 70.1s, 79.9s, 89.7s, 99.5s, 109.3s, 119.1s, 128.9s, 138.7s, 148.5s, 158.3s, 168.1s, 177.9s, 187.7s, 197.5s, 207.3s, 217.1s, 226.9s, 236.7s, 246.5s, 256.3s, 266.1s, 275.9s, 285.7s, 295.5s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 1
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "3.2s, 13.0s, 22.8s, 32.6s, 42.4s, 52.2s, 62.0s, 71.8s, 81.6s, 91.4s, 101.2s, 111.0s, 120.8s, 130.6s, 140.4s, 150.2s, 160.0s, 169.8s, 179.6s, 189.4s, 199.2s, 209.0s, 218.8s, 228.6s, 238.4s, 248.2s, 258.0s, 267.8s, 277.6s, 287.4s, 297.2s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 4
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "4.7s, 14.5s, 24.3s, 34.1s, 43.9s, 53.7s, 63.5s, 73.3s, 83.1s, 92.9s, 102.7s, 112.5s, 122.3s, 132.1s, 141.9s, 151.7s, 161.5s, 171.3s, 181.1s, 190.9s, 200.7s, 210.5s, 220.3s, 230.1s, 239.9s, 249.7s, 259.5s, 269.3s, 279.1s, 288.9s, 298.7s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 2
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "6.4s, 16.2s, 26.0s, 35.8s, 45.6s, 55.4s, 65.2s, 75.0s, 84.8s, 94.6s, 104.4s, 114.2s, 124.0s, 133.8s, 143.6s, 153.4s, 163.2s, 173.0s, 182.8s, 192.6s, 202.4s, 212.2s, 222.0s, 231.8s, 241.6s, 251.4s, 261.2s, 271.0s, 280.8s, 290.6s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 3
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "8.1s, 17.9s, 27.7s, 37.5s, 47.3s, 57.1s, 66.9s, 76.7s, 86.5s, 96.3s, 106.1s, 115.9s, 125.7s, 135.5s, 145.3s, 155.1s, 164.9s, 174.7s, 184.5s, 194.3s, 204.1s, 213.9s, 223.7s, 233.5s, 243.3s, 253.1s, 262.9s, 272.7s, 282.5s, 292.3s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "Target",
+               "index": 0
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310994
+            },
+            "target": {
+             "type": "Target",
+             "index": 4
+            }
+           },
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "currentTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "300s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "2"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310994
+            },
+            "target": {
+             "type": "Target",
+             "index": 0
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1239570,
+             "rank": 4
+            }
+           },
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "1"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20271
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20924,
+             "rank": 5
+            }
+           },
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "5"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "2"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "0.00s, 7.00s, 14.00s, 21.00s, 28.00s, 35.00s, 42.00s, 49.00s, 56.00s, 63.00s, 70.00s, 77.00s, 84.00s, 91.00s, 98.00s, 105.00s, 112.00s, 119.00s, 126.00s, 133.00s, 140.00s, 147.00s, 154.00s, 161.00s, 168.00s, 175.00s, 182.00s, 189.00s, 196.00s, 203.00s, 210.00s, 217.00s, 224.00s, 231.00s, 238.00s, 245.00s, 252.00s, 259.00s, 266.00s, 273.00s, 280.00s, 287.00s, 294.00s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "NextTarget"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "3"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "5.00s, 13.40s, 21.80s, 30.20s, 38.60s, 47.00s, 55.40s, 63.80s, 72.20s, 80.60s, 89.00s, 97.40s, 105.80s, 114.20s, 122.60s, 131.00s, 139.40s, 147.80s, 156.20s, 164.60s, 173.00s, 181.40s, 189.80s, 198.20s, 206.60s, 215.00s, 223.40s, 231.80s, 240.20s, 248.60s, 257.00s, 265.40s, 273.80s, 282.20s, 290.60s, 299.00s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "NextTarget"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "4"
+              }
+             }
+            }
+           },
+           "schedule": {
+            "schedule": "3.40s, 8.60s, 13.80s, 19.00s, 24.20s, 29.40s, 34.60s, 39.80s, 45.00s, 50.20s, 55.40s, 60.60s, 65.80s, 71.00s, 76.20s, 81.40s, 86.60s, 91.80s, 97.00s, 102.20s, 107.40s, 112.60s, 117.80s, 123.00s, 128.20s, 133.40s, 138.60s, 143.80s, 149.00s, 154.20s, 159.40s, 164.60s, 169.80s, 175.00s, 180.20s, 185.40s, 190.60s, 195.80s, 201.00s, 206.20s, 211.40s, 216.60s, 221.80s, 227.00s, 232.20s, 237.40s, 242.60s, 247.80s, 253.00s, 258.20s, 263.40s, 268.60s, 273.80s, 279.00s, 284.20s, 289.40s, 294.60s, 299.80s",
+            "innerAction": {
+             "changeTarget": {
+              "newTarget": {
+               "type": "NextTarget"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "3"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "4"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "sequence": {
+            "name": "cycle",
+            "actions": [
+             {
+              "changeTarget": {
+               "newTarget": {
+                "type": "NextTarget"
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 20924,
+                "rank": 5
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "sequenceIsComplete": {
+             "sequenceName": "cycle"
+            }
+           },
+           "resetSequence": {
+            "sequenceName": "cycle"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1239570,
+             "rank": 4
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "auraRemainingTime": {
+                  "auraId": {
+                   "spellId": 20423
+                  }
+                 }
+                },
+                "rhs": {
+                 "autoTimeToNext": {
+                  "autoType": "MainHandAuto"
+                 }
+                }
+               }
+              },
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 20423
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20423,
+             "rank": 7
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 10333,
+             "rank": 8
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310994
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "autoTimeToNext": {
+                  "autoType": "MainHandAuto"
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0ms"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 24239,
+             "rank": 3
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "currentMana": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "650"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20923,
+             "rank": 4
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 20924,
+             "rank": 5
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGt",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "1"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "3"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "autoTimeToNext": {
+                  "autoType": "MainHandAuto"
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0ms"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 24239,
+             "rank": 3
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentHealthPercent": {
+                  "sourceUnit": {
+                   "type": "Self"
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "70%"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentManaPercent": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "50%"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpEq",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castFriendlySpell": {
+            "target": {
+             "type": "Self"
+            },
+            "spellId": {
+             "spellId": 19943,
+             "rank": 6
+            }
+           }
+          }
+         }
+        ]
+       },
+       "reactionTimeMs": 100,
+       "inFrontOfTarget": true,
+       "distanceFromTarget": 5,
+       "healingModel": {
+        "hps": 2200,
+        "cadenceSeconds": 0.4,
+        "cadenceVariation": 1.2,
+        "absorbFrac": 0.02,
+        "burstWindow": 6,
+        "inspirationUptime": 0.25
+       },
+       "buffs": {
+        "greaterBlessingOfKings": true,
+        "greaterBlessingOfMight": 1,
+        "greaterBlessingOfWisdom": 1,
+        "innervates": 1,
+        "thorns": true,
+        "thornsSpellPower": 450
+       }
+      }
+     ],
+     "buffs": {
+      "admiralsHat": true,
+      "bloodPact": true,
+      "darkInspiration": 2,
+      "darkspear": true,
+      "devotionAura": true,
+      "manaSpringTotem": "TristateEffectRegular",
+      "manaTideTotems": 1,
+      "retributionAura": true,
+      "retributionAuraSpellPower": 450
+     }
+    }
+   ],
+   "buffs": {
+    "arcaneIntellect": true,
+    "battleShout": 1,
+    "furiousHowl": true,
+    "graceOfAirTotem": 1,
+    "leaderOfThePack": true,
+    "markOfTheWild": true,
+    "moonkinAura": true,
+    "powerWordFortitude": true,
+    "prayerOfSpirit": true,
+    "shadowProtection": true,
+    "strengthOfEarthTotem": 1,
+    "trueshotAura": true,
+    "windfuryTotem": true
+   },
+   "debuffs": {
+    "armorShatter": true,
+    "curseOfElements": true,
+    "curseOfRecklessness": true,
+    "demoralizingShout": true,
+    "exposeArmor": true,
+    "faerieFire": true,
+    "giftOfArthas": true,
+    "huntersMark": true,
+    "insectSwarm": true,
+    "judgementOfLight": true,
+    "judgementOfWisdom": true,
+    "sunderArmor": true
+   },
+   "tanks": [
+    {
+     "type": "Player",
+     "index": 0
+    }
+   ]
+  },
+  "encounter": {
+   "duration": 150.5,
+   "durationVariation": 149.5,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "targets": [
+    {
+     "id": 31146,
+     "name": "Raid Target",
+     "level": 63,
+     "mobType": "MobTypeUnknown",
+     "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      3731,
+      0,
+      1428900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "minBaseDamage": 2601,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": true
+    }
+   ]
+  }
+ }
+}
