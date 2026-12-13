@@ -190,9 +190,11 @@ def guards(bank):
 
 def parse_scenarios(guard, seed, count, bank=None):
     """The parse: one target for exactly guard['seconds'], at the request's own starting rage, under the bank's
-    tank settings."""
+    defense floor. The effective health factor stays out: the parse compares raw threat or damage, and scaling
+    damage taken by effective health would count more health as more damage."""
+    floor = {'defense_floor': bank['defense_floor']} if (bank or {}).get('defense_floor') else {}
     return {'scenarios': [{'targets': 1, 'duration': guard['seconds'], 'variation': 0, 'fights': count, 'seed': seed,
-                           'scale': 1.0}], 'ablate': False, 'metric': guard.get('metric', 'dps'), **tank_fields(bank)}
+                           'scale': 1.0}], 'ablate': False, 'metric': guard.get('metric', 'dps'), **floor}
 
 
 def split(count, parts):
