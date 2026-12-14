@@ -20,6 +20,9 @@ type Policy struct {
 	MaxNewItemLevel      int32    `json:"max_new_item_level"`
 	MaxQuality           int32    `json:"max_quality"`
 	ExcludedZones        []int32  `json:"excluded_zones"`
+	// OpenZones are open raids whose drops are admitted past the item level caps: an item one of whose drop
+	// sources is in one of them (Onyxia's Deathbringer, whose classic item level is above the classic cap).
+	OpenZones []int32 `json:"open_zones"`
 	ExcludedNamePrefixes []string `json:"excluded_name_prefixes"`
 	Allow                []int32  `json:"allow"`
 	Deny                 []int32  `json:"deny"`
@@ -116,15 +119,20 @@ func (policy Policy) Obtainable(item *proto.UIItem) (bool, string) {
 	if why, ok := policy.ClosedMaterials[strconv.Itoa(int(item.Id))]; ok {
 		return false, why
 	}
+	if policy.MaxQuality > 0 && int32(item.Quality) > policy.MaxQuality {
+		return false, "its quality is above the current content's"
+	}
+	for _, source := range item.Sources {
+		if drop := source.GetDrop(); drop != nil && slices.Contains(policy.OpenZones, drop.ZoneId) {
+			return true, ""
+		}
+	}
 	limit := policy.MaxItemLevel
 	if policy.NewItemIDFloor > 0 && item.Id >= policy.NewItemIDFloor && policy.MaxNewItemLevel > 0 {
 		limit = policy.MaxNewItemLevel
 	}
 	if limit > 0 && itemLevel(item) > limit {
 		return false, fmt.Sprintf("item level %d is above the current content's %d", itemLevel(item), limit)
-	}
-	if policy.MaxQuality > 0 && int32(item.Quality) > policy.MaxQuality {
-		return false, "its quality is above the current content's"
 	}
 	for _, prefix := range policy.ExcludedNamePrefixes {
 		if strings.HasPrefix(item.Name, prefix) {

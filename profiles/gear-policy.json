@@ -1,7 +1,7 @@
 {
  "max_item_level": 66,
  "new_item_id_floor": 200000,
- "max_new_item_level": 71,
+ "max_new_item_level": 75,
  "max_quality": 4,
  "excluded_zones": [
   2717,
@@ -12,6 +12,11 @@
   3429,
   1977,
   3456
+ ],
+ "open_zones": [
+  2159,
+  16597,
+  16871
  ],
  "excluded_name_prefixes": [],
  "allow": [
