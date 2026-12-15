@@ -6,7 +6,7 @@ nothing (at most four passes). Rotation, talents, consumables and the swap set s
 Single swaps are screened on 400 paired fights, the near ones rescored on 3,000 and the best three a slot confirmed
 on 10,000 fresh fights; set combinations on 1,000, 4,000 (the best three a set) and 10,000.
 
-    tools/gear-search.py PROFILE RUN [--single-target] [--start REQUEST] [--refit] [--passes N] [--require-set SETS:PIECES] [--out FILE]
+    tools/gear-search.py PROFILE RUN [--single-target] [--start REQUEST] [--refit] [--passes N] [--require-set SETS:PIECES] [--deny IDS] [--out FILE]
       RUN is a run directory or its name under ~/.cache/forever-arena/runs, whose calibrated bank and engine are used,
       or a single-target bank file such as profiles/banks/single.json, run on build/arena-sim. --single-target keeps
       the bank's fight lengths with one target a fight and removes the swap set. --start begins from another request
@@ -14,7 +14,9 @@ on 10,000 fresh fights; set combinations on 1,000, 4,000 (the best three a set) 
       refuse, leaving its enchant for the item that replaces it, and drops the rotation's uses of those items; the
       rest of the request must already be legal. --passes caps the passes (default 4). --require-set keeps a set bonus on every build: PIECES worn items of
       one of the comma-separated item set ids, such as 281,537:4 for the Horde warrior honor sets' shorter Intercept
-      cooldown; it may be repeated. THREADS (4) and WORKERS (5) come from the environment.
+      cooldown; it may be repeated. --deny refuses the comma-separated item ids in this search on top of the profile's
+      rules (what a build loses without them; with --refit they come off the start). THREADS (4) and WORKERS (5) come
+      from the environment.
 
 Writes the best request to --out (default ~/.cache/forever-arena/gear-search/PROFILE[_single].request.json) and the
 moves applied beside it (the same name ending .moves.json)."""
@@ -81,6 +83,7 @@ def main():
     parser.add_argument('--require-set', action='append', default=[])
     parser.add_argument('--refit', action='store_true')
     parser.add_argument('--passes', type=int, default=4)
+    parser.add_argument('--deny', default='')
     parser.add_argument('--out')
     args = parser.parse_args()
     if args.run.endswith('.json'):
@@ -96,6 +99,9 @@ def main():
         sets = [{'sets': [int(i) for i in ids.split(',')], 'pieces': int(pieces)}
                 for ids, pieces in (each.split(':') for each in args.require_set)]
         profile = {**profile, 'require_sets': (profile.get('require_sets') or []) + sets}
+    if args.deny:
+        refused = {i.strip(): 'refused for this search (--deny)' for i in args.deny.split(',') if i.strip()}
+        profile = {**profile, 'deny_items': {**(profile.get('deny_items') or {}), **refused}}
     policy = PR.policy_for(profile)
     start = json.loads(Path(args.start).read_text()) if args.start else profile['request']
     if args.single_target:

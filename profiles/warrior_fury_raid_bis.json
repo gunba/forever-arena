@@ -73,18 +73,18 @@
           "enchant": 2543
          },
          {
-          "id": 18205,
+          "id": 278475,
           "enchant": 856
          },
          {
-          "id": 278297
+          "id": 280903
          },
          {
-          "id": 18204,
+          "id": 278412,
           "enchant": 7667
          },
          {
-          "id": 280902,
+          "id": 278452,
           "enchant": 1891
          },
          {
@@ -123,7 +123,7 @@
           "enchant": 1900
          },
          {
-          "id": 18202,
+          "id": 278224,
           "enchant": 1900
          },
          {
@@ -6532,6 +6532,79 @@
      ]
     },
     "fresh_fights": "1254.9 -> 1279.2 (+24.4 on 20,000 fresh paired fights, 4 blocks 23.2-25.3)"
+   },
+   {
+    "at": "2026-12-15",
+    "upstream": "18192025ab",
+    "bank": "profiles/banks/single.json",
+    "why": "Jordan (15 Dec 2026): \"if we don't use Eskhandar's set, how much difference?\"",
+    "start": "the 15 Dec Eskhandar build with Eskhandar's Collar, Pelt and Left Claw taken off and every Eskhandar piece refused (--deny)",
+    "moves": {
+     "before": 923.38,
+     "after": 1282.17,
+     "passes": [
+      [
+       {
+        "move": "Off hand: Yjn'raathma, Sword of the Still Wind",
+        "items": [
+         [
+          15,
+          278224
+         ]
+        ],
+        "combined": 1214.46
+       },
+       {
+        "move": "Neck: Gorget of Remorse",
+        "items": [
+         [
+          1,
+          278475
+         ]
+        ],
+        "combined": 1241.71
+       },
+       {
+        "move": "Back: Cloak of the Unerring",
+        "items": [
+         [
+          3,
+          278412
+         ]
+        ],
+        "combined": 1269.64
+       }
+      ],
+      [
+       {
+        "move": "Chest: Warplate of Burden",
+        "items": [
+         [
+          4,
+          278452
+         ]
+        ],
+        "combined": 1278.71
+       },
+       {
+        "move": "Feet: Greaves of Glory + Shoulder: Shoulders of Glory",
+        "items": [
+         [
+          9,
+          280900
+         ],
+         [
+          2,
+          280903
+         ]
+        ],
+        "combined": 1282.18
+       }
+      ],
+      []
+     ]
+    },
+    "fresh_fights": "1281.1 against the Eskhandar build's 1279.4 (+1.7 on 20,000 fresh paired fights, 4 blocks +1.3 to +2.1); adding any Eskhandar piece back loses 9-23, except the Pelt alone (-1.1)"
    }
   ]
  },
