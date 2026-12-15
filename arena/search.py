@@ -132,7 +132,7 @@ def dashboard(root,port):
     endpoint=f'http://127.0.0.1:{port}/api/runs'
     try:
         with urlopen(endpoint,timeout=2) as response:state=decode(response.read())
-        if root.name not in {row['id'] for row in state.get('runs',[])}:raise ValueError('Existing dashboard does not serve this run directory')
+        if root.name not in {row['id'] for row in state.get('runs',[])}:raise ValueError(f'The dashboard on port {port} serves another runs folder: stop it, or pass --port for another one')
     except TimeoutError:
         # A dashboard is listening but busy (several searches starting at once); it only offers a monitoring link,
         # so it must not hold up the search.

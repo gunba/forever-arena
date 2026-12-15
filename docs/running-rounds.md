@@ -31,6 +31,8 @@ tools/dashboard.sh --install     # or as a systemd user service, started now and
 ```
 
 It reads the runs under the state folder and shows each round's agents, scores, conversations and winner.
+`arena/search.py` starts one itself on `--port` (8767) when none is listening, and refuses to start when a
+dashboard on that port serves another state folder.
 
 ## Choose the model
 
@@ -54,7 +56,8 @@ The launcher prints its events as JSON lines and the run folder it uses (`<state
 `--run DIR`). `--fights` (1,000) is the fights per score and `--confirm-fights` those of the independent check;
 `--threads` (20) and `--cpus` bound the simulator's CPU use (by default it leaves CPUs 0-3 free on machines with
 12 or more). When the round ends, the winner is in `<run>/winner-request.json`, with its confirmed gain against
-the start in the run's record. Then:
+the start in `<run>/summary.json`. The launcher exits with status 1 when no build beat the start on the
+independent fights; the round's record is still complete. After a confirmed gain:
 
 ```sh
 python3 arena/profiles.py promote <run>      # the winner becomes the profile's starting build
