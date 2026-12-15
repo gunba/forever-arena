@@ -73,14 +73,14 @@
           "enchant": 2543
          },
          {
-          "id": 18404,
+          "id": 18205,
           "enchant": 856
          },
          {
-          "id": 280903
+          "id": 278297
          },
          {
-          "id": 278412,
+          "id": 18204,
           "enchant": 7667
          },
          {
@@ -88,7 +88,7 @@
           "enchant": 1891
          },
          {
-          "id": 278322,
+          "id": 278549,
           "enchant": 1885
          },
          {
@@ -96,10 +96,10 @@
           "enchant": 2563
          },
          {
-          "id": 278303
+          "id": 278308
          },
          {
-          "id": 280901,
+          "id": 278486,
           "enchant": 2543
          },
          {
@@ -123,7 +123,7 @@
           "enchant": 1900
          },
          {
-          "id": 871,
+          "id": 18202,
           "enchant": 1900
          },
          {
@@ -6495,6 +6495,43 @@
       []
      ]
     }
+   },
+   {
+    "at": "2026-12-15",
+    "upstream": "18192025ab",
+    "why": "items 1.60.1.71427 with the 14 Dec raid item buffs (Wowhead, 15 Dec 2026)",
+    "bank": "profiles/banks/single.json",
+    "start": "profile request (1254.9 on the new item data) with the first pass replayed after a stop: Moonsplitter Cord, Mortal King Legguards, Eskhandar's Left Claw, Pelt and Collar",
+    "moves": {
+     "before": 1272.45,
+     "after": 1279.84,
+     "passes": [
+      [
+       {
+        "move": "Shoulder: Thundercrest Pauldrons",
+        "items": [
+         [
+          2,
+          278297
+         ]
+        ],
+        "combined": 1278.14
+       },
+       {
+        "move": "Wrist: Bracers of Royal Authority",
+        "items": [
+         [
+          5,
+          278549
+         ]
+        ],
+        "combined": 1280.6
+       }
+      ],
+      []
+     ]
+    },
+    "fresh_fights": "1254.9 -> 1279.2 (+24.4 on 20,000 fresh paired fights, 4 blocks 23.2-25.3)"
    }
   ]
  },
