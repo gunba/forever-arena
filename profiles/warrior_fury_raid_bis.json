@@ -6605,6 +6605,14 @@
      ]
     },
     "fresh_fights": "1281.1 against the Eskhandar build's 1279.4 (+1.7 on 20,000 fresh paired fights, 4 blocks +1.3 to +2.1); adding any Eskhandar piece back loses 9-23, except the Pelt alone (-1.1)"
+   },
+   {
+    "at": "2026-12-15",
+    "upstream": "18192025ab",
+    "bank": "profiles/banks/single.json",
+    "why": "Jordan (15 Dec 2026): \"Is it possible we can do a run without the 3% droprate stuff? ... they are chase items\"; variants kept in ~/.cache/forever-arena/gear-search (not the profile request)",
+    "refused": "each raid boss's item level 75 chase drop (1.6-5.2% on Wowhead's loot counts), Vis'kag (1.4%), and 56 raid-level epics with no known source and no recorded drop (Warplate of Burden, Moonsplitter Cord, Mortal King Legguards, Loop of Lingering Echoes, Yjn'raathma among them)",
+    "fresh_fights": "20,000 paired fights: this profile's request 1281.6; Eskhandar build 1280.1; known drops with Eskhandar's Collar, Pelt and Left Claw 1266.5; known drops without Eskhandar 1258.6"
    }
   ]
  },
