@@ -291,7 +291,7 @@ def main():
     parser.add_argument('--confirm-fights',type=int,default=5000);parser.add_argument('--min-gain-pct',type=float,default=.25)
     parser.add_argument('--unconfirmed-rounds',type=int,default=1,help='stop after this many consecutive rounds without a confirmed gain; 0 disables')
     parser.add_argument('--stop-on-statistical-plateau',action=argparse.BooleanOptionalAction,default=True)
-    parser.add_argument('--model',default='openai-codex/gpt-6.1-terra');parser.add_argument('--reasoning',default='high')
+    parser.add_argument('--model',default=os.environ.get('FOREVER_ARENA_MODEL') or 'openai-codex/gpt-6.1-terra');parser.add_argument('--reasoning',default='high')
     parser.add_argument('--port',type=int,default=8767);parser.add_argument('--cpus')
     parser.add_argument('--binary',type=Path,help='prebuilt arena simulator')
     parser.add_argument('--prompts',type=Path,help='JSON array of one prompt per agent instead of chosen competitive prompts')

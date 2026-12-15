@@ -12,6 +12,7 @@ import time
 from urllib.parse import parse_qs, urlparse
 
 import activity
+from paths import RUNS
 import theme
 import transcripts
 from build_identity import describe
@@ -480,10 +481,11 @@ def make_handler(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--runs', type=Path, required=True)
+    parser.add_argument('--runs', type=Path, default=RUNS)
     parser.add_argument('--port', type=int, default=8767)
     args = parser.parse_args()
-    root = args.runs.resolve(strict=True)
+    args.runs.mkdir(parents=True, exist_ok=True)
+    root = args.runs.resolve()
     server = ThreadingHTTPServer(('127.0.0.1', args.port), make_handler(root))
     print(f'Arena dashboard: http://127.0.0.1:{args.port}/ — reading {root}', flush=True)
     try:

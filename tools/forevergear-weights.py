@@ -42,8 +42,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'arena'))
 import bank as banks
+from paths import RUNS
 
-RUNS = Path.home() / '.cache/forever-arena/runs'
 ENGINE = ROOT / 'build/arena-sim'
 DB = ROOT / 'build/db.json'
 SEED = 9301000001

@@ -33,12 +33,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'arena'))
 import bank as banks
 import profiles as PR
+from paths import STATE, run_dir
 
 # A copy of build/arena-sim made at the start: launching an arena round rebuilds that file, which would fail the
 # runs of a job already under way ("Text file busy") or switch it to another engine part way.
 BIN = ROOT / 'build/arena-sim'
 DB = ROOT / 'build/db.json'
-OUT = Path.home() / '.cache/forever-arena/gear-conditions'
+OUT = STATE / 'gear-conditions'
 THREADS = int(os.environ.get('THREADS', '4'))
 WORKERS = int(os.environ.get('WORKERS', '5'))
 # Equipment index -> the catalog's slot.
@@ -181,7 +182,7 @@ def main():
     parser.add_argument('--only', nargs='*', help='conditions to score, such as area:Snowy or family:Orc')
     parser.add_argument('--skip-neutral', action='store_true', help='start from the neutral build already written')
     args = parser.parse_args()
-    run = Path(args.run) if '/' in args.run else Path.home() / '.cache/forever-arena/runs' / args.run
+    run = run_dir(args.run)
     bank = json.loads((run / 'rules.json').read_text())['bank']
     profile = PR.load(args.profile)
     policy = PR.policy_for(profile)

@@ -15,7 +15,8 @@ docs/              prompt-results.jsonl (prompt outcomes), simulator-issues.md (
 ```
 
 Run state lives outside the repository, in `~/.cache/forever-arena/` (`runs/`, `cache/`); set
-`FOREVER_ARENA_STATE` to move it.
+`FOREVER_ARENA_STATE` to move it. To set up a clone and run rounds on your own models, see
+[docs/running-rounds.md](docs/running-rounds.md) (`tools/setup.sh`, `tools/dashboard.sh`).
 
 ## Build
 

@@ -27,6 +27,8 @@ import argparse, html, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'arena'))
+from paths import STATE
 DB = ROOT / 'upstream/assets/database/db.json'
 OUT = ROOT / 'engine/items/wowhead.json'
 SOURCE = 'New in Forever: raid or dungeon loot seen on Wowhead, whose drop is not listed yet'
@@ -221,7 +223,7 @@ def convert(row, tooltip, drops=()):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--folder', type=Path, default=Path.home() / '.cache/forever-arena/wowhead')
+    ap.add_argument('--folder', type=Path, default=STATE / 'wowhead')
     ap.add_argument('--min-ilvl', type=int, default=60)
     args = ap.parse_args()
     rows = {r['id']: r for r in json.loads((args.folder / 'rows.json').read_text())}

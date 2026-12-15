@@ -11,8 +11,14 @@ cd "$root/upstream"
 if ! command -v protoc-gen-go >/dev/null; then
 	go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.10
 fi
+protoc=(protoc)
+if ! command -v protoc >/dev/null; then
+	# Without a system protoc, upstream's npm protoc package (which fetches the binary) generates the Go code too.
+	[ -d node_modules ] || npm ci --ignore-scripts --no-audit --no-fund
+	protoc=(npx --no-install protoc)
+fi
 if [ ! -f sim/core/proto/api.pb.go ] || [ -n "$(find proto -newer sim/core/proto/api.pb.go -name '*.proto')" ]; then
-	protoc -I=./proto --go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb \
+	"${protoc[@]}" -I=./proto --go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb \
 		--go_out=./sim/core ./proto/*.proto
 fi
 if [ "${1:-}" = "--ui" ]; then

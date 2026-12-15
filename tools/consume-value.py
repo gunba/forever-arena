@@ -26,9 +26,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'arena'))
 import gear_moves as G
+from paths import STATE
 
 SPELLS = ROOT / 'upstream/sim/core/spelldata/spells_auto_gen.go'
-PRICES = Path.home() / '.cache/forever-arena/prices'
+PRICES = STATE / 'prices'
 HORDE = 'house-5.json.gz'  # Forever AH key of the PvP Horde house (Blizzard id 113)
 API = 'https://forever-ah.com/v1'
 USER_AGENT = 'forever-arena/0.1 (consumable costs; one request a second)'

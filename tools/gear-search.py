@@ -28,8 +28,9 @@ sys.path.insert(0, str(ROOT / 'arena'))
 import bank as B
 import gear_moves as G
 import profiles as PR
+from paths import STATE, run_dir
 
-OUT = Path.home() / '.cache/forever-arena/gear-search'
+OUT = STATE / 'gear-search'
 
 
 def search(scorer, start, policy, catalog, passes=4, refused_uses=()):
@@ -91,7 +92,7 @@ def main():
         if set(bank['targets']) != {'1'}:
             raise SystemExit('a bank file is uncalibrated, so only a single-target one can score builds; give a run instead')
     else:
-        run = Path(args.run) if '/' in args.run else Path.home() / '.cache/forever-arena/runs' / args.run
+        run = run_dir(args.run)
         bank = json.loads((run / 'rules.json').read_text())['bank']
         G.ENGINE = run / 'engine/arena-sim'
     profile = PR.load(args.profile)

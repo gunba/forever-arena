@@ -23,7 +23,7 @@ from urllib.request import urlopen
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 UPSTREAM=ROOT/'upstream'
-STATE=Path(os.environ.get('FOREVER_ARENA_STATE',Path.home()/'.cache/forever-arena'))
+STATE=Path(os.environ.get('FOREVER_ARENA_STATE') or Path.home()/'.cache/forever-arena')
 RUNS=STATE/'runs'
 CACHE=STATE/'cache'
 PROMPT_HISTORY=Path(os.environ.get('FOREVER_ARENA_PROMPT_HISTORY') or ROOT/'docs/prompt-results.jsonl')
@@ -92,6 +92,11 @@ def in_unit(text):
 
 
 def configure_affinity(text):
+    """Pins the process to --cpus, or by default to every allowed CPU but 0-3 on machines with 12 or more.
+    Without affinity control (macOS) every CPU is used and --cpus is refused."""
+    if not hasattr(os,'sched_getaffinity'):
+        if text:raise ValueError('--cpus needs CPU affinity, which this system lacks')
+        return list(range(os.cpu_count() or 1))
     allowed=sorted(os.sched_getaffinity(0))
     if text:
         requested=set()
@@ -1174,7 +1179,7 @@ def main():
     parser.add_argument('--winner-stage-minutes',type=float,default=30,help='with --external-agents: the winner\'s stage ends after this many minutes (0: no limit)')
     parser.add_argument('--confirm-fights',type=int,help='fights for the independent checks')
     parser.add_argument('--min-gain-pct',type=float,help='stop when finalist upper bounds are below this DPS percentage')
-    parser.add_argument('--model',default='openai-codex/gpt-6.1-terra')
+    parser.add_argument('--model',default=os.environ.get('FOREVER_ARENA_MODEL') or 'openai-codex/gpt-6.1-terra')
     parser.add_argument('--reasoning',default='max',choices=('off','minimal','low','medium','high','xhigh','max'))
     parser.add_argument('--goal',help='additional natural-language search goal')
     parser.add_argument('--focus',help='extra instruction added to every task, e.g. the racial or mechanic to study')

@@ -8,8 +8,9 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_RUNS = Path.home() / '.cache/forever-arena/runs'
-DEFAULT_INDEX = Path.home() / '.cache/forever-arena/report-index.json'
+from paths import RUNS, STATE
+DEFAULT_RUNS = RUNS
+DEFAULT_INDEX = STATE / 'report-index.json'
 DEFAULT_OUTPUT = ROOT / 'docs/apl-search-reports.jsonl'
 
 
