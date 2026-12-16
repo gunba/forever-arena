@@ -145,11 +145,17 @@ def load_spec(path):
         if guard_metric not in METRICS:
             raise ValueError(f'Unknown parse metric {guard_metric}')
         # A guard on damage taken holds when the build takes no more than the starting build.
+        # variation spreads the guard's fights evenly over seconds +- variation; a strict guard refuses any measured
+        # loss, where the default refuses only a reliable one (the paired gain plus 1.96 standard errors below zero).
         guard = {'seconds': float(guard.get('seconds', 300)), 'fights': int(guard.get('fights', 1000)),
                  'tolerance_dps': float(guard.get('tolerance_dps', 0)), 'metric': guard_metric,
-                 'lower_is_better': bool(guard.get('lower_is_better', guard_metric == 'dtps'))}
+                 'lower_is_better': bool(guard.get('lower_is_better', guard_metric == 'dtps')),
+                 **({'variation': float(guard['variation'])} if guard.get('variation') else {}),
+                 **({'strict': True} if guard.get('strict') else {})}
         if not 0 < guard['seconds'] <= 3600 or not 100 <= guard['fights'] <= 20000 or guard['tolerance_dps'] < 0:
             raise ValueError('A parse guard needs 0-3600 seconds, 100-20000 fights and a nonnegative tolerance')
+        if not 0 <= guard.get('variation', 0) < guard['seconds']:
+            raise ValueError('A parse guard\'s variation is from 0 to less than its seconds')
         guard_list.append(guard)
     mob_type = spec.get('mob_type', NEUTRAL_MOB_TYPE)
     if not re.fullmatch(r'MobType[A-Z][a-z]+', mob_type):
@@ -188,12 +194,26 @@ def guards(bank):
     return list(guard) if isinstance(guard, list) else [guard]
 
 
+def guard_fight(guard):
+    """The guard's fights in words: "300-second" or "120- to 300-second"."""
+    if not guard.get('variation'):
+        return f'{guard["seconds"]:g}-second'
+    return f'{guard["seconds"] - guard["variation"]:g}- to {guard["seconds"] + guard["variation"]:g}-second'
+
+
+def guard_lengths(guard):
+    """How long the guard's fights last, for the agents' text."""
+    if not guard.get('variation'):
+        return f'exactly {guard["seconds"]:g} s'
+    return f'lengths spread evenly from {guard["seconds"] - guard["variation"]:g} to {guard["seconds"] + guard["variation"]:g} s'
+
+
 def parse_scenarios(guard, seed, count, bank=None):
-    """The parse: one target for exactly guard['seconds'], at the request's own starting rage, under the bank's
+    """The parse: one target for guard['seconds'] (spread by its variation), at the request's own starting rage, under the bank's
     defense floor. The effective health factor stays out: the parse compares raw threat or damage, and scaling
     damage taken by effective health would count more health as more damage."""
     floor = {'defense_floor': bank['defense_floor']} if (bank or {}).get('defense_floor') else {}
-    return {'scenarios': [{'targets': 1, 'duration': guard['seconds'], 'variation': 0, 'fights': count, 'seed': seed,
+    return {'scenarios': [{'targets': 1, 'duration': guard['seconds'], 'variation': guard.get('variation', 0), 'fights': count, 'seed': seed,
                            'scale': 1.0}], 'ablate': False, 'metric': guard.get('metric', 'dps'), **floor}
 
 
@@ -513,17 +533,20 @@ def describe(bank, fights):
     for guard in guards(bank):
         guard_label, guard_meaning = METRICS[guard.get('metric', 'dps')]
         if guard.get('lower_is_better'):
-            text += (f' A build must also take no more damage than the starting build on the {guard["seconds"]:g}-second '
-                     f'single-target fight (one target, exactly {guard["seconds"]:g} s, the starting build\'s starting rage): when a '
+            rule = ('if it takes more at all (its paired reduction in damage taken is below ' if guard.get('strict') else
+                    'if it reliably takes more (its paired reduction in damage taken plus 1.96 standard errors is below ')
+            text += (f' A build must also take no more damage than the starting build on the {guard_fight(guard)} '
+                     f'single-target fight (one target, {guard_lengths(guard)}, the starting build\'s starting rage): when a '
                      f'score would become your best, the build\'s {guard_label} ({guard_meaning}) is measured there over '
-                     f'{guard["fights"]:,} fights paired with the starting build, and if it reliably takes more (its paired '
-                     'reduction in damage taken plus 1.96 standard errors is below '
+                     f'{guard["fights"]:,} fights paired with the starting build, and {rule}'
                      f'{-guard["tolerance_dps"] if guard["tolerance_dps"] else 0:g} {guard_label}) it is not promoted.')
         else:
-            text += (f' A build must also hold its own on the {guard["seconds"]:g}-second single-target fight (one target, exactly '
-                     f'{guard["seconds"]:g} s, the starting build\'s starting rage) in {guard_label} ({guard_meaning}): when a score '
+            rule = ('if it is lower at all (its paired gain is below ' if guard.get('strict') else
+                    'if it is reliably worse (its paired gain plus 1.96 standard errors is below ')
+            text += (f' A build must also hold its own on the {guard_fight(guard)} single-target fight (one target, '
+                     f'{guard_lengths(guard)}, the starting build\'s starting rage) in {guard_label} ({guard_meaning}): when a score '
                      f'would become your best, the build is also scored there over {guard["fights"]:,} fights paired with the '
-                     'starting build, and if it is reliably worse (its paired gain plus 1.96 standard errors is below '
+                     f'starting build, and {rule}'
                      f'{-guard["tolerance_dps"] if guard["tolerance_dps"] else 0:g} {guard_label}) it is not promoted.')
     if len(guards(bank)) == 1:
         text += (' Each such score reports parse_dps (the build\'s value there), parse_gain (its paired improvement, the '

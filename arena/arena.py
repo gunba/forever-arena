@@ -632,8 +632,9 @@ class Arena:
         parse=self.guard_checks(candidate,identity) if self.bank and banks.guards(self.bank) and not note and raw['mean_dps']>previous_best else None
         # guard_checks returns a single guard's result bare, and several under 'guards'.
         for guard,check in zip(banks.guards(self.bank),(parse or {}).get('guards') or ([parse] if parse else [])):
-            if check['parse_gain']+1.96*check['parse_standard_error']<-guard['tolerance_dps']:
-                note=(f"Reliably worse than the starting build on the {guard['seconds']:g} s single-target "
+            margin=0 if guard.get('strict') else 1.96*check['parse_standard_error']
+            if check['parse_gain']+margin<-guard['tolerance_dps']:
+                note=(("Worse" if guard.get('strict') else "Reliably worse")+f" than the starting build on the {banks.guard_fight(guard)} single-target "
                     +("fight" if len(banks.guards(self.bank))>1 else "parse")+": "
                     f"{check['parse_gain']:+.1f} \u00b1 {check['parse_standard_error']:.1f} {banks.guard_unit(guard)}"
                     +(" less damage taken" if guard.get('lower_is_better') else ""));break
