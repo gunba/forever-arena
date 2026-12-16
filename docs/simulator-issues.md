@@ -51,9 +51,18 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
 - Rage does not decay out of combat in the simulator, so rage gained long before the pull is all kept at the
   pull. Candidates whose first fight gains rage more than 10 seconds before the pull are not promoted;
   Bloodrage keeps a warrior in combat for its 10 seconds, so a pre-pull Bloodrage at -10 s or later is real.
-- Thunder Clap's attack power share (0.07) is verified in game for rank 1 only; upstream carries it to ranks 2 to
-  6 unmeasured (`sim/warrior/thunder_clap.go`). A rotation whose gain rests on Thunder Clap's damage is flagged for
-  review, not refused.
+- Rend rank 7, the rank a level-60 warrior casts, carries rank 2's measured attack power share (0.02 a tick)
+  unmeasured (`sim/warrior/rend.go`; ranks 2 to 6 are measured in upstream EV-0019, EV-0048 and EV-0203). A rotation
+  whose gain rests on spreading Rend is checked with Rend's damage in mind. Thunder Clap's share is measured at
+  every rank since EV-0203. Reported by agents 03 and 05 of warrior_fury_raid_bis-20261216-packs-r01.
+- Overpower's window is one aura on the warrior (`registerOverpower`), not tied to the enemy that dodged, so on
+  packs a dodge by one target lets Overpower be cast on another. Whether the game ties the window to the dodging
+  target is unverified. Reported by agents 01 and 07 of warrior_fury_raid_bis-20261216-packs-r01.
+- The APL value Spell Expected DPET reads zero for the Fury warrior's Bloodthirst, Whirlwind, Rend and Cleave,
+  which register no expected-damage callback; rotations cannot rank those spells by it. Reported by agent-06 of
+  warrior_fury_raid_bis-20261216-packs-r01.
+- Taunt and Challenging Shout only roll their hit: they set no target and force no attacks
+  (`sim/warrior/taunt.go`, `challenging_shout.go`). Reported by agent-03 of warrior_fury_raid_bis-20261216-packs-r01.
 - Overlapping ranks of the same damage-over-time spell (Corruption, Frostfire Bolt) are not promoted: the
   game's rule for them is unverified.
 
