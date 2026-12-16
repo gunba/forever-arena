@@ -55,9 +55,11 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   unmeasured (`sim/warrior/rend.go`; ranks 2 to 6 are measured in upstream EV-0019, EV-0048 and EV-0203). A rotation
   whose gain rests on spreading Rend is checked with Rend's damage in mind. Thunder Clap's share is measured at
   every rank since EV-0203. Reported by agents 03 and 05 of warrior_fury_raid_bis-20261216-packs-r01.
-- Overpower's window is one aura on the warrior (`registerOverpower`), not tied to the enemy that dodged, so on
-  packs a dodge by one target lets Overpower be cast on another. Whether the game ties the window to the dodging
-  target is unverified. Reported by agents 01 and 07 of warrior_fury_raid_bis-20261216-packs-r01.
+- Upstream opens Overpower's window as one aura on the warrior (`registerOverpower`), so on packs a dodge by one
+  target lets Overpower be cast on another. The game gives a combo point on the enemy that dodged (spell 1282733)
+  and players report Overpower usable only on that enemy, so the engine allows Overpower only on the last enemy
+  that dodged (`engine/overpowertarget.go`). On the 16 Dec packs bank this costs the Fury raid rotation 0.5-1% on
+  2-10 targets and nothing on one. Reported by agents 01 and 07 of warrior_fury_raid_bis-20261216-packs-r01.
 - The APL value Spell Expected DPET reads zero for the Fury warrior's Bloodthirst, Whirlwind, Rend and Cleave,
   which register no expected-damage callback; rotations cannot rank those spells by it. Reported by agent-06 of
   warrior_fury_raid_bis-20261216-packs-r01.

@@ -28848,7 +28848,8 @@
     "scope": "One-sided 95% lower bound; the winner's stage build beat the confirmed winner on the same fights"
    },
    "fresh_fights": "20,000 fresh fights on the round's bank (1-10 targets, 2-5 minutes): 1284.9 -> 1467.0 (+182.1, 4 blocks +181.7 to +182.8); single target, 2-5 minutes (profiles/banks/single.json): 1285.6 -> 1288.7 (+3.2, 4 blocks +2.45 to +3.64); 2 to 10 targets +18% to +24%",
-   "why": "Jordan (16 Dec 2026): \"Just optimise the APL only and accept no DPS loss on Single Target.\" Rotation only, profiles/banks/packs_keep_single.json"
+   "why": "Jordan (16 Dec 2026): \"Just optimise the APL only and accept no DPS loss on Single Target.\" Rotation only, profiles/banks/packs_keep_single.json",
+   "overpower_rule": "With Overpower allowed only on the enemy that dodged (engine/overpowertarget.go, 16 Dec 2026), 20,000 fresh fights: 1281.3 -> 1459.3 (+178.0); 2-10 targets 0.5-1% lower than under upstream's rule for both rotations, single target unchanged"
   }
  ],
  "start_request": {

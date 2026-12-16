@@ -30,7 +30,8 @@ import (
 // warriors also give their auto attacks the weapons a pre-pull swap equips (prepullSwapsRefreshAutoAttacks),
 // and the two tanks, protection warriors and paladins, record their threat on each target (recordTargetThreat);
 // warriors and protection paladins get Deathbone Guardian's 5-piece bonus upstream leaves out (deathboneExpertise);
-// warriors and hunters stop swinging for the whole of Ravager's spin (ravagerSpinStopsSwings).
+// warriors and hunters stop swinging for the whole of Ravager's spin (ravagerSpinStopsSwings); warriors may
+// Overpower only the enemy that dodged (overpowerOnDodgingTarget).
 // Upstream
 // panics on a second factory for a spec, so the list is repeated here rather than amended;
 // tools/update-upstream.sh shows any change to upstream's list.
@@ -124,6 +125,7 @@ func registerAll() {
 		proto.Spec_SpecDpsWarrior,
 		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
 			agent := DpsWarrior.NewDpsWarrior(character, options)
+			overpowerOnDodgingTarget(agent.GetCharacter())
 			bloodrageKeepsInCombat(agent.GetCharacter())
 			prepullSwapsRefreshAutoAttacks(agent.GetCharacter())
 			deathboneExpertise(agent.GetCharacter())
@@ -143,6 +145,7 @@ func registerAll() {
 		proto.Spec_SpecProtectionWarrior,
 		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
 			agent := protWarrior.NewProtectionWarrior(character, options)
+			overpowerOnDodgingTarget(agent.GetCharacter())
 			bloodrageKeepsInCombat(agent.GetCharacter())
 			prepullSwapsRefreshAutoAttacks(agent.GetCharacter())
 			recordTargetThreat(agent.GetCharacter())
