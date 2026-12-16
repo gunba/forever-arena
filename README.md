@@ -52,6 +52,8 @@ caches go to `~/.cache/go-mod` and `~/.cache/gopath`; Go itself comes from `PATH
   its buffs, debuffs and encounter, in the web sim, and writes the same settings as JSON for Import > JSON.
   `U` is the sim page, e.g. `https://www.wowsims.com/forever/warrior/dps/`. The web sim runs upstream's
   latest master, so its DPS can differ from the pinned engine's.
+- `import --url U [--output O]` reverses export: it writes the `RaidSimRequest` a WoWSims share link describes
+  (the player alone in its party, with the link's buffs, debuffs and encounter).
 
 ## Keeping up with upstream
 

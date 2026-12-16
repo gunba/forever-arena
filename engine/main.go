@@ -10,7 +10,9 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"io"
 	"os"
+	"strings"
 	"sync"
 
 	"github.com/wowsims/forever/sim/core"
@@ -21,7 +23,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fail("usage: arena-sim sim|bank|check|stats|catalog|export|compile [flags]")
+		fail("usage: arena-sim sim|bank|check|stats|catalog|export|import|compile [flags]")
 	}
 	registerAll()
 	switch os.Args[1] {
@@ -37,6 +39,8 @@ func main() {
 		runCatalog(os.Args[2:])
 	case "export":
 		runExport(os.Args[2:])
+	case "import":
+		runImport(os.Args[2:])
 	case "compile":
 		runCompile(os.Args[2:])
 	default:
@@ -295,4 +299,53 @@ func runExport(args []string) {
 	writer.Write(binary)
 	writer.Close()
 	fmt.Println(*pageURL + "#" + base64.StdEncoding.EncodeToString(deflated.Bytes()))
+}
+
+// runImport reverses export: it reads a WoWSims share link (or the hash after its #) and writes the
+// RaidSimRequest it describes, the player alone in the first party with the link's buffs, debuffs and encounter.
+func runImport(args []string) {
+	flags := flag.NewFlagSet("import", flag.ExitOnError)
+	link := flags.String("url", "", "WoWSims share link, or the hash after its #")
+	outputPath := flags.String("output", "-", "RaidSimRequest JSON file")
+	flags.Parse(args)
+	hash := *link
+	if i := strings.LastIndex(hash, "#"); i >= 0 {
+		hash = hash[i+1:]
+	}
+	compressed, err := base64.StdEncoding.DecodeString(hash)
+	if err != nil {
+		fail("link: " + err.Error())
+	}
+	reader, err := zlib.NewReader(bytes.NewReader(compressed))
+	if err != nil {
+		fail("link: " + err.Error())
+	}
+	binary, err := io.ReadAll(reader)
+	if err != nil {
+		fail("link: " + err.Error())
+	}
+	settings := &proto.IndividualSimSettings{}
+	if err := goproto.Unmarshal(binary, settings); err != nil {
+		fail("link: " + err.Error())
+	}
+	request := &proto.RaidSimRequest{
+		Raid: &proto.Raid{
+			Parties: []*proto.Party{{Players: []*proto.Player{settings.Player}, Buffs: settings.PartyBuffs}},
+			Buffs:   settings.RaidBuffs,
+			Debuffs: settings.Debuffs,
+		},
+		Encounter:  settings.Encounter,
+		SimOptions: &proto.SimOptions{Iterations: 3000},
+	}
+	encoded, err := protojson.Marshal(request)
+	if err != nil {
+		fail(err.Error())
+	}
+	if *outputPath == "" || *outputPath == "-" {
+		os.Stdout.Write(append(encoded, '\n'))
+		return
+	}
+	if err := os.WriteFile(*outputPath, append(encoded, '\n'), 0o644); err != nil {
+		fail(err.Error())
+	}
 }
