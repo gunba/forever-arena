@@ -11,6 +11,11 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   candidate that adds warnings the starting build did not have.
 - A condition that cannot be resolved (an aura that never exists for this build) is dropped from its
   `and`/`or`, which can make the guarded action unconditional. The simulator warns about it.
+- A math operation on a true/false value, such as `not(...)` times a duration, is dropped from the value that
+  holds it: `max(next_swing, not(...) * 8s)` is just `next_swing`. Upstream records that warning only on values
+  with a UUID, which hand-written rotations lack, so the engine gives every value one before reading warnings
+  (`engine/aplwarnings.go`). The 19 Dec structure round's winner had six such terms; the profile has them
+  removed, with identical results.
 - In a fixed-duration fight a target-health condition can resolve to a constant. Use the remaining-time or
   execute-phase values instead; candidates that test the target's health are not promoted.
 - A cast action can name a spell the character knows but a rotation may not cast: the simulator's spell lookup

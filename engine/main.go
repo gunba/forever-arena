@@ -197,6 +197,8 @@ func rotationWarnings(data []byte) []string {
 	if err := protojson.Unmarshal(data, request); err != nil {
 		fail(err.Error())
 	}
+	next := 0
+	giveValuesUUIDs(request.ProtoReflect(), &next)
 	stats := core.ComputeStats(&proto.ComputeStatsRequest{Raid: request.Raid, Encounter: request.Encounter})
 	warnings := []string{}
 	for _, party := range stats.GetRaidStats().GetParties() {
