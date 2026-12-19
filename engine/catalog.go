@@ -230,7 +230,7 @@ func BuildCatalog(player *proto.Player, policy Policy) Catalog {
 		if slices.Contains(policy.DenyEnchants, enchant.EffectId) {
 			continue
 		}
-		entry := CatalogEnchant{EffectID: enchant.EffectId, Name: enchant.Name, Stats: statMap(enchant.Stats),
+		entry := CatalogEnchant{EffectID: enchant.EffectId, Name: enchant.Name, Stats: statMap(enchant.GetUnitStats().GetStats()),
 			Effects: len(enchant.EnchantEffects) > 0, TwoHand: enchant.EnchantType == proto.EnchantType_EnchantTypeTwoHand,
 			NotSimulated: len(enchant.EnchantEffects) > 0 && !core.HasEnchantEffect(enchant.EffectId)}
 		if enchant.RequiredProfession != proto.Profession_ProfessionUnknown {
@@ -261,7 +261,7 @@ func BuildCatalog(player *proto.Player, policy Policy) Catalog {
 			continue
 		}
 		kind := strings.ToLower(strings.TrimPrefix(consumable.Type.String(), "ConsumableType"))
-		entry := CatalogConsumable{ID: consumable.Id, Name: consumable.Name, Type: kind, Stats: statMap(consumable.Stats),
+		entry := CatalogConsumable{ID: consumable.Id, Name: consumable.Name, Type: kind, Stats: statMap(consumable.GetUnitStats().GetStats()),
 			Group: consumable.GroupName, Effects: len(consumable.ItemEffects) > 0 || consumable.TemporaryEnchant != nil}
 		if consumable.RequiredProfession != proto.Profession_ProfessionUnknown {
 			entry.Profession = consumable.RequiredProfession.String()
