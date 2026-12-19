@@ -358,6 +358,12 @@
     "spell_ids": [
      5302
     ]
+   },
+   {
+    "name": "Overpower on an enemy other than the current target (the player does not switch targets to Overpower whichever enemy dodged; a change of target stays allowed)",
+    "aimed_spell_ids": [
+     11585
+    ]
    }
   ]
  },

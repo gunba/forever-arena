@@ -53,30 +53,32 @@ def _spell_ids(value, keys=('spellId', 'spell_id')):
 OWN_TARGETS = {'CurrentTarget', 'Self', 'Unknown', ''}
 
 
-def _aimed_elsewhere(value):
+def _aimed_elsewhere(value, spells=None):
     """The first action in value that casts on a unit other than the current target or the player (castSpell with
-    such a target, or multidot), as its spell id, or None."""
+    such a target, or multidot), as its spell id, or None; with spells, only casts of those spell ids count."""
     if isinstance(value, dict):
         cast = value.get('castSpell')
         if isinstance(cast, dict) and (cast.get('target') or {}).get('type', '') not in OWN_TARGETS:
-            return (cast.get('spellId') or {}).get('spellId', 0)
+            spell = (cast.get('spellId') or {}).get('spellId', 0)
+            if spells is None or spell in spells:return spell
         if 'multidot' in value:
-            return ((value['multidot'] or {}).get('spellId') or {}).get('spellId', 0)
+            spell = ((value['multidot'] or {}).get('spellId') or {}).get('spellId', 0)
+            if spells is None or spell in spells:return spell
         for item in value.values():
-            found = _aimed_elsewhere(item)
+            found = _aimed_elsewhere(item, spells)
             if found is not None:return found
     elif isinstance(value, list):
         for item in value:
-            found = _aimed_elsewhere(item)
+            found = _aimed_elsewhere(item, spells)
             if found is not None:return found
     return None
 
 
 def validate_forbidden(identity, rotation):
     """Reject a rotation that names an action the build may not use, before it is simulated. A rule forbids
-    spells (spell_ids, which also covers reading an aura of that id), the use of items (item_ids), and with
+    spells (spell_ids, which also covers reading an aura of that id), the use of items (item_ids), with
     other_targets casts aimed at any unit but the current target or the player, which a player's button cannot do
-    (a change of target stays allowed)."""
+    (a change of target stays allowed), and with aimed_spell_ids such casts of those spells alone."""
     for rule in (identity or {}).get('forbidden_actions', []):
         used = set(_spell_ids(rotation)) & set(rule.get('spell_ids', []))
         if used:raise ValueError(f"This build cannot use {rule['name']} (spell {min(used)})")
@@ -84,6 +86,9 @@ def validate_forbidden(identity, rotation):
         if used:raise ValueError(f"This build cannot use {rule['name']} (item {min(used)})")
         if rule.get('other_targets'):
             spell = _aimed_elsewhere(rotation)
+            if spell is not None:raise ValueError(f"This build cannot use {rule['name']} (spell {spell})")
+        if rule.get('aimed_spell_ids'):
+            spell = _aimed_elsewhere(rotation, set(rule['aimed_spell_ids']))
             if spell is not None:raise ValueError(f"This build cannot use {rule['name']} (spell {spell})")
 
 
