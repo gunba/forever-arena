@@ -16,6 +16,11 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   with a UUID, which hand-written rotations lack, so the engine gives every value one before reading warnings
   (`engine/aplwarnings.go`). The 19 Dec structure round's winner had six such terms; the profile has them
   removed, with identical results.
+- The remaining time (`remainingTime`, and `currentTime` plus it) is exact in the simulator. In the game the player
+  and SecretProbe only estimate it, so a condition that needs the time to die to within a few tenths of a second does
+  not carry over: the 19 Dec raid winner's single-target "last Execute can wait" hold, which held swings until about
+  0.1 s before death, ended with the target dead and no Execute in 73 of 101 holds in game. Gains that rest on such
+  timing are not taken up.
 - In a fixed-duration fight a target-health condition can resolve to a constant. Use the remaining-time or
   execute-phase values instead; candidates that test the target's health are not promoted.
 - A cast action can name a spell the character knows but a rotation may not cast: the simulator's spell lookup
