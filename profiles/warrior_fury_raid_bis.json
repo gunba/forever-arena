@@ -159,7 +159,7 @@
         "foodId": 20452,
         "mhImbueId": 18262,
         "offensivePotId": 250953,
-        "ohImbueId": 3824,
+        "ohImbueId": 18262,
         "resourcePotId": 13442
        },
        "dpsWarrior": {
@@ -32475,6 +32475,13 @@
     "why": "Jordan (15 Dec 2026): \"Is it possible we can do a run without the 3% droprate stuff? ... they are chase items\"; variants kept in ~/.cache/forever-arena/gear-search (not the profile request)",
     "refused": "each raid boss's item level 75 chase drop (1.6-5.2% on Wowhead's loot counts), Vis'kag (1.4%), and 56 raid-level epics with no known source and no recorded drop (Warplate of Burden, Moonsplitter Cord, Mortal King Legguards, Loop of Lingering Echoes, Yjn'raathma among them)",
     "fresh_fights": "20,000 paired fights: this profile's request 1281.6; Eskhandar build 1280.1; known drops with Eskhandar's Collar, Pelt and Left Claw 1266.5; known drops without Eskhandar 1258.6"
+   }
+  ],
+  "consumable_changes": [
+   {
+    "date": "2026-12-23",
+    "change": "off-hand imbue Shadow Oil -> Elemental Sharpening Stone",
+    "why": "upstream ce67f424a8 (16 Dec, in 289d6dbc63): each Elemental Sharpening Stone gives 2% melee crit to both hands and two stack; on fresh fights +14.5 single target (1308.6 -> 1323.0) and +19.6 on 1-10 targets (1487.4 -> 1507.0)"
    }
   ]
  },
