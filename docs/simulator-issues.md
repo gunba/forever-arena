@@ -70,6 +70,17 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   and players report Overpower usable only on that enemy, so the engine allows Overpower only on the last enemy
   that dodged (`engine/overpowertarget.go`). On the 16 Dec packs bank this costs the Fury raid rotation 0.5-1% on
   2-10 targets and nothing on one. Reported by agents 01 and 07 of warrior_fury_raid_bis-20261216-packs-r01.
+- Bloodthrill opens Overpower's window on the enemy its main-hand swing, Heroic Strike or Cleave hit. Until 25 Dec 2026
+  the engine recorded only the last enemy that dodged, so on packs it refused Bloodthrill's Overpowers; scores of
+  Bloodthrill builds from rounds before that date are too low on packs. Reported by agents 05, 06, 07, 09, 10 and 12 of
+  warrior_fury_raid_bis-20261225-opus-r01.
+- Enrage starts only from damage an enemy deals. Upstream also starts it from a Goblin Sapper Charge's hit on its own
+  user, a sure crit under Recklessness; in 360 raid reports none of 26 such crits did, against 1,127 of 1,145 crits from
+  enemies. The engine leaves the warrior's own damage out (`engine/enrageself.go`) since 25 Dec 2026. Before that,
+  Enrage's points looked worth 5 to 10 DPS to a DPS warrior whom nothing hits.
+- Oil of Immolation (8956) restarts the swing timer in the game too (upstream EV-0334, 2,993 of the 3,557 uses it
+  measured). Used just after a main-hand swing it costs the main hand nothing and moves an off-hand swing that has more
+  than half its time left forward. A player presses it by hand, so its rule must still gain when pressed late.
 - The APL value Spell Expected DPET reads zero for the Fury warrior's Bloodthirst, Whirlwind, Rend and Cleave,
   which register no expected-damage callback; rotations cannot rank those spells by it. Reported by agent-06 of
   warrior_fury_raid_bis-20261216-packs-r01.
