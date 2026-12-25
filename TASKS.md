@@ -21,11 +21,11 @@
 - Files: profiles/, tools/gear-restrictions.py.
 - Checks: `python3 arena/profiles.py check`.
 
-## Profiles failing on upstream 289d6dbc63
+## Profiles failing on upstream 81ff9b7f08
 - Who: the WoW sim arena conversation in Desk.
 - Goal: keep every profile runnable for its next round.
 - State: 62 profiles fail `python3 arena/profiles.py check` (elixirs that do not stack, the removed judgementOfTheCrusader debuff field and encounter useHealth field, consumables upstream removed such as Zul'Gurub ones and, since 16 Dec, consumable 20004 in warrior_tank_all, Force Reactive Disk, items now listed as unobtainable; rogue_subtlety_backstab panics on item 22005). Refit each before its next round; `tools/gear-search.py PROFILE BANK_OR_RUN --refit` replaces refused gear.
-- Files: the check's output is in the update log (~/.cache/forever-arena/logs/upstream-20261219.log).
+- Files: the check's output is in the update log (~/.cache/forever-arena/logs/upstream-20261225.log).
 - Checks: `python3 arena/profiles.py check`.
 
 ## Arena cache size
