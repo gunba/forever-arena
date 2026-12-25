@@ -1,5 +1,12 @@
 # Tasks
 
+## Fury raid round on Opus 5.6 agents
+- Who: the WoW sim arena conversation in Desk.
+- Goal: Jordan (25 Dec 2026): "Can you do an Opus 5.6 arena run? We have some quota to burn for sure. Fury Warrior as usual." and "We can use more agents, to be honest. But yeah be good if the agents could find big things we missed rather than incrementally optimising".
+- State: warrior_fury_raid_bis starts without the last-Execute hold and with three new raid drops (1338 single target). 14 agents, no leader, each with its own territory and starting design; talents, gear, consumables and APL open; race, buffs, party and swap set locked; packs_keep_single bank. A gear search (unit fury-gear-20261225) runs beside it. Next: run it, read every agent's territory report, confirm the winner on fresh fights, promote.
+- Files: ~/.cache/forever-arena/launch/fury-opus.sh, fury-opus-focus.txt, fury-opus-prompts.json, fury-opus-starts/; run ~/.cache/forever-arena/runs/warrior_fury_raid_bis-20261225-opus-r01; log ~/.cache/forever-arena/logs/fury-opus-r01.log; gear search ~/.cache/forever-arena/logs/fury-gear-20261225.log.
+- Checks: no Overpower off the current target; no condition that needs the exact time to die; no single-target loss; read gains of 2% or more that the single-target guard refused.
+
 ## All-situations tank round (Protection warrior) — done, with Gunba
 - Who: the WoW sim arena conversation in Desk (Jordan's build searches).
 - Goal: Jordan (8 Dec 2026, via Gunba): one tank build and order for all tanking, ported as SecretProbe's whole tank order. Jordan (9 Dec): the tank does its own sundering, so the profiles carry no Expose Armor.
