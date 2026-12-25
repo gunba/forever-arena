@@ -80,8 +80,8 @@
           "enchant": 1506
          },
          {
-          "enchant": 856,
-          "id": 278475
+          "id": 279498,
+          "enchant": 856
          },
          {
           "id": 278915
@@ -28202,6 +28202,11 @@
     "date": "2026-12-25",
     "change": "Destructive Bindings, Pauldrons of Shattered Summits and Band of Fallen Ambition in place of Bracers of Royal Authority, Shoulders of Glory and Loop of Lingering Echoes",
     "why": "gear search on upstream 81ff9b7f08; +26.1 DPS on 15,000 fresh single-target fights and +22.4 on 6,000 fresh fights of each 1-10 target scenario"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Locket of Forbidden Love in place of Gorget of Remorse",
+    "why": "gear search on the Opus round's build; +3.8 on 20,000 fresh single-target fights, +5.1 on 1-10 targets. Rumination in the off hand gained 2.9 on one target but lost 1.0 on 1-10 targets, so Yjn'raathma stays"
    }
   ]
  },
