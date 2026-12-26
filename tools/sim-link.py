@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """A short WoWSims link for a request or a profile's request: the engine exports the sim URL, TinyURL shortens it,
-and the short link's redirect is checked against the long one.
+and the short link's redirect is checked against the long one. The site holds a link's build back until the reader
+presses Import on its "Import from link" prompt, with every box ticked; until then it runs its own default build, so say
+so when handing a link over.
 
     tools/sim-link.py PROFILE | REQUEST.json:SPEC
       SPEC is the request's spec, such as SpecDpsWarrior, when a file is given."""
