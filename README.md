@@ -208,4 +208,5 @@ python3 arena/suite.py                       # every DPS build, 10 agents each, 
 python3 arena/dashboard.py --runs ~/.cache/forever-arena/runs --port 8767
 ```
 
-The dashboard runs as the user service `arena-dashboard.service` at http://127.0.0.1:8767/.
+The dashboard is at http://127.0.0.1:8767/. `tools/dashboard.sh --install` runs it as a user service; on the
+maintainer's computer Pi Desk runs it instead (Dashboards, Forever Arena).

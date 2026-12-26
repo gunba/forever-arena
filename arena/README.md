@@ -225,8 +225,8 @@ once it has finished) and the independent checks. A compact damage meter with th
 beside them. Clicking a card opens everything about the agent: its theme by talent tree, theories, recent
 commands, the leader's messages, rejected builds, every parse with its changes, the exact task and the
 whole conversation. Rules explains the round and the page; a suite shows its builds and the pause button;
-Prompt study summarises outcomes by style, family, claim and message style. It runs as
-`arena-dashboard.service`.
+Prompt study summarises outcomes by style, family, claim and message style. Its
+service, or Pi Desk, runs it (see the main README).
 
 The way agents most often game a search is to leave the build's theme: a Fury search that would rather be
 Arms spends every point the bounds allow on the Arms tree, or a build meant to show off an item drops it.
