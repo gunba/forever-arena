@@ -78,6 +78,16 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   user, a sure crit under Recklessness; in 360 raid reports none of 26 such crits did, against 1,127 of 1,145 crits from
   enemies. The engine leaves the warrior's own damage out (`engine/enrageself.go`) since 25 Dec 2026. Before that,
   Enrage's points looked worth 5 to 10 DPS to a DPS warrior whom nothing hits.
+- Enemies avoid nothing while they cast: in the 30 Dec 2026 Hyjal Summit log, 1,017 melee attacks on casting bosses met no
+  dodge or parry. Upstream's targets never cast, so they dodge 6.5% of a warrior's attacks (less his expertise) for the
+  whole fight, against 5.0% measured over 75,273 attacks on raid bosses, and a warrior gets about a quarter more
+  Overpowers than in game. Since 30 Dec 2026 the engine takes a raid boss's dodges away for 28% of the fight
+  (`engine/bosscasting.go`) for warriors, rogues and feral cats. Retribution paladins, enhancement shamans, hunters in
+  melee and pets still meet the full rate, and tanks still meet a boss's full parries and blocks.
+- An off-hand white crit gives 1.67 times a plain off-hand hit's rage to a warrior with 5 points in Dual Wield
+  Specialization, not twice: the crit does not double the talent's share. Upstream doubles it all (EV-0053, measured
+  without the talent); the engine corrects it since 30 Dec 2026 (`engine/offhandrage.go`, with the measurements).
+  Together the two corrections move the raid Fury build by under 1%: fewer Overpowers, but more of everything else lands.
 - Oil of Immolation (8956) restarts the swing timer in the game too (upstream EV-0334, 2,993 of the 3,557 uses it
   measured). Used just after a main-hand swing it costs the main hand nothing and moves an off-hand swing that has more
   than half its time left forward. A player presses it by hand, so its rule must still gain when pressed late.
