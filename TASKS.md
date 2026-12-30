@@ -14,6 +14,13 @@
 - Files: launch scripts and briefs in ~/.cache/forever-arena/launch/ (warrior-st.sh, hunter-st.sh); runs go to ~/.cache/forever-arena/runs/warrior_fury_hyjal_st-20261205-r03 and hunter_hyjal_st-20261205-r02.
 - Checks: each profile passes `python3 arena/profiles.py check` before its round; a winner is confirmed on its holdout fights before promotion.
 
+## Multi-enemy banks: adds without Sunder Armor
+- Who: the WoW sim arena conversation in Desk (Jordan's build searches).
+- Goal: found while comparing Jordan's raid logs with the simulator (31 Dec 2026). The multi-enemy banks give every enemy the raid's debuffs; in raids only the main target has Sunder Armor. There the Fury winner loses 5 to 7% with 2 to 4 enemies, because it changes target to spread Rend and stays on the enemy it moved to. Going back to the first target, as SecretProbe does, avoids the loss and costs nothing when every enemy is sundered.
+- State: measured, no round run. The next multi-enemy Fury round should give the extra enemies 2,250 more armor in part of its scenarios and may send the rotation back to its first target.
+- Files: private/log-compare (ignored by git; its README explains the raid-log comparison), rendmulti.py there; results in ~/.cache/forever-arena/log-compare/rendmulti.json.
+- Checks: rendmulti.py on the new winner: "goes back to the first target" should no longer beat "stays on the next enemy".
+
 ## Backlog
 - Who: the WoW sim arena conversation in Desk.
 - Goal: smaller follow-ups from earlier requests.
