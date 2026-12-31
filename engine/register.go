@@ -31,8 +31,8 @@ import (
 // and the two tanks, protection warriors and paladins, record their threat on each target (recordTargetThreat);
 // warriors and protection paladins get Deathbone Guardian's 5-piece bonus upstream leaves out (deathboneExpertise);
 // warriors and hunters stop swinging for the whole of Ravager's spin (ravagerSpinStopsSwings); warriors may
-// Overpower only the enemy that opened its window (overpowerOnDodgingTarget), their own damage starts no Enrage
-// (enrageIgnoresOwnDamage), and their off-hand crits give the rage measured in game (offHandCritRage). Raid bosses
+// Overpower only the enemy that opened its window (overpowerOnDodgingTarget), and their off-hand crits give the rage
+// measured in game (offHandCritRage). Raid bosses
 // dodge warriors, rogues and cats no more often than in game, where they spend part of the fight casting
 // (castingBossesDodgeNothing).
 // Upstream
@@ -48,13 +48,6 @@ func registerAll() {
 			castingBossesDodgeNothing(agent.GetCharacter())
 			return agent
 		},
-		func(player *proto.Player, spec interface{}) {
-			playerSpec, ok := spec.(*proto.Player_FeralCatDruid)
-			if !ok {
-				panic("Invalid spec value for Feral Druid!")
-			}
-			player.Spec = playerSpec
-		},
 	)
 	feralbear.RegisterFeralBearDruid()
 	restoDruid.RegisterRestorationDruid()
@@ -66,13 +59,6 @@ func registerAll() {
 			agent := hunter.NewHunter(character, options, options.GetHunter().Options.ClassOptions, raid)
 			ravagerSpinStopsSwings(agent.GetCharacter())
 			return agent
-		},
-		func(player *proto.Player, spec interface{}) {
-			playerSpec, ok := spec.(*proto.Player_Hunter)
-			if !ok {
-				panic("Invalid spec value for Hunter!")
-			}
-			player.Spec = playerSpec
 		},
 	)
 
@@ -87,13 +73,6 @@ func registerAll() {
 			recordTargetThreat(agent.GetCharacter())
 			deathboneExpertise(agent.GetCharacter())
 			return agent
-		},
-		func(player *proto.Player, spec interface{}) {
-			playerSpec, ok := spec.(*proto.Player_ProtectionPaladin)
-			if !ok {
-				panic("Invalid spec value for Protection Paladin!")
-			}
-			player.Spec = playerSpec
 		},
 	)
 	retribution.RegisterRetributionPaladin()
@@ -111,13 +90,6 @@ func registerAll() {
 			castingBossesDodgeNothing(agent.GetCharacter())
 			return agent
 		},
-		func(player *proto.Player, spec interface{}) {
-			playerSpec, ok := spec.(*proto.Player_Rogue)
-			if !ok {
-				panic("Invalid spec value for Combat Rogue!")
-			}
-			player.Spec = playerSpec
-		},
 	)
 
 	elemental.RegisterElementalShaman()
@@ -132,7 +104,6 @@ func registerAll() {
 		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
 			agent := DpsWarrior.NewDpsWarrior(character, options)
 			overpowerOnDodgingTarget(agent.Warrior)
-			enrageIgnoresOwnDamage(agent.GetCharacter())
 			offHandCritRage(agent.GetCharacter(), agent.Talents.DualWieldSpecialization)
 			castingBossesDodgeNothing(agent.GetCharacter())
 			bloodrageKeepsInCombat(agent.GetCharacter())
@@ -140,13 +111,6 @@ func registerAll() {
 			deathboneExpertise(agent.GetCharacter())
 			ravagerSpinStopsSwings(agent.GetCharacter())
 			return agent
-		},
-		func(player *proto.Player, spec interface{}) {
-			playerSpec, ok := spec.(*proto.Player_DpsWarrior)
-			if !ok {
-				panic("Invalid spec value for Dps Warrior!")
-			}
-			player.Spec = playerSpec
 		},
 	)
 	core.RegisterAgentFactory(
@@ -155,7 +119,6 @@ func registerAll() {
 		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
 			agent := protWarrior.NewProtectionWarrior(character, options)
 			overpowerOnDodgingTarget(agent.Warrior)
-			enrageIgnoresOwnDamage(agent.GetCharacter())
 			offHandCritRage(agent.GetCharacter(), agent.Talents.DualWieldSpecialization)
 			castingBossesDodgeNothing(agent.GetCharacter())
 			bloodrageKeepsInCombat(agent.GetCharacter())
@@ -164,13 +127,6 @@ func registerAll() {
 			deathboneExpertise(agent.GetCharacter())
 			ravagerSpinStopsSwings(agent.GetCharacter())
 			return agent
-		},
-		func(player *proto.Player, spec interface{}) {
-			playerSpec, ok := spec.(*proto.Player_ProtectionWarrior)
-			if !ok {
-				panic("Invalid spec value for Protection Warrior!")
-			}
-			player.Spec = playerSpec
 		},
 	)
 

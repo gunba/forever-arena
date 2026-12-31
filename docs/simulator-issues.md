@@ -74,10 +74,10 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   the engine recorded only the last enemy that dodged, so on packs it refused Bloodthrill's Overpowers; scores of
   Bloodthrill builds from rounds before that date are too low on packs. Reported by agents 05, 06, 07, 09, 10 and 12 of
   warrior_fury_raid_bis-20261225-opus-r01.
-- Enrage starts only from damage an enemy deals. Upstream also starts it from a Goblin Sapper Charge's hit on its own
-  user, a sure crit under Recklessness; in 360 raid reports none of 26 such crits did, against 1,127 of 1,145 crits from
-  enemies. The engine leaves the warrior's own damage out (`engine/enrageself.go`) since 25 Dec 2026. Before that,
-  Enrage's points looked worth 5 to 10 DPS to a DPS warrior whom nothing hits.
+- Enrage starts only from damage an enemy deals: in 360 raid reports none of 26 Goblin Sapper Charge crits on their own
+  user started it, against 1,127 of 1,145 crits from enemies. Upstream follows this since 37d7e383f3 (28 Dec 2026), and
+  the arena's engine since 25 Dec 2026. Before that, Enrage's points looked worth 5 to 10 DPS to a DPS warrior whom
+  nothing hits.
 - Enemies avoid nothing while they cast: in the 30 Dec 2026 Hyjal Summit log, 1,017 melee attacks on casting bosses met no
   dodge or parry. Upstream's targets never cast, so they dodge 6.5% of a warrior's attacks (less his expertise) for the
   whole fight, against 5.0% measured over 75,273 attacks on raid bosses, and a warrior gets about a quarter more

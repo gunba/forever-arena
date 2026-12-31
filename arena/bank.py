@@ -157,12 +157,20 @@ def load_spec(path):
         if not 0 <= guard.get('variation', 0) < guard['seconds']:
             raise ValueError('A parse guard\'s variation is from 0 to less than its seconds')
         guard_list.append(guard)
+    # The simulator puts the raid's debuffs on every target. In a raid the enemies you are not attacking mostly lack
+    # Sunder Armor and Faerie Fire: in this share of the fights against several, all but the first have this armor back.
+    bare = spec.get('bare_adds')
+    if bare:
+        bare = {'share': float(bare['share']), 'armor': float(bare['armor'])}
+        if not 0 < bare['share'] <= 1 or bare['armor'] <= 0:
+            raise ValueError('bare_adds needs a share above 0 and up to 1, and a positive armor')
     mob_type = spec.get('mob_type', NEUTRAL_MOB_TYPE)
     if not re.fullmatch(r'MobType[A-Z][a-z]+', mob_type):
         raise ValueError('A bank\'s mob_type is a WoWSims MobType name, such as MobTypeUndead')
     return {'metric': metric, 'targets': {str(k): shares[k] for k in sorted(shares)}, 'duration_min': low, 'duration_max': high,
             **({'duration_bands': [list(b) for b in bands]} if bands else {}),
             **({'mob_type': mob_type} if mob_type != NEUTRAL_MOB_TYPE else {}),
+            **({'bare_adds': bare} if bare else {}),
             'unused_entry_penalty_pct': penalty, 'screen_fights': int(spec.get('screen_fights', 20)),
             **({'scale_reference': reference} if reference != 'own' else {}),
             **({'starting_rage': rage} if rage else {}),
@@ -245,6 +253,7 @@ def scenarios(bank, seed, count, ablate=True):
     # them among its opponents by their shares (largest remainders), each with its own target and scale.
     rages = bank.get('starting_rage') or [None]
     opponents = bank.get('opponents') or [None]
+    bare = bank.get('bare_adds')
     out, next_seed = [], seed
     if opponents[0] and any(o.get('targets') for o in opponents):
         # Opponents with their own target counts take their share of all the fights, then share them among their
@@ -261,15 +270,18 @@ def scenarios(bank, seed, count, ablate=True):
         spans = [(opponent['duration']['min'], opponent['duration']['max'], 1.0)] if opponent and opponent.get('duration') else bands
         healing = (opponent or {}).get('healing_hps')
         healing = healing.get(str(k)) if isinstance(healing, dict) else healing
-        for rage, r in zip(rages, split(m, len(rages))):
-            for (low, high, _), n in zip(spans, shared(r, [b[2] for b in spans])):
-                if n:
-                    out.append({'targets': k, 'duration': (low + high) / 2, 'variation': (high - low) / 2, 'fights': n,
-                                'seed': next_seed, 'scale': scales.get(key, 1.0),
-                                **({'starting_rage': rage} if rage is not None else {}),
-                                **({'target': opponent['target']} if opponent else {}),
-                                **({'healing_hps': healing} if healing is not None else {})})
-                    next_seed += n
+        adds = zip((0, bare['armor']), shared(m, [1 - bare['share'], bare['share']])) if bare and k > 1 else ((0, m),)
+        for armor, a in adds:
+            for rage, r in zip(rages, split(a, len(rages))):
+                for (low, high, _), n in zip(spans, shared(r, [b[2] for b in spans])):
+                    if n:
+                        out.append({'targets': k, 'duration': (low + high) / 2, 'variation': (high - low) / 2, 'fights': n,
+                                    'seed': next_seed, 'scale': scales.get(key, 1.0),
+                                    **({'extra_armor': armor} if armor else {}),
+                                    **({'starting_rage': rage} if rage is not None else {}),
+                                    **({'target': opponent['target']} if opponent else {}),
+                                    **({'healing_hps': healing} if healing is not None else {})})
+                        next_seed += n
     return {'scenarios': out, 'ablate': ablate, 'screen_fights': bank.get('screen_fights', 20), 'metric': bank.get('metric', 'dps'),
             **({'levelling': bank['levelling']} if bank.get('levelling') else {}),
             **({'rest_hps': bank['rest_hps']} if bank.get('rest_hps') else {}),
@@ -416,7 +428,7 @@ def breakdown(candidate, baseline):
     """Paired differences by target count and by length band, from two results of the same bank.
 
     Differences are in raw DPS (before scaling and the unused-entry penalty)."""
-    targets, bands, rages, opponents = {}, {}, {}, {}
+    targets, bands, rages, opponents, adds = {}, {}, {}, {}, {}
     for mine, theirs in zip(candidate['scenarios'], baseline['scenarios']):
         diff = [a - b for a, b in zip(mine['dps_values'], theirs['dps_values'])]
         group = targets.setdefault(mine['targets'], {'diff': [], 'dps': 0.0})
@@ -424,6 +436,8 @@ def breakdown(candidate, baseline):
         if mine.get('opponent'):
             group = opponents.setdefault(mine['opponent'], {'diff': [], 'dps': 0.0})
             group['diff'] += diff; group['dps'] += mine['mean_dps'] * mine['fights']
+        if mine['targets'] > 1:
+            adds.setdefault(bool(mine.get('extra_armor')), []).extend(diff)
         if mine.get('starting_rage') is not None:
             rages.setdefault(mine['starting_rage'], []).extend(diff)
         for d, seconds in zip(diff, mine['durations']):
@@ -434,6 +448,9 @@ def breakdown(candidate, baseline):
     lengths = [{'seconds': f'{low}-{upper(low)}', 'fights': len(values), 'gain': round(sum(values) / len(values), 2)}
                for low, values in sorted(bands.items())]
     result = {'by_targets': rows, 'by_length': lengths}
+    if True in adds:
+        result['by_adds'] = [{'adds': 'bare' if bare else 'debuffed', 'fights': len(values), 'gain': round(sum(values) / len(values), 2)}
+                             for bare, values in sorted(adds.items())]
     if opponents:
         result['by_opponent'] = [{'opponent': name, 'fights': len(g['diff']), 'dps': round(g['dps'] / len(g['diff']), 2),
                                   'gain': round(sum(g['diff']) / len(g['diff']), 2)} for name, g in opponents.items()]
@@ -490,6 +507,11 @@ def describe(bank, fights):
                 f'against a random number of identical targets {kind}: {"; ".join(parts)}. A fight scores its {label} '
                 f'({meaning}) relative to the starting build\'s average {label} at its target count, scaled to single-target {label}, '
                 'so each target count weighs by its share of fights.')
+        if bank.get('bare_adds'):
+            text += (f' The raid keeps its armor debuffs on the first target in every fight. In {share_text(bank["bare_adds"]["share"])} '
+                     'of the fights against two or more, the other targets have none of them (no Sunder Armor or Faerie Fire: '
+                     f'{bank["bare_adds"]["armor"]:g} more armor), as raid logs show; in the rest every target has them all. Scores '
+                     'list both kinds under by_adds, bare and debuffed.')
     if any(o.get('targets') for o in bank.get('opponents') or []):
         def situation(o):
             counts = sorted(int(k) for k in o['targets'])
