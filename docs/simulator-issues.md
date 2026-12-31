@@ -77,7 +77,10 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
 - Enrage starts only from damage an enemy deals: in 360 raid reports none of 26 Goblin Sapper Charge crits on their own
   user started it, against 1,127 of 1,145 crits from enemies. Upstream follows this since 37d7e383f3 (28 Dec 2026), and
   the arena's engine since 25 Dec 2026. Before that, Enrage's points looked worth 5 to 10 DPS to a DPS warrior whom
-  nothing hits.
+  nothing hits. The simulated warrior still takes no damage, so now the points look worth nothing: in Hyjal Summit raids
+  of 23 to 30 Dec 2026 Enrage was up 8 to 21% of a Fury warrior's time on target, about 2 DPS a point. Add that by hand
+  before moving points out of Enrage (3/5 with 2/2 Improved Bloodrage, the searches' choice, gains 2 to 5 DPS in the
+  simulator and is no better in a raid).
 - Enemies avoid nothing while they cast: in the 30 Dec 2026 Hyjal Summit log, 1,017 melee attacks on casting bosses met no
   dodge or parry. Upstream's targets never cast, so they dodge 6.5% of a warrior's attacks (less his expertise) for the
   whole fight, against 5.0% measured over 75,273 attacks on raid bosses, and a warrior gets about a quarter more
@@ -130,8 +133,8 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   in a raid carry its zone id. Reported by the agents of warrior_fury_raid_bis-20261212-r02.
 - The warrior tuning Blizzard announced on 11 Dec 2026 for the next maintenance is simulated before upstream's spell
   data has it (`engine/warriortuning.go`): Spearing Strike costs nothing and gives 15 rage on the cast, and Mortal
-  Strike deals 1.5 times its damage. Fury's new Enrage is not: it triggers only on hits the warrior takes, about 1%
-  of a DPS warrior's fight. Each change turns itself off once upstream's data carries it.
+  Strike deals 1.5 times its damage. Fury's new Enrage is not: it triggers only on hits the warrior takes
+  (raid damage; see the Enrage entry above). Each change turns itself off once upstream's data carries it.
 - A paladin's judgements stay on every enemy he judges: the game allows one Judgement per paladin at a time, but the
   simulator keeps one aura array per judgement (`newJudgementAuras` in `sim/paladin/seals.go`) and judging a new
   enemy, or judging another seal, does not remove the earlier one. A rotation that spreads Judgement of the

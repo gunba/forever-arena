@@ -180,6 +180,10 @@ A bank's targets have no creature type unless the bank sets `mob_type` (a WoWSim
 `MobTypeUndead`): upstream's Raid Target is Mechanical, and against it gear with a bonus against Mechanical targets
 won rounds it would lose on most bosses.
 
+`bare_adds` gives every enemy but the first more armor in a share of the multi-target fights, because raids keep
+Sunder Armor and Faerie Fire on the enemy they focus. `profiles/banks/raid_packs.json` uses 2,755 in 75% of them:
+raid logs of 17 to 30 December 2026 show 1,364 armor on the enemy attacked and 3,053 on the others.
+
 A bank's `metric` is what a fight scores: `dps` (the default), `tps` or `tps_min` (a tank's threat on its
 least-threatened target). A tank bank can also set `defense_floor` (a defense skill every gear set the build can
 wear must reach, or the build is not legal) and `effective_health` (each fight's threat is multiplied by the build's
