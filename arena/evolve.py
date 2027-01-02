@@ -502,7 +502,7 @@ def main():
         if not island.get('stopped'):
             island['build'], dropped = evolver.tidy(island['build'], rng.randrange(1, 10**6) * 10**4)
             say(f'{island["name"]}: {dropped} rules and conditions dropped')
-    standings()
+            standings()
 
 
 if __name__ == '__main__':
