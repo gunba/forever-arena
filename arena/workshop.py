@@ -118,6 +118,15 @@ def root():
     return WORKSPACE.resolve().parent.parent
 
 
+def settle(workspace):
+    """Work in this workspace, on the CPUs its run was given and behind the run's own scoring."""
+    global WORKSPACE
+    WORKSPACE = Path(workspace)
+    if hasattr(os, 'sched_setaffinity'):
+        os.sched_setaffinity(0, load(root() / 'manifest.json')['cpu_affinity'])
+    os.nice(5)
+
+
 def load(path):
     return json.loads(Path(path).read_text())
 

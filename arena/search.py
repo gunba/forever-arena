@@ -247,7 +247,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, {str(root/'source')!r})
 import workshop
-workshop.WORKSPACE = Path(__file__).resolve().parent
+workshop.settle(Path(__file__).resolve().parent)
 from workshop import *
 ''')
     wrapper=workspace/'sim'

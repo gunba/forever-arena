@@ -34,7 +34,7 @@ MAXIMUM = {name: most for _, _, name, _, most, _ in NODES}
 IDLE = {'deflection', 'improvedHamstring', 'boomingVoice', 'lingeringRage', 'piercingHowl', 'bloodCraze', 'enrage', 'goreDrinker',
         'improvedIntercept', 'shieldSpecialization', 'ironWill', 'anticipation', 'improvedRevenge', 'lastStand', 'masterOfDefense',
         'improvedDisarm', 'defiance', 'improvedSunderArmor', 'vanguard', 'improvedShieldBash', 'improvedShieldWall',
-        'concussionBlow', 'improvedThunderClap'}
+        'concussionBlow'}
 ABILITIES = ['Bloodthirst', 'MortalStrike', 'Whirlwind', 'Slam', 'Overpower', 'Execute', 'Rend', 'Hamstring', 'Pummel', 'SpearingStrike',
              'HeroicStrike', 'RecklessSwings', 'DeathWish', 'Bloodrage', 'BerserkerRage', 'BattleStance', 'BerserkerStance']
 AREA = ['Cleave', 'SweepingStrikes', 'ThunderClap']
