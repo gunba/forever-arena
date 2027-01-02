@@ -9,8 +9,8 @@ const ravagerSpinID = 9632
 
 // ravagerSpinStopsSwings keeps the wearer's melee swings off for the whole of Ravager's spin. Upstream means the
 // spin to stop auto attacks ("for its 9 s the wearer swings no auto attack and casts nothing") but only moves the
-// next swing to the spin's end (AutoAttacks.PauseMeleeBy), and a haste change during the spin reschedules the swing
-// from the weapon's speed, so white swings, and the Heroic Strikes and Cleaves queued on them, land during it.
+// next swing to the spin's end (AutoAttacks.PauseMeleeBy), and a haste gain during the spin shortens what is left of
+// that wait, so white swings, and the Heroic Strikes and Cleaves queued on them, land before it ends.
 // The spin's casts are not touched.
 func ravagerSpinStopsSwings(character *core.Character) {
 	core.MakePermanent(character.RegisterAura(core.Aura{

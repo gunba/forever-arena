@@ -1,7 +1,6 @@
 {
  "description": "Darkmoon Cards, items of no known source, world boss loot, The Watchers' and the Armaments of Battle rewards, items players report they cannot get, and items and consumables whose simulated value the wearer does not get",
  "deny": {
-  "12895": "Breastplate of the Chromatic Flight: reported not obtainable",
   "17111": "Blazefury Medallion: world boss loot",
   "18168": "Force Reactive Disk: reported not obtainable",
   "18543": "Ring of Entropy: world boss loot",
@@ -78,7 +77,6 @@
   "275982": "Warden's Signet of Brilliance: The Watchers reward; players report the reputation cannot be earned",
   "275983": "Warden's Signet of Resolve: The Watchers reward; players report the reputation cannot be earned",
   "275984": "Warden's Signet of Vigilance: The Watchers reward; players report the reputation cannot be earned",
-  "276786": "Quel'Shalla, the Perfect Darkness: reported not obtainable",
   "280071": "Flamebreak Talisman: upstream gives its elemental-only Agility against any target",
   "280082": "Staff of Sorrow: no known source",
   "284086": "Scarlet Executioner's Guise: no known source",
@@ -98,8 +96,6 @@
  "deny_enchants": {
   "910": "Enchant Cloak - Stealth: its formula drops only in Ahn'Qiraj, Ruins of Ahn'Qiraj, which is not open",
   "2503": "Core Armor Kit: its recipe needs Core Leather (Molten Core)",
-  "2504": "Enchant Weapon - Spell Power: its formula drops only in Molten Core, which is not open",
-  "2505": "Enchant Weapon - Healing Power: its formula drops only in Molten Core, which is not open",
   "2523": "Biznicks 247x128 Accurascope: its recipe needs Lava Core (Molten Core)",
   "2564": "Enchant Gloves - Superior Agility: its formula drops only in Ahn'Qiraj, Ruins of Ahn'Qiraj, which is not open",
   "2613": "Enchant Gloves - Threat: its formula drops only in Ahn'Qiraj, which is not open",

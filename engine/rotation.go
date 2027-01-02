@@ -126,12 +126,6 @@ func SwapProblems(player *proto.Player) []string {
 			inCombat = inCombat || swaps(item.GetAction())
 		}
 	}
-	reason := "the rotation swaps during the fight"
-	if !inCombat {
-		if at, ok := swapDuringBloodrage(rotation); ok {
-			inCombat, reason = true, fmt.Sprintf("a swap at %v falls while Bloodrage keeps the warrior in combat", at)
-		}
-	}
 	if !inCombat {
 		return problems
 	}
@@ -141,59 +135,10 @@ func SwapProblems(player *proto.Player) []string {
 			slot == proto.ItemSlot_ItemSlotRanged {
 			continue
 		}
-		problems = append(problems, fmt.Sprintf("only weapons can be swapped in combat: the swap set lists %s (%d) in %s, and %s",
-			uiItems[item.Id].Name, item.Id, slotName(slot), reason))
+		problems = append(problems, fmt.Sprintf("only weapons can be swapped in combat: the swap set lists %s (%d) in %s, and "+
+			"the rotation swaps during the fight", uiItems[item.Id].Name, item.Id, slotName(slot)))
 	}
 	return problems
-}
-
-// swapDuringBloodrage reports a pre-pull item swap made while a pre-pull Bloodrage keeps the warrior in combat
-// (its 10 s; see bloodrageKeepsInCombat). The swaps are the pre-pull itemSwap actions: a set swapped in before the
-// pull stays on into the fight until an Item Swap: Main runs, and armor never changes in combat, so nothing else
-// swaps armor around the pull. Times that are not constants are skipped.
-func swapDuringBloodrage(rotation *proto.APLRotation) (time.Duration, bool) {
-	const window = 10 * time.Second
-	var contains func(action *proto.APLAction, match func(*proto.APLAction) bool) bool
-	contains = func(action *proto.APLAction, match func(*proto.APLAction) bool) bool {
-		if action == nil {
-			return false
-		}
-		if match(action) {
-			return true
-		}
-		for _, child := range append(action.GetSequence().GetActions(), action.GetStrictSequence().GetActions()...) {
-			if contains(child, match) {
-				return true
-			}
-		}
-		return false
-	}
-	isBloodrage := func(a *proto.APLAction) bool { return a.GetCastSpell().GetSpellId().GetSpellId() == bloodrageID }
-	isSwap := func(a *proto.APLAction) bool { return a.GetItemSwap() != nil }
-	var bloodrages, swapTimes []time.Duration
-	for _, item := range rotation.GetPrepullActions() {
-		if item.GetHide() {
-			continue
-		}
-		at, ok := constDuration(item.GetDoAtValue())
-		if !ok {
-			continue
-		}
-		if contains(item.GetAction(), isBloodrage) {
-			bloodrages = append(bloodrages, at)
-		}
-		if contains(item.GetAction(), isSwap) {
-			swapTimes = append(swapTimes, at)
-		}
-	}
-	for _, at := range swapTimes {
-		for _, start := range bloodrages {
-			if at >= start && at < start+window {
-				return at, true
-			}
-		}
-	}
-	return 0, false
 }
 
 // prowlIDs are Prowl's ranks.

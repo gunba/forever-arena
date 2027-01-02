@@ -4,13 +4,16 @@
 ForeverGear (gunba/wow-addons, projects/ForeverGear) records, from Wowhead's Forever database, which items
 open only with content that has a date or none yet, and which are placeholders, and in its per-class item data
 which items only one faction can get (a quest or vendor reward of one side, such as Highborne Research Tablet).
-An item with no known source stays allowed. A refresh only adds to deny and deny_enchants: entries
-made by hand (the Ahn'Qiraj enchanting formulas) or from older ForeverGear data stay until removed by hand. Enchants whose applying item is not in the game's data are denied too. This writes the policy's
-`deny`, `deny_enchants`, `alliance_only` and `horde_only` lists from it, for builds as of --at (by default
-Forever's launch) and a PvP rank of at most --pvp-rank, and leaves the policy's other settings alone. Upstream's database has no source or
-faction data for most of these items, so the engine cannot tell on its own.
+An item with no known source stays allowed. Enchants whose applying item is not in the game's data are denied too.
 
-    tools/forevergear-policy.py [--at 2026-11-04T23:00:00Z] [--pvp-rank 9] [--from DIR]
+This writes the policy's `deny`, `deny_enchants`, `alliance_only` and `horde_only` lists from it, for builds as of
+--at (by default Forever's launch) and a PvP rank of at most --pvp-rank, and leaves the policy's other settings alone.
+A refresh only adds to deny and deny_enchants: entries made by hand (the Ahn'Qiraj enchanting formulas) or from older
+ForeverGear data stay until removed by hand, except Premier honor pieces at or below --pvp-rank, which a higher rank
+opens again. Upstream's database has no source or faction data for most of these items, so the engine cannot tell on
+its own.
+
+    tools/forevergear-policy.py [--at 2026-11-04T23:00:00Z] [--pvp-rank 14] [--from DIR]
 """
 import argparse
 import csv
@@ -65,9 +68,8 @@ RANKS = {'Private': 1, 'Scout': 1, 'Corporal': 2, 'Grunt': 2, 'Sergeant': 3, 'Ma
          'Centurion': 9, 'Lieutenant Commander': 10, 'Champion': 10, 'Commander': 11, 'Lieutenant General': 11,
          'Marshal': 12, 'General': 12, 'Field Marshal': 13, 'Warlord': 13, 'Grand Marshal': 14, 'High Warlord': 14}
 TITLE = re.compile(r"^(?:Premier )?(" + '|'.join(sorted(RANKS, key=len, reverse=True)) + r")'s\b")
-# The beta client's weekly cap on Rank Points first allows rank 9 in a season's sixth week, which begins
-# on 8 or 9 December when the season opens at launch: the highest rank a character can hold when raids open.
-PVP_RANK = 9
+# Every rank's gear can be had since 2 January 2027; raid logs of that week show rank 14 weapons worn.
+PVP_RANK = 14
 
 ALLIANCE = re.compile(r"\b(Private|Corporal|Master Sergeant|Sergeant Major|Knight|Knight-Lieutenant|Knight-Captain"
                       r"|Knight-Champion|Lieutenant Commander|Commander|Marshal|Field Marshal|Grand Marshal)'s\b")
@@ -127,7 +129,7 @@ def main():
     for row in csv.reader(io.StringIO(fetch(args.source, 'unavailable')), delimiter='\t'):
         if row and row[0].isdigit():
             reasons.setdefault(int(row[0]), []).append((row[1], row[2]))
-    deny, alliance, horde = set(), set(), set()
+    deny, alliance, horde, within_rank = set(), set(), set(), set()
     for item, rows in reasons.items():
         name = rows[0][0]
         for _, reason in rows:
@@ -164,8 +166,8 @@ def main():
             continue
         if row[1] in FIELD_DUTY and not open_gate['raids_unannounced']:
             deny.add(int(row[0]))
-        if row[1].startswith('Premier ') and (title := TITLE.match(row[1])) and RANKS[title[1]] > args.pvp_rank:
-            deny.add(int(row[0]))
+        if row[1].startswith('Premier ') and (title := TITLE.match(row[1])):
+            (deny if RANKS[title[1]] > args.pvp_rank else within_rank).add(int(row[0]))
 
     deny_enchants = set(DENY_ENCHANTS)
     for line in fetch(args.source, 'enchants').splitlines():
@@ -176,7 +178,7 @@ def main():
             deny_enchants.add(int(effect.group(1)))
 
     policy = json.loads(POLICY.read_text())
-    deny |= set(policy.get('deny', []))
+    deny |= set(policy.get('deny', [])) - within_rank
     deny_enchants |= set(policy.get('deny_enchants', []))
     policy.update(deny=sorted(deny), deny_enchants=sorted(deny_enchants),
                   alliance_only=sorted(alliance - deny), horde_only=sorted(horde - deny),

@@ -1,5 +1,12 @@
 # Tasks
 
+## Warrior DPS rounds for every raid situation, any spec (2 January 2027) — in progress
+- Who: the WoW sim arena conversation in Desk.
+- Goal: Jordan (2 Jan 2027) wants Opus 5.6 rounds on warrior DPS "in all situations", on an up-to-date simulator whose corrections are verified, looking for big advantages earlier rounds missed: unusual talents, Arms builds (Arms is level with Fury in raids). All PvP gear can be had now.
+- State: upstream 42da381803, our corrections checked against raid logs (docs/simulator-issues.md; the Bloodrage and Charge rule was wrong and is gone), every PvP rank open in the gear policy. Arms and Fury are level in the simulator at equal gear; real Arms players reach 0.81 of their simulated damage and Fury players 0.89, because they cast Mortal Strike less often than they could. Next: gear searches for a Fury and an Arms raid build with the opened items, then one round at a time: Arms on one enemy, any spec on 2 to 4, any spec on 5 to 10, any spec on one enemy, then the mix of raid fights (profiles/banks/raid_packs.json) from the best. Then confirm on fresh fights, compare with the rotation he plays in the gear he wears, rerank gear, promote, and send gains to Gunba.
+- Files: profiles/warrior_fury_raid_bis.json; scratch in ~/.cache/forever-arena/fury-20270102/ (presets.py: upstream's presets in our raid; settlecheck.py: the engine's shortcuts leave every build's fights as they were); raid-log checks in private/specs/ and ~/.cache/forever-arena/specs/.
+- Checks: `python3 arena/profiles.py check` (log of 2 Jan: ~/.cache/forever-arena/logs/profiles-check-20270102.log); a round winner is confirmed on its holdout fights before promotion; his own gear with private/his-gear/rotation.py.
+
 ## All-situations tank round (Protection warrior) — done, with Gunba
 - Who: the WoW sim arena conversation in Desk (Jordan's build searches).
 - Goal: Jordan (8 Dec 2026, via Gunba): one tank build and order for all tanking, ported as SecretProbe's whole tank order. Jordan (9 Dec): the tank does its own sundering, so the profiles carry no Expose Armor.
@@ -21,11 +28,11 @@
 - Files: profiles/, tools/gear-restrictions.py.
 - Checks: `python3 arena/profiles.py check`.
 
-## Profiles failing on upstream b13a5478e9
+## Profiles failing on upstream 42da381803
 - Who: the WoW sim arena conversation in Desk.
 - Goal: keep every profile runnable for its next round.
 - State: 62 profiles fail `python3 arena/profiles.py check` (elixirs that do not stack, the removed judgementOfTheCrusader debuff field and encounter useHealth field, consumables upstream removed such as Zul'Gurub ones and, since 16 Dec, consumable 20004 in warrior_tank_all, Force Reactive Disk, items now listed as unobtainable; rogue_subtlety_backstab panics on item 22005). Refit each before its next round; `tools/gear-search.py PROFILE BANK_OR_RUN --refit` replaces refused gear.
-- Files: the check's output is in the update log (~/.cache/forever-arena/logs/upstream-20261231b.log).
+- Files: the check's output is in ~/.cache/forever-arena/logs/profiles-check-20270102.log.
 - Checks: `python3 arena/profiles.py check`.
 
 ## Arena cache size

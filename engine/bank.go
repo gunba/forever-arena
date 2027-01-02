@@ -1,16 +1,19 @@
 package main
 
 import (
+	"cmp"
 	"encoding/json"
 	"flag"
 	"fmt"
 	"hash/fnv"
+	"math"
 	"os"
 	"path/filepath"
 	"slices"
 	"sort"
 	"strconv"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/wowsims/forever/sim/core"
@@ -201,9 +204,10 @@ func runBank(args []string) {
 	warnings := map[string]bool{}
 	casts := map[string]*actionCasts{}
 	castOrder := []string{}
+	inputs := scenarioRequests(request, spec)
+	results, partSeeds := runScenarios(inputs, *threads, nil)
 	for i, s := range spec.Scenarios {
-		input := scenarioRequest(request, s, s.Seed, s.Fights)
-		result, seeds := runSplit(input, *threads)
+		input, result, seeds := inputs[i], results[i], partSeeds[i]
 		pulls := takeClears(seeds)
 		records := takeFights(seeds)
 		if result.Error != nil {
@@ -364,36 +368,103 @@ func fightDurations(s BankScenario) []float64 {
 	return out
 }
 
-// runSplit runs the request's fights across threads, fight i on seed RandomSeed+i. It also returns each part's
-// starting seed, in the order the combined result lists the parts' fights.
-func runSplit(request *proto.RaidSimRequest, threads int) (*proto.RaidSimResult, []int64) {
-	parts, err := splitRequest(request, int32(threads))
-	if err != nil {
-		return &proto.RaidSimResult{Error: &proto.ErrorOutcome{Message: err.Error()}}, nil
+// scenarioRequests is the request of every scenario, each with all its fights.
+func scenarioRequests(request *proto.RaidSimRequest, spec BankSpec) []*proto.RaidSimRequest {
+	inputs := make([]*proto.RaidSimRequest, len(spec.Scenarios))
+	for i, s := range spec.Scenarios {
+		inputs[i] = scenarioRequest(request, s, s.Seed, s.Fights)
 	}
-	seeds := make([]int64, len(parts))
-	for i, part := range parts {
-		seeds[i] = part.SimOptions.RandomSeed
+	return inputs
+}
+
+// partsPerThread is how many parts a thread runs on average: enough that the slowest core's last part is a small
+// share of the whole, few enough that building a simulation for each part costs little.
+const partsPerThread = 6
+
+// runScenarios runs the fights of every input, fight i of each on seed RandomSeed+i, and returns each input's combined
+// result and its parts' starting seeds in the order the result lists their fights. The threads take parts of all
+// inputs from one queue, the slowest first, so that no core waits for another until the last part. The inputs' seeds
+// must not overlap, because the recorded fights are kept by seed.
+//
+// When done is not nil it sees every part as it ends, from any thread: the input's index, the part's first fight and
+// its result. Once it returns false, the parts not yet started are skipped and the results are not usable.
+func runScenarios(inputs []*proto.RaidSimRequest, threads int, done func(input int, first int32, result *proto.RaidSimResult) bool) ([]*proto.RaidSimResult, [][]int64) {
+	type part struct {
+		input, index int
+		first        int32
+		cost         float64
+		request      *proto.RaidSimRequest
 	}
-	results := make([]*proto.RaidSimResult, len(parts))
+	results := make([]*proto.RaidSimResult, len(inputs))
+	seeds := make([][]int64, len(inputs))
+	// A fight's time grows with its enemies, about half as fast as their number.
+	cost := func(input *proto.RaidSimRequest) float64 {
+		return float64(input.SimOptions.Iterations) * (2 + float64(len(input.Encounter.Targets)))
+	}
+	total := 0.0
+	for _, input := range inputs {
+		total += cost(input)
+	}
+	parts := []part{}
+	partResults := make([][]*proto.RaidSimResult, len(inputs))
+	for i, input := range inputs {
+		count := int32(math.Ceil(cost(input) / total * float64(threads*partsPerThread)))
+		split, err := splitRequest(settleEnemies(input), count)
+		if err != nil {
+			results[i] = &proto.RaidSimResult{Error: &proto.ErrorOutcome{Message: err.Error()}}
+			return results, seeds
+		}
+		partResults[i] = make([]*proto.RaidSimResult, len(split))
+		first := int32(0)
+		for j, request := range split {
+			seeds[i] = append(seeds[i], request.SimOptions.RandomSeed)
+			parts = append(parts, part{i, j, first, cost(request), request})
+			first += request.SimOptions.Iterations
+		}
+	}
+	slices.SortStableFunc(parts, func(a, b part) int { return cmp.Compare(b.cost, a.cost) })
+	var next atomic.Int64
+	var stopped atomic.Bool
 	var workers sync.WaitGroup
-	for i, part := range parts {
+	for range min(threads, len(parts)) {
 		workers.Add(1)
-		go func(index int, input *proto.RaidSimRequest) {
+		go func() {
 			defer workers.Done()
-			results[index] = core.RunRaidSim(input)
-		}(i, part)
+			for {
+				n := int(next.Add(1)) - 1
+				if n >= len(parts) || stopped.Load() {
+					return
+				}
+				p := parts[n]
+				result := core.RunRaidSim(p.request)
+				partResults[p.input][p.index] = result
+				if done != nil && (result == nil || result.Error != nil || !done(p.input, p.first, result)) {
+					stopped.Store(true)
+				}
+			}
+		}()
 	}
 	workers.Wait()
-	for _, result := range results {
+	if stopped.Load() {
+		return results, seeds
+	}
+	for i := range inputs {
+		results[i] = combine(partResults[i])
+	}
+	return results, seeds
+}
+
+// combine is one result for all the fights of the parts, or the first part's error.
+func combine(parts []*proto.RaidSimResult) *proto.RaidSimResult {
+	for _, result := range parts {
 		if result == nil {
-			return &proto.RaidSimResult{Error: &proto.ErrorOutcome{Message: "simulation returned no result"}}, seeds
+			return &proto.RaidSimResult{Error: &proto.ErrorOutcome{Message: "simulation returned no result"}}
 		}
 		if result.Error != nil {
-			return result, seeds
+			return result
 		}
 	}
-	return core.CombineConcurrentSimResults(results, false), seeds
+	return core.CombineConcurrentSimResults(parts, false)
 }
 
 func metricName(metric string) string {
@@ -436,6 +507,9 @@ func scoreValues(result *proto.RaidSimResult, metric string, records []fightReco
 	}
 	return result.GetRaidMetrics().GetDps().GetAllValues()
 }
+
+// fingerprintValues is how many values a fingerprint holds for each fight.
+const fingerprintValues = 3
 
 // fingerprint is what must stay the same, fight by fight, for an APL entry to count as unused: the first
 // player's damage, threat and damage taken. A tank's defensive cooldowns can change only the damage it takes.
@@ -594,31 +668,38 @@ func within(removed []entryRef, ref entryRef) bool {
 func sameFights(request *proto.RaidSimRequest, spec BankSpec, base [][]float64, fights int32) bool {
 	for i, s := range spec.Scenarios {
 		count := min(fights, s.Fights)
-		result := core.RunRaidSim(scenarioRequest(request, s, s.Seed, count))
+		result := core.RunRaidSim(settleEnemies(scenarioRequest(request, s, s.Seed, count)))
 		takeFights([]int64{s.Seed})
-		if result.Error != nil || !equalFights(fingerprint(result), prefixFingerprint(base[i], s.Fights, count)) {
+		if result.Error != nil || !equalFights(fingerprint(result), fingerprintPart(base[i], s.Fights, 0, count)) {
 			return false
 		}
 	}
 	return true
 }
 
+// sameFightsSplit runs the whole bank across the threads and reports whether every fight equals the base bank's,
+// stopping at the first part with one that does not.
 func sameFightsSplit(request *proto.RaidSimRequest, spec BankSpec, base [][]float64, threads int) bool {
-	for i, s := range spec.Scenarios {
-		result, seeds := runSplit(scenarioRequest(request, s, s.Seed, s.Fights), threads)
-		takeFights(seeds)
-		if result.Error != nil || !equalFights(fingerprint(result), base[i]) {
-			return false
+	var differs atomic.Bool
+	_, seeds := runScenarios(scenarioRequests(request, spec), threads, func(input int, first int32, result *proto.RaidSimResult) bool {
+		values := fingerprint(result)
+		count := int32(len(values) / fingerprintValues)
+		if !equalFights(values, fingerprintPart(base[input], spec.Scenarios[input].Fights, first, count)) {
+			differs.Store(true)
 		}
+		return !differs.Load()
+	})
+	for _, s := range seeds {
+		takeFights(s)
 	}
-	return true
+	return !differs.Load()
 }
 
-// prefixFingerprint is the part of a fingerprint of all fights that covers the first count of them.
-func prefixFingerprint(full []float64, fights int32, count int32) []float64 {
+// fingerprintPart is the part of a fingerprint of all fights that covers count of them from the first given.
+func fingerprintPart(full []float64, fights int32, first int32, count int32) []float64 {
 	out := []float64{}
-	for part := int32(0); part < 3; part++ {
-		out = append(out, full[part*fights:part*fights+count]...)
+	for value := int32(0); value < fingerprintValues; value++ {
+		out = append(out, full[value*fights+first:value*fights+first+count]...)
 	}
 	return out
 }

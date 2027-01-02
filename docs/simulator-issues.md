@@ -34,16 +34,14 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
 - A pre-pull action's condition is read when the action's time comes, and the action is skipped if it is false
   (upstream since 540b98cbfa); for example `currentRage` there is the fight's starting rage plus what earlier
   pre-pull actions gave.
-- Upstream counts every moment before the pull as out of combat, but Bloodrage keeps a warrior in combat for its
-  10 s ("The warrior is considered in combat for the duration"). The engine refuses Charge and the other
-  out-of-combat spells while Bloodrage runs (`engine/bloodrage.go`), and the legality check refuses a swap set
-  with armor or trinkets when a pre-pull swap falls inside a pre-pull Bloodrage's 10 s (`swapDuringBloodrage`).
-  Since upstream 7887c00070 a set swapped in before the pull stays on into the fight until an Item Swap: Main
-  runs, and armor never changes in combat, so the simulator makes no swap of its own at the pull.
-- A pre-pull weapon swap changed the equipment and stats but left the auto attacks on the old weapons' damage
-  and speed (upstream `ItemSwap.swapItem` returns early before the pull). For warriors and rogues the engine
-  hands the auto attacks the worn weapons at the encounter's start (`engine/prepullswap.go`); the first off-hand
-  swing keeps the time the old weapon's speed set.
+- A warrior can Charge while Bloodrage runs. Its Classic tooltip says it keeps him in combat, and until 2 Jan 2027 the
+  engine refused Charge for its 10 s, but in Forever raid logs 39 Charges by warriors without Vanguard came 1 to 10 s after
+  Bloodrage with its buff still ticking, 7 of them as the first action in 15 s. Charge is never made in the middle of a raid
+  boss's fight. A rotation that opened with Bloodrage and Charge never reached its target and scored nothing (upstream's Arms
+  preset did), so scores and conclusions about Charge openers and Arms from rounds before that date are too low. Rage does not
+  decay while Bloodrage runs.
+- A set swapped in before the pull stays on into the fight until an Item Swap: Main runs (upstream 7887c00070); armor never
+  changes in combat. Its weapons swing at their own damage and speed since upstream d198aa7e88.
 - A swap set that lists an off hand but leaves the main hand empty unequips the main hand when it swaps: upstream's
   `enableItemSwap` swaps the main-hand slot along with the off hand. The warrior then swings unarmed, Heroic Strike
   never fires and the main hand's procs stop, about half the damage. The legality check refuses such a set; name the
@@ -69,7 +67,9 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   target lets Overpower be cast on another. The game gives a combo point on the enemy that dodged (spell 1282733)
   and players report Overpower usable only on that enemy, so the engine allows Overpower only on the last enemy
   that dodged (`engine/overpowertarget.go`). On the 16 Dec packs bank this costs the Fury raid rotation 0.5-1% on
-  2-10 targets and nothing on one. Reported by agents 01 and 07 of warrior_fury_raid_bis-20261216-packs-r01.
+  2-10 targets and nothing on one. Reported by agents 01 and 07 of warrior_fury_raid_bis-20261216-packs-r01. Checked on 138
+  raid parses of 29 Dec 2026 to 2 Jan 2027: with several enemies near, all 35 Overpowers of warriors without Bloodthrill went
+  to the last enemy that dodged, and 190 of 191 with it to one that had dodged or been struck under Rend.
 - Bloodthrill opens Overpower's window on the enemy its main-hand swing, Heroic Strike or Cleave hit. Until 25 Dec 2026
   the engine recorded only the last enemy that dodged, so on packs it refused Bloodthrill's Overpowers; scores of
   Bloodthrill builds from rounds before that date are too low on packs. Reported by agents 05, 06, 07, 09, 10 and 12 of
@@ -86,11 +86,21 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   whole fight, against 5.0% measured over 75,273 attacks on raid bosses, and a warrior gets about a quarter more
   Overpowers than in game. Since 30 Dec 2026 the engine takes a raid boss's dodges away for 28% of the fight
   (`engine/bosscasting.go`) for warriors, rogues and feral cats. Retribution paladins, enhancement shamans, hunters in
-  melee and pets still meet the full rate, and tanks still meet a boss's full parries and blocks.
+  melee and pets still meet the full rate, and tanks still meet a boss's full parries and blocks. Upstream's own rule
+  (d9e6ce90fd, enemies avoid nothing during a hardcast) acts only on targets that cast, which the standard raid target does
+  not. Checked on 138 raid parses of 29 Dec 2026 to 2 Jan 2027: bosses dodged 3.7% of 26,797 attacks, and 3.8 to 4.1% in
+  the simulator with the same gear.
 - An off-hand white crit gives 1.67 times a plain off-hand hit's rage to a warrior with 5 points in Dual Wield
   Specialization, not twice: the crit does not double the talent's share. Upstream doubles it all (EV-0053, measured
   without the talent); the engine corrects it since 30 Dec 2026 (`engine/offhandrage.go`, with the measurements).
-  Together the two corrections move the raid Fury build by under 1%: fewer Overpowers, but more of everything else lands.
+  Checked on 69 Fury parses: the talent's share comes just after the swing and is as large on a crit (Flurry Axe 1.3) as on
+  a hit (1.4). Together the two corrections move the raid Fury build by under 1%: fewer Overpowers, but more of everything
+  else lands.
+- Played by their own rotations in the same raids, Arms warriors do 91% of the damage of Fury warriors (35,723 parses up to
+  2 Jan 2027), while the simulator rates the gear and talents of both as equal with upstream's rotations. Per cast the two
+  agree (Mortal Strike, Slam, Overpower, Heroic Strike and Windfury within 2%; swing rage 4.50 per second of a two-hander's
+  speed and 3.46 of a main hand's; Bloodthrill 21% against 20%), and real Arms players let Mortal Strike wait 1.8 s on
+  average with the rage for it in hand. So the difference is play, and an Arms build's simulated score can be reached.
 - Oil of Immolation (8956) restarts the swing timer in the game too (upstream EV-0334, 2,993 of the 3,557 uses it
   measured). Used just after a main-hand swing it costs the main hand nothing and moves an off-hand swing that has more
   than half its time left forward. A player presses it by hand, so its rule must still gain when pressed late.
@@ -131,10 +141,6 @@ fires; `upstream/tools/APL.md` lists the actions and values.
 - The Natural flasks (274273-274276) give their combat effects only when the encounter's `zoneId` is Mount Hyjal
   (616), Hyjal Summit (16597) or the Barrow Deeps (16871); `areaTypes` alone leave them inert. Profiles that fight
   in a raid carry its zone id. Reported by the agents of warrior_fury_raid_bis-20261212-r02.
-- The warrior tuning Blizzard announced on 11 Dec 2026 for the next maintenance is simulated before upstream's spell
-  data has it (`engine/warriortuning.go`): Spearing Strike costs nothing and gives 15 rage on the cast, and Mortal
-  Strike deals 1.5 times its damage. Fury's new Enrage is not: it triggers only on hits the warrior takes
-  (raid damage; see the Enrage entry above). Each change turns itself off once upstream's data carries it.
 - A paladin's judgements stay on every enemy he judges: the game allows one Judgement per paladin at a time, but the
   simulator keeps one aura array per judgement (`newJudgementAuras` in `sim/paladin/seals.go`) and judging a new
   enemy, or judging another seal, does not remove the earlier one. A rotation that spreads Judgement of the
@@ -151,8 +157,8 @@ fires; `upstream/tools/APL.md` lists the actions and values.
   from ForeverGear's data (`tools/forevergear-policy.py`). An item with no known source is allowed: Forever has
   not launched, and many of its items have no source recorded yet.
 - Ravager's spin (9632) is meant to stop the wearer's auto attacks for its 9 s, but upstream only moves the next
-  swing to the spin's end (`PauseMeleeBy`), and a haste change during the spin (Flurry, Enrage) reschedules it
-  from the weapon's speed, so white swings and the Cleaves and Heroic Strikes queued on them land during the spin.
+  swing to the spin's end (`PauseMeleeBy`), and a haste gain during the spin (Flurry) shortens what is left of that wait,
+  so white swings and the Cleaves and Heroic Strikes queued on them land before the spin ends.
   On 10-mob Cathedral pulls this was about 6% of a Ravager build's damage; on one target about 0.4%. The engine
   stops warriors' and hunters' swings for the whole spin (`engine/ravager.go`); other classes that can wield it
   are not covered yet.
@@ -203,8 +209,7 @@ fires; `upstream/tools/APL.md` lists the actions and values.
 - Flamebreak Talisman (280071) gives +33 Agility on use, and another +33 only near an elemental, but upstream
   (`NewSimpleStatActive` in `sim/common/forever/stat_bonus_cds_auto_gen.go`) applies both effects whatever the
   target, +66 against the arena's mechanical boss. Do not rely on it.
-- Some set bonuses are not simulated. Deathbone Guardian's 5-piece bonus (2% less chance to be dodged or parried)
-  is missing upstream; the engine adds it for warriors and protection paladins (`engine/setbonus.go`). Soulforge
+- Some set bonuses are not simulated. Soulforge
   Armor's 4-piece Crusader's Wrath proc is simulated since upstream b9128968a0, at about one proc a minute on
   swings and casts, a rate fitted to logs and not yet validated (upstream EV-0144). Still missing: Battlegear of
   Heroism's 3- and 5-piece bonuses (health over time, a disarm removed when struck), which have no place in a boss

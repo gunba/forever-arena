@@ -1,6 +1,6 @@
 {
  "key": "warrior_fury_raid_bis",
- "label": "Fury raid best in slot on single targets in Hyjal Summit, any spec: every obtainable item including the open raids' loot seen on Wowhead (Hyjal Summit, the Barrow Deeps, Onyxia's Lair; engine/items/wowhead.json), Onyxia's head quest rewards and The Watchers' rings up to Exalted, all crafts, other PvP and reputation rewards and the Natural flasks; no Darkmoon Faire rewards, world boss loot, battleground Exalted rewards or items of no known source",
+ "label": "Fury raid best in slot on single targets in Hyjal Summit, any spec: every obtainable item including the open raids' loot seen on Wowhead (Hyjal Summit, the Barrow Deeps, Onyxia's Lair; engine/items/wowhead.json), Onyxia's head quest rewards and The Watchers' rings up to Exalted, all crafts, PvP gear of every rank, battleground and other reputation rewards and the Natural flasks; no Darkmoon Faire rewards, world boss loot or items of no known source",
  "class": "ClassWarrior",
  "spec": "SpecDpsWarrior",
  "raid": {
@@ -28,8 +28,7 @@
  },
  "gear_restrictions": [
   "unobtainable",
-  "no_adaptive",
-  "no_pvp_exalted"
+  "no_adaptive"
  ],
  "allow_restrictions": [
   "watchers"

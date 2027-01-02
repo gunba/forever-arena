@@ -87,7 +87,7 @@ file (`engine/extraitems.go`), and `tools/build.sh` merges it into `build/db.jso
 read. An item upstream adds later keeps upstream's record. The gear policy admits these items as any other item of
 their id and level; a profile admits ones above its item level cap (the raids' item level 75 drops) with
 `allow_items`. The caps themselves keep out classic content Forever has not opened (Naxxramas crafts, Ahn'Qiraj
-and Blackwing Lair quest rewards, high-rank PvP gear). Links of builds that wear them open in the web sim without those items.
+and Blackwing Lair quest rewards). Links of builds that wear them open in the web sim without those items.
 
 `tools/gear-search.py` finds a build's best gear by single swaps and set combinations; `tools/slot-ranking.py` ranks
 every legal item for chosen slots (weapons, rings) against a build, each alone in its slot. Both change a weapon's
@@ -134,8 +134,8 @@ race, slot and equip tables plus `profiles/gear-policy.json`:
   and legendaries. `tools/forevergear-policy.py` fills `deny`, `deny_enchants`, `alliance_only` and
   `horde_only` from ForeverGear's availability data (Wowhead's Forever database): items and enchants that
   open only with content after launch (Onyxia's Lair quest rewards, Zul'Gurub and Ahn'Qiraj rewards, the
-  Silithus Field Duty rewards), placeholder items, PvP gear above the rank a character can
-  hold when raids open (rank 9 under the weekly cap; `--pvp-rank`), and the faction of honor-rank gear and
+  Silithus Field Duty rewards), placeholder items, PvP gear above a rank (`--pvp-rank`; every rank is open
+  by default), and the faction of honor-rank gear and
   battleground reputation rewards, which upstream does not record. The tool also carries the cases reported
   by hand: placeholder enchants, items made from closed raids' materials, single-faction quest rewards.
   `tools/crafter-policy.py` fills `crafter_only`: items that bind when picked up and only one profession makes,

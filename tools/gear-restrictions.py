@@ -81,12 +81,9 @@ REP = re.compile(r'rep=\{f=(\d+),n="([^"]*)",s="(\w+)"\}')
 UNKNOWN_SOURCE = {284716: 'Band of the Better Half', 284086: "Scarlet Executioner's Guise", 284102: 'Signet of the Soulless Rider',
                   280082: 'Staff of Sorrow'}
 # Items players report they cannot get, whatever the databases say.
-REPORTED_UNOBTAINABLE = {12895: 'Breastplate of the Chromatic Flight', 22678: 'Talisman of Ascendance',
+REPORTED_UNOBTAINABLE = {22678: 'Talisman of Ascendance',
                          274237: "Premier Centurion's Scaled Boots", 284261: 'Magically Fortified Legguards',
-                         18168: 'Force Reactive Disk', 22385: 'Titanic Leggings',
-                         # The secret Darkened Glaive quest (Sonya Darkhallow's drop, then Umbrinoth); on 21 Dec 2026 no
-                         # player was known to have finished it.
-                         276786: "Quel'Shalla, the Perfect Darkness"}
+                         18168: 'Force Reactive Disk', 22385: 'Titanic Leggings'}
 # Factions players report no reputation can be earned with, so none of their rewards can be had.
 REPORTED_CLOSED_FACTIONS = {2819: 'The Watchers'}
 # World boss loot: the epics in Wowhead Classic's drop tables of Azuregos, Lord Kazzak and the four Emerald Dragons that
