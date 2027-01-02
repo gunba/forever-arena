@@ -40,9 +40,8 @@ type BankScenario struct {
 	// HealingHPS, when set, replaces the first player's healing model's healing per second in this scenario's
 	// fights (its other settings stay): a bank whose opponents stand for different groups heals each its own way.
 	HealingHPS *float64 `json:"healing_hps,omitempty"`
-	// ExtraArmor is the armor every target but the first has on top of the target's own. The simulator puts the
-	// raid's debuffs on every target; the armor they take off, given back here, makes targets that lack them.
-	ExtraArmor float64 `json:"extra_armor,omitempty"`
+	// Bare leaves the raid's armor debuffs off every target but the first (bareEnemyID).
+	Bare bool `json:"bare,omitempty"`
 }
 
 // BankSpec lists the scenarios of a bank. With Ablate, every APL entry is also removed in turn to find the
@@ -126,9 +125,13 @@ func runBank(args []string) {
 				fail("a scenario's target: " + err.Error())
 			}
 		}
-		if s.Targets < 1 || s.Targets > 20 || s.Fights < 1 || s.Duration <= 0 || s.Variation < 0 || s.Variation >= s.Duration || s.Scale <= 0 ||
-			s.ExtraArmor < 0 {
+		if s.Targets < 1 || s.Targets > 20 || s.Fights < 1 || s.Duration <= 0 || s.Variation < 0 || s.Variation >= s.Duration || s.Scale <= 0 {
 			fail(fmt.Sprintf("invalid scenario %+v", s))
+		}
+		if debuffs := request.GetRaid().GetDebuffs(); s.Bare && (debuffs.GetSunderArmor() && !debuffs.GetExposeArmor() ||
+			debuffs.GetArmorShatter() && !debuffs.GetFaerieFire()) {
+			fail("bare targets need a raid with Expose Armor and Faerie Fire: its Sunder Armor and Armor Shatter stack up during " +
+				"the fight, on the bare targets too")
 		}
 		if s.StartingRage != nil && (*s.StartingRage < 0 || *s.StartingRage > 100 ||
 			warriorClassOptions(request.GetRaid().GetParties()[0].GetPlayers()[0]) == nil) {
@@ -246,15 +249,15 @@ func runBank(args []string) {
 		if s.StartingRage != nil {
 			row["starting_rage"] = *s.StartingRage
 		}
-		if s.ExtraArmor > 0 {
-			row["extra_armor"] = s.ExtraArmor
+		if s.Bare {
+			row["bare"] = true
 		}
 		if spec.Metric == "clear" {
 			row["pulls"] = pullSummary(result, pulls, fightDurations(s), leastHealth(sheets))
 		}
 		if *resultsDir != "" {
 			name := fmt.Sprintf("scenario-%02d-targets-%d.json", i+1, s.Targets)
-			if s.ExtraArmor > 0 {
+			if s.Bare {
 				name = fmt.Sprintf("scenario-%02d-targets-%d-bare-adds.json", i+1, s.Targets)
 			}
 			encoded, err := protojson.Marshal(result)
@@ -317,9 +320,13 @@ func scenarioRequest(request *proto.RaidSimRequest, s BankScenario, seed int64, 
 	input.Encounter.Targets = make([]*proto.Target, s.Targets)
 	for i := range input.Encounter.Targets {
 		input.Encounter.Targets[i] = goproto.Clone(target).(*proto.Target)
-		if i > 0 && s.ExtraArmor > 0 {
-			input.Encounter.Targets[i].Stats[proto.Stat_StatArmor] += s.ExtraArmor
+		if i > 0 && s.Bare {
+			input.Encounter.Targets[i].Id = bareEnemyID
 		}
+	}
+	if s.Bare && input.Raid.GetDebuffs() != nil {
+		// Under Expose Armor and Faerie Fire these do nothing to the first target. On the others they would stack up.
+		input.Raid.Debuffs.SunderArmor, input.Raid.Debuffs.ArmorShatter = false, false
 	}
 	input.Encounter.Duration = s.Duration
 	input.Encounter.DurationVariation = s.Variation

@@ -12,8 +12,7 @@
   "max": 300
  },
  "bare_adds": {
-  "share": 0.75,
-  "armor": 2755
+  "share": 0.75
  },
  "unused_entry_penalty_pct": 0.5,
  "screen_fights": 20

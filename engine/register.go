@@ -28,9 +28,10 @@ import (
 // registerAll is upstream's sim.RegisterAll (sim/register_all.go), except that the two tanks, protection warriors and
 // paladins, record their threat on each target (recordTargetThreat); warriors and hunters stop swinging for the whole of
 // Ravager's spin (ravagerSpinStopsSwings); warriors may Overpower only the enemy that opened its window
-// (overpowerOnDodgingTarget), their off-hand crits give the rage measured in game (offHandCritRage), and the off hand of
-// their Whirlwind uses Sweeping Strikes too (offHandSweepingStrikes). Raid bosses dodge warriors, rogues and cats no more
-// often than in game, where they spend part of the fight casting (castingBossesDodgeNothing).
+// (overpowerOnDodgingTarget), their off-hand crits give the rage measured in game (offHandCritRage), Sweeping Strikes copies
+// a hit at its own size (sweepingStrikesCopyOnce), and the off hand of their Whirlwind uses it too (offHandSweepingStrikes).
+// Raid bosses dodge warriors, rogues and cats no more often than in game, where they spend part of the fight casting
+// (castingBossesDodgeNothing).
 // Upstream panics on a second factory for a spec, so the list is repeated here rather than amended;
 // tools/update-upstream.sh shows any change to upstream's list.
 func registerAll() {
@@ -96,6 +97,7 @@ func registerAll() {
 		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
 			agent := DpsWarrior.NewDpsWarrior(character, options)
 			overpowerOnDodgingTarget(agent.Warrior)
+			sweepingStrikesCopyOnce(agent.Warrior)
 			offHandSweepingStrikes(agent.Warrior)
 			offHandCritRage(agent.GetCharacter(), agent.Talents.DualWieldSpecialization)
 			castingBossesDodgeNothing(agent.GetCharacter())
@@ -109,6 +111,7 @@ func registerAll() {
 		func(character *core.Character, options *proto.Player, _ *proto.Raid) core.Agent {
 			agent := protWarrior.NewProtectionWarrior(character, options)
 			overpowerOnDodgingTarget(agent.Warrior)
+			sweepingStrikesCopyOnce(agent.Warrior)
 			offHandSweepingStrikes(agent.Warrior)
 			offHandCritRage(agent.GetCharacter(), agent.Talents.DualWieldSpecialization)
 			castingBossesDodgeNothing(agent.GetCharacter())

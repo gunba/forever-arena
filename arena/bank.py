@@ -155,12 +155,12 @@ def load_spec(path):
             raise ValueError('A parse guard\'s variation is from 0 to less than its seconds')
         guard_list.append(guard)
     # The simulator puts the raid's debuffs on every target. In a raid the enemies you are not attacking mostly lack
-    # Sunder Armor and Faerie Fire: in this share of the fights against several, all but the first have this armor back.
+    # Sunder Armor and Faerie Fire: in this share of the fights against several, all but the first go without them.
     bare = spec.get('bare_adds')
     if bare:
-        bare = {'share': float(bare['share']), 'armor': float(bare['armor'])}
-        if not 0 < bare['share'] <= 1 or bare['armor'] <= 0:
-            raise ValueError('bare_adds needs a share above 0 and up to 1, and a positive armor')
+        bare = {'share': float(bare['share'])}
+        if not 0 < bare['share'] <= 1:
+            raise ValueError('bare_adds needs a share above 0 and up to 1')
     mob_type = spec.get('mob_type', NEUTRAL_MOB_TYPE)
     if not re.fullmatch(r'MobType[A-Z][a-z]+', mob_type):
         raise ValueError('A bank\'s mob_type is a WoWSims MobType name, such as MobTypeUndead')
@@ -267,14 +267,14 @@ def scenarios(bank, seed, count, ablate=True):
         spans = [(opponent['duration']['min'], opponent['duration']['max'], 1.0)] if opponent and opponent.get('duration') else bands
         healing = (opponent or {}).get('healing_hps')
         healing = healing.get(str(k)) if isinstance(healing, dict) else healing
-        adds = zip((0, bare['armor']), shared(m, [1 - bare['share'], bare['share']])) if bare and k > 1 else ((0, m),)
-        for armor, a in adds:
+        adds = zip((False, True), shared(m, [1 - bare['share'], bare['share']])) if bare and k > 1 else ((False, m),)
+        for without, a in adds:
             for rage, r in zip(rages, split(a, len(rages))):
                 for (low, high, _), n in zip(spans, shared(r, [b[2] for b in spans])):
                     if n:
                         out.append({'targets': k, 'duration': (low + high) / 2, 'variation': (high - low) / 2, 'fights': n,
                                     'seed': next_seed, 'scale': scales.get(key, 1.0),
-                                    **({'extra_armor': armor} if armor else {}),
+                                    **({'bare': True} if without else {}),
                                     **({'starting_rage': rage} if rage is not None else {}),
                                     **({'target': opponent['target']} if opponent else {}),
                                     **({'healing_hps': healing} if healing is not None else {})})
@@ -456,7 +456,7 @@ def breakdown(candidate, baseline):
             group = opponents.setdefault(mine['opponent'], {'diff': [], 'dps': 0.0})
             group['diff'] += diff; group['dps'] += mine['mean_dps'] * mine['fights']
         if mine['targets'] > 1:
-            adds.setdefault(bool(mine.get('extra_armor')), []).extend(diff)
+            adds.setdefault(bool(mine.get('bare')), []).extend(diff)
         if mine.get('starting_rage') is not None:
             rages.setdefault(mine['starting_rage'], []).extend(diff)
         for d, seconds in zip(diff, mine['durations']):
@@ -529,9 +529,9 @@ def describe(bank, fights):
                 'so each target count weighs by its share of fights.')
         if bank.get('bare_adds'):
             text += (f' The raid keeps its armor debuffs on the first target in every fight. In {share_text(bank["bare_adds"]["share"])} '
-                     'of the fights against two or more, the other targets have none of them (no Sunder Armor or Faerie Fire: '
-                     f'{bank["bare_adds"]["armor"]:g} more armor), as raid logs show; in the rest every target has them all. Scores '
-                     'list both kinds under by_adds, bare and debuffed.')
+                     'of the fights against two or more, the other targets go without Sunder Armor, Expose Armor and Faerie Fire '
+                     '(2,755 more armor), as raid logs show, and a warrior\'s own Sunder Armor stacks on them; in the rest every '
+                     'target has them all, and his Sunder Armor does nothing. Scores list both kinds under by_adds, bare and debuffed.')
     if any(o.get('targets') for o in bank.get('opponents') or []):
         def situation(o):
             counts = sorted(int(k) for k in o['targets'])

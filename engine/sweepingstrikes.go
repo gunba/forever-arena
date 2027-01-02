@@ -9,9 +9,25 @@ import (
 const (
 	whirlwindSpellID    = 1680
 	whirlwindMaxTargets = 4
-	// sweepingOffHandSpellID is the off-hand strike of Sweeping Strikes in the game; 26654 is the main hand's.
+	// sweepingCopySpellID is Sweeping Strikes' copy of a hit, sweepingOffHandSpellID the strike that Whirlwind's off hand
+	// brings; 26654 is the main hand's.
+	sweepingCopySpellID    = 12723
 	sweepingOffHandSpellID = 462890
 )
+
+// sweepingStrikesCopyOnce keeps Dual Wield Specialization off Sweeping Strikes' copies. Upstream marks the copy as a hit of
+// either hand, so the talent's off-hand bonus raises every copy, of main-hand hits too, by 25% at 5 points. In the game the
+// copy is the hit itself on the second target's armor, and bonuses that need a weapon do not count again (upstream EV-0182).
+// In a raid log of a warrior with 4 points and a weapon in each hand (report 4LnyTrwZfFhjCc1m, December 2026), 79 copies of
+// swings, Cleave, Mortal Strike, Spearing Strike, Windfury and others were 1.02 times their hits before armor, where the
+// bonus would make them 1.20 times.
+func sweepingStrikesCopyOnce(war *warrior.Warrior) {
+	war.OnSpellRegistered(func(spell *core.Spell) {
+		if spell.SpellID == sweepingCopySpellID && spell.ActionID.Tag == 0 && spell.ProcMask == core.ProcMaskMeleeSpecial {
+			spell.ProcMask = core.ProcMaskMeleeMHSpecial
+		}
+	})
+}
 
 // offHandSweepingStrikes gives a dual wielder's Whirlwind its off-hand Sweeping Strikes strikes. In the game each of
 // Whirlwind's off-hand strikes, landed or not, brings one and uses a charge, after the one strike the main hand brings, so

@@ -78,7 +78,8 @@ def validate_forbidden(identity, rotation):
     """Reject a rotation that names an action the build may not use, before it is simulated. A rule forbids
     spells (spell_ids, which also covers reading an aura of that id), the use of items (item_ids), with
     other_targets casts aimed at any unit but the current target or the player, which a player's button cannot do
-    (a change of target stays allowed), and with aimed_spell_ids such casts of those spells alone."""
+    (a change of target stays allowed), with aimed_spell_ids such casts of those spells alone, and with
+    target_changes every change of target."""
     for rule in (identity or {}).get('forbidden_actions', []):
         used = set(_spell_ids(rotation)) & set(rule.get('spell_ids', []))
         if used:raise ValueError(f"This build cannot use {rule['name']} (spell {min(used)})")
@@ -87,6 +88,8 @@ def validate_forbidden(identity, rotation):
         if rule.get('other_targets'):
             spell = _aimed_elsewhere(rotation)
             if spell is not None:raise ValueError(f"This build cannot use {rule['name']} (spell {spell})")
+        if rule.get('target_changes') and _holds(rotation, 'changeTarget'):
+            raise ValueError(f"This build cannot use {rule['name']}")
         if rule.get('aimed_spell_ids'):
             spell = _aimed_elsewhere(rotation, set(rule['aimed_spell_ids']))
             if spell is not None:raise ValueError(f"This build cannot use {rule['name']} (spell {spell})")

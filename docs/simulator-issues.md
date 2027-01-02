@@ -83,10 +83,24 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
 - A dual wielder's Whirlwind uses Sweeping Strikes with both hands in the game: besides the main hand's one strike, each of its
   off-hand strikes, landed or not, brings an off-hand strike (462890) and uses a charge, so one Whirlwind among four enemies
   uses all five. Upstream leaves the off-hand strikes out (EV-0216); the engine adds them since 2 Jan 2027
-  (`engine/sweepingoffhand.go`, with the measurements). It costs the dual-wield Sweeping Strikes builds of that day 0.1%, as
+  (`engine/sweepingstrikes.go`, with the measurements). It costs the dual-wield Sweeping Strikes builds of that day 0.1%, as
   they use the charges before they turn to Whirlwind. In raid logs of 29 Dec 2026 to 2 Jan 2027 swings, Cleave (a copy for
   each of its two strikes), Mortal Strike, Overpower, Spearing Strike, Slam, Hamstring and Windfury's attacks are all copied,
   as upstream has it. None of 35,723 ranked parses of those raids gives up both Mortal Strike and Bloodthirst.
+- Sweeping Strikes copies a hit at its own size. Upstream marks the copy as a hit of either hand, so Dual Wield Specialization's
+  bonus for the off hand raises every copy by 25% at 5 points. In a raid log of a warrior with 4 points and a weapon in each
+  hand, 79 copies were 1.02 times their hits before armor, where upstream would give 1.20. The engine corrects it since
+  2 Jan 2027 (`engine/sweepingstrikes.go`). It took 0.8 to 1.3% from dual-wield Sweeping Strikes builds, which had led every
+  other design on packs in warrior-packs-20270102-r01, a round that was stopped for it. Reported by agent-02 of that round.
+- Sweeping Strikes' copy goes to the next enemy in the simulator's order, so a rotation that changes target while the charges
+  last can send the copies to the enemy with the raid's debuffs. In the game it goes to whichever enemy is near. Such a
+  rotation is not promoted. Reported by agent-01 of warrior-packs-20270102-r01.
+- Enemies without the raid's armor debuffs (a bank's `bare_adds`) take a warrior's own Sunder Armor since 2 Jan 2027
+  (`engine/bareenemy.go`); before, they had the debuffs and more armor, and his stacks were refused. In the simulator five
+  Sunders on the second enemy and one every 26 s gain about 3% on packs, because every enemy lives for the whole fight. In his
+  boss fights of 23 to 30 December 2026 they would have paid on 6 of 274 second enemies, for 0.3% of his damage; only Ravus and
+  Darlissa, two bosses who live for the whole fight, were worth it (7%). So raid profiles refuse Sunder Armor, and the advice
+  is given by boss. Reported by all agents of warrior-packs-20270102-r01.
 - Enrage starts only from damage an enemy deals: in 360 raid reports none of 26 Goblin Sapper Charge crits on their own
   user started it, against 1,127 of 1,145 crits from enemies. Upstream follows this since 37d7e383f3 (28 Dec 2026), and
   the arena's engine since 25 Dec 2026. Before that, Enrage's points looked worth 5 to 10 DPS to a DPS warrior whom
