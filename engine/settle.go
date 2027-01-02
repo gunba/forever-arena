@@ -11,27 +11,33 @@ import (
 
 // settleEnemies returns a copy of the request whose rotations have the number of enemies put in and the conditions it
 // decides worked out. The fights are the same and take less time: most of a simulation goes into reading conditions,
-// and a rotation for any number of enemies holds many that can never be true in a given fight. A request whose enemies
-// may come or go during the fight comes back as it is.
+// and a rotation for any number of enemies holds many that can never be true in a given fight. Where the arena's enemies
+// come and go (loggedAddID), only what holds for every number the fight can have is worked out. A request with another
+// scripted enemy, which may come or go too, comes back as it is.
 //
 // And and Or keep a settled operand beside the open ones: upstream drops a value it cannot resolve, and one left alone
 // would take its And or Or with it.
 func settleEnemies(request *proto.RaidSimRequest) *proto.RaidSimRequest {
+	least, most := 0, len(request.Encounter.Targets)
 	for _, target := range request.Encounter.Targets {
-		// Only a target's script enables or disables targets.
-		if preset := core.GetPresetTargetWithID(target.Id); target.DisabledAtStart || preset != nil && preset.AI != nil {
+		// Only a target's script enables or disables targets. A bare enemy's does neither.
+		preset := core.GetPresetTargetWithID(target.Id)
+		switch {
+		case target.Id == loggedAddID:
+		case target.DisabledAtStart || target.Id != bareEnemyID && preset != nil && preset.AI != nil:
 			return request
+		default:
+			least++
 		}
 	}
 	request = goproto.Clone(request).(*proto.RaidSimRequest)
-	enemies := constant(strconv.Itoa(len(request.Encounter.Targets)))
 	for _, party := range request.Raid.Parties {
 		for _, player := range party.Players {
 			rotation := player.GetRotation()
 			if rotation == nil {
 				continue
 			}
-			s := settler{enemies: enemies, variables: map[string]*proto.APLValue{}, warrior: player.Class == proto.Class_ClassWarrior}
+			s := settler{least: least, most: most, variables: map[string]*proto.APLValue{}, warrior: player.Class == proto.Class_ClassWarrior}
 			hidden := groupVariables(rotation.ProtoReflect(), map[string]bool{})
 			for _, variable := range rotation.ValueVariables {
 				variable.Value = s.value(variable.Value)
@@ -82,8 +88,8 @@ func never() *proto.APLValue {
 }
 
 type settler struct {
-	enemies   *proto.APLValue
-	variables map[string]*proto.APLValue // the rotation's variables that are constant
+	least, most int                        // how many enemies there can be
+	variables   map[string]*proto.APLValue // the rotation's variables that are constant
 	// A warrior's spells that can never be cast are dropped, a third of the time saved. Without them every warrior build
 	// fights as before, but two rogue presets differ by a cast or two in some fights, for a reason not found.
 	warrior bool
@@ -106,7 +112,9 @@ func (s settler) value(value *proto.APLValue) *proto.APLValue {
 	}
 	switch v := value.Value.(type) {
 	case *proto.APLValue_NumberTargets:
-		return s.enemies
+		if s.least == s.most {
+			return constant(strconv.Itoa(s.most))
+		}
 	case *proto.APLValue_VariableRef:
 		if settled := s.variables[v.VariableRef.Name]; settled != nil {
 			return settled
@@ -130,12 +138,8 @@ func (s settler) value(value *proto.APLValue) *proto.APLValue {
 		}
 	case *proto.APLValue_Cmp:
 		v.Cmp.Lhs, v.Cmp.Rhs = s.value(v.Cmp.Lhs), s.value(v.Cmp.Rhs)
-		lhs, errL := strconv.Atoi(v.Cmp.Lhs.GetConst().GetVal())
-		rhs, errR := strconv.Atoi(v.Cmp.Rhs.GetConst().GetVal())
-		if errL == nil && errR == nil {
-			if is, known := compare(lhs, v.Cmp.Op, rhs); known {
-				return constant(strconv.FormatBool(is))
-			}
+		if is, known := s.compareAll(v.Cmp); known {
+			return constant(strconv.FormatBool(is))
 		}
 	default:
 		s.message(value.ProtoReflect())
@@ -166,6 +170,31 @@ func (s settler) operands(vals []*proto.APLValue, decisive bool) (open []*proto.
 		open = append(open, constant(strconv.FormatBool(!decisive)))
 	}
 	return open, nil
+}
+
+// compareAll is what a comparison of whole numbers, or of the number of enemies with one, comes to, when it comes to the
+// same for every number of enemies there can be.
+func (s settler) compareAll(cmp *proto.APLValueCompare) (is bool, known bool) {
+	for enemies := s.least; enemies <= s.most; enemies++ {
+		number := func(value *proto.APLValue) (int, bool) {
+			if value.GetNumberTargets() != nil {
+				return enemies, true
+			}
+			n, err := strconv.Atoi(value.GetConst().GetVal())
+			return n, err == nil
+		}
+		lhs, okL := number(cmp.Lhs)
+		rhs, okR := number(cmp.Rhs)
+		if !okL || !okR {
+			return false, false
+		}
+		one, comparable := compare(lhs, cmp.Op, rhs)
+		if !comparable || enemies > s.least && one != is {
+			return false, false
+		}
+		is = one
+	}
+	return is, true
 }
 
 func compare(lhs int, op proto.APLValueCompare_ComparisonOperator, rhs int) (is bool, known bool) {

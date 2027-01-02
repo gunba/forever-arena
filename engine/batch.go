@@ -3,10 +3,16 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"cmp"
 	"encoding/json"
 	"flag"
+	"math"
 	"os"
+	"slices"
+	"sync"
+	"sync/atomic"
 
+	"github.com/wowsims/forever/sim/core"
 	"github.com/wowsims/forever/sim/core/proto"
 )
 
@@ -64,29 +70,33 @@ func runBatch(args []string) {
 		fail(err.Error())
 	}
 	output := bufio.NewWriter(file)
-	// A group's builds share the queue of fights; the next group's are built once it is done, which bounds the memory.
-	group := 8 * *threads
-	for first := 0; first < len(lines); first += group {
-		for _, score := range scoreGroup(lines[first:min(first+group, len(lines))], spec, policy, *policyPath != "", *values, *threads) {
-			encoded, err := json.Marshal(score)
-			if err != nil {
-				fail(err.Error())
-			}
-			output.Write(append(encoded, '\n'))
-		}
-		if err := output.Flush(); err != nil {
+	for _, score := range scoreBuilds(lines, spec, policy, *policyPath != "", *values, *threads) {
+		encoded, err := json.Marshal(score)
+		if err != nil {
 			fail(err.Error())
 		}
+		output.Write(append(encoded, '\n'))
+	}
+	if err := output.Flush(); err != nil {
+		fail(err.Error())
 	}
 	if err := file.Close(); err != nil {
 		fail(err.Error())
 	}
 }
 
-func scoreGroup(lines [][]byte, spec BankSpec, policy Policy, check, values bool, threads int) []batchScore {
+// scoreBuilds scores every line's build. The threads take parts of all builds' scenarios from one queue, the slowest first,
+// and make a part's request just before its fights and keep only its DPS, so the memory does not grow with the number of
+// builds and scenarios. Each fight has the seed it has in the bank command.
+func scoreBuilds(lines [][]byte, spec BankSpec, policy Policy, check, values bool, threads int) []batchScore {
+	type part struct {
+		build, scenario int
+		first, fights   int32
+		cost            float64
+	}
 	scores := make([]batchScore, len(lines))
-	inputs := []*proto.RaidSimRequest{}
-	owners := []int{} // the build of each run of len(spec.Scenarios) inputs
+	requests := make([]*proto.RaidSimRequest, len(lines))
+	sound := 0
 	for i, line := range lines {
 		request, _, err := parseRequest(line)
 		if err != nil {
@@ -103,41 +113,90 @@ func scoreGroup(lines [][]byte, spec BankSpec, policy Policy, check, values bool
 				continue
 			}
 		}
-		inputs = append(inputs, scenarioRequests(request, spec)...)
-		owners = append(owners, i)
+		requests[i] = request
+		sound++
 	}
-	if len(inputs) == 0 {
-		return scores
+	total := 0.0
+	for _, s := range spec.Scenarios {
+		total += s.cost() * float64(s.Fights)
 	}
-	results, _ := runScenarios(inputs, threads, nil)
-	for n, i := range owners {
-		score, fights := &scores[i], 0
+	parts := []part{}
+	dps := make([][][]float64, len(lines))
+	for i, request := range requests {
+		if request == nil {
+			continue
+		}
+		dps[i] = make([][]float64, len(spec.Scenarios))
 		for j, s := range spec.Scenarios {
-			result := results[n*len(spec.Scenarios)+j]
-			if result == nil || result.Error != nil {
-				*score = batchScore{Error: "simulation failed: " + result.GetError().GetMessage()}
-				break
+			dps[i][j] = make([]float64, s.Fights)
+			count := int32(math.Ceil(s.cost() * float64(s.Fights) / (total * float64(sound)) * float64(threads*partsPerThread)))
+			count = min(count, s.Fights)
+			for k := range count {
+				first, next := s.Fights*k/count, s.Fights*(k+1)/count
+				parts = append(parts, part{i, j, first, next - first, s.cost() * float64(next-first)})
 			}
-			if problems := CastProblems(result, policy); len(problems) > 0 {
-				*score = batchScore{Error: "not legal: " + problems[0]}
-				break
+		}
+	}
+	slices.SortStableFunc(parts, func(a, b part) int { return cmp.Compare(b.cost, a.cost) })
+	var next atomic.Int64
+	var failures sync.Mutex
+	var workers sync.WaitGroup
+	failed := func(build int) bool {
+		failures.Lock()
+		defer failures.Unlock()
+		return scores[build].Error != ""
+	}
+	for range min(threads, len(parts)) {
+		workers.Add(1)
+		go func() {
+			defer workers.Done()
+			for {
+				n := int(next.Add(1)) - 1
+				if n >= len(parts) {
+					return
+				}
+				p := parts[n]
+				if failed(p.build) {
+					continue
+				}
+				s := spec.Scenarios[p.scenario]
+				result := core.RunRaidSim(settleEnemies(scenarioRequest(requests[p.build], s, s.Seed+int64(p.first), p.fights)))
+				problem := ""
+				if result == nil || result.Error != nil {
+					problem = "simulation failed: " + result.GetError().GetMessage()
+				} else if problems := CastProblems(result, policy); len(problems) > 0 {
+					problem = "not legal: " + problems[0]
+				}
+				if problem != "" {
+					failures.Lock()
+					scores[p.build].Error = problem
+					failures.Unlock()
+					continue
+				}
+				copy(dps[p.build][p.scenario][p.first:], result.GetRaidMetrics().GetDps().GetAllValues())
 			}
+		}()
+	}
+	workers.Wait()
+	for i := range scores {
+		score, fights := &scores[i], 0
+		if score.Error != "" {
+			continue
+		}
+		for j, s := range spec.Scenarios {
 			sum := 0.0
-			dps := result.GetRaidMetrics().GetDps().GetAllValues()
-			for _, v := range dps {
+			for _, v := range dps[i][j] {
 				sum += v
 			}
-			row := batchScenario{Targets: s.Targets, Scale: s.Scale, MeanDPS: sum / float64(len(dps))}
+			row := batchScenario{Targets: s.Targets, Scale: s.Scale, MeanDPS: sum / float64(s.Fights)}
 			if values {
-				row.Values = dps
+				row.Values = dps[i][j]
 			}
 			score.Scenarios = append(score.Scenarios, row)
 			score.DPS += sum * s.Scale
-			fights += len(dps)
+			fights += int(s.Fights)
 		}
-		if score.Error == "" {
-			score.DPS /= float64(fights)
-		}
+		score.DPS /= float64(fights)
 	}
 	return scores
 }

@@ -193,6 +193,13 @@ multi-target fights, because raids keep them on the enemy they focus (`engine/ba
 stacks on such an enemy. `profiles/banks/raid_packs.json` does so in 75% of them: raid logs of 17 to 30 December 2026 show
 1,364 armor on the enemy attacked and 3,053 on the others.
 
+`replays` makes a bank fight logged boss fights. Each replay has the boss's name, the fight's length and, for every place beside
+the boss, when enemies stood there within the player's reach and whether they had the raid's debuffs; in the simulator they
+come and go at those moments, give or take 2 s, and the fight lasts 92 to 108% of the logged one (`engine/loggedadd.go`).
+Every boss has the same share of the fights and the same weight, and scores list the gains `by_boss`. The number of targets in
+an APL is then the number in reach at that moment. `profiles/banks/raid_replays.json` holds 35 kills of the 21 raid bosses from 23
+to 30 December 2026: one enemy is in reach 64% of the time, two 18%, more the rest, and most of the others live 5 to 30 s.
+
 A bank's `metric` is what a fight scores: `dps` (the default), `tps` or `tps_min` (a tank's threat on its
 least-threatened target). A tank bank can also set `defense_floor` (a defense skill every gear set the build can
 wear must reach, or the build is not legal) and `effective_health` (each fight's threat is multiplied by the build's

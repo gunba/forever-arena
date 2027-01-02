@@ -184,12 +184,16 @@ do not wait in the scoring queue, do not count as scores and do not fit your bui
 
 - `compare({{'name': build, ...}}, targets=[1, 3, 8], fights=1000)` runs any number of builds together, paired with the
   starting build on the same fights, and gives each one's gain with its standard error at each number of enemies and in the
-  round's score. Without `targets` it covers every number of enemies. `measure` gives the same as numbers. Many builds in
+  round's score. {lab_default(args)} `measure` gives the same as numbers. Many builds in
   one call take far less time than one call each.
+- `experiment(build, {{'name': function, ...}}, builds=200, fights=120, targets=[2, 5])` measures 10 to 60 changes at once: each
+  function edits the candidate it is given, every copy of the build gets a random half of them, and a regression gives each
+  change its own DPS. It finds effects of 0.5 to 1 DPS that one comparison a change cannot, and shows the changes in each
+  other's company. Confirm the best ones together with `compare`.
 - `cast('Bloodthirst', 'rage >= 30 and cd(Whirlwind) > 1s')` makes an APL entry and `E('...')` a condition from text;
   `load`, `save`, `problems` (what is not legal) and `request` handle the files.
 - `breakdown(build, targets=1)` shows casts, damage, crits, rage by source, rage lost at the cap and buff uptimes;
-  `timeline(build, targets=1, start=0, end=30)` is the log of one fight.
+  `timeline(build, targets=1, start=0, end=30)` is the log of one fight.{" Both take a boss's name in place of a number for its replay." if (getattr(args,'bank',None) or {}).get('replays') else ''}
 - `./tune build.json out.json --minutes 10 > tune.log 2>&1 &` (warriors) climbs from a build by random changes to its rotation on
   private fights and writes the best to `out.json`: new thresholds, conditions and rules added, dropped or moved, with
   `--talents` talent points too, with `--targets 2=.5,4=.5` on other fights than the round's. It has no ideas: give it a design
@@ -267,16 +271,25 @@ if __name__ == '__main__':
 def encounter_text(request,args):
     if getattr(args,'bank',None):
         bank=args.bank
+        if bank.get('replays'):return f"replays of logged fights with {len({r['name'] for r in bank['replays']})} raid bosses"
         if bank.get('levelling'):return f"pulls of {', '.join(bank['targets'])} mobs, each fought until they die"
         return f"fights of {bank['duration_min']:g}–{bank['duration_max']:g} s against {', '.join(bank['targets'])} targets"
     return f"{request['encounter']['duration']:g} s encounter with {request['encounter'].get('durationVariation',0):g} s variation"
 
 
+def lab_default(args):
+    """What the workshop's compare() fights when it gets no number of enemies."""
+    if (getattr(args,'bank',None) or {}).get('replays'):
+        return ("Without `targets` it fights the round's replays and gives the gain in the score alone; a number in `targets` is a fight against that "
+                "many enemies from start to end.")
+    return 'Without `targets` it covers every number of enemies.'
+
+
 def bank_section(args):
     """The workspace README's account of the fight bank, if the run has one."""
     if not getattr(args,'bank',None):return ''
-    return ('\n'+args.bank_text+' Each score also breaks the paired difference down by target count, by fight length and (when fights vary it) by starting rage, in raw '
-        'DPS, and lists the unused entries with their paths. Each scenario\'s full simulator results are saved in the folder named '
+    return ('\n'+args.bank_text+(' Each score also lists' if args.bank.get('replays') else
+        ' Each score also breaks the paired difference down by target count, by fight length and (when fights vary it) by starting rage, in raw DPS, and lists')+' the unused entries with their paths. Each scenario\'s full simulator results are saved in the folder named '
         'by `scenario_results`.\n')
 
 

@@ -8,7 +8,13 @@ share of fights and the starting build scores its DPS against the fewest.
 
 The engine's `bank` command runs the scenarios and removes each APL entry in turn to find the ones that
 leave every fight unchanged (see engine/bank.go).
+
+A bank with `replays` fights logged boss fights instead: in each, the enemies beside the boss come and go at the moments
+they came into the logging player's reach and left it (engine/loggedadd.go). Every boss weighs the same, and a fight's
+DPS is scaled so that the starting build averages the same against each. The bank's own lengths and target counts are
+then only for its guard and for practice fights.
 """
+import collections
 import copy
 import json
 import math
@@ -29,6 +35,8 @@ def band(seconds):
         return max(b for b in BANDS if b <= seconds)
     return BANDS[-1] + 60 * int((seconds - BANDS[-1]) // 60)
 CALIBRATION_SEED = 7000000000
+# A replay's fights last its logged length give or take this share, and its adds' times stretch along.
+REPLAY_SPREAD = .08
 # What a fight can score (engine/bank.go): the label agents read and a description. Every score field keeps
 # its dps_ name whatever the metric.
 METRICS = {
@@ -161,6 +169,17 @@ def load_spec(path):
         bare = {'share': float(bare['share'])}
         if not 0 < bare['share'] <= 1:
             raise ValueError('bare_adds needs a share above 0 and up to 1')
+    # Each replay: the boss's name, the fight's length, and for every place beside the boss the stays of the enemies that
+    # stood there, [from, to, debuffed]: from and to as shares of the fight, debuffed 1 if the raid's debuffs were on it.
+    replays = spec.get('replays') or []
+    for r in replays:
+        stays = [s for place in r['adds'] for s in place]
+        if (not isinstance(r.get('name'), str) or not r['name'] or float(r['seconds']) <= 0 or len(r['adds']) > 19 or not all(r['adds'])
+                or any(len(s) != 3 or not 0 <= s[0] < s[1] <= 1 or s[2] not in (0, 1) for s in stays)
+                or any(a[1] > b[0] for place in r['adds'] for a, b in zip(place, place[1:]))):
+            raise ValueError(f'Replay {r.get("name")}: a name, a positive length, and stays [from, to, 0 or 1] in order, within 0 to 1')
+    if replays and (set(shares) != {1} or opponents or rage or metric != 'dps'):
+        raise ValueError('A bank of replays scores dps, lists one target (the boss) and has no opponents or starting rages')
     mob_type = spec.get('mob_type', NEUTRAL_MOB_TYPE)
     if not re.fullmatch(r'MobType[A-Z][a-z]+', mob_type):
         raise ValueError('A bank\'s mob_type is a WoWSims MobType name, such as MobTypeUndead')
@@ -168,6 +187,7 @@ def load_spec(path):
             **({'duration_bands': [list(b) for b in bands]} if bands else {}),
             **({'mob_type': mob_type} if mob_type != NEUTRAL_MOB_TYPE else {}),
             **({'bare_adds': bare} if bare else {}),
+            **({'replays': [{key: r[key] for key in ('name', 'seconds', 'adds')} for r in replays]} if replays else {}),
             'unused_entry_penalty_pct': penalty, 'screen_fights': int(spec.get('screen_fights', 20)),
             **({'scale_reference': reference} if reference != 'own' else {}),
             **({'starting_rage': rage} if rage else {}),
@@ -236,9 +256,29 @@ def shared(count, weights):
     return out
 
 
+def replay_scenarios(bank, seed, counts):
+    """The engine's scenarios of a bank's replays, counts[i] fights of the i-th, on contiguous seeds."""
+    out = []
+    for replay, n in zip(bank['replays'], counts):
+        if n:
+            out.append({'targets': 1, 'duration': replay['seconds'], 'variation': replay['seconds'] * REPLAY_SPREAD, 'fights': n,
+                        'seed': seed, 'scale': replay.get('scale', 1.0), 'name': replay['name'], 'adds': replay['adds']})
+            seed += n
+    return out
+
+
+def replay_weights(bank):
+    """Each replay's share of the fights: every boss counts the same, shared by its replays."""
+    kills = collections.Counter(r['name'] for r in bank['replays'])
+    return [1 / len(kills) / kills[r['name']] for r in bank['replays']]
+
+
 def scenarios(bank, seed, count, ablate=True):
     """The engine's bank for `count` fights on seeds [seed, seed+count): each target count's share of the fights
     (largest remainders), contiguous seeds, its scale, and lengths drawn per fight."""
+    if bank.get('replays'):
+        return {'scenarios': replay_scenarios(bank, seed, shared(count, replay_weights(bank))), 'ablate': ablate,
+                'screen_fights': bank.get('screen_fights', 20), 'metric': 'dps'}
     shares = {int(k): v for k, v in bank['targets'].items()}
     exact = {k: count * v for k, v in shares.items()}
     fights = {k: math.floor(x) for k, x in exact.items()}
@@ -355,6 +395,18 @@ def calibrate(binary, request, bank, threads, fights=5000):
     evenly, rather than the starting build's own least-threatened target.
 
     Returns the bank with `reference_dps` and `scales`, and the engine output (with the unused entries)."""
+    if bank.get('replays'):
+        bare = {**bank, 'replays': [{k: v for k, v in r.items() if k != 'scale'} for r in bank['replays']]}
+        each = max(200, fights * 5 // len(bank['replays']))
+        output = run(binary, request, {**scenarios(bare, 0, len(bank['replays'])),
+                                       'scenarios': replay_scenarios(bare, CALIBRATION_SEED, [each] * len(bank['replays']))}, threads)
+        measured = [row['mean_dps'] for row in output['scenarios']]
+        base = sum(w * v for w, v in zip(replay_weights(bank), measured))
+        reference = {}
+        for r, w, v in zip(bank['replays'], replay_weights(bank), measured):
+            reference[r['name']] = reference.get(r['name'], 0) + w * v * len({x['name'] for x in bank['replays']})
+        return {**bank, 'replays': [{**r, 'scale': base / v} for r, v in zip(bank['replays'], measured)], 'reference_dps': reference, 'scales': {},
+                'calibration_seed': CALIBRATION_SEED, 'calibration_fights': each}, output
     counts = sorted(int(k) for k in bank['targets'])
     even = {**bank, 'targets': {str(k): 1 / len(counts) for k in counts}, 'scales': {}}
     keys = len(counts)
@@ -447,13 +499,16 @@ def breakdown(candidate, baseline):
     """Paired differences by target count and by length band, from two results of the same bank.
 
     Differences are in raw DPS (before scaling and the unused-entry penalty)."""
-    targets, bands, rages, opponents, adds = {}, {}, {}, {}, {}
+    targets, bands, rages, opponents, adds, bosses = {}, {}, {}, {}, {}, {}
     for mine, theirs in zip(candidate['scenarios'], baseline['scenarios']):
         diff = [a - b for a, b in zip(mine['dps_values'], theirs['dps_values'])]
         group = targets.setdefault(mine['targets'], {'diff': [], 'dps': 0.0})
         group['diff'] += diff; group['dps'] += mine['mean_dps'] * mine['fights']
         if mine.get('opponent'):
             group = opponents.setdefault(mine['opponent'], {'diff': [], 'dps': 0.0})
+            group['diff'] += diff; group['dps'] += mine['mean_dps'] * mine['fights']
+        if mine.get('name'):
+            group = bosses.setdefault(mine['name'], {'diff': [], 'dps': 0.0})
             group['diff'] += diff; group['dps'] += mine['mean_dps'] * mine['fights']
         if mine['targets'] > 1:
             adds.setdefault(bool(mine.get('bare')), []).extend(diff)
@@ -466,6 +521,9 @@ def breakdown(candidate, baseline):
     upper = lambda low: next((b for b in BANDS if b > low), low + 60)
     lengths = [{'seconds': f'{low}-{upper(low)}', 'fights': len(values), 'gain': round(sum(values) / len(values), 2)}
                for low, values in sorted(bands.items())]
+    if bosses:
+        return {'by_boss': [{'boss': name, 'fights': len(g['diff']), 'dps': round(g['dps'] / len(g['diff'])), 'gain': round(sum(g['diff']) / len(g['diff']), 1)}
+                            for name, g in sorted(bosses.items())]}
     result = {'by_targets': rows, 'by_length': lengths}
     if True in adds:
         result['by_adds'] = [{'adds': 'bare' if bare else 'debuffed', 'fights': len(values), 'gain': round(sum(values) / len(values), 2)}
@@ -492,7 +550,27 @@ def describe(bank, fights):
         else:
             parts += [f'{k} targets {share_text(shares[k])}' for k in multi]
     label, meaning = METRICS[bank.get('metric', 'dps')]
-    if bank.get('levelling'):
+    if bank.get('replays'):
+        names = sorted({r['name'] for r in bank['replays']})
+        seconds = sorted(r['seconds'] for r in bank['replays'])
+        time = collections.Counter()
+        for r, w in zip(bank['replays'], replay_weights(bank)):
+            for i in range(200):
+                time[1 + sum(s[0] <= i / 200 < s[1] for place in r['adds'] for s in place)] += w / 200
+        text = (f'Every score covers {fights:,} fights, replays of {len(bank["replays"])} logged kills of {len(names)} raid bosses '
+                f'({", ".join(names)}), every boss with the same share. A replay lasts as long as the kill did, give or take '
+                f'{100 * REPLAY_SPREAD:g}% ({seconds[0]:g} to {seconds[-1]:g} s, half of them under {seconds[len(seconds) // 2]:g} s). The boss stands there '
+                'all the time. The other enemies come and go at the moments they came into the reach of the player who logged it and '
+                'left it or died, each moment shifted at random by up to 2 s, so no rotation can learn the seconds. Most of them stay 5 to 30 s, '
+                'others, such as a second boss, for most of the fight. '
+                + f'One enemy is in reach {share_text(round(time[1], 2))} of the time, two {share_text(round(time[2], 2))}, three '
+                f'{share_text(round(time[3], 2))}, four or more {share_text(round(sum(v for k, v in time.items() if k > 3), 2))}. Enemies beside the boss lack the raid\'s debuffs '
+                '(their armor is 2,755 higher), except a few second bosses; all are of level 63 and no creature type. An enemy that '
+                'leaves takes its debuffs, such as your Rend, with it, and the next one comes without any. The number of targets in a condition is the number in reach at '
+                'that moment. A condition on how long an enemy will still live is refused: the player cannot know it. '
+                f'A fight scores its {label} ({meaning}) relative to the starting build\'s average in that replay, scaled to its average over '
+                'all bosses, so every boss weighs the same. Scores list the gains by_boss.')
+    elif bank.get('levelling'):
         pace = bank['levelling']
         text = (f'Every score covers {fights:,} fights. Each fight is one pull of identical mobs: {"; ".join(parts)}. It '
                 'lasts from your first pre-pull action until the mobs\' pooled health is gone: time spent before the pull '

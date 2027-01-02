@@ -118,6 +118,8 @@ def unplayable(rotation):
             found.append('a Move in the priority list, which only makes the simulator check the rules more often')
         if 'auraInternalCooldown' in value:
             found.append('an internal cooldown, which the addon cannot see')
+        if 'timeUntilTargetDies' in value or 'timeUntilTargetActive' in value:
+            found.append('when an enemy dies or the next one comes, which nobody knows')
         if isinstance(value.get('const'), dict):
             seconds = _seconds(value['const'].get('val'))
             if seconds is not None and abs(seconds * 10 - round(seconds * 10)) > 1e-6:

@@ -101,6 +101,11 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   boss fights of 23 to 30 December 2026 they would have paid on 6 of 274 second enemies, for 0.3% of his damage; only Ravus and
   Darlissa, two bosses who live for the whole fight, were worth it (7%). So raid profiles refuse Sunder Armor, and the advice
   is given by boss. Reported by all agents of warrior-packs-20270102-r01.
+- On a bank of fixed target counts every enemy lives for the whole fight, which makes spreading Rend, own Sunder Armor and
+  trips to Battle Stance for them look better than they are in a raid. A bank of `replays` (`profiles/banks/raid_replays.json`)
+  has enemies that come and die as logged. There Rend on the others gains 10 to 33 DPS where a second boss lives on (Council of
+  Thorns, Old Gloomlurker, Ravus and Darlissa) and costs 2 to 9 where adds die within seconds (Elder Minderel, Time-Lost
+  Battalion), and an APL cannot tell the two apart.
 - Enrage starts only from damage an enemy deals: in 360 raid reports none of 26 Goblin Sapper Charge crits on their own
   user started it, against 1,127 of 1,145 crits from enemies. Upstream follows this since 37d7e383f3 (28 Dec 2026), and
   the arena's engine since 25 Dec 2026. Before that, Enrage's points looked worth 5 to 10 DPS to a DPS warrior whom

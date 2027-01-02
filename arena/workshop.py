@@ -169,14 +169,17 @@ def _bank():
 def measure(builds, targets=None, fights=1000, seed=None, base='candidate.json', threads=None):
     """{name: {targets: (gain, standard error, DPS)}} over the base build on the same fights, by number of enemies, with
     the gain in the round's score under 'score' (each number of enemies weighs as in the round's fights). fights is a
-    number for each number of enemies. A build that fails has {'error': why}."""
+    number for each number of enemies. A build that fails has {'error': why}. In a round on replays of logged fights the
+    default is those replays, under 'score' alone, and targets=[1, 2, 5] fights that many enemies from start to end."""
     bank = _bank()
-    counts = sorted(int(t) for t in bank['targets']) if targets is None else [targets] if isinstance(targets, int) else list(targets)
+    replays = bool(bank.get('replays')) and targets is None
+    counts = ['score'] if replays else sorted(int(t) for t in bank['targets']) if targets is None else [targets] if isinstance(targets, int) else list(targets)
     seed = random.randrange(10**9, 2 * 10**9) if seed is None else seed
-    spec = {'scenarios': []}
+    spec, owners = {'scenarios': []}, []
     for i, n in enumerate(counts):
-        part = banks.scenarios({**bank, 'targets': {str(n): 1.0}}, seed + i * 1000003, fights, ablate=False)
+        part = banks.scenarios(bank if replays else {**bank, 'replays': None, 'targets': {str(n): 1.0}}, seed + i * 1000003, fights, ablate=False)
         spec = {**part, 'scenarios': spec['scenarios'] + part['scenarios']}
+        owners += [n] * len(part['scenarios'])
     jobs, failed = {'': load(WORKSPACE / base) if isinstance(base, str) else base, **builds}, {}
     ready = {}
     for name, build in jobs.items():
@@ -194,9 +197,9 @@ def measure(builds, targets=None, fights=1000, seed=None, base='candidate.json',
             failed[name] = row['error']
             continue
         by = scored.setdefault(name, {})
-        for scenario in row['scenarios']:
-            values, _ = by.setdefault(scenario['targets'], ([], scenario['scale']))
-            values += scenario['dps_values']
+        for owner, scenario in zip(owners, row['scenarios']):
+            values, _ = by.setdefault(owner, ([], 1.0 if replays else scenario['scale']))
+            values += [v * scenario['scale'] for v in scenario['dps_values']] if replays else scenario['dps_values']
     if '' in failed:
         raise ValueError('the base build: ' + failed[''])
     out, weights = {}, {n: float(bank['targets'].get(str(n), 0)) for n in counts}
@@ -232,10 +235,76 @@ def compare(builds, **options):
     return '\n'.join(lines)
 
 
+def _regress(rows, values):
+    """Least squares with a constant: [(effect, standard error)] of each column of rows, or None for a column that the
+    others determine."""
+    rows = [[1.0, *row] for row in rows]
+    size = len(rows[0])
+    table = [[sum(r[i] * r[j] for r in rows) for j in range(size)] + [float(i == j) for j in range(size)] for i in range(size)]
+    lost = set()
+    for i in range(size):
+        if table[i][i] < 1e-6 * len(rows):
+            lost.add(i)
+            table[i] = [0.0] * (2 * size)
+            continue
+        table[i] = [x / table[i][i] for x in table[i]]
+        for j in range(size):
+            if j != i and table[j][i]:
+                factor = table[j][i]
+                table[j] = [a - factor * b for a, b in zip(table[j], table[i])]
+    sums = [sum(r[i] * v for r, v in zip(rows, values)) for i in range(size)]
+    effects = [sum(a * b for a, b in zip(table[i][size:], sums)) for i in range(size)]
+    left = sum((v - sum(e * x for e, x in zip(effects, r))) ** 2 for r, v in zip(rows, values)) / max(1, len(rows) - size + len(lost))
+    return [None if i in lost else (effects[i], (left * table[i][size + i]) ** 0.5) for i in range(1, size)]
+
+
+def experiment(build, changes, builds=200, fights=120, targets=None, seed=None, threads=None):
+    """What each of many changes to a build is worth, measured together. changes is {name: function}, each function
+    editing the candidate it is given; functions in one {name: [function, ...]} exclude each other. Each of `builds`
+    copies gets a random half of the changes, and a regression over their scores gives every change its own DPS and
+    standard error, in the company of the others: 200 copies resolve effects of 0.5 to 1 DPS, which one comparison a
+    change cannot. Leave out changes that cost tens of DPS, such as dropping Whirlwind: they swamp the small ones.
+    Confirm the best ones together with compare(). Returns a table, the best first."""
+    rng, columns = random.Random(seed), []
+    for name, change in changes.items():
+        options = change if isinstance(change, (list, tuple)) else [change]
+        columns += [(name, k, f'{name}[{k}]' if len(options) > 1 else name, option) for k, option in enumerate(options)]
+    drawn, copies = [], {}
+    for number in range(builds):
+        chosen = {name: rng.choice([None, *range(len(change))]) if isinstance(change, (list, tuple)) else 0 if rng.random() < .5 else None
+                  for name, change in changes.items()}
+        copies[str(number)], row = copy.deepcopy(build), []
+        for name, k, _, option in columns:
+            row.append(float(chosen[name] == k))
+            if row[-1]:
+                option(copies[str(number)])
+        drawn.append(row)
+    found = measure(copies, targets=targets, fights=fights, base=build, threads=threads)
+    sound = [n for n in range(builds) if 'error' not in found[str(n)]]
+    if len(sound) < len(columns) + 10:
+        raise ValueError(f'{builds - len(sound)} of {builds} copies failed, such as: '
+                         + next((found[str(n)]['error'][:300] for n in range(builds) if n not in sound), 'too few copies for the changes'))
+    keys = sorted(found[str(sound[0])], key=lambda k: k != 'score')
+    effects = {k: _regress([drawn[n] for n in sound], [found[str(n)][k][0] for n in sound]) for k in keys}
+    order = sorted(range(len(columns)), key=lambda i: -(effects[keys[0]][i] or (-1e9,))[0])
+    lines = [f'{len(sound)} copies of {len(columns)} changes' + (f', {builds - len(sound)} failed' if len(sound) < builds else '')]
+    return '\n'.join(lines + [f'{columns[i][2]:40} ' + '  '.join(f'{k}: ' + ('{:+.1f} +-{:.1f}'.format(*effects[k][i]) if effects[k][i] else 'not told apart')
+                                                                for k in keys) for i in order])
+
+
 def _simulate(candidate, targets, fights, seed, log=False, seconds=None):
     built, bank = request(candidate), _bank()
     encounter = built['encounter']
-    encounter['targets'] = [copy.deepcopy(encounter['targets'][0]) for _ in range(targets)]
+    if isinstance(targets, str):
+        replay = next((r for r in bank.get('replays') or [] if r['name'] == targets), None)
+        if replay is None:
+            raise ValueError(f'No replay of {targets}: {", ".join(sorted({r["name"] for r in bank.get("replays") or []}))}')
+        seconds = replay['seconds']
+        encounter['targets'] = encounter['targets'][:1] + [
+            {**encounter['targets'][0], 'id': 100400, 'targetInputs': [{'inputType': 'Number', 'numberValue': v} for stay in place for v in stay]}
+            for place in replay['adds']]
+    else:
+        encounter['targets'] = [copy.deepcopy(encounter['targets'][0]) for _ in range(targets)]
     encounter['duration'] = seconds or (bank['duration_min'] + bank['duration_max']) / 2
     encounter['durationVariation'] = 0 if seconds else (bank['duration_max'] - bank['duration_min']) / 2
     built['simOptions'] = {'iterations': fights, 'randomSeed': str(seed), 'useLabeledRands': True, **({'debugFirstIteration': True} if log else {})}
@@ -258,8 +327,8 @@ def _label(identity, names):
 
 
 def breakdown(candidate, targets=1, fights=1000, seed=77):
-    """Where the damage and the rage come from against a number of enemies, all with the raid's armor debuffs: casts a
-    minute, damage a second, its share, damage a landed hit, crit and avoidance for each ability, rage gained and lost
+    """Where the damage and the rage come from against a number of enemies, all with the raid's armor debuffs, or in the
+    replay of a boss fight, by its name: casts a minute, damage a second, its share, damage a landed hit, crit and avoidance for each ability, rage gained and lost
     for each source, and the buffs' uptimes."""
     result = _simulate(candidate, targets, fights, seed)
     me, names = result['raidMetrics']['parties'][0]['players'][0], load(root() / 'id-names.json')
@@ -287,7 +356,8 @@ def breakdown(candidate, targets=1, fights=1000, seed=77):
 
 
 def timeline(candidate, targets=1, seed=77, start=-15, end=40, seconds=180, keep=None):
-    """The log of one fight of a given length between two times; keep is a pattern lines must match."""
+    """The log of one fight between two times, against a number of enemies for a given length or in the replay of a boss
+    fight, by its name; keep is a pattern lines must match."""
     lines = _simulate(candidate, targets, 1, seed, log=True, seconds=seconds).get('logs', '').splitlines()
     out = []
     for line in lines:

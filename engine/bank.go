@@ -42,6 +42,22 @@ type BankScenario struct {
 	HealingHPS *float64 `json:"healing_hps,omitempty"`
 	// Bare leaves the raid's armor debuffs off every target but the first (bareEnemyID).
 	Bare bool `json:"bare,omitempty"`
+	// Adds are enemies beside the Targets that come and go (loggedAddID), one list for each place: every stay's start and
+	// end as shares of the fight's length, and 1 for an enemy with the raid's debuffs or 0 for one without.
+	Adds [][][3]float64 `json:"adds,omitempty"`
+	// Name names the scenario's fight in the output, such as the boss whose adds it has.
+	Name string `json:"name,omitempty"`
+}
+
+// enemies is the most enemies the scenario can have at once.
+func (s BankScenario) enemies() int {
+	return s.Targets + len(s.Adds)
+}
+
+// cost is how long one of the scenario's fights takes to simulate, compared with others: it grows with the fight's length,
+// and about half as fast as the number of enemies.
+func (s BankScenario) cost() float64 {
+	return s.Duration * (2 + float64(s.enemies()))
 }
 
 // BankSpec lists the scenarios of a bank. With Ablate, every APL entry is also removed in turn to find the
@@ -125,7 +141,7 @@ func runBank(args []string) {
 				fail("a scenario's target: " + err.Error())
 			}
 		}
-		if s.Targets < 1 || s.Targets > 20 || s.Fights < 1 || s.Duration <= 0 || s.Variation < 0 || s.Variation >= s.Duration || s.Scale <= 0 {
+		if s.Targets < 1 || s.enemies() > 20 || s.Fights < 1 || s.Duration <= 0 || s.Variation < 0 || s.Variation >= s.Duration || s.Scale <= 0 {
 			fail(fmt.Sprintf("invalid scenario %+v", s))
 		}
 		if debuffs := request.GetRaid().GetDebuffs(); s.Bare && (debuffs.GetSunderArmor() && !debuffs.GetExposeArmor() ||
@@ -198,7 +214,7 @@ func runBank(args []string) {
 	}
 	most := 0
 	for _, s := range spec.Scenarios {
-		most = max(most, s.Targets)
+		most = max(most, s.enemies())
 	}
 	started := time.Now()
 	scenarioOut := []map[string]any{}
@@ -252,6 +268,9 @@ func runBank(args []string) {
 		if s.Bare {
 			row["bare"] = true
 		}
+		if s.Name != "" {
+			row["name"] = s.Name
+		}
 		if spec.Metric == "clear" {
 			row["pulls"] = pullSummary(result, pulls, fightDurations(s), leastHealth(sheets))
 		}
@@ -276,7 +295,7 @@ func runBank(args []string) {
 		// The rotation's warnings come from the scenarios with the most targets. With fewer targets a rotation
 		// written for any number of them meets notes that are not faults: a multidot capped at the targets
 		// present, a reference to a third target that is not there.
-		if s.Targets == most {
+		if s.enemies() == most {
 			encounterData, _ := protojson.Marshal(input)
 			for _, w := range rotationWarnings(encounterData) {
 				warnings[w] = true
@@ -323,6 +342,11 @@ func scenarioRequest(request *proto.RaidSimRequest, s BankScenario, seed int64, 
 		if i > 0 && s.Bare {
 			input.Encounter.Targets[i].Id = bareEnemyID
 		}
+	}
+	for _, stays := range s.Adds {
+		add := goproto.Clone(target).(*proto.Target)
+		add.Id, add.TargetInputs = loggedAddID, stayInputs(stays)
+		input.Encounter.Targets = append(input.Encounter.Targets, add)
 	}
 	if s.Bare && input.Raid.GetDebuffs() != nil {
 		// Under Expose Armor and Faerie Fire these do nothing to the first target. On the others they would stack up.
@@ -404,9 +428,8 @@ func runScenarios(inputs []*proto.RaidSimRequest, threads int, done func(input i
 	}
 	results := make([]*proto.RaidSimResult, len(inputs))
 	seeds := make([][]int64, len(inputs))
-	// A fight's time grows with its enemies, about half as fast as their number.
-	cost := func(input *proto.RaidSimRequest) float64 {
-		return float64(input.SimOptions.Iterations) * (2 + float64(len(input.Encounter.Targets)))
+	cost := func(input *proto.RaidSimRequest) float64 { // as BankScenario.cost
+		return float64(input.SimOptions.Iterations) * input.Encounter.Duration * (2 + float64(len(input.Encounter.Targets)))
 	}
 	total := 0.0
 	for _, input := range inputs {

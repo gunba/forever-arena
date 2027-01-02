@@ -19,12 +19,23 @@
   "tree_caps": [],
   "forbidden_actions": [
    {
-    "name": "Overpower on an enemy other than the current target (the player does not switch targets to Overpower whichever enemy dodged; a change of target stays allowed)",
+    "name": "Overpower on an enemy other than the current target (the player does not switch targets to Overpower whichever enemy dodged)",
     "aimed_spell_ids": [
      11585
     ]
+   },
+   {
+    "name": "a change of target (put Rend on the other enemies with multidot, after which the player is back on his target)",
+    "target_changes": true
+   },
+   {
+    "name": "Sunder Armor (in the player's raids a second enemy rarely lives long enough to repay it, while the simulator's enemies live the whole fight)",
+    "spell_ids": [
+     11597
+    ]
    }
-  ]
+  ],
+  "playable": true
  },
  "gear_restrictions": [
   "unobtainable",

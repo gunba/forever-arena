@@ -335,7 +335,7 @@ class Arena:
         if self.bank and label not in ('smoke','baseline-smoke'):return self.bank_native(candidate,identity,seed,count,label,folder,request)
         if self.bank:
             # The pre-pull check runs where hostile damage reaches most targets: the bank's most targets, its longest fight.
-            encounter=request['encounter'];most=max(int(k) for k in self.bank['targets'])
+            encounter=request['encounter'];most=max([int(k) for k in self.bank['targets']]+[1+len(r['adds']) for r in self.bank.get('replays') or []])
             encounter['targets']=[copy.deepcopy(encounter['targets'][0]) for _ in range(most)]
             encounter['duration'],encounter['durationVariation']=self.bank['duration_max'],0
         request['simOptions']={'iterations':count,'randomSeed':str(seed),'saveAllValues':True,'useLabeledRands':True}
@@ -409,7 +409,7 @@ class Arena:
             'unused_entries':[{'path':entry['path'],**({'hidden':True} if entry.get('hidden') else {}),
                 'action':json.dumps(entry.get('action'),separators=(',',':'))[:200]} for entry in unused],
             'scenario_results':str(folder/(label+'-scenarios')),
-            'bank_scenarios':[{key:row[key] for key in ('targets','fights','mean_dps','dps_values','durations','starting_rage','opponent','bare') if key in row}
+            'bank_scenarios':[{key:row[key] for key in ('targets','fights','mean_dps','dps_values','durations','starting_rage','opponent','bare','name') if key in row}
                 for row in result['scenarios']]}
 
     def initialize(self):
@@ -417,6 +417,7 @@ class Arena:
         build=self.manifest['build'];fights=self.fights;duration=self.rules['duration_seconds']
         atomic_json(self.root/'display.json',{'title':f'{build} · round {self.manifest.get("chain_round") or 1}',
             'subtitle':f"{len(self.agents)} agents · {fights} fights per score · "+(
+                f"{len({r['name'] for r in self.bank['replays']})} raid bosses" if (self.bank or {}).get('replays') else
                 f"{self.bank['duration_min']:g}–{self.bank['duration_max']:g} s, {', '.join(self.bank['targets'])} targets" if self.bank else f"{duration:g} s encounter")})
         self.record.event('arena_started',model=self.manifest['model'],agents=self.agents,fights=self.fights)
         smoke=self.native(self.baseline_candidate,self.baseline_id,self.search_seed,min(8,self.fights),'baseline-smoke')

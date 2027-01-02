@@ -77,10 +77,10 @@ def player(request):
 class Evolver:
     def __init__(self, setup, rng, engine, threads, policy=None):
         self.setup, self.rng, self.engine, self.threads, self.policy = setup, rng, engine, threads, policy
-        self.many = set(setup['targets']) != {'1'}
+        self.many = set(setup['targets']) != {'1'} or bool(setup.get('replays'))
         low, high = setup.get('duration', [120, 300])
         self.bank = {'targets': setup['targets'], 'duration_min': low, 'duration_max': high, 'scales': setup.get('scales', {}),
-                     'metric': 'dps', **({'bare_adds': setup['bare_adds']} if setup.get('bare_adds') else {})}
+                     'metric': 'dps', **{key: setup[key] for key in ('bare_adds', 'replays') if setup.get(key)}}
         self.base = B.bank_encounter(setup['base'], self.bank)
 
     def request(self, build):
@@ -396,6 +396,7 @@ def tune(build, out, minutes=10, targets=None, talents=False, mutants=24, fights
     worn, used = player(request)['equipment']['items'], player(request)['consumables']
     setup = {'base': request, 'targets': {str(n): float(s) for n, s in targets.items()} if targets else bank['targets'],
              'duration': [bank['duration_min'], bank['duration_max']], 'scales': bank.get('scales', {}), 'bare_adds': bank.get('bare_adds'),
+             'replays': None if targets else bank.get('replays'),
              'outfits': {'own': {'equipment': worn, 'mhImbueId': used.get('mhImbueId'), 'ohImbueId': used.get('ohImbueId')}},
              'playable': (rules.get('identity') or {}).get('playable')}
     rng = random.Random(seed)
