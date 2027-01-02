@@ -98,7 +98,7 @@
           "enchant": 1885
          },
          {
-          "id": 280899,
+          "id": 278537,
           "enchant": 2563
          },
          {
@@ -109,7 +109,7 @@
           "id": 278486
          },
          {
-          "id": 280900,
+          "id": 278459,
           "enchant": 1887
          },
          {
@@ -130,7 +130,7 @@
          },
          {
           "enchant": 1900,
-          "id": 278224
+          "id": 276786
          },
          {
           "id": 278666
@@ -29876,6 +29876,17 @@
      ],
      []
     ]
+   },
+   "again": {
+    "at": "2027-01-02",
+    "bank": "profiles/banks/single.json",
+    "fresh_fights": "1305.4 -> 1316.7",
+    "moves": [
+     "Off hand: Quel'Shalla, the Perfect Darkness",
+     "Hands: Great-Horn Gauntlets",
+     "Feet: Direclaw Greaves"
+    ],
+    "why": "Every PvP item and the crafts that need materials of the open raids are allowed since 2 January 2027."
    }
   },
   "gear_searches": [
