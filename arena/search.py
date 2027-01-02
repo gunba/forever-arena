@@ -188,7 +188,7 @@ do not wait in the scoring queue, do not count as scores and do not fit your bui
   one call take far less time than one call each.
 - `experiment(build, {{'name': function, ...}}, builds=200, fights=120, targets=[2, 5])` measures 10 to 60 changes at once: each
   function edits the candidate it is given, every copy of the build gets a random half of them, and a regression gives each
-  change its own DPS. It finds effects of 0.5 to 1 DPS that one comparison a change cannot, and shows the changes in each
+  change its own DPS. It finds effects of 1 to 2 DPS in far fewer fights than one comparison a change, and shows the changes in each
   other's company. Confirm the best ones together with `compare`.
 - `cast('Bloodthirst', 'rage >= 30 and cd(Whirlwind) > 1s')` makes an APL entry and `E('...')` a condition from text;
   `load`, `save`, `problems` (what is not legal) and `request` handle the files.

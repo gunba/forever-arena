@@ -235,9 +235,9 @@ def compare(builds, **options):
     return '\n'.join(lines)
 
 
-def _regress(rows, values):
+def _regress(rows, values, groups):
     """Least squares with a constant: [(effect, standard error)] of each column of rows, or None for a column that the
-    others determine."""
+    others determine. Rows of one group share their luck, so the error comes from the spread between the groups."""
     rows = [[1.0, *row] for row in rows]
     size = len(rows[0])
     table = [[sum(r[i] * r[j] for r in rows) for j in range(size)] + [float(i == j) for j in range(size)] for i in range(size)]
@@ -254,17 +254,24 @@ def _regress(rows, values):
                 table[j] = [a - factor * b for a, b in zip(table[j], table[i])]
     sums = [sum(r[i] * v for r, v in zip(rows, values)) for i in range(size)]
     effects = [sum(a * b for a, b in zip(table[i][size:], sums)) for i in range(size)]
-    left = sum((v - sum(e * x for e, x in zip(effects, r))) ** 2 for r, v in zip(rows, values)) / max(1, len(rows) - size + len(lost))
-    return [None if i in lost else (effects[i], (left * table[i][size + i]) ** 0.5) for i in range(1, size)]
+    left = [v - sum(e * x for e, x in zip(effects, r)) for r, v in zip(rows, values)]
+    names = sorted(set(groups))
+    def error(i):
+        shares = dict.fromkeys(names, 0.0)
+        for r, u, g in zip(rows, left, groups):
+            shares[g] += u * sum(a * x for a, x in zip(table[i][size:], r))
+        return (sum(s * s for s in shares.values()) * len(names) / (len(names) - 1) * (len(rows) - 1) / max(1, len(rows) - size + len(lost))) ** 0.5
+    return [None if i in lost else (effects[i], error(i)) for i in range(1, size)]
 
 
-def experiment(build, changes, builds=200, fights=120, targets=None, seed=None, threads=None):
+def experiment(build, changes, builds=200, fights=120, targets=None, seed=None, threads=None, sets=20):
     """What each of many changes to a build is worth, measured together. changes is {name: function}, each function
     editing the candidate it is given; functions in one {name: [function, ...]} exclude each other. Each of `builds`
-    copies gets a random half of the changes, and a regression over their scores gives every change its own DPS and
-    standard error, in the company of the others: 200 copies resolve effects of 0.5 to 1 DPS, which one comparison a
-    change cannot. Leave out changes that cost tens of DPS, such as dropping Whirlwind: they swamp the small ones.
-    Confirm the best ones together with compare(). Returns a table, the best first."""
+    copies gets a random half of the changes, and a regression over their gains gives every change its own DPS and
+    standard error, in the company of the others. The copies fight in `sets` groups, each on fights of its own beside
+    the build, because what changes gain on the same fights shares those fights' luck. Leave out changes that cost
+    tens of DPS, such as dropping Whirlwind: they swamp the small ones. Confirm the best ones together with
+    compare(): the best of many changes looks better than it is. Returns a table, the best first."""
     rng, columns = random.Random(seed), []
     for name, change in changes.items():
         options = change if isinstance(change, (list, tuple)) else [change]
@@ -279,13 +286,15 @@ def experiment(build, changes, builds=200, fights=120, targets=None, seed=None, 
             if row[-1]:
                 option(copies[str(number)])
         drawn.append(row)
-    found = measure(copies, targets=targets, fights=fights, base=build, threads=threads)
+    found = {}
+    for group in range(sets):
+        found.update(measure({str(n): copies[str(n)] for n in range(group, builds, sets)}, targets=targets, fights=fights, base=build, threads=threads))
     sound = [n for n in range(builds) if 'error' not in found[str(n)]]
     if len(sound) < len(columns) + 10:
         raise ValueError(f'{builds - len(sound)} of {builds} copies failed, such as: '
                          + next((found[str(n)]['error'][:300] for n in range(builds) if n not in sound), 'too few copies for the changes'))
     keys = sorted(found[str(sound[0])], key=lambda k: k != 'score')
-    effects = {k: _regress([drawn[n] for n in sound], [found[str(n)][k][0] for n in sound]) for k in keys}
+    effects = {k: _regress([drawn[n] for n in sound], [found[str(n)][k][0] for n in sound], [n % sets for n in sound]) for k in keys}
     order = sorted(range(len(columns)), key=lambda i: -(effects[keys[0]][i] or (-1e9,))[0])
     lines = [f'{len(sound)} copies of {len(columns)} changes' + (f', {builds - len(sound)} failed' if len(sound) < builds else '')]
     return '\n'.join(lines + [f'{columns[i][2]:40} ' + '  '.join(f'{k}: ' + ('{:+.1f} +-{:.1f}'.format(*effects[k][i]) if effects[k][i] else 'not told apart')

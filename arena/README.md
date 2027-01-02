@@ -90,7 +90,7 @@ print(timeline(c, targets=1, seed=7, start=0, end=20))                    # one 
 These fights are the agent's own: they skip the scoring queue, count for nothing and are not recorded.
 
 `experiment(build, {'name': function, ...})` measures many changes at once: each of 200 copies of the build gets a random half of
-them, and a regression over their fights gives every change its own DPS, down to effects of 0.5 to 1 DPS.
+them, and a regression over their gains gives every change its own DPS, with an error taken from twenty separate sets of fights.
 
 `./tune build.json out.json --minutes 10` in a warrior's workspace climbs from a build by random changes to its rotation on such
 fights (`arena/evolve.py`), `--talents` moves talent points too, and `--targets 2=.5,4=.5` chooses the fights.
