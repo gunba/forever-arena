@@ -89,6 +89,8 @@ def val(value):
 def action(act):
     """An action, without its condition, as text."""
     act = {k: v for k, v in act.items() if k != 'condition'}
+    if not act:
+        return 'nothing'  # the web sim saves a line whose action was never chosen
     (kind, body), = act.items()
     if kind == 'castSpell':
         return 'cast ' + name(body)

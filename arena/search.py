@@ -177,6 +177,20 @@ Each score uses {args.fights} complete fights of the official WoWSims Forever si
 ./sim options         # the class options you may set
 ```
 
+## Trying builds without scoring them
+
+`lab.py` is a Python library for this workspace: run `python3` here with `from lab import *`. Its fights are its own, so they
+do not wait in the scoring queue, do not count as scores and do not fit your build to the scoring fights.
+
+- `compare({{'name': build, ...}}, targets=[1, 3, 8], fights=1000)` runs any number of builds together, paired with the
+  starting build on the same fights, and gives each one's gain with its standard error at each number of enemies and in the
+  round's score. Without `targets` it covers every number of enemies. `measure` gives the same as numbers. Many builds in
+  one call take far less time than one call each.
+- `cast('Bloodthirst', 'rage >= 30 and cd(Whirlwind) > 1s')` makes an APL entry and `E('...')` a condition from text;
+  `load`, `save`, `problems` (what is not legal) and `request` handle the files.
+- `breakdown(build, targets=1)` shows casts, damage, crits, rage by source, rage lost at the cap and buff uptimes;
+  `timeline(build, targets=1, start=0, end=30)` is the log of one fight.
+
 ## What you can change
 {locked_section(args)}
 `candidate.json` holds the whole build. Any field you leave out keeps the starting value:
@@ -228,6 +242,14 @@ numbered findings from earlier rounds of this build, is `{root/ledger.RENDERED}`
     shutil.copy2(root/'talents.json',workspace/'talents.json')
     (workspace/'rules.json').symlink_to(root/'rules.json')
     (workspace/'catalog.json').symlink_to(root/'catalog.json')
+    (workspace/'lab.py').write_text(f'''"""The workshop for this workspace ({root}/source/workshop.py): from lab import *"""
+import sys
+from pathlib import Path
+sys.path.insert(0, {str(root/'source')!r})
+import workshop
+workshop.WORKSPACE = Path(__file__).resolve().parent
+from workshop import *
+''')
     wrapper=workspace/'sim'
     wrapper.write_text('#!/bin/sh\nexec '+shlex.quote(sys.executable)+' '+shlex.quote(str(root/'source/sim_cli.py'))+' '+shlex.quote(str(workspace))+' "$@"\n')
     wrapper.chmod(0o700)
@@ -792,6 +814,9 @@ async def campaign(args):
         '--output',str(root/'catalog.json')],capture_output=True,text=True,timeout=120)
     if catalog.returncode:raise RuntimeError('Could not list the legal gear: '+catalog.stderr[-2000:])
     game_names.collect(root,UPSTREAM)
+    tooltips=decode((UPSTREAM/'assets/database/tooltips.json').read_text())
+    atomic_json(root/'id-names.json',{'spells':{i:t['n'] for i,t in tooltips['spells'].items() if t.get('n')},
+        'items':{i['id']:i['name'] for i in decode((ROOT/'build/db.json').read_text())['items']}})
     upstream_commit=subprocess.run(['git','-C',str(UPSTREAM),'rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()
     names=[f'agent-{i+1:02d}' for i in range(args.agents)]
     def disjoint(seed,count):
@@ -840,7 +865,8 @@ async def campaign(args):
     args.combination_lead=names[-1] if args.combination_lead and len(names)>1 else None
     snapshots=root/'source';snapshots.mkdir()
     source_files=[HERE/name for name in ('arena.py','profiles.py','sim_cli.py','candidate_diff.py','build_identity.py','search.py',
-        'run_record.py','ledger.py','prompt_styles.py','leader_cli.py','candidate.py','raid.py','transcripts.py','game_names.py','bank.py')]
+        'run_record.py','ledger.py','prompt_styles.py','leader_cli.py','candidate.py','raid.py','transcripts.py','game_names.py','bank.py',
+        'workshop.py')]
     for path in source_files:shutil.copy2(path,snapshots/path.name)
     seed_text=f'{name}:{chain_round or 1}:{root.name}'
     variations=[entry['prompt'] for entry in challenge_prompt_plan(name,args.agents,None,seed_text,prompt_families(args))] if args.challenge else ['']*args.agents

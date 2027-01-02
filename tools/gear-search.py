@@ -94,7 +94,7 @@ def main():
     else:
         run = run_dir(args.run)
         bank = json.loads((run / 'rules.json').read_text())['bank']
-        G.ENGINE = run / 'engine/arena-sim'
+        G.use_engine(run / 'engine/arena-sim')
     profile = PR.load(args.profile)
     if args.require_set:
         sets = [{'sets': [int(i) for i in ids.split(',')], 'pieces': int(pieces)}
@@ -111,7 +111,7 @@ def main():
     out = Path(args.out) if args.out else OUT / f'{args.profile}{"_single" if args.single_target else ""}.request.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     stem = out.name.removesuffix('.json').removesuffix('.request')
-    G.ENGINE = Path(shutil.copy2(G.ENGINE, out.parent / f'{stem}.arena-sim'))
+    G.use_engine(shutil.copy2(G.ENGINE, out.parent / f'{stem}.arena-sim'))
     scorer = G.Scorer(bank, areas=start['encounter'].get('areaTypes') or [])
     catalog = PR.catalog_for(start, policy)
     if args.refit:

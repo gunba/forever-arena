@@ -7,7 +7,7 @@ enchants, consumables, the raid buffs and debuffs its raid can provide, its part
 
 ```
 upstream/          wowsims/forever, pinned; never edited
-engine/            Go module around upstream: arena-sim sim | check | catalog | export
+engine/            Go module around upstream: arena-sim sim | bank | batch | check | catalog | export
 tools/             build.sh, update-upstream.sh, presets/ (exports upstream's preset builds)
 profiles/          the maintained build profiles, gear-policy.json, upstream-presets/ (their references)
 arena/             launcher, evaluator, leader, suite, ledger, dashboard; see arena/README.md
@@ -44,7 +44,12 @@ caches go to `~/.cache/go-mod` and `~/.cache/gopath`; Go itself comes from `PATH
   lists the entries whose removal leaves every fight's DPS unchanged: each is screened alone on the first fights of
   every scenario, then the survivors are removed together on the whole bank one at a time, so of two entries that
   stand in for each other only one is listed. Hidden entries are always listed.
-- `check --request R --policy P` lists everything that makes the first player illegal.
+- `batch --requests F.jsonl --bank B --output O.jsonl [--policy P] [--values] [--threads N]` scores many requests, one a
+  line, on the same bank in one process: a line of DPS and scenarios each, with every fight's DPS when `--values` is
+  set. Starting the engine takes as long as a few hundred fights, so searches over many small scores run here
+  (`run_batch` in `arena/bank.py`).
+- `check --request R --policy P` lists everything that makes the first player illegal; `check --requests F.jsonl`
+  does it for many requests, a line of `{"legal", "problems"}` each.
 - `catalog --request R --policy P` lists what that player may use: items by slot with stats, sources and
   faction; enchants by slot; consumables by type and stacking group; races and professions; and the
   currently equipped items whether or not they are allowed.
@@ -91,7 +96,9 @@ and Blackwing Lair quest rewards). Links of builds that wear them open in the we
 
 `tools/gear-search.py` finds a build's best gear by single swaps and set combinations; `tools/slot-ranking.py` ranks
 every legal item for chosen slots (weapons, rings) against a build, each alone in its slot. Both change a weapon's
-stone for its counterpart (weightstone or sharpening stone) when a swap needs the other kind.
+stone for its counterpart (weightstone or sharpening stone) when a swap needs the other kind. `tools/evolve.py` evolves
+several warrior designs side by side (talents, rotation and weapons together), to find starts for a round that are far
+from the best known build.
 
 ## Profiles
 
@@ -169,7 +176,8 @@ starting build; holdout checks report the parse too) against 1–5 copies of the
 count), so an APL tuned to one fight length or one target count loses. A fight's score is its DPS times its target
 count's scale, the starting build's single-target DPS over its DPS at that count, measured once on a 25,000-fight
 calibration bank when a lineage starts (`reference_dps` and `scales` in `rules.json`), so the starting build scores
-its single-target DPS and each count weighs by its share of fights. Every APL entry whose removal changes no fight of
+its single-target DPS and each count weighs by its share of fights. A bank without single-target fights
+(`profiles/banks/raid_few.json`, `raid_many.json`) scales to its fewest targets instead. Every APL entry whose removal changes no fight of
 the bank costs 0.5% of the score (`unused_entry_penalty_pct`); scores list those entries, and break the paired gain
 down by target count and by fight length. The starting build is cleaned of unused entries on the calibration bank
 and on the round's search bank before the round. The bank is inherited by `--continue-from` rounds, with the

@@ -1,0 +1,20 @@
+{
+ "targets": {
+  "5": 0.25,
+  "6": 0.2,
+  "7": 0.17,
+  "8": 0.15,
+  "9": 0.12,
+  "10": 0.11
+ },
+ "duration": {
+  "min": 120,
+  "max": 300
+ },
+ "bare_adds": {
+  "share": 0.75,
+  "armor": 2755
+ },
+ "unused_entry_penalty_pct": 0.5,
+ "screen_fights": 20
+}

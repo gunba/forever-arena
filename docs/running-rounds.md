@@ -97,6 +97,13 @@ agents; in a harness where agents cannot message each other, run with `--no-lead
 bonuses slot by slot on the simulator alone, with no model cost; `--deny IDS` refuses items for one search and
 `--out FILE` keeps the result. `THREADS` and `WORKERS` set its parallelism.
 
+## Designs without agents
+
+Agents start from one build and mostly improve that build. `tools/evolve.py SETUP OUT` first evolves several warrior
+designs side by side (Mortal Strike, two-handed Fury, a shield and so on), each in an island of its own, by random
+changes to talents, rotation and weapons. Islands that stay far behind stop early. Give a round the best result as its
+start, or the results of several designs as the starts of several rounds.
+
 ## Rules that keep results comparable
 
 - `upstream/` is never edited; `tools/update-upstream.sh` moves it to upstream's latest version between rounds.

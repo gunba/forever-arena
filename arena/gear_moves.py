@@ -7,7 +7,6 @@ the combined build still gains 0.5 DPS. Single-item swaps cannot find a set bonu
 once (on 20 November the rogue's searches never tried Stormshroud's three pieces together, worth about 50 DPS), so
 every item set is also tried as combinations of its legal pieces."""
 import copy, functools, itertools, json, os
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import bank as banks
@@ -15,8 +14,7 @@ import profiles as PR
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / 'build/db.json'
-# The engine the scores use. A long job sets a copy of build/arena-sim: launching an arena round rebuilds that file,
-# which fails the runs of a job already under way ("Text file busy") or switches it to another engine part way.
+# The engine the scores use; use_engine sets another.
 ENGINE = ROOT / 'build/arena-sim'
 THREADS = int(os.environ.get('THREADS', '4'))
 WORKERS = int(os.environ.get('WORKERS', '5'))
@@ -26,6 +24,14 @@ SLOTS = {0: 'head', 1: 'neck', 2: 'shoulder', 3: 'back', 4: 'chest', 5: 'wrist',
          16: 'ranged'}
 SLOT_NAMES = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Ring 1',
               'Ring 2', 'Trinket 1', 'Trinket 2', 'Main hand', 'Off hand', 'Ranged']
+
+
+def use_engine(path):
+    """Scores and legality checks run on this engine from now on. A long job sets a copy of build/arena-sim: a new build
+    or a round's launch replaces that file, which fails a job under way ("Text file busy") or switches its engine part
+    way."""
+    global ENGINE
+    ENGINE = PR.ENGINE = Path(path)
 
 
 def player(request):
@@ -81,8 +87,13 @@ class Scorer:
         return total, {k: sum(d * f for d, f in v) / sum(f for _, f in v) for k, v in sorted(by.items())}
 
     def many(self, requests, fights, seed):
-        with ThreadPoolExecutor(WORKERS) as pool:
-            return list(pool.map(lambda r: self.score(r, fights, seed)[0], requests))
+        """The bank's scaled DPS of each request, all on the same fights."""
+        scores = banks.run_batch(ENGINE, [self.encounter(r) for r in requests],
+                                 banks.scenarios(self.bank, seed, fights, ablate=False), THREADS * WORKERS)
+        for score in scores:
+            if score.get('error'):
+                raise ValueError(score['error'])
+        return [score['dps'] for score in scores]
 
 
 @functools.cache
@@ -99,45 +110,72 @@ def label(move):
 
 
 def wear(request, move, policy, on_use):
-    """The request with the move's items in their slots, keeping each worn enchant where it still fits (a two-hander
-    empties the off hand) and changing a weapon's stone for its counterpart when the new weapon cannot take it, and a cast at the top of the priority list for each item with an on-use effect, which the
-    rotation does not otherwise use; None if not legal or if it changes nothing."""
-    request = copy.deepcopy(request)
-    items = equipment(request)
-    if all(slot < len(items) and items[slot].get('id') == item['id'] for slot, item in move):
-        return None
-    for slot, item in move:
-        worn = items[slot] if slot < len(items) else {}
-        items[slot] = {'id': item['id'], **({'enchant': worn['enchant']} if worn.get('enchant') else {})}
-        if slot == 14 and str(item.get('kind', '')).startswith('TwoHand'):
-            items[15] = {}
-    if PR.legality(request, policy):
+    """wear_all for one move."""
+    return wear_all(request, [move], policy, on_use)[0]
+
+
+def wear_all(request, moves, policy, on_use):
+    """For each move, the request with its items in their slots, keeping each worn enchant where it still fits (a
+    two-hander empties the off hand) and changing a weapon's stone for its counterpart when the new weapon cannot take
+    it, and a cast at the top of the priority list for each item with an on-use effect, which the rotation does not
+    otherwise use; None if not legal or if it changes nothing. The moves' legality is checked together, as starting the
+    engine takes far longer than a check."""
+    worn = equipment(request)
+    built = {}
+    for n, move in enumerate(moves):
+        if all(slot < len(worn) and worn[slot].get('id') == item['id'] for slot, item in move):
+            continue
+        built[n] = copy.deepcopy(request)
+        items = equipment(built[n])
         for slot, item in move:
-            trial = copy.deepcopy(request)
-            equipment(trial)[slot].pop('enchant', None)
-            if len(PR.legality(trial, policy)) < len(PR.legality(request, policy)):
-                request = trial
+            old = items[slot] if slot < len(items) else {}
+            items[slot] = {'id': item['id'], **({'enchant': old['enchant']} if old.get('enchant') else {})}
+            if slot == 14 and str(item.get('kind', '')).startswith('TwoHand'):
+                items[15] = {}
+    problems = dict(zip(built, PR.legality_many(list(built.values()), policy))) if built else {}
+
+    def improve(change):
+        """Apply change(n, a copy of build n) to every build that is not legal, and keep it where it leaves fewer
+        problems; change returns whether it did anything."""
+        trials = {}
+        for n in [n for n in built if problems[n]]:
+            trial = copy.deepcopy(built[n])
+            if change(n, trial):
+                trials[n] = trial
+        for (n, trial), left in zip(trials.items(), PR.legality_many(list(trials.values()), policy) if trials else ()):
+            if len(left) < len(problems[n]):
+                built[n], problems[n] = trial, left
+
+    def without_enchant(part):
+        def change(n, trial):
+            return part < len(moves[n]) and equipment(trial)[moves[n][part][0]].pop('enchant', None) is not None
+        return change
+
+    def other_stone(key):
+        def change(n, trial):
+            consumables = player(trial).get('consumables', {})
+            if consumables.get(key) not in stone_counterparts():
+                return False
+            consumables[key] = stone_counterparts()[consumables[key]]
+            return True
+        return change
+
+    for part in range(max(map(len, moves), default=0)):
+        improve(without_enchant(part))
     for key in ('mhImbueId', 'ohImbueId'):
-        stone = player(request).get('consumables', {}).get(key)
-        if PR.legality(request, policy) and stone in stone_counterparts():
-            trial = copy.deepcopy(request)
-            player(trial)['consumables'][key] = stone_counterparts()[stone]
-            if len(PR.legality(trial, policy)) < len(PR.legality(request, policy)):
-                request = trial
-    if PR.legality(request, policy):
-        return None
-    for _, item in move:
-        cast = {'action': {'castSpell': {'spellId': {'itemId': item['id']}}}}
-        if item['id'] in on_use and cast not in player(request)['rotation']['priorityList']:
-            player(request)['rotation']['priorityList'].insert(0, cast)
-    return request
+        improve(other_stone(key))
+    for n, build in built.items():
+        for _, item in moves[n]:
+            cast = {'action': {'castSpell': {'spellId': {'itemId': item['id']}}}}
+            if item['id'] in on_use and cast not in player(build)['rotation']['priorityList']:
+                player(build)['rotation']['priorityList'].insert(0, cast)
+    return [built[n] if n in built and not problems[n] else None for n in range(len(moves))]
 
 
 def screen(scorer, base, moves, policy, on_use, steps):
     """Tries each (group, move) from base on each (fights, seed, keep) step in turn and returns (gain, group, move) for
     those kept after the last; keep(rows) picks the rows a step passes on."""
-    with ThreadPoolExecutor(WORKERS) as pool:
-        built = list(pool.map(lambda m: wear(base, m[1], policy, on_use), moves))
+    built = wear_all(base, [move for _, move in moves], policy, on_use)
     rows = [(0.0, g, m, r) for (g, m), r in zip(moves, built) if r is not None]
     for fights, seed, keep in steps:
         if not rows:

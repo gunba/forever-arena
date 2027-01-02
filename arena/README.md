@@ -76,6 +76,19 @@ legality check (gear policy, equip rules, enchants, consumable stacking, race an
 rejection names the rule. A candidate whose rotation adds simulator warnings the starting build did not
 have is rejected too. The encounter, raid size and player scenario settings cannot change.
 
+A workspace also has `lab.py`, which opens `arena/workshop.py` on the run's pinned engine, bank and starting build:
+
+```python
+from lab import *
+c = load('candidate.json')
+c['rotation']['priorityList'].insert(0, cast('Bloodthirst', 'rage >= 30 and (cd(Whirlwind) > 1s or targets == 1)'))
+print(compare({'bloodthirst first': c}, targets=[1, 3, 8], fights=1000))  # paired with the starting build
+print(breakdown(c, targets=1))                                            # casts, damage and rage by ability
+print(timeline(c, targets=1, seed=7, start=0, end=20))                    # one fight, event by event
+```
+
+These fights are the agent's own: they skip the scoring queue, count for nothing and are not recorded.
+
 Every task asks the agent to keep a working theory of what limits the build and to record it with
 `./sim theory` before testing it; the dashboard shows it and the ledger quotes it.
 

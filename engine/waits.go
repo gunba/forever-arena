@@ -25,25 +25,22 @@ type Wait struct {
 }
 
 // splitWaits takes the waits out of a request's JSON and returns the simulator's message and the waits.
-func splitWaits(data []byte) ([]byte, []Wait) {
+func splitWaits(data []byte) ([]byte, []Wait, error) {
 	fields := map[string]json.RawMessage{}
 	if err := json.Unmarshal(data, &fields); err != nil {
-		fail("request: " + err.Error())
+		return nil, nil, err
 	}
 	raw, ok := fields[WaitsKey]
 	if !ok {
-		return data, nil
+		return data, nil, nil
 	}
 	delete(fields, WaitsKey)
 	var waits []Wait
 	if err := json.Unmarshal(raw, &waits); err != nil {
-		fail(WaitsKey + ": " + err.Error())
+		return nil, nil, fmt.Errorf("%s: %w", WaitsKey, err)
 	}
 	rest, err := json.Marshal(fields)
-	if err != nil {
-		fail(err.Error())
-	}
-	return rest, waits
+	return rest, waits, err
 }
 
 // CompileWaits writes the waits into the first player's rotation as standard APL conditions, so the build

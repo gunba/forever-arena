@@ -23,7 +23,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fail("usage: arena-sim sim|bank|check|stats|catalog|export|import|compile [flags]")
+		fail("usage: arena-sim sim|bank|batch|check|stats|catalog|export|import|compile [flags]")
 	}
 	registerAll()
 	switch os.Args[1] {
@@ -31,6 +31,8 @@ func main() {
 		runSim(os.Args[2:])
 	case "bank":
 		runBank(os.Args[2:])
+	case "batch":
+		runBatch(os.Args[2:])
 	case "check":
 		runCheck(os.Args[2:])
 	case "stats":
@@ -60,21 +62,31 @@ func readRequest(path string) (*proto.RaidSimRequest, []byte) {
 	if err != nil {
 		fail(err.Error())
 	}
-	data, waits := splitWaits(data)
-	request := &proto.RaidSimRequest{}
-	if err := protojson.Unmarshal(data, request); err != nil {
+	request, compiled, err := parseRequest(data)
+	if err != nil {
 		fail("request: " + err.Error())
 	}
+	return request, compiled
+}
+
+// parseRequest is readRequest on the JSON itself.
+func parseRequest(data []byte) (*proto.RaidSimRequest, []byte, error) {
+	data, waits, err := splitWaits(data)
+	if err != nil {
+		return nil, nil, err
+	}
+	request := &proto.RaidSimRequest{}
+	if err := protojson.Unmarshal(data, request); err != nil {
+		return nil, nil, err
+	}
 	if len(waits) == 0 {
-		return request, data
+		return request, data, nil
 	}
 	if err := CompileWaits(request, waits); err != nil {
-		fail(err.Error())
+		return nil, nil, err
 	}
-	if data, err = protojson.Marshal(request); err != nil {
-		fail(err.Error())
-	}
-	return request, data
+	data, err = protojson.Marshal(request)
+	return request, data, err
 }
 
 // runCompile writes the request with its waits compiled into the rotation: a standard RaidSimRequest, as
@@ -226,11 +238,33 @@ func rotationWarnings(data []byte) []string {
 func runCheck(args []string) {
 	flags := flag.NewFlagSet("check", flag.ExitOnError)
 	requestPath := flags.String("request", "", "RaidSimRequest JSON file")
+	requestsPath := flags.String("requests", "", "or a file with one RaidSimRequest in JSON a line: writes a result a line and exits 0")
 	policyPath := flags.String("policy", "", "gear policy JSON")
 	flags.Parse(args)
+	policy := readPolicy(*policyPath)
+	verdict := func(problems []string) map[string]any {
+		return map[string]any{"legal": len(problems) == 0, "problems": problems}
+	}
+	if *requestsPath != "" {
+		data, err := os.ReadFile(*requestsPath)
+		if err != nil {
+			fail(err.Error())
+		}
+		lines := json.NewEncoder(os.Stdout)
+		for _, line := range bytes.Split(bytes.TrimSpace(data), []byte("\n")) {
+			problems := []string{}
+			if request, _, err := parseRequest(line); err != nil {
+				problems = []string{"request: " + err.Error()}
+			} else {
+				problems = append(problems, CheckRequest(request, policy)...)
+			}
+			lines.Encode(verdict(problems))
+		}
+		return
+	}
 	request, _ := readRequest(*requestPath)
-	problems := CheckRequest(request, readPolicy(*policyPath))
-	writeJSON("-", map[string]any{"legal": len(problems) == 0, "problems": problems})
+	problems := CheckRequest(request, policy)
+	writeJSON("-", verdict(problems))
 	if len(problems) > 0 {
 		os.Exit(1)
 	}

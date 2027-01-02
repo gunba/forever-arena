@@ -46,14 +46,14 @@ def main():
     else:
         run = run_dir(args.run)
         bank = json.loads((run / 'rules.json').read_text())['bank']
-        G.ENGINE = run / 'engine/arena-sim'
+        G.use_engine(run / 'engine/arena-sim')
     profile = PR.load(args.profile)
     policy = PR.policy_for(profile)
     start = json.loads(Path(args.start).read_text()) if args.start else profile['request']
     slots = args.slots.split(',')
     out = Path(args.out) if args.out else OUT / f'{args.profile}.{"_".join(slots)}.json'
     out.parent.mkdir(parents=True, exist_ok=True)
-    G.ENGINE = Path(shutil.copy2(G.ENGINE, out.parent / f'{out.stem}.arena-sim'))
+    G.use_engine(shutil.copy2(G.ENGINE, out.parent / f'{out.stem}.arena-sim'))
     scorer = G.Scorer(bank, areas=start['encounter'].get('areaTypes') or [])
     catalog = PR.catalog_for(start, policy)
     listed = {i['id']: i for items in catalog['slots'].values() for i in items}
@@ -68,8 +68,9 @@ def main():
         for index in INDEX[name]:
             items = [i for i in catalog['slots'].get(G.SLOTS[index], []) if not i.get('random_suffixes')
                      and i.get('ilvl', 0) >= args.min_ilvl and i.get('quality') in ('Rare', 'Epic', 'Legendary')]
-            rows = [(i, G.wear(start, ((index, i),), policy, on_use)) for i in items if i['id'] != worn[index].get('id')]
-            rows = [(i, r) for i, r in rows if r is not None]
+            items = [i for i in items if i['id'] != worn[index].get('id')]
+            builds = G.wear_all(start, [((index, i),) for i in items], policy, on_use)
+            rows = [(i, r) for i, r in zip(items, builds) if r is not None]
             print(f'{G.SLOT_NAMES[index]}: {len(rows)} items', flush=True)
             scored = {}
             for fights, seed in ((args.screen, 9191000001), (args.fights, 9292000001)):

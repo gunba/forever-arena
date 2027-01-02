@@ -1,0 +1,5112 @@
+{
+ "key": "warrior_arms_raid_bis",
+ "label": "Arms (two-handed weapon) raid best in slot on single targets in Hyjal Summit, any talents: every obtainable item including the open raids' loot seen on Wowhead (Hyjal Summit, the Barrow Deeps, Onyxia's Lair; engine/items/wowhead.json), Onyxia's head quest rewards and The Watchers' rings up to Exalted, all crafts, PvP gear of every rank, battleground and other reputation rewards and the Natural flasks; no Darkmoon Faire rewards, world boss loot or items of no known source",
+ "class": "ClassWarrior",
+ "spec": "SpecDpsWarrior",
+ "raid": {
+  "size": 20,
+  "party": [
+   "Druid",
+   "Hunter",
+   "Shaman",
+   "Warrior"
+  ]
+ },
+ "gear_restrictions": [
+  "unobtainable",
+  "no_adaptive"
+ ],
+ "allow_restrictions": [
+  "watchers"
+ ],
+ "allow_items": {
+  "278496": "Starbreaker Gauntlets: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "278500": "Convergence Plate: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "278503": "Boots of Hidden Tracks: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "278504": "Gharalis' Nightmare: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "279047": "Black Court Bindings: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "279493": "Chillhowl's Dominion: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "279496": "Broodweaver's Sabatons: raid loot seen on Wowhead (10 Dec 2026), item level 75 above the policy's cap",
+  "18403": "Dragonslayer's Signet: Onyxia head quest reward; Onyxia's Lair opened 9 Dec 2026",
+  "18404": "Onyxia Tooth Pendant: Onyxia head quest reward; Onyxia's Lair opened 9 Dec 2026",
+  "18406": "Onyxia Blood Talisman: Onyxia head quest reward; Onyxia's Lair opened 9 Dec 2026",
+  "278497": "raid loot above the item level cap (Wowhead, 75)",
+  "278498": "raid loot above the item level cap (Wowhead, 75)",
+  "278499": "raid loot above the item level cap (Wowhead, 75)",
+  "278501": "raid loot above the item level cap (Wowhead, 75)",
+  "278505": "raid loot above the item level cap (Wowhead, 75)",
+  "278506": "raid loot above the item level cap (Wowhead, 75)",
+  "278507": "raid loot above the item level cap (Wowhead, 75)",
+  "279494": "raid loot above the item level cap (Wowhead, 75)",
+  "279495": "raid loot above the item level cap (Wowhead, 75)",
+  "279497": "raid loot above the item level cap (Wowhead, 75)",
+  "278488": "raid loot above the item level cap (Thaloruun, Crown of the Wild King, item level 75)",
+  "278502": "raid loot above the item level cap (Stillwind's Bindings, item level 75)"
+ },
+ "allow_consumables": [
+  274273,
+  274274,
+  274275,
+  274276
+ ],
+ "deny_items": {
+  "10725": "Gnomish Battle Chicken: only a Gnomish engineer can make and use it, and Jordan is not one (26 Dec 2026)"
+ },
+ "deny_consumables": {
+  "8956": "Oil of Immolation: it only gains when used about 8 times a minute within half a second of a main-hand swing, which nobody does by hand, and the addon presses no consumables (31 Dec 2026)"
+ },
+ "identity": {
+  "anchor_talents": "30303213132215201-05050005012-1",
+  "tree_slack": 3,
+  "tree_floors": [],
+  "tree_caps": [],
+  "weapon_style": "two-hand",
+  "forbidden_actions": [
+   {
+    "name": "Overpower on an enemy other than the current target (the player does not switch targets to Overpower whichever enemy dodged; a change of target stays allowed)",
+    "aimed_spell_ids": [
+     11585
+    ]
+   }
+  ]
+ },
+ "request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "Arms",
+       "race": "RaceWindshaperSkyborne",
+       "class": "ClassWarrior",
+       "equipment": {
+        "items": [
+         {
+          "id": 278488,
+          "enchant": 2543
+         },
+         {
+          "id": 279498,
+          "enchant": 856
+         },
+         {
+          "id": 278915
+         },
+         {
+          "id": 18204,
+          "enchant": 7667
+         },
+         {
+          "id": 278452,
+          "enchant": 1891
+         },
+         {
+          "id": 278948,
+          "enchant": 1885
+         },
+         {
+          "id": 278239,
+          "enchant": 2563
+         },
+         {
+          "id": 278308
+         },
+         {
+          "id": 278486,
+          "enchant": 2543
+         },
+         {
+          "id": 278459,
+          "enchant": 1887
+         },
+         {
+          "id": 278311
+         },
+         {
+          "id": 280212
+         },
+         {
+          "id": 11815
+         },
+         {
+          "id": 22321
+         },
+         {
+          "id": 272604,
+          "enchant": 1900
+         },
+         {},
+         {
+          "id": 278666
+         }
+        ]
+       },
+       "consumables": {
+        "elixirIds": [
+         6373,
+         9264,
+         13452,
+         13454,
+         17708,
+         247755
+        ],
+        "explosiveId": 18641,
+        "extraIds": [
+         8410,
+         10646,
+         12217,
+         12451,
+         12460
+        ],
+        "flaskId": 274274,
+        "foodId": 20452,
+        "mhImbueId": 18262,
+        "offensivePotId": 250953,
+        "ohImbueId": 18262,
+        "resourcePotId": 13442
+       },
+       "dpsWarrior": {
+        "options": {
+         "classOptions": {
+          "defaultStance": "WarriorStanceBerserker",
+          "startingRage": 50,
+          "stanceSnapshot": true,
+          "useBattleShout": true,
+          "queueDelay": 250
+         }
+        }
+       },
+       "talentsString": "30303213132215201-05050005012-1",
+       "profession1": "Engineering",
+       "profession2": "Blacksmithing",
+       "rotation": {
+        "type": "TypeAPL",
+        "simple": {},
+        "prepullActions": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 18499
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-4.5s"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Pre-pull: Stance"
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-4s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 2687
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-3s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 11551
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-3s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1329555
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.5s"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Pre-pull: Move"
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-0.9s"
+           }
+          }
+         }
+        ],
+        "priorityList": [
+         {
+          "hide": true,
+          "action": {
+           "groupReference": {
+            "groupName": "Recklessness ON/OFF"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Stance Dance ON/OFF"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Hamstring Weave ON/OFF"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Engineering"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "CD: Trinkets"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "1"
+              }
+             }
+            }
+           },
+           "groupReference": {
+            "groupName": "Sunder Armor"
+           }
+          }
+         },
+         {
+          "hide": true,
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "1"
+              }
+             }
+            }
+           },
+           "groupReference": {
+            "groupName": "Sunder Armor: Refresh"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Offensive Potion: Rage"
+                 }
+                }
+               }
+              },
+              {
+               "multipleCdUsages": {
+                "targetSpellId": {
+                 "otherId": "OtherActionOffensivePotion"
+                },
+                "offset": {
+                 "const": {
+                  "val": "0ms"
+                 }
+                },
+                "alignCdEnd": true
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionOffensivePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "or": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Resource Potion: Rage"
+                 }
+                }
+               }
+              },
+              {
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpEq",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "1"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "15"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionResourcePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Offensive Potion: Rage"
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "15"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionOffensivePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "CD: Racials"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "multipleCdUsages": {
+             "targetSpellId": {
+              "spellId": 12328
+             },
+             "offset": {
+              "const": {
+               "val": "0ms"
+              }
+             },
+             "alignCdEnd": true
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 12328
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Recklessness: Used"
+               }
+              },
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 2458
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "spellTimeToReady": {
+                  "spellId": {
+                   "spellId": 2458
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0s"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "spellTimeToReady": {
+                  "spellId": {
+                   "spellId": 1719
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0s"
+                 }
+                }
+               }
+              },
+              {
+               "multipleCdUsages": {
+                "targetSpellId": {
+                 "spellId": 1719
+                },
+                "offset": {
+                 "const": {
+                  "val": "0ms"
+                 }
+                },
+                "alignCdEnd": true
+               }
+              }
+             ]
+            }
+           },
+           "strictSequence": {
+            "actions": [
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 2458
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 1719
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Recklessness: Used"
+               }
+              },
+              {
+               "multipleCdUsages": {
+                "targetSpellId": {
+                 "spellId": 1719
+                },
+                "offset": {
+                 "const": {
+                  "val": "0ms"
+                 }
+                },
+                "alignCdEnd": true
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1719
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 12723
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Battle Stance: Swap Ready"
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 1282733
+                },
+                "includeReactionTime": true
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "auraRemainingTime": {
+                  "auraId": {
+                   "spellId": 1282733
+                  }
+                 }
+                },
+                "rhs": {
+                 "gcdTimeToReady": {}
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "30"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "spellTimeToReady": {
+                  "spellId": {
+                   "spellId": 11585
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "strictSequence": {
+            "actions": [
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 2457
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 11585
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "auraIsActive": {
+             "auraId": {
+              "spellId": 2457
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11585
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Whirlwind Weave: Ready"
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "4"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "currentRage": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "15"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpLe",
+                      "lhs": {
+                       "currentRage": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "40"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "gcdIsReady": {}
+              },
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 2458
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2458
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Whirlwind Weave"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1680,
+             "tag": 14
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "talentIsKnown": {
+                "talentId": {
+                 "spellId": 12862,
+                 "rank": 1
+                }
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "not": {
+                   "val": {
+                    "isExecutePhase": {
+                     "threshold": "E20"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "30"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11605
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 21553
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Delay Check"
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Battle Shout: No Raid Buff"
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "auraRemainingTime": {
+                  "auraId": {
+                   "spellId": 11551
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "10s"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "30s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11551
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "isExecutePhase": {
+             "threshold": "E20"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20662
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Battle Stance: Swap Ready"
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "dotRemainingTime": {
+                  "spellId": {
+                   "spellId": 11574
+                  }
+                 }
+                },
+                "rhs": {
+                 "spellGcdHastedDuration": {
+                  "spellId": {
+                   "spellId": 11574
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "10"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "strictSequence": {
+            "actions": [
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 2457
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 11574
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 2457
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "dotRemainingTime": {
+                  "spellId": {
+                   "spellId": 11574
+                  }
+                 }
+                },
+                "rhs": {
+                 "spellGcdHastedDuration": {
+                  "spellId": {
+                   "spellId": 11574
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11574
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "talentIsKnown": {
+                  "talentId": {
+                   "spellId": 12862,
+                   "rank": 1
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "autoTimeSinceLast": {
+                  "autoType": "MainHandAuto"
+                 }
+                },
+                "rhs": {
+                 "math": {
+                  "op": "OpAdd",
+                  "lhs": {
+                   "inputDelay": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "300ms"
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11605
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "auraIsActive": {
+             "auraId": {
+              "spellId": 2457
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310222
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 2457
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Whirlwind Weave: Ready"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2457
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "actionGroupUsed": {
+                "name": "Hamstring Weave ON/OFF"
+               }
+              },
+              {
+               "auraIsKnown": {
+                "auraId": {
+                 "spellId": 10612,
+                 "tag": -1
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Delay Check"
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "spellIsCasting": {
+                  "spellId": {
+                   "spellId": 11605
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "2"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 7373
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "30"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20569,
+             "tag": 1
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "80"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11567,
+             "tag": 1
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Whirlwind Weave: Ready"
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "2"
+                 }
+                }
+               }
+              },
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 2458
+                }
+               }
+              },
+              {
+               "gcdIsReady": {}
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2458
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Resource Potion: Rage"
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "15"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionResourcePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLt",
+             "lhs": {
+              "currentRage": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "30"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2687
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLt",
+             "lhs": {
+              "currentRage": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "30"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1329555
+            }
+           }
+          }
+         },
+         {
+          "hide": true,
+          "action": {
+           "condition": {
+            "const": {
+             "val": "false"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1719
+            }
+           }
+          }
+         },
+         {
+          "hide": true,
+          "action": {
+           "condition": {
+            "const": {
+             "val": "false"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20230
+            }
+           }
+          }
+         },
+         {
+          "hide": true,
+          "action": {
+           "condition": {
+            "const": {
+             "val": "false"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 871
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "autocastOtherCooldowns": {}
+          }
+         }
+        ],
+        "groups": [
+         {
+          "name": "Pre-pull: Stance",
+          "actions": [
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "spellId": 2457
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Pre-pull: Move",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "auraIsActive": {
+               "auraId": {
+                "spellId": 2457
+               }
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 11578,
+               "rank": 3
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "auraIsActive": {
+               "auraId": {
+                "spellId": 2458
+               }
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 20617,
+               "rank": 3
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Recklessness ON/OFF",
+          "actions": [
+           {
+            "action": {}
+           }
+          ]
+         },
+         {
+          "name": "Stance Dance ON/OFF",
+          "actions": [
+           {
+            "action": {}
+           }
+          ]
+         },
+         {
+          "name": "Hamstring Weave ON/OFF",
+          "actions": [
+           {
+            "action": {}
+           }
+          ]
+         },
+         {
+          "name": "Engineering",
+          "actions": [
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 10646
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 11566
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 260814
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 18588
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "CD: Racials",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "multipleCdUsages": {
+               "targetSpellId": {
+                "spellId": 20572
+               },
+               "offset": {
+                "const": {
+                 "val": "0ms"
+                }
+               },
+               "alignCdEnd": true
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 20572
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "multipleCdUsages": {
+               "targetSpellId": {
+                "spellId": 20554
+               },
+               "offset": {
+                "const": {
+                 "val": "0ms"
+                }
+               },
+               "alignCdEnd": true
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 20554
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "multipleCdUsages": {
+               "targetSpellId": {
+                "spellId": 1259813
+               },
+               "offset": {
+                "const": {
+                 "val": "0ms"
+                }
+               },
+               "alignCdEnd": true
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 1259813
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "variableRef": {
+                    "name": "Recklessness: Used"
+                   }
+                  }
+                 }
+                },
+                {
+                 "multipleCdUsages": {
+                  "targetSpellId": {
+                   "spellId": 1259799
+                  },
+                  "offset": {
+                   "const": {
+                    "val": "0ms"
+                   }
+                  },
+                  "alignCdEnd": true
+                 }
+                }
+               ]
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 1259799
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "variableRef": {
+                  "name": "Recklessness: Used"
+                 }
+                },
+                {
+                 "auraIsInactive": {
+                  "auraId": {
+                   "spellId": 1719
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "15s"
+                   }
+                  }
+                 }
+                },
+                {
+                 "or": {
+                  "vals": [
+                   {
+                    "cmp": {
+                     "op": "OpGt",
+                     "lhs": {
+                      "remainingTime": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "195s"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "op": "OpLe",
+                     "lhs": {
+                      "remainingTime": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "30s"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 1259799
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Sunder Armor",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "not": {
+               "val": {
+                "or": {
+                 "vals": [
+                  {
+                   "cmp": {
+                    "op": "OpGe",
+                    "lhs": {
+                     "auraNumStacks": {
+                      "sourceUnit": {
+                       "type": "CurrentTarget"
+                      },
+                      "auraId": {
+                       "spellId": 11597
+                      },
+                      "includeReactionTime": true
+                     }
+                    },
+                    "rhs": {
+                     "const": {
+                      "val": "5"
+                     }
+                    }
+                   }
+                  },
+                  {
+                   "auraIsActive": {
+                    "sourceUnit": {
+                     "type": "CurrentTarget"
+                    },
+                    "auraId": {
+                     "spellId": 11198,
+                     "tag": -1
+                    }
+                   }
+                  },
+                  {
+                   "auraIsActive": {
+                    "sourceUnit": {
+                     "type": "CurrentTarget"
+                    },
+                    "auraId": {
+                     "spellId": 11198
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 11597
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Sunder Armor: Refresh",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "not": {
+               "val": {
+                "or": {
+                 "vals": [
+                  {
+                   "not": {
+                    "val": {
+                     "and": {
+                      "vals": [
+                       {
+                        "variableRef": {
+                         "name": "Delay Check"
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "op": "OpLe",
+                         "lhs": {
+                          "auraRemainingTime": {
+                           "sourceUnit": {
+                            "type": "CurrentTarget"
+                           },
+                           "auraId": {
+                            "spellId": 11597
+                           }
+                          }
+                         },
+                         "rhs": {
+                          "const": {
+                           "val": "10s"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  },
+                  {
+                   "auraIsActive": {
+                    "sourceUnit": {
+                     "type": "CurrentTarget"
+                    },
+                    "auraId": {
+                     "spellId": 11198,
+                     "tag": -1
+                    }
+                   }
+                  },
+                  {
+                   "auraIsActive": {
+                    "sourceUnit": {
+                     "type": "CurrentTarget"
+                    },
+                    "auraId": {
+                     "spellId": 11198
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 11597
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "CD: Trinkets",
+          "actions": [
+           {
+            "action": {
+             "castAllStatBuffCooldowns": {
+              "statType2": 14,
+              "statType3": 19
+             }
+            }
+           },
+           {
+            "action": {
+             "castAllStatBuffCooldowns": {
+              "statType1": 18,
+              "statType2": 20,
+              "statType3": -1
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 21670
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 23041
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 22954
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "spellId": 29602
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 21891
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 274759
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "variableRef": {
+                    "name": "Recklessness: Used"
+                   }
+                  }
+                 }
+                },
+                {
+                 "or": {
+                  "vals": [
+                   {
+                    "cmp": {
+                     "op": "OpLe",
+                     "lhs": {
+                      "remainingTime": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "20s"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "op": "OpGt",
+                     "lhs": {
+                      "remainingTime": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "310s"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "itemId": 13965
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "variableRef": {
+                  "name": "Recklessness: Used"
+                 }
+                },
+                {
+                 "auraIsInactive": {
+                  "auraId": {
+                   "spellId": 1719
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "15s"
+                   }
+                  }
+                 }
+                },
+                {
+                 "or": {
+                  "vals": [
+                   {
+                    "cmp": {
+                     "op": "OpGt",
+                     "lhs": {
+                      "remainingTime": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "320s"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "op": "OpLe",
+                     "lhs": {
+                      "remainingTime": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "35s"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "itemId": 13965
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "multipleCdUsages": {
+               "targetSpellId": {
+                "itemId": 10725
+               },
+               "offset": {
+                "const": {
+                 "val": "0ms"
+                }
+               },
+               "alignCdEnd": true
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "itemId": 10725
+              }
+             }
+            }
+           }
+          ]
+         }
+        ],
+        "valueVariables": [
+         {
+          "name": "Battle Shout: No Raid Buff",
+          "value": {
+           "not": {
+            "val": {
+             "or": {
+              "vals": [
+               {
+                "auraIsKnown": {
+                 "auraId": {
+                  "spellId": 11551,
+                  "tag": -1
+                 }
+                }
+               },
+               {
+                "auraIsKnown": {
+                 "auraId": {
+                  "spellId": 25289,
+                  "tag": -1
+                 }
+                }
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Delay Check",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "spellTimeToReady": {
+                 "spellId": {
+                  "spellId": 21553
+                 }
+                }
+               },
+               "rhs": {
+                "spellGcdHastedDuration": {
+                 "spellId": {
+                  "spellId": 21553
+                 }
+                }
+               }
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "cmp": {
+                  "op": "OpLt",
+                  "lhs": {
+                   "numberTargets": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "2"
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGe",
+                  "lhs": {
+                   "spellTimeToReady": {
+                    "spellId": {
+                     "spellId": 1680,
+                     "tag": 14
+                    }
+                   }
+                  },
+                  "rhs": {
+                   "spellGcdHastedDuration": {
+                    "spellId": {
+                     "spellId": 1680,
+                     "tag": 14
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Battle Stance: Swap Ready",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "actionGroupUsed": {
+               "name": "Stance Dance ON/OFF"
+              }
+             },
+             {
+              "not": {
+               "val": {
+                "isExecutePhase": {
+                 "threshold": "E20"
+                }
+               }
+              }
+             },
+             {
+              "auraIsActive": {
+               "auraId": {
+                "spellId": 2458
+               }
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpLe",
+               "lhs": {
+                "spellTimeToReady": {
+                 "spellId": {
+                  "spellId": 2457
+                 }
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "0s"
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Whirlwind Weave",
+          "value": {
+           "cmp": {
+            "op": "OpGe",
+            "lhs": {
+             "numberTargets": {}
+            },
+            "rhs": {
+             "const": {
+              "val": "2"
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Whirlwind Weave: Ready",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "variableRef": {
+               "name": "Whirlwind Weave"
+              }
+             },
+             {
+              "spellIsReady": {
+               "spellId": {
+                "spellId": 1680,
+                "tag": 14
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Recklessness: Used",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "actionGroupUsed": {
+               "name": "Recklessness ON/OFF"
+              }
+             },
+             {
+              "actionGroupUsed": {
+               "name": "Stance Dance ON/OFF"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Resource Potion: Rage",
+          "value": {
+           "or": {
+            "vals": [
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5631
+               },
+               "slot": "OtherActionResourcePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5633
+               },
+               "slot": "OtherActionResourcePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 13442
+               },
+               "slot": "OtherActionResourcePotion"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Offensive Potion: Rage",
+          "value": {
+           "or": {
+            "vals": [
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5631
+               },
+               "slot": "OtherActionOffensivePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5633
+               },
+               "slot": "OtherActionOffensivePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 13442
+               },
+               "slot": "OtherActionOffensivePotion"
+              }
+             }
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "reactionTimeMs": 150,
+       "distanceFromTarget": 25,
+       "buffs": {
+        "greaterBlessingOfKings": true,
+        "greaterBlessingOfMight": 1
+       }
+      }
+     ],
+     "buffs": {
+      "darkspear": true
+     }
+    }
+   ],
+   "buffs": {
+    "battleShout": 1,
+    "furiousHowl": true,
+    "graceOfAirTotem": 1,
+    "leaderOfThePack": true,
+    "markOfTheWild": true,
+    "moonkinAura": true,
+    "powerWordFortitude": true,
+    "strengthOfEarthTotem": 1,
+    "trueshotAura": true,
+    "windfuryTotem": true
+   },
+   "debuffs": {
+    "armorShatter": true,
+    "curseOfElements": true,
+    "curseOfRecklessness": true,
+    "exposeArmor": true,
+    "faerieFire": true,
+    "giftOfArthas": true,
+    "huntersMark": true,
+    "sunderArmor": true
+   }
+  },
+  "encounter": {
+   "apiVersion": 2,
+   "duration": 210.0,
+   "durationVariation": 90.0,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "targets": [
+    {
+     "id": 31146,
+     "name": "Raid Target",
+     "level": 63,
+     "mobType": "MobTypeUnknown",
+     "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      3731,
+      0,
+      1428900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "minBaseDamage": 2601,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": true
+    }
+   ],
+   "areaTypes": [
+    "AreaTypeForestGrassland",
+    "AreaTypeMountainous"
+   ],
+   "zoneId": 16597
+  }
+ },
+ "start_request": {
+  "raid": {
+   "parties": [
+    {
+     "players": [
+      {
+       "name": "Arms",
+       "race": "RaceWindshaperSkyborne",
+       "class": "ClassWarrior",
+       "equipment": {
+        "items": [
+         {
+          "id": 278488,
+          "enchant": 2543
+         },
+         {
+          "id": 279498,
+          "enchant": 856
+         },
+         {
+          "id": 278915
+         },
+         {
+          "id": 18204,
+          "enchant": 7667
+         },
+         {
+          "id": 278452,
+          "enchant": 1891
+         },
+         {
+          "id": 278948,
+          "enchant": 1885
+         },
+         {
+          "id": 278239,
+          "enchant": 2563
+         },
+         {
+          "id": 278308
+         },
+         {
+          "id": 278486,
+          "enchant": 2543
+         },
+         {
+          "id": 278459,
+          "enchant": 1887
+         },
+         {
+          "id": 278311
+         },
+         {
+          "id": 280212
+         },
+         {
+          "id": 11815
+         },
+         {
+          "id": 22321
+         },
+         {
+          "id": 272604,
+          "enchant": 1900
+         },
+         {},
+         {
+          "id": 278666
+         }
+        ]
+       },
+       "consumables": {
+        "elixirIds": [
+         6373,
+         9264,
+         13452,
+         13454,
+         17708,
+         247755
+        ],
+        "explosiveId": 18641,
+        "extraIds": [
+         8410,
+         10646,
+         12217,
+         12451,
+         12460
+        ],
+        "flaskId": 274274,
+        "foodId": 20452,
+        "mhImbueId": 18262,
+        "offensivePotId": 250953,
+        "ohImbueId": 18262,
+        "resourcePotId": 13442
+       },
+       "dpsWarrior": {
+        "options": {
+         "classOptions": {
+          "defaultStance": "WarriorStanceBerserker",
+          "startingRage": 50,
+          "stanceSnapshot": true,
+          "useBattleShout": true,
+          "queueDelay": 250
+         }
+        }
+       },
+       "talentsString": "30303213132215201-05050005012-1",
+       "profession1": "Engineering",
+       "profession2": "Blacksmithing",
+       "rotation": {
+        "type": "TypeAPL",
+        "simple": {},
+        "prepullActions": [
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 18499
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-4.5s"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Pre-pull: Stance"
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-4s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 2687
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-3s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 11551
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-3s"
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 1329555
+            }
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-1.5s"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Pre-pull: Move"
+           }
+          },
+          "doAtValue": {
+           "const": {
+            "val": "-0.9s"
+           }
+          }
+         }
+        ],
+        "priorityList": [
+         {
+          "hide": true,
+          "action": {
+           "groupReference": {
+            "groupName": "Recklessness ON/OFF"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Stance Dance ON/OFF"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Hamstring Weave ON/OFF"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "Engineering"
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "CD: Trinkets"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "1"
+              }
+             }
+            }
+           },
+           "groupReference": {
+            "groupName": "Sunder Armor"
+           }
+          }
+         },
+         {
+          "hide": true,
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpEq",
+             "lhs": {
+              "numberTargets": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "1"
+              }
+             }
+            }
+           },
+           "groupReference": {
+            "groupName": "Sunder Armor: Refresh"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Offensive Potion: Rage"
+                 }
+                }
+               }
+              },
+              {
+               "multipleCdUsages": {
+                "targetSpellId": {
+                 "otherId": "OtherActionOffensivePotion"
+                },
+                "offset": {
+                 "const": {
+                  "val": "0ms"
+                 }
+                },
+                "alignCdEnd": true
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionOffensivePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "or": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Resource Potion: Rage"
+                 }
+                }
+               }
+              },
+              {
+               "and": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpEq",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "1"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpLe",
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "15"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionResourcePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Offensive Potion: Rage"
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "15"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionOffensivePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "groupReference": {
+            "groupName": "CD: Racials"
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "multipleCdUsages": {
+             "targetSpellId": {
+              "spellId": 12328
+             },
+             "offset": {
+              "const": {
+               "val": "0ms"
+              }
+             },
+             "alignCdEnd": true
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 12328
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Recklessness: Used"
+               }
+              },
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 2458
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "spellTimeToReady": {
+                  "spellId": {
+                   "spellId": 2458
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0s"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "spellTimeToReady": {
+                  "spellId": {
+                   "spellId": 1719
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0s"
+                 }
+                }
+               }
+              },
+              {
+               "multipleCdUsages": {
+                "targetSpellId": {
+                 "spellId": 1719
+                },
+                "offset": {
+                 "const": {
+                  "val": "0ms"
+                 }
+                },
+                "alignCdEnd": true
+               }
+              }
+             ]
+            }
+           },
+           "strictSequence": {
+            "actions": [
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 2458
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 1719
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Recklessness: Used"
+               }
+              },
+              {
+               "multipleCdUsages": {
+                "targetSpellId": {
+                 "spellId": 1719
+                },
+                "offset": {
+                 "const": {
+                  "val": "0ms"
+                 }
+                },
+                "alignCdEnd": true
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1719
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 12723
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Battle Stance: Swap Ready"
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 1282733
+                },
+                "includeReactionTime": true
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "auraRemainingTime": {
+                  "auraId": {
+                   "spellId": 1282733
+                  }
+                 }
+                },
+                "rhs": {
+                 "gcdTimeToReady": {}
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "5"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "30"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "spellTimeToReady": {
+                  "spellId": {
+                   "spellId": 11585
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "0s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "strictSequence": {
+            "actions": [
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 2457
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 11585
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "auraIsActive": {
+             "auraId": {
+              "spellId": 2457
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11585
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Whirlwind Weave: Ready"
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "numberTargets": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "4"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "and": {
+                   "vals": [
+                    {
+                     "cmp": {
+                      "op": "OpGe",
+                      "lhs": {
+                       "currentRage": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "15"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "cmp": {
+                      "op": "OpLe",
+                      "lhs": {
+                       "currentRage": {}
+                      },
+                      "rhs": {
+                       "const": {
+                        "val": "40"
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "gcdIsReady": {}
+              },
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 2458
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2458
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "variableRef": {
+             "name": "Whirlwind Weave"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1680,
+             "tag": 14
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "talentIsKnown": {
+                "talentId": {
+                 "spellId": 12862,
+                 "rank": 1
+                }
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "not": {
+                   "val": {
+                    "isExecutePhase": {
+                     "threshold": "E20"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "30"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11605
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "castSpell": {
+            "spellId": {
+             "spellId": 21553
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Delay Check"
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Battle Shout: No Raid Buff"
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "auraRemainingTime": {
+                  "auraId": {
+                   "spellId": 11551
+                  }
+                 }
+                },
+                "rhs": {
+                 "const": {
+                  "val": "10s"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "remainingTime": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "30s"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11551
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "isExecutePhase": {
+             "threshold": "E20"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20662
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Battle Stance: Swap Ready"
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "dotRemainingTime": {
+                  "spellId": {
+                   "spellId": 11574
+                  }
+                 }
+                },
+                "rhs": {
+                 "spellGcdHastedDuration": {
+                  "spellId": {
+                   "spellId": 11574
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "10"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "strictSequence": {
+            "actions": [
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 2457
+               }
+              }
+             },
+             {
+              "castSpell": {
+               "spellId": {
+                "spellId": 11574
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "auraIsActive": {
+                "auraId": {
+                 "spellId": 2457
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "dotRemainingTime": {
+                  "spellId": {
+                   "spellId": 11574
+                  }
+                 }
+                },
+                "rhs": {
+                 "spellGcdHastedDuration": {
+                  "spellId": {
+                   "spellId": 11574
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11574
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "talentIsKnown": {
+                  "talentId": {
+                   "spellId": 12862,
+                   "rank": 1
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "autoTimeSinceLast": {
+                  "autoType": "MainHandAuto"
+                 }
+                },
+                "rhs": {
+                 "math": {
+                  "op": "OpAdd",
+                  "lhs": {
+                   "inputDelay": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "300ms"
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11605
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "auraIsActive": {
+             "auraId": {
+              "spellId": 2457
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1310222
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 2457
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "variableRef": {
+                  "name": "Whirlwind Weave: Ready"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2457
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "actionGroupUsed": {
+                "name": "Hamstring Weave ON/OFF"
+               }
+              },
+              {
+               "auraIsKnown": {
+                "auraId": {
+                 "spellId": 10612,
+                 "tag": -1
+                }
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "variableRef": {
+                "name": "Delay Check"
+               }
+              },
+              {
+               "not": {
+                "val": {
+                 "spellIsCasting": {
+                  "spellId": {
+                   "spellId": 11605
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "2"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 7373
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "currentRage": {}
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "30"
+                    }
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20569,
+             "tag": 1
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "not": {
+                "val": {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "80"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 11567,
+             "tag": 1
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Whirlwind Weave: Ready"
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGe",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "2"
+                 }
+                }
+               }
+              },
+              {
+               "auraIsInactive": {
+                "auraId": {
+                 "spellId": 2458
+                }
+               }
+              },
+              {
+               "gcdIsReady": {}
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2458
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "and": {
+             "vals": [
+              {
+               "variableRef": {
+                "name": "Resource Potion: Rage"
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpGt",
+                "lhs": {
+                 "numberTargets": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "1"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "op": "OpLe",
+                "lhs": {
+                 "currentRage": {}
+                },
+                "rhs": {
+                 "const": {
+                  "val": "15"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "otherId": "OtherActionResourcePotion"
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLt",
+             "lhs": {
+              "currentRage": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "30"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 2687
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "condition": {
+            "cmp": {
+             "op": "OpLt",
+             "lhs": {
+              "currentRage": {}
+             },
+             "rhs": {
+              "const": {
+               "val": "30"
+              }
+             }
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1329555
+            }
+           }
+          }
+         },
+         {
+          "hide": true,
+          "action": {
+           "condition": {
+            "const": {
+             "val": "false"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 1719
+            }
+           }
+          }
+         },
+         {
+          "hide": true,
+          "action": {
+           "condition": {
+            "const": {
+             "val": "false"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 20230
+            }
+           }
+          }
+         },
+         {
+          "hide": true,
+          "action": {
+           "condition": {
+            "const": {
+             "val": "false"
+            }
+           },
+           "castSpell": {
+            "spellId": {
+             "spellId": 871
+            }
+           }
+          }
+         },
+         {
+          "action": {
+           "autocastOtherCooldowns": {}
+          }
+         }
+        ],
+        "groups": [
+         {
+          "name": "Pre-pull: Stance",
+          "actions": [
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "spellId": 2457
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Pre-pull: Move",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "auraIsActive": {
+               "auraId": {
+                "spellId": 2457
+               }
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 11578,
+               "rank": 3
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "auraIsActive": {
+               "auraId": {
+                "spellId": 2458
+               }
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 20617,
+               "rank": 3
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Recklessness ON/OFF",
+          "actions": [
+           {
+            "action": {}
+           }
+          ]
+         },
+         {
+          "name": "Stance Dance ON/OFF",
+          "actions": [
+           {
+            "action": {}
+           }
+          ]
+         },
+         {
+          "name": "Hamstring Weave ON/OFF",
+          "actions": [
+           {
+            "action": {}
+           }
+          ]
+         },
+         {
+          "name": "Engineering",
+          "actions": [
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 10646
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 11566
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 260814
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 18588
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "CD: Racials",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "multipleCdUsages": {
+               "targetSpellId": {
+                "spellId": 20572
+               },
+               "offset": {
+                "const": {
+                 "val": "0ms"
+                }
+               },
+               "alignCdEnd": true
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 20572
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "multipleCdUsages": {
+               "targetSpellId": {
+                "spellId": 20554
+               },
+               "offset": {
+                "const": {
+                 "val": "0ms"
+                }
+               },
+               "alignCdEnd": true
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 20554
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "multipleCdUsages": {
+               "targetSpellId": {
+                "spellId": 1259813
+               },
+               "offset": {
+                "const": {
+                 "val": "0ms"
+                }
+               },
+               "alignCdEnd": true
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 1259813
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "variableRef": {
+                    "name": "Recklessness: Used"
+                   }
+                  }
+                 }
+                },
+                {
+                 "multipleCdUsages": {
+                  "targetSpellId": {
+                   "spellId": 1259799
+                  },
+                  "offset": {
+                   "const": {
+                    "val": "0ms"
+                   }
+                  },
+                  "alignCdEnd": true
+                 }
+                }
+               ]
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 1259799
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "variableRef": {
+                  "name": "Recklessness: Used"
+                 }
+                },
+                {
+                 "auraIsInactive": {
+                  "auraId": {
+                   "spellId": 1719
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "15s"
+                   }
+                  }
+                 }
+                },
+                {
+                 "or": {
+                  "vals": [
+                   {
+                    "cmp": {
+                     "op": "OpGt",
+                     "lhs": {
+                      "remainingTime": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "195s"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "op": "OpLe",
+                     "lhs": {
+                      "remainingTime": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "30s"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 1259799
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Sunder Armor",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "not": {
+               "val": {
+                "or": {
+                 "vals": [
+                  {
+                   "cmp": {
+                    "op": "OpGe",
+                    "lhs": {
+                     "auraNumStacks": {
+                      "sourceUnit": {
+                       "type": "CurrentTarget"
+                      },
+                      "auraId": {
+                       "spellId": 11597
+                      },
+                      "includeReactionTime": true
+                     }
+                    },
+                    "rhs": {
+                     "const": {
+                      "val": "5"
+                     }
+                    }
+                   }
+                  },
+                  {
+                   "auraIsActive": {
+                    "sourceUnit": {
+                     "type": "CurrentTarget"
+                    },
+                    "auraId": {
+                     "spellId": 11198,
+                     "tag": -1
+                    }
+                   }
+                  },
+                  {
+                   "auraIsActive": {
+                    "sourceUnit": {
+                     "type": "CurrentTarget"
+                    },
+                    "auraId": {
+                     "spellId": 11198
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 11597
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "Sunder Armor: Refresh",
+          "actions": [
+           {
+            "action": {
+             "condition": {
+              "not": {
+               "val": {
+                "or": {
+                 "vals": [
+                  {
+                   "not": {
+                    "val": {
+                     "and": {
+                      "vals": [
+                       {
+                        "variableRef": {
+                         "name": "Delay Check"
+                        }
+                       },
+                       {
+                        "cmp": {
+                         "op": "OpLe",
+                         "lhs": {
+                          "auraRemainingTime": {
+                           "sourceUnit": {
+                            "type": "CurrentTarget"
+                           },
+                           "auraId": {
+                            "spellId": 11597
+                           }
+                          }
+                         },
+                         "rhs": {
+                          "const": {
+                           "val": "10s"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  },
+                  {
+                   "auraIsActive": {
+                    "sourceUnit": {
+                     "type": "CurrentTarget"
+                    },
+                    "auraId": {
+                     "spellId": 11198,
+                     "tag": -1
+                    }
+                   }
+                  },
+                  {
+                   "auraIsActive": {
+                    "sourceUnit": {
+                     "type": "CurrentTarget"
+                    },
+                    "auraId": {
+                     "spellId": 11198
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "spellId": 11597
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "name": "CD: Trinkets",
+          "actions": [
+           {
+            "action": {
+             "castAllStatBuffCooldowns": {
+              "statType2": 14,
+              "statType3": 19
+             }
+            }
+           },
+           {
+            "action": {
+             "castAllStatBuffCooldowns": {
+              "statType1": 18,
+              "statType2": 20,
+              "statType3": -1
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 21670
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 23041
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 22954
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "spellId": 29602
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 21891
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "castSpell": {
+              "spellId": {
+               "itemId": 274759
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "not": {
+                  "val": {
+                   "variableRef": {
+                    "name": "Recklessness: Used"
+                   }
+                  }
+                 }
+                },
+                {
+                 "or": {
+                  "vals": [
+                   {
+                    "cmp": {
+                     "op": "OpLe",
+                     "lhs": {
+                      "remainingTime": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "20s"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "op": "OpGt",
+                     "lhs": {
+                      "remainingTime": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "310s"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "itemId": 13965
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "and": {
+               "vals": [
+                {
+                 "variableRef": {
+                  "name": "Recklessness: Used"
+                 }
+                },
+                {
+                 "auraIsInactive": {
+                  "auraId": {
+                   "spellId": 1719
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "15s"
+                   }
+                  }
+                 }
+                },
+                {
+                 "or": {
+                  "vals": [
+                   {
+                    "cmp": {
+                     "op": "OpGt",
+                     "lhs": {
+                      "remainingTime": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "320s"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "cmp": {
+                     "op": "OpLe",
+                     "lhs": {
+                      "remainingTime": {}
+                     },
+                     "rhs": {
+                      "const": {
+                       "val": "35s"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "itemId": 13965
+              }
+             }
+            }
+           },
+           {
+            "action": {
+             "condition": {
+              "multipleCdUsages": {
+               "targetSpellId": {
+                "itemId": 10725
+               },
+               "offset": {
+                "const": {
+                 "val": "0ms"
+                }
+               },
+               "alignCdEnd": true
+              }
+             },
+             "castSpell": {
+              "spellId": {
+               "itemId": 10725
+              }
+             }
+            }
+           }
+          ]
+         }
+        ],
+        "valueVariables": [
+         {
+          "name": "Battle Shout: No Raid Buff",
+          "value": {
+           "not": {
+            "val": {
+             "or": {
+              "vals": [
+               {
+                "auraIsKnown": {
+                 "auraId": {
+                  "spellId": 11551,
+                  "tag": -1
+                 }
+                }
+               },
+               {
+                "auraIsKnown": {
+                 "auraId": {
+                  "spellId": 25289,
+                  "tag": -1
+                 }
+                }
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Delay Check",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "spellTimeToReady": {
+                 "spellId": {
+                  "spellId": 21553
+                 }
+                }
+               },
+               "rhs": {
+                "spellGcdHastedDuration": {
+                 "spellId": {
+                  "spellId": 21553
+                 }
+                }
+               }
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "cmp": {
+                  "op": "OpLt",
+                  "lhs": {
+                   "numberTargets": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "2"
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGe",
+                  "lhs": {
+                   "spellTimeToReady": {
+                    "spellId": {
+                     "spellId": 1680,
+                     "tag": 14
+                    }
+                   }
+                  },
+                  "rhs": {
+                   "spellGcdHastedDuration": {
+                    "spellId": {
+                     "spellId": 1680,
+                     "tag": 14
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Battle Stance: Swap Ready",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "actionGroupUsed": {
+               "name": "Stance Dance ON/OFF"
+              }
+             },
+             {
+              "not": {
+               "val": {
+                "isExecutePhase": {
+                 "threshold": "E20"
+                }
+               }
+              }
+             },
+             {
+              "auraIsActive": {
+               "auraId": {
+                "spellId": 2458
+               }
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpLe",
+               "lhs": {
+                "spellTimeToReady": {
+                 "spellId": {
+                  "spellId": 2457
+                 }
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "0s"
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Whirlwind Weave",
+          "value": {
+           "cmp": {
+            "op": "OpGe",
+            "lhs": {
+             "numberTargets": {}
+            },
+            "rhs": {
+             "const": {
+              "val": "2"
+             }
+            }
+           }
+          }
+         },
+         {
+          "name": "Whirlwind Weave: Ready",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "variableRef": {
+               "name": "Whirlwind Weave"
+              }
+             },
+             {
+              "spellIsReady": {
+               "spellId": {
+                "spellId": 1680,
+                "tag": 14
+               }
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Recklessness: Used",
+          "value": {
+           "and": {
+            "vals": [
+             {
+              "actionGroupUsed": {
+               "name": "Recklessness ON/OFF"
+              }
+             },
+             {
+              "actionGroupUsed": {
+               "name": "Stance Dance ON/OFF"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Resource Potion: Rage",
+          "value": {
+           "or": {
+            "vals": [
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5631
+               },
+               "slot": "OtherActionResourcePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5633
+               },
+               "slot": "OtherActionResourcePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 13442
+               },
+               "slot": "OtherActionResourcePotion"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "name": "Offensive Potion: Rage",
+          "value": {
+           "or": {
+            "vals": [
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5631
+               },
+               "slot": "OtherActionOffensivePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 5633
+               },
+               "slot": "OtherActionOffensivePotion"
+              }
+             },
+             {
+              "selectedPotion": {
+               "potionId": {
+                "itemId": 13442
+               },
+               "slot": "OtherActionOffensivePotion"
+              }
+             }
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "reactionTimeMs": 150,
+       "distanceFromTarget": 25,
+       "buffs": {
+        "greaterBlessingOfKings": true,
+        "greaterBlessingOfMight": 1
+       }
+      }
+     ],
+     "buffs": {
+      "darkspear": true
+     }
+    }
+   ],
+   "buffs": {
+    "battleShout": 1,
+    "furiousHowl": true,
+    "graceOfAirTotem": 1,
+    "leaderOfThePack": true,
+    "markOfTheWild": true,
+    "moonkinAura": true,
+    "powerWordFortitude": true,
+    "strengthOfEarthTotem": 1,
+    "trueshotAura": true,
+    "windfuryTotem": true
+   },
+   "debuffs": {
+    "armorShatter": true,
+    "curseOfElements": true,
+    "curseOfRecklessness": true,
+    "exposeArmor": true,
+    "faerieFire": true,
+    "giftOfArthas": true,
+    "huntersMark": true,
+    "sunderArmor": true
+   }
+  },
+  "encounter": {
+   "apiVersion": 2,
+   "duration": 210.0,
+   "durationVariation": 90.0,
+   "executeProportion20": 0.2,
+   "executeProportion35": 0.35,
+   "targets": [
+    {
+     "id": 31146,
+     "name": "Raid Target",
+     "level": 63,
+     "mobType": "MobTypeUnknown",
+     "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      3731,
+      0,
+      1428900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "minBaseDamage": 2601,
+     "damageSpread": 0.5,
+     "swingSpeed": 2,
+     "parryHaste": true,
+     "canCrush": true
+    }
+   ],
+   "areaTypes": [
+    "AreaTypeForestGrassland",
+    "AreaTypeMountainous"
+   ],
+   "zoneId": 16597
+  }
+ },
+ "origin": {
+  "from": "upstream preset warrior__arms_bis (42da381803)",
+  "at": "2027-01-02",
+  "why": "Jordan (2 Jan 2027): \"or even Arms builds (Arms is equal with Fury in raids these days)\". The raid, gear rules and consumables are warrior_fury_raid_bis's."
+ }
+}

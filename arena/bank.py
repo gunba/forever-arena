@@ -2,9 +2,9 @@
 
 A bank spec (profiles/banks/general.json) gives the range of fight lengths, the share of fights at each
 target count and the penalty for each unused APL entry. A run's bank also carries a scale per target count,
-the starting build's single-target DPS divided by its DPS at that count, measured once when a lineage
-starts; a fight's score is its DPS times its count's scale, so every target count weighs by its share of
-fights and the starting build scores its single-target DPS.
+the starting build's DPS against the bank's fewest targets divided by its DPS at that count, measured once
+when a lineage starts; a fight's score is its DPS times its count's scale, so every target count weighs by its
+share of fights and the starting build scores its DPS against the fewest.
 
 The engine's `bank` command runs the scenarios and removes each APL entry in turn to find the ones that
 leave every fight unchanged (see engine/bank.go).
@@ -70,9 +70,6 @@ def load_spec(path):
     if not shares or any(k < 1 or k > 20 or v <= 0 for k, v in shares.items()) or abs(sum(shares.values()) - 1) > 1e-9:
         raise ValueError('Bank target shares must be positive, for 1-20 targets, and sum to 1')
     metric = spec.get('metric', 'dps')
-    # A clear bank's pulls set their own scale: every pull may have the same number of mobs.
-    if 1 not in shares and metric != 'clear':
-        raise ValueError('A bank needs single-target fights: they set the scale')
     if not 0 < low < high:
         raise ValueError('Bank lengths need 0 < min < max')
     # Length bands share out each target count's fights, each band's lengths uniform within it, so lengths can spread
@@ -312,6 +309,28 @@ def run(binary, request, spec, threads, policy=None, results=None, folder=None):
     return output
 
 
+def run_batch(binary, requests, spec, threads, policy=None, values=False, folder=None):
+    """Run the engine's batch command: every request on the same fights in one process. Returns a score a request:
+    {"dps", "scenarios": [{"targets", "scale", "mean_dps"}]}, with each scenario's "dps_values" when values is true, or
+    {"error"} for a request that is not legal under the policy or does not simulate."""
+    with tempfile.TemporaryDirectory(dir=folder) as scratch:
+        scratch = Path(scratch)
+        with (scratch / 'requests.jsonl').open('w') as lines:
+            for request in requests:
+                lines.write(json.dumps(request) + '\n')
+        (scratch / 'bank.json').write_text(json.dumps({**spec, 'ablate': False}))
+        command = [str(binary), 'batch', '--requests', str(scratch / 'requests.jsonl'), '--bank', str(scratch / 'bank.json'),
+                   '--output', str(scratch / 'out.jsonl'), '--threads', str(threads)]
+        if policy:
+            command += ['--policy', str(policy)]
+        if values:
+            command += ['--values']
+        process = subprocess.run(command, capture_output=True, text=True)
+        if process.returncode:
+            raise ValueError('Batch simulation failed: ' + process.stderr[-3000:])
+        return [json.loads(line) for line in (scratch / 'out.jsonl').read_text().splitlines()]
+
+
 # The creature type of a bank's target unless the bank names one. Upstream's Raid Target is Mechanical, which hands
 # gear with a bonus against Mechanical targets (Counterattack Lodestone) a bonus most bosses do not give it.
 NEUTRAL_MOB_TYPE = 'MobTypeUnknown'
@@ -505,7 +524,8 @@ def describe(bank, fights):
                    + ', '.join(f'{a:g}–{b:g} s {100 * s:.3g}%' for a, b, s in bank['duration_bands']) + ',')
         text = (f'Every score covers {fights:,} fights. Each fight lasts {lengths} '
                 f'against a random number of identical targets {kind}: {"; ".join(parts)}. A fight scores its {label} '
-                f'({meaning}) relative to the starting build\'s average {label} at its target count, scaled to single-target {label}, '
+                f'({meaning}) relative to the starting build\'s average {label} at its target count, scaled to '
+                f'{"single-target " + label if "1" in bank["targets"] else f"its {label} against " + min(bank["targets"], key=int) + " targets"}, '
                 'so each target count weighs by its share of fights.')
         if bank.get('bare_adds'):
             text += (f' The raid keeps its armor debuffs on the first target in every fight. In {share_text(bank["bare_adds"]["share"])} '

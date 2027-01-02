@@ -197,6 +197,16 @@ def legality(request, policy=POLICY):
     return json.loads(result.stdout)['problems'] if result.stdout.strip() else [result.stderr.strip()]
 
 
+def legality_many(requests, policy=POLICY):
+    """legality of every request, in one engine process."""
+    with tempfile.NamedTemporaryFile('w', suffix='.jsonl') as handle:
+        for request in requests:
+            handle.write(json.dumps(request) + '\n')
+        handle.flush()
+        result = engine('check', '--requests', handle.name, '--policy', policy, check=True)
+    return [json.loads(line)['problems'] for line in result.stdout.splitlines()]
+
+
 def catalog_for(request, policy=POLICY):
     with tempfile.NamedTemporaryFile('w', suffix='.json') as handle:
         json.dump(request, handle);handle.flush()
