@@ -190,6 +190,10 @@ do not wait in the scoring queue, do not count as scores and do not fit your bui
   `load`, `save`, `problems` (what is not legal) and `request` handle the files.
 - `breakdown(build, targets=1)` shows casts, damage, crits, rage by source, rage lost at the cap and buff uptimes;
   `timeline(build, targets=1, start=0, end=30)` is the log of one fight.
+- `./tune build.json out.json --minutes 10 > tune.log 2>&1 &` (warriors) climbs from a build by random changes to its rotation on
+  private fights and writes the best to `out.json`: new thresholds, conditions and rules added, dropped or moved, with
+  `--talents` talent points too, with `--targets 2=.5,4=.5` on other fights than the round's. It has no ideas: give it a design
+  worth tuning, and spend your own time on the next one.
 
 ## What you can change
 {locked_section(args)}
@@ -249,7 +253,12 @@ sys.path.insert(0, {str(root/'source')!r})
 import workshop
 workshop.settle(Path(__file__).resolve().parent)
 from workshop import *
+if __name__ == '__main__':
+    import evolve
+    evolve.tune_command(sys.argv[1:])
 ''')
+    (workspace/'tune').write_text('#!/bin/sh\nexec '+shlex.quote(sys.executable)+' '+shlex.quote(str(workspace/'lab.py'))+' "$@"\n')
+    (workspace/'tune').chmod(0o700)
     wrapper=workspace/'sim'
     wrapper.write_text('#!/bin/sh\nexec '+shlex.quote(sys.executable)+' '+shlex.quote(str(root/'source/sim_cli.py'))+' '+shlex.quote(str(workspace))+' "$@"\n')
     wrapper.chmod(0o700)
@@ -866,7 +875,7 @@ async def campaign(args):
     snapshots=root/'source';snapshots.mkdir()
     source_files=[HERE/name for name in ('arena.py','profiles.py','sim_cli.py','candidate_diff.py','build_identity.py','search.py',
         'run_record.py','ledger.py','prompt_styles.py','leader_cli.py','candidate.py','raid.py','transcripts.py','game_names.py','bank.py',
-        'workshop.py')]
+        'workshop.py','evolve.py')]
     for path in source_files:shutil.copy2(path,snapshots/path.name)
     seed_text=f'{name}:{chain_round or 1}:{root.name}'
     variations=[entry['prompt'] for entry in challenge_prompt_plan(name,args.agents,None,seed_text,prompt_families(args))] if args.challenge else ['']*args.agents

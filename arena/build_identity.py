@@ -92,6 +92,70 @@ def validate_forbidden(identity, rotation):
             if spell is not None:raise ValueError(f"This build cannot use {rule['name']} (spell {spell})")
 
 
+def _holds(value, kind):
+    """Whether an APL value has a value of this kind anywhere inside it."""
+    if isinstance(value, dict):
+        return kind in value or any(_holds(v, kind) for v in value.values())
+    return isinstance(value, list) and any(_holds(v, kind) for v in value)
+
+
+def unplayable(rotation):
+    """What an addon that checks the rules about ten times a second, for a player who can only estimate when the enemy
+    dies, could not follow in the rules of a fight. Casts before the pull are the player's own and are not checked."""
+    found = []
+
+    def walk(value):
+        if isinstance(value, list):
+            for item in value:
+                walk(item)
+            return
+        if not isinstance(value, dict):
+            return
+        if isinstance(value.get('move'), dict) and 'rangeFromTarget' in value['move']:
+            found.append('a Move in the priority list, which only makes the simulator check the rules more often')
+        if 'auraInternalCooldown' in value:
+            found.append('an internal cooldown, which the addon cannot see')
+        if isinstance(value.get('const'), dict):
+            seconds = _seconds(value['const'].get('val'))
+            if seconds is not None and abs(seconds * 10 - round(seconds * 10)) > 1e-6:
+                found.append(f"a time of {value['const']['val']}: use steps of 0.1 s")
+        if isinstance(value.get('cmp'), dict) and _holds(value['cmp'], 'remainingTime'):
+            sides = [value['cmp'].get('lhs'), value['cmp'].get('rhs')]
+            other = next((s for s in sides if not _holds(s, 'remainingTime')), None)
+            if _holds(value['cmp'], 'currentTime'):
+                found.append("a condition on the fight's whole length, which nobody knows")
+            elif {'remainingTime': {}} not in sides or other is None:
+                found.append('a calculation with the time left: compare the time left itself')
+            elif 'const' in other:
+                seconds = _seconds(other['const'].get('val'))
+                if seconds is None or seconds < 3 or seconds != round(seconds):
+                    found.append(f"time left compared with {other['const'].get('val')}: use whole seconds from 3 s up")
+            elif any(_holds(other, kind) for kind in ('autoTimeToNext', 'gcdTimeToReady')):
+                found.append('time left compared with the next swing or global cooldown: it is only an estimate')
+        for item in value.values():
+            walk(item)
+    for part in ('priorityList', 'groups', 'valueVariables'):
+        walk(rotation.get(part) or [])
+    return list(dict.fromkeys(found))
+
+
+def _seconds(text):
+    """The seconds of an APL time constant, or None for a constant that is no time."""
+    for unit, size in (('ms', .001), ('s', 1), ('m', 60)):
+        if isinstance(text, str) and text.endswith(unit):
+            try:
+                return float(text[:-len(unit)]) * size
+            except ValueError:
+                return None
+    return None
+
+
+def validate_playable(identity, rotation):
+    """Reject rules the player's addon could not follow, for a build whose identity asks for playable rules."""
+    if (identity or {}).get('playable') and (found := unplayable(rotation)):
+        raise ValueError('Not playable in the game: ' + '; '.join(found[:5]) + (f' and {len(found) - 5} more' if len(found) > 5 else ''))
+
+
 def validate_actions(identity, result):
     """Reject a result in which the player used a forbidden action anyway (a proc or an automatic attack)."""
     if not identity:return
@@ -136,4 +200,8 @@ def describe(identity, tree_names=TREE_NAMES_FALLBACK):
         parts.append(f"never use {rule['name']}")
     if identity.get('weapon_style'):
         parts.append(f"stay {identity['weapon_style']}")
+    if identity.get('playable'):
+        parts.append("write only rules that an addon checking ten times a second can follow for a player who estimates when the enemy dies: times in "
+                     "steps of 0.1 s, the time left in the fight compared only with whole seconds from 3 s up, nothing on the fight's whole length, "
+                     'no internal cooldowns, no Move in the priority list (casts before the pull are free of this)')
     return '; '.join(parts) + '.' if parts else ''

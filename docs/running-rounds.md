@@ -99,7 +99,7 @@ bonuses slot by slot on the simulator alone, with no model cost; `--deny IDS` re
 
 ## Designs without agents
 
-Agents start from one build and mostly improve that build. `tools/evolve.py SETUP OUT` first evolves several warrior
+Agents start from one build and mostly improve that build. `arena/evolve.py SETUP OUT` first evolves several warrior
 designs side by side (Mortal Strike, two-handed Fury, a shield and so on), each in an island of its own, by random
 changes to talents, rotation and weapons. Islands that stay far behind stop early. Give a round the best result as its
 start, or the results of several designs as the starts of several rounds.

@@ -89,6 +89,14 @@ print(timeline(c, targets=1, seed=7, start=0, end=20))                    # one 
 
 These fights are the agent's own: they skip the scoring queue, count for nothing and are not recorded.
 
+`./tune build.json out.json --minutes 10` in a warrior's workspace climbs from a build by random changes to its rotation on such
+fights (`arena/evolve.py`), `--talents` moves talent points too, and `--targets 2=.5,4=.5` chooses the fights.
+
+An identity with `"playable": true` keeps a rotation to what an addon can follow that checks its rules ten times a second, for a
+player who can only estimate when the enemy dies. `unplayable` in `arena/build_identity.py` has the list: times finer than
+0.1 s, the time left compared with anything but whole seconds from 3 s up, the fight's whole length, internal cooldowns, and Move
+in the priority list.
+
 Every task asks the agent to keep a working theory of what limits the build and to record it with
 `./sim theory` before testing it; the dashboard shows it and the ledger quotes it.
 

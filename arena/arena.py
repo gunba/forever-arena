@@ -28,7 +28,7 @@ from candidate_diff import compare,summarize
 import bank as banks
 import candidate as candidates
 import raid
-from build_identity import anchored,validate_talents,validate_actions,validate_forbidden,validate_weapons
+from build_identity import anchored,validate_talents,validate_actions,validate_forbidden,validate_playable,validate_weapons
 
 FIGHTS=1000
 # Per-fight data kept in memory and in the evaluation folders, not in leaderboard rows.
@@ -248,6 +248,7 @@ def canonical(root,candidate):
     if not isinstance(rotation,dict) or rotation.get('type')!='TypeAPL':raise ValueError('A native TypeAPL rotation is required')
     if rotation_size(rotation)>20000:raise ValueError('APL is too large')
     validate_forbidden(rules.get('identity'),rotation)
+    validate_playable(rules.get('identity'),rotation)
     result['talents']=talents(root,result['talents'])
     validate_talents(rules.get('identity'),result['talents'],rules.get('tree_names'))
     if (rules.get('identity') or {}).get('weapon_style'):validate_weapons(rules['identity'],result['equipment'],item_kinds(root))

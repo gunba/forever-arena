@@ -21,6 +21,12 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   not carry over: the 19 Dec raid winner's single-target "last Execute can wait" hold, which held swings until about
   0.1 s before death, ended with the target dead and no Execute in 73 of 101 holds in game. Gains that rest on such
   timing are not taken up.
+- A Move line anywhere in the priority list, even one that can never fire, makes the simulator check the whole list every
+  reaction time during the global cooldown; without one it checks there only when rage changes or a swing lands
+  (`looksThroughGCD` and `hasMove` in `sim/core/apl.go`). That alone gains 3 to 5 DPS for a rotation with many narrow
+  windows (2 January 2027: the Fury raid profile) and nothing for one without them, so an identity with `playable` refuses it.
+  Checking every 50 to 200 ms instead changes playable rotations by under 4 DPS. Reported by agents 05, 07 and 10 of
+  warrior-one-20270102-r01.
 - In a fixed-duration fight a target-health condition can resolve to a constant. Use the remaining-time or
   execute-phase values instead; candidates that test the target's health are not promoted.
 - A cast action can name a spell the character knows but a rotation may not cast: the simulator's spell lookup
@@ -165,6 +171,8 @@ fires; `upstream/tools/APL.md` lists the actions and values.
 - Stratholme Holy Water (13180) and Anthion's Holy Water (22151) damage only Undead in the game, but upstream
   registers them as ordinary explosives that hit any target, including the arena's mechanical boss. The policy
   denies both (`deny_consumables`).
+- Crystal Charge (11566) misses every raid boss on purpose: its whole spell counts as a stun, which a level 63 target is
+  immune to, so upstream lets none of its damage land. It works on lower targets.
 - A mage gets one of each conjured mana gem a fight from the class (`registerManaGems`). Picking a gem as the
   conjured consumable as well registers a second, reusable copy on the same cooldown, about three Mana Rubies a
   fight instead of one ruby, one citrine and part of a jade, so the policy denies the gems as consumables.

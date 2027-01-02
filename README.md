@@ -96,7 +96,7 @@ and Blackwing Lair quest rewards). Links of builds that wear them open in the we
 
 `tools/gear-search.py` finds a build's best gear by single swaps and set combinations; `tools/slot-ranking.py` ranks
 every legal item for chosen slots (weapons, rings) against a build, each alone in its slot. Both change a weapon's
-stone for its counterpart (weightstone or sharpening stone) when a swap needs the other kind. `tools/evolve.py` evolves
+stone for its counterpart (weightstone or sharpening stone) when a swap needs the other kind. `arena/evolve.py` evolves
 several warrior designs side by side (talents, rotation and weapons together), to find starts for a round that are far
 from the best known build.
 
