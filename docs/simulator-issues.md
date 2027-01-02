@@ -80,6 +80,13 @@ confirmed one is added here (and reported upstream if it is a simulator bug).
   the engine recorded only the last enemy that dodged, so on packs it refused Bloodthrill's Overpowers; scores of
   Bloodthrill builds from rounds before that date are too low on packs. Reported by agents 05, 06, 07, 09, 10 and 12 of
   warrior_fury_raid_bis-20261225-opus-r01.
+- A dual wielder's Whirlwind uses Sweeping Strikes with both hands in the game: besides the main hand's one strike, each of its
+  off-hand strikes, landed or not, brings an off-hand strike (462890) and uses a charge, so one Whirlwind among four enemies
+  uses all five. Upstream leaves the off-hand strikes out (EV-0216); the engine adds them since 2 Jan 2027
+  (`engine/sweepingoffhand.go`, with the measurements). It costs the dual-wield Sweeping Strikes builds of that day 0.1%, as
+  they use the charges before they turn to Whirlwind. In raid logs of 29 Dec 2026 to 2 Jan 2027 swings, Cleave (a copy for
+  each of its two strikes), Mortal Strike, Overpower, Spearing Strike, Slam, Hamstring and Windfury's attacks are all copied,
+  as upstream has it. None of 35,723 ranked parses of those raids gives up both Mortal Strike and Bloodthirst.
 - Enrage starts only from damage an enemy deals: in 360 raid reports none of 26 Goblin Sapper Charge crits on their own
   user started it, against 1,127 of 1,145 crits from enemies. Upstream follows this since 37d7e383f3 (28 Dec 2026), and
   the arena's engine since 25 Dec 2026. Before that, Enrage's points looked worth 5 to 10 DPS to a DPS warrior whom
